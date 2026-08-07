@@ -1,0 +1,227 @@
+[
+  {
+    "id": "gloople_cross",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloople_horizontal",
+    "variants": [ { "symbols": "c", "symbols_broken": "#" } ],
+    "flags": [ "FOLDABLE", "MOUNTABLE", "INITIAL_PART" ]
+  },
+  {
+    "id": "gloople_horizontal",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "name": { "str": "gel framework" },
+    "item": "gloople",
+    "location": "structure",
+    "variants": [ { "symbols": "h", "symbols_broken": "#" } ],
+    "color": "light_green",
+    "broken_color": "light_green",
+    "durability": 250,
+    "damage_modifier": 10,
+    "folded_volume": "1 L",
+    "breaks_into": [ { "item": "glooplegrow" } ],
+    "description": "A living blob, shaped to provide attachment points for other blobs.  Other vehicle components and blobs can be mounted on it.  If all the frames and components of a vehicle are foldable or made from blobs, the vehicle can be folding into a small package and picked up as a normal item.",
+    "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
+    "flags": [ "FOLDABLE", "MOUNTABLE" ]
+  },
+  {
+    "id": "gloople_horizontal_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloople_horizontal",
+    "variants": [ { "symbols": "=", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gloople_ne",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloople_horizontal",
+    "variants": [ { "symbols": "u", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gloople_nw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloople_horizontal",
+    "variants": [ { "symbols": "y", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gloople_se",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloople_horizontal",
+    "variants": [ { "symbols": "n", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gloople_sw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloople_horizontal",
+    "variants": [ { "symbols": "b", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gloople_vertical",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloople_horizontal",
+    "variants": [ { "symbols": "j", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gloople_vertical_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloople_horizontal",
+    "variants": [ { "symbols": "H", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gray_cross",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gray_horizontal",
+    "variants": [ { "symbols": "c", "symbols_broken": "#" } ],
+    "flags": [ "FOLDABLE", "MOUNTABLE", "INITIAL_PART" ]
+  },
+  {
+    "id": "gray_horizontal",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "name": { "str": "gray frame" },
+    "item": "gray",
+    "location": "structure",
+    "variants": [ { "symbols": "h", "symbols_broken": "#" } ],
+    "color": "light_gray",
+    "broken_color": "light_gray",
+    "durability": 1000,
+    "damage_modifier": 10,
+    "folded_volume": "1 L",
+    "breaks_into": [ { "item": "graygrow" } ],
+    "description": "A living blob, shaped to provide attachment points for other blobs.  Other vehicle components and blobs can be mounted on it.  If all the frames and components of a vehicle are foldable or made from blobs, the vehicle can be folding into a small package and picked up as a normal item.",
+    "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
+    "flags": [ "FOLDABLE", "MOUNTABLE" ]
+  },
+  {
+    "id": "gray_horizontal_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gray_horizontal",
+    "variants": [ { "symbols": "=", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gray_ne",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gray_horizontal",
+    "variants": [ { "symbols": "u", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gray_nw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gray_horizontal",
+    "variants": [ { "symbols": "y", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gray_se",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gray_horizontal",
+    "variants": [ { "symbols": "n", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gray_sw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gray_horizontal",
+    "variants": [ { "symbols": "b", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gray_vertical",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gray_horizontal",
+    "variants": [ { "symbols": "j", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gray_vertical_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gray_horizontal",
+    "variants": [ { "symbols": "H", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozle_cross",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozle_horizontal",
+    "variants": [ { "symbols": "c", "symbols_broken": "#" } ],
+    "flags": [ "FOLDABLE", "MOUNTABLE", "INITIAL_PART" ]
+  },
+  {
+    "id": "oozle_horizontal",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "name": { "str": "ooze chassis" },
+    "item": "oozle",
+    "location": "structure",
+    "variants": [ { "symbols": "h", "symbols_broken": "#" } ],
+    "color": "green",
+    "broken_color": "green",
+    "durability": 500,
+    "damage_modifier": 10,
+    "folded_volume": "1 L",
+    "breaks_into": [ { "item": "oozlegrow" } ],
+    "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
+    "description": "A living blob, shaped to provide attachment points for other blobs.  Other vehicle components and blobs can be mounted on it.  If all the frames and components of a vehicle are foldable or made from blobs, the vehicle can be folding into a small package and picked up as a normal item.",
+    "flags": [ "FOLDABLE", "MOUNTABLE" ]
+  },
+  {
+    "id": "oozle_horizontal_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozle_horizontal",
+    "variants": [ { "symbols": "=", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozle_ne",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozle_horizontal",
+    "variants": [ { "symbols": "u", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozle_nw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozle_horizontal",
+    "variants": [ { "symbols": "y", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozle_se",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozle_horizontal",
+    "variants": [ { "symbols": "n", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozle_sw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozle_horizontal",
+    "variants": [ { "symbols": "b", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozle_vertical",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozle_horizontal",
+    "variants": [ { "symbols": "j", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozle_vertical_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozle_horizontal",
+    "variants": [ { "symbols": "H", "symbols_broken": "#" } ]
+  }
+]

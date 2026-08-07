@@ -1,0 +1,379 @@
+[
+  {
+    "id": "frostie_wall",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "name": { "str": "icy windshield" },
+    "item": "frostie",
+    "location": "center",
+    "variants": [ { "symbols": "\"", "symbols_broken": "0" } ],
+    "color": "light_blue",
+    "broken_color": "light_blue",
+    "durability": 500,
+    "damage_modifier": 80,
+    "folded_volume": "1 L",
+    "breaks_into": [ { "item": "frostiegrow" } ],
+    "description": "A living blob, existing in a super-cooled state.  It is transparent, and can be used to see out of the vehicle.",
+    "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
+    "flags": [ "OBSTACLE", "WINDOW", "FOLDABLE" ]
+  },
+  {
+    "id": "gloopleboard_horizontal",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "name": { "str": "gel panel" },
+    "item": "gloople",
+    "location": "center",
+    "variants": [ { "symbols": "h", "symbols_broken": "#" } ],
+    "color": "light_green",
+    "broken_color": "light_green",
+    "durability": 250,
+    "damage_modifier": 10,
+    "folded_volume": "1 L",
+    "breaks_into": [ { "item": "glooplegrow" } ],
+    "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
+    "flags": [ "OPAQUE", "OBSTACLE", "FOLDABLE", "FULL_BOARD" ]
+  },
+  {
+    "id": "gloopleboard_ne",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloopleboard_horizontal",
+    "variants": [ { "symbols": "u", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gloopleboard_nw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloopleboard_horizontal",
+    "variants": [ { "symbols": "y", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gloopleboard_se",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloopleboard_horizontal",
+    "variants": [ { "symbols": "n", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gloopleboard_sw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloopleboard_horizontal",
+    "variants": [ { "symbols": "b", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "gloopleboard_vertical",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "gloopleboard_horizontal",
+    "variants": [ { "symbols": "j", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "grayboard_horizontal",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "name": { "str": "gray wall" },
+    "item": "gray",
+    "location": "center",
+    "variants": [ { "symbols": "h", "symbols_broken": "#" } ],
+    "color": "light_gray",
+    "broken_color": "light_gray",
+    "durability": 1000,
+    "damage_modifier": 10,
+    "folded_volume": "1 L",
+    "breaks_into": [ { "item": "graygrow" } ],
+    "description": "A living blob, formed into a vehicle wall.  Keeps zombies outside the vehicle and prevents people from seeing through it.",
+    "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
+    "flags": [ "OPAQUE", "OBSTACLE", "FOLDABLE", "FULL_BOARD" ]
+  },
+  {
+    "id": "grayboard_ne",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "grayboard_horizontal",
+    "variants": [ { "symbols": "u", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "grayboard_nw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "grayboard_horizontal",
+    "variants": [ { "symbols": "y", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "grayboard_se",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "grayboard_horizontal",
+    "variants": [ { "symbols": "n", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "grayboard_sw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "grayboard_horizontal",
+    "variants": [ { "symbols": "b", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "grayboard_vertical",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "grayboard_horizontal",
+    "variants": [ { "symbols": "j", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgloopleboard_horizontal",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "name": { "str": "gel quarterpanel" },
+    "item": "gloople",
+    "location": "center",
+    "variants": [ { "symbols": "h", "symbols_broken": "#" } ],
+    "color": "light_green",
+    "broken_color": "light_green",
+    "durability": 250,
+    "damage_modifier": 10,
+    "folded_volume": "1 L",
+    "breaks_into": [ { "item": "glooplegrow" } ],
+    "description": "A living blob, formed into a half-height vehicle wall.  Keeps zombies outside the vehicle but allows people to see over it.",
+    "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
+    "flags": [ "OBSTACLE", "FOLDABLE", "HALF_BOARD" ]
+  },
+  {
+    "id": "halfgloopleboard_horizontal_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgloopleboard_horizontal",
+    "variants": [ { "symbols": "=", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgloopleboard_ne",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgloopleboard_horizontal",
+    "variants": [ { "symbols": "u", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgloopleboard_nw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgloopleboard_horizontal",
+    "variants": [ { "symbols": "y", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgloopleboard_se",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgloopleboard_horizontal",
+    "variants": [ { "symbols": "n", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgloopleboard_sw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgloopleboard_horizontal",
+    "variants": [ { "symbols": "b", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgloopleboard_vertical",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgloopleboard_horizontal",
+    "variants": [ { "symbols": "j", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgloopleboard_vertical_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgloopleboard_horizontal",
+    "variants": [ { "symbols": "H", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgrayboard_horizontal",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "name": { "str": "gray barricade" },
+    "item": "gray",
+    "location": "center",
+    "variants": [ { "symbols": "h", "symbols_broken": "#" } ],
+    "color": "light_gray",
+    "broken_color": "light_gray",
+    "durability": 1000,
+    "damage_modifier": 10,
+    "folded_volume": "1 L",
+    "breaks_into": [ { "item": "graygrow" } ],
+    "description": "A living blob, formed into a half-height vehicle wall.  Keeps zombies outside the vehicle but allows people to see over it.",
+    "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
+    "flags": [ "OBSTACLE", "FOLDABLE", "HALF_BOARD" ]
+  },
+  {
+    "id": "halfgrayboard_horizontal_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgrayboard_horizontal",
+    "variants": [ { "symbols": "=", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgrayboard_ne",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgrayboard_horizontal",
+    "variants": [ { "symbols": "u", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgrayboard_nw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgrayboard_horizontal",
+    "variants": [ { "symbols": "y", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgrayboard_se",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgrayboard_horizontal",
+    "variants": [ { "symbols": "n", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgrayboard_sw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgrayboard_horizontal",
+    "variants": [ { "symbols": "b", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgrayboard_vertical",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgrayboard_horizontal",
+    "variants": [ { "symbols": "j", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfgrayboard_vertical_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfgrayboard_horizontal",
+    "variants": [ { "symbols": "H", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfoozleboard_horizontal",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "name": { "str": "ooze screen" },
+    "item": "oozle",
+    "location": "center",
+    "variants": [ { "symbols": "h", "symbols_broken": "#" } ],
+    "color": "green",
+    "broken_color": "green",
+    "durability": 500,
+    "damage_modifier": 10,
+    "folded_volume": "1 L",
+    "breaks_into": [ { "item": "oozlegrow" } ],
+    "description": "A living blob, formed into a half-height vehicle wall.  Keeps zombies outside the vehicle but allows people to see over it.",
+    "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
+    "flags": [ "OBSTACLE", "FOLDABLE", "HALF_BOARD" ]
+  },
+  {
+    "id": "halfoozleboard_horizontal_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfoozleboard_horizontal",
+    "variants": [ { "symbols": "=", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfoozleboard_ne",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfoozleboard_horizontal",
+    "variants": [ { "symbols": "u", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfoozleboard_nw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfoozleboard_horizontal",
+    "variants": [ { "symbols": "y", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfoozleboard_se",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfoozleboard_horizontal",
+    "variants": [ { "symbols": "n", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfoozleboard_sw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfoozleboard_horizontal",
+    "variants": [ { "symbols": "b", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfoozleboard_vertical",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfoozleboard_horizontal",
+    "variants": [ { "symbols": "j", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "halfoozleboard_vertical_2",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "halfoozleboard_horizontal",
+    "variants": [ { "symbols": "H", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozleboard_horizontal",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "name": { "str": "ooze barrier" },
+    "item": "oozle",
+    "location": "center",
+    "variants": [ { "symbols": "h", "symbols_broken": "#" } ],
+    "color": "green",
+    "broken_color": "green",
+    "durability": 500,
+    "damage_modifier": 10,
+    "folded_volume": "1 L",
+    "breaks_into": [ { "item": "oozlegrow" } ],
+    "description": "A living blob, formed into a vehicle wall.  Keeps zombies outside the vehicle and prevents people from seeing through it.",
+    "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
+    "flags": [ "OPAQUE", "OBSTACLE", "FOLDABLE", "FULL_BOARD" ]
+  },
+  {
+    "id": "oozleboard_ne",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozleboard_horizontal",
+    "variants": [ { "symbols": "u", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozleboard_nw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozleboard_horizontal",
+    "variants": [ { "symbols": "y", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozleboard_se",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozleboard_horizontal",
+    "variants": [ { "symbols": "n", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozleboard_sw",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozleboard_horizontal",
+    "variants": [ { "symbols": "b", "symbols_broken": "#" } ]
+  },
+  {
+    "id": "oozleboard_vertical",
+    "type": "vehicle_part",
+    "categories": ["vehicle"],
+    "copy-from": "oozleboard_horizontal",
+    "variants": [ { "symbols": "j", "symbols_broken": "#" } ]
+  }
+]

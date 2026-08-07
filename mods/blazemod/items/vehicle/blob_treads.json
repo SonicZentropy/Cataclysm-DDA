@@ -1,0 +1,47 @@
+[
+  {
+    "id": "gloopletread",
+    "type": "ITEM",
+    "category": "veh_parts",
+    "name": { "str": "gelatinous track" },
+    "description": "A short, interlocking set of tracks created out of some of your monstrosity blob based parts.  Similar with what you might see used on light construction vehicles.  It's significantly stronger than regular tires due to not being at risk of bursting; but is quite heavy.",
+    "weight": "32368 g",
+    "volume": "50 L",
+    "price": "255 USD",
+    "to_hit": -3,
+    "melee_damage": { "bash": 30 },
+    "material": [ "plastic", "steel" ],
+    "symbol": "]",
+    "color": "white"
+  },
+  {
+    "id": "oozletread",
+    "type": "ITEM",
+    "category": "veh_parts",
+    "name": { "str": "oozing track" },
+    "description": "A short, interlocking set of tracks created out of some of your monstrosity blob based parts.  Similar with what you might see used on light construction vehicles.  It's significantly stronger than regular tires due to not being at risk of bursting; but is quite heavy.",
+    "weight": "32368 g",
+    "volume": "50 L",
+    "price": "255 USD",
+    "to_hit": -3,
+    "melee_damage": { "bash": 30 },
+    "material": [ "plastic", "steel" ],
+    "symbol": "]",
+    "color": "white"
+  },
+  {
+    "id": "graytread",
+    "type": "ITEM",
+    "category": "veh_parts",
+    "name": { "str": "gray track" },
+    "description": "A short, interlocking set of tracks created out of some of your monstrosity blob based parts.  Similar with what you might see used on light construction vehicles.  It's significantly stronger than regular tires due to not being at risk of bursting; but is quite heavy.",
+    "weight": "32368 g",
+    "volume": "50 L",
+    "price": "255 USD",
+    "to_hit": -3,
+    "melee_damage": { "bash": 30 },
+    "material": [ "plastic", "steel" ],
+    "symbol": "]",
+    "color": "white"
+  }
+]
