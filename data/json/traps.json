@@ -585,7 +585,7 @@
     "flags": [ "ECHOLOCATION_DETECTABLE", "PIT" ],
     "symbol": "0",
     "visibility": 0,
-    "avoidance": 8,
+    "avoidance": 99,
     "difficulty": 99,
     "action": "pit",
     "vehicle_data": { "damage": 500 }
@@ -631,7 +631,7 @@
     "flags": [ "ECHOLOCATION_DETECTABLE", "PIT" ],
     "symbol": "0",
     "visibility": 0,
-    "avoidance": 8,
+    "avoidance": 99,
     "difficulty": 99,
     "action": "pit_spikes",
     "vehicle_data": { "damage": 500 }
@@ -863,7 +863,7 @@
     "memorial_female": { "ctxt": "memorial_female", "str": "Fell into a pit filled with glass shards." },
     "symbol": "0",
     "visibility": 0,
-    "avoidance": 8,
+    "avoidance": 99,
     "difficulty": 99,
     "flags": [ "PIT", "ECHOLOCATION_DETECTABLE" ],
     "action": "pit_glass",
@@ -1014,6 +1014,14 @@
   },
   {
     "type": "trap",
+    "id": "tr_portal_dungeon_teleporter",
+    "name": "elsewhere",
+    "copy-from": "tr_swirling_vortex",
+    "trap_radius": 0,
+    "eocs": [ "EOC_PORTAL_STORM_DUNGEON_TELEPORTER" ]
+  },
+  {
+    "type": "trap",
     "id": "tr_portal_dungeon_exit",
     "name": "hole to outside",
     "copy-from": "tr_swirling_vortex",
@@ -1037,7 +1045,7 @@
     "visibility": 6,
     "avoidance": 8,
     "difficulty": 0,
-    "action": "glass",
+    "action": "caltrops",
     "drops": [ "nm_teeth" ],
     "vehicle_data": { "sound_volume": 10, "sound": "Crunch!" }
   },
@@ -1052,7 +1060,7 @@
     "visibility": 6,
     "avoidance": 6,
     "difficulty": 0,
-    "action": "caltrops_glass",
+    "action": "caltrops",
     "drops": [ "caltrops_teeth" ],
     "vehicle_data": { "damage": 600 }
   },

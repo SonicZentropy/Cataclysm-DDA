@@ -1312,7 +1312,7 @@ static void wait()
                                0_turns );
             }
         } else {
-            add_menu_item( 13, '-1', _( "Wait till weather changes" ) );
+            //add_menu_item( 13, '-1', _( "Wait till weather changes" ) );
         }
     }
 
@@ -1812,8 +1812,13 @@ static void fire()
     }
 
     const item_location weapon = you.get_wielded_item();
+    // used_weapon() returns null location if force unarmed is selected
+    if( weapon && !you.used_weapon() && !weapon->is_gun() ) {
+        add_msg( m_info, _( "You can't use reach attacks while forcing yourself to fight unarmed." ) );
+        return;
+    }
     // try reach weapon
-    if( weapon && !weapon->is_gun() && weapon->current_reach_range( you ) > 1 ) {
+    if( weapon && !weapon->is_gun() && weapon->current_reach_range( you ).first > 1 ) {
         reach_attack( you );
         return;
     }
@@ -3016,7 +3021,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
                     player_character.set_moves( 0 );
                     player_character.place_corpse( &here );
                     uquit = QUIT_SUICIDE;
-            }
+                }
             break;
 
         case ACTION_SAVE:
