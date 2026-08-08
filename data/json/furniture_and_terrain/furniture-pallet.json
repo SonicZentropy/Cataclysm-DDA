@@ -112,10 +112,9 @@
 				{
 					"item": "material_cement",
 					"container-item": "bag_canvas",
-					"charges": 500,
-					"count": [80, 90]
+					"count": [4800, 5000]
 				},
-				{ "item": "material_cement", "charges": [500, 1500] },
+				{ "item": "material_cement", "count": [500, 1500] },
 				{ "item": "bag_durasack", "count": [2, 10], "damage": [1, 5] },
 				{ "item": "pallet", "count": 1 }
 			]

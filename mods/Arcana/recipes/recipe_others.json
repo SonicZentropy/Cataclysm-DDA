@@ -272,7 +272,7 @@
     "qualities": [ { "id": "CUT", "level": 1 } ],
     "using": [ [ "arcana_purification_standard", 1 ], [ "arcana_essence_exclude_dull", 1 ] ],
     "tools": [ [ [ "book_summoning", -1 ] ] ],
-    "components": [ [ [ "silver_glyph", 1 ] ], [ [ "tallow", 4 ], [ "tallow_tainted", 4 ], [ "monster_fang", 1 ] ] ],
+    "components": [ [ [ "silver_glyph", 1 ] ], [ [ "tallow", 4 ], [ "fat_tainted", 4 ], [ "monster_fang", 1 ] ] ],
     "delete_flags": [ "HIDDEN_HALLU", "HIDDEN_POISON", "BAD_TASTE", "CANNIBALISM" ],
     "flags": [ "BLIND_EASY", "ALLOW_ROTTEN", "SECRET" ]
   },

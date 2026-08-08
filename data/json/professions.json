@@ -5351,7 +5351,7 @@
           { "item": "wristwatch" },
           { "group": "charged_smart_phone" },
           { "group": "starter_wallet_full" },
-          { "item": "personal_gobag", "custom-flags": [ "FIT" ] },
+          { "item": "rucksack", "custom-flags": [ "FIT" ] },
           { "item": "tshirt", "variant": "generic_tshirt" }
         ]
       },

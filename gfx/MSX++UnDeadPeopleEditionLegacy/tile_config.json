@@ -4836,7 +4836,7 @@
         { "id": "irradiated_strawberries", "fg": 1351 },
         { "id": "taint_tornado", "fg": 1355, "rotates": false },
         { "id": "tallow", "fg": 1356, "rotates": false },
-        { "id": "tallow_tainted", "fg": 1357, "rotates": false },
+        { "id": "fat_tainted", "fg": 1357, "rotates": false },
         { "id": "tea", "fg": 1358 },
         { "id": "dandelion_tea", "fg": 1358 },
         { "id": "dandelionburdock_tea", "fg": 1358 },

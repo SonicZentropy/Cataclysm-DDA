@@ -7067,7 +7067,7 @@
         { "id": [ "swat_shield_act", "swat_shield" ], "fg": 3182, "rotates": false },
         { "id": [ "tailors_kit", "sewing_kit" ], "fg": 3125, "rotates": false },
         { "id": [ "tallow", "lard", "caff_gum" ], "fg": 2858, "rotates": false },
-        { "id": [ "tallow_tainted", "material_aluminium_ingot" ], "fg": 2859, "rotates": false },
+        { "id": [ "fat_tainted", "material_aluminium_ingot" ], "fg": 2859, "rotates": false },
         { "id": [ "teddy", "teddy_bear" ], "fg": 3533 },
         { "id": "teleporter", "fg": 3078, "rotates": false },
         { "id": [ "teleumbrella", "umbrella" ], "fg": 3257, "rotates": false },

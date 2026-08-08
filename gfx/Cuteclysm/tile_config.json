@@ -3422,7 +3422,7 @@
         { "id": "taco", "fg": 1900, "rotates": false, "multitile": false },
         { "id": "taint_tornado", "fg": 1832, "rotates": false, "multitile": false },
         { "id": "tallow", "fg": 1880, "rotates": false, "multitile": false },
-        { "id": "tallow_tainted", "fg": 1336, "rotates": false, "multitile": false },
+        { "id": "fat_tainted", "fg": 1336, "rotates": false, "multitile": false },
         { "id": "tea_bark", "fg": 1444, "rotates": false, "multitile": false },
         { "id": "tea_raw", "fg": 1867, "rotates": false, "multitile": false },
         { "id": "toastem2", "fg": 901, "rotates": false, "multitile": false },

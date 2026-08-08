@@ -190,7 +190,7 @@
     "batch_time_factors": [ 80, 4 ],
     "book_learn": [ [ "book_potioncraft", 1 ] ],
     "using": [ [ "arcana_potioncraft_standard", 1 ], [ "surface_heat", 10 ], [ "arcana_essence_any", 1 ] ],
-    "components": [ [ [ "tallow_tainted", 1 ], [ "meal_bone_tainted", 4 ] ], [ [ "material_limestone", 1 ], [ "ash", 500 ] ] ],
+    "components": [ [ [ "fat_tainted", 1 ], [ "meal_bone_tainted", 4 ] ], [ [ "material_limestone", 1 ], [ "ash", 500 ] ] ],
     "delete_flags": [ "HIDDEN_HALLU", "HIDDEN_POISON", "BAD_TASTE", "CANNIBALISM" ],
     "flags": [ "ALLOW_ROTTEN" ]
   },
@@ -230,7 +230,7 @@
     "using": [ [ "arcana_potioncraft_standard", 1 ], [ "surface_heat", 10 ], [ "arcana_essence_any", 1 ] ],
 		"charges": 2,
     "components": [
-      [ [ "tallow_tainted", 1 ], [ "meal_bone_tainted", 4 ] ],
+      [ [ "fat_tainted", 1 ], [ "meal_bone_tainted", 4 ] ],
       [ [ "material_quicklime", 1 ], [ "lye", 1 ], [ "lye_powder", 30 ] ],
       [ [ "lead", 20 ], [ "bismuth", 25 ], [ "copper", 25 ], [ "tin", 20 ] ]
     ],
@@ -273,7 +273,7 @@
     "book_learn": [ [ "book_potioncraft", 3 ] ],
     "using": [ [ "arcana_potioncraft_standard", 1 ], [ "surface_heat", 10 ], [ "arcana_essence_any", 1 ] ],
     "components": [
-      [ [ "tallow_tainted", 1 ], [ "meal_bone_tainted", 4 ] ],
+      [ [ "fat_tainted", 1 ], [ "meal_bone_tainted", 4 ] ],
       [ [ "material_quicklime", 1 ], [ "lye", 1 ], [ "lye_powder", 30 ] ],
       [ [ "gold_small", 10 ], [ "silver_small", 20 ] ],
       [ [ "arcana_blood_standard", 1, "LIST" ], [ "arcana_flesh_standard", 5, "LIST" ] ]
@@ -401,7 +401,7 @@
         [ "mutagen_jabberblood", 1 ],
         [ "slime_scrap", 2 ],
         [ "fat_tainted", 4 ],
-        [ "tallow_tainted", 2 ],
+        [ "fat_tainted", 2 ],
         [ "bone_tainted", 4 ],
         [ "meal_bone_tainted", 16 ],
         [ "meat_tainted", 4 ],

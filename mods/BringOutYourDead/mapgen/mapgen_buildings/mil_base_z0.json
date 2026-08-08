@@ -683,7 +683,6 @@
         { "item": "shot_00", "x": 22, "y": 10, "chance": 75, "repeat": 10 },
         { "item": "shot_slug", "x": 22, "y": 10, "chance": 75, "repeat": 5 },
         { "item": "shot_beanbag", "x": 22, "y": 10, "chance": 75, "repeat": 3 },
-        { "item": "shot_he", "x": 22, "y": 10, "chance": 75, "repeat": 5 },
         {
           "item": "shot_flechette",
           "x": 22,

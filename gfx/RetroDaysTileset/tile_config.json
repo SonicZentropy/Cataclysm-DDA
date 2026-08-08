@@ -4120,7 +4120,7 @@
         { "id": [ "tac_helmet", "helmet_hsurvivor", "hat_newsboy" ], "fg": 1322, "rotates": false },
         { "id": [ "tailors_kit", "sewing_kit" ], "fg": 1054, "rotates": false },
         { "id": [ "tallow", "lard", "caff_gum" ], "fg": 531, "rotates": false },
-        { "id": [ "tallow_tainted", "material_aluminium_ingot" ], "fg": 532, "rotates": false },
+        { "id": [ "fat_tainted", "material_aluminium_ingot" ], "fg": 532, "rotates": false },
         { "id": "tanned_hide", "fg": 487, "rotates": false },
         { "id": "tanned_pelt", "fg": 484, "rotates": false },
         { "id": "tanning_hide", "fg": 488, "rotates": false },
