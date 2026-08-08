@@ -1098,7 +1098,7 @@ static int map_uilist()
             {uilist_entry(debug_menu_index::GEN_SOUND, true, 'S', _("Generate sound"))},
             {uilist_entry(debug_menu_index::FORCE_TEMP, true, 'T', _("Force temperature"))},
         { uilist_entry( debug_menu_index::NESTED_MAPGEN, true, 'n', _( "Spawn nested mapgen" ) ) },
-        { uilist_entry( debug_menu_index::PRINT_REGION_LAYOUT, true, 'r', _( "Print region layout" ) ) }
+        { uilist_entry( debug_menu_index::PRINT_REGION_LAYOUT, true, 'r', _( "Print region layout" ) ) },
             {uilist_entry(debug_menu_index::PALETTE_VIEWER, true, 'P', _("Palette viewer"))},
             {uilist_entry(debug_menu_index::PRINT_OVERMAPS, true, 'v', _("Print overmaps"))}
     };
@@ -4123,9 +4123,9 @@ void do_debug_quick_setup( bool flag_dirty )
     map_reveal( static_cast<int>( om_vision_level::full ) );
     dialogue d( get_talker_for( get_avatar() ), nullptr );
     effect_on_condition_EOC_DEBUG_QUICK_SETUP->activate( d );
-    if( flag_dirty ) {
-        g->save_is_dirty = true;
-    }
+    // if( flag_dirty ) {
+    //     g->save_is_dirty = true;
+    // }
 }
 
 const std::vector<debug_action_entry> &all_actions()
@@ -4773,7 +4773,7 @@ const std::vector<debug_action_entry> &all_actions()
         {
             debug_menu_index::QUICK_SETUP, translate_marker( "Quick setup" ), "quick setup", "Game", []()
             {
-                do_debug_quick_setup();
+                do_debug_quick_setup( false );
             }
         },
         {
@@ -4857,7 +4857,7 @@ const std::vector<debug_action_entry> &all_actions()
                 if( query_yn(
                         _( "Quickload without saving?  This will mark save as 'dirty' and disable future saving to prevent accidental overwriting save.  Also this may cause issues such as duplicated or missing items and vehicles!" ) ) ) {
                     g->quickload();
-                    g->save_is_dirty = true;
+                    //g->save_is_dirty = true;
                 }
             }
         },

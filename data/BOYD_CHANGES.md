@@ -93,3 +93,5 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - Make a bunch of stuff Charges again for the massive performance gains - This was a horrible no good very bad change.
 - You can once again boil water to purify it - ....why would you get rid of this?
 - Purifier tablets work as they used to
+- Knife spears don't suck (but do take more knowledge to make)
+- Multicooker lives again

@@ -1818,7 +1818,7 @@ static void fire()
         return;
     }
     // try reach weapon
-    if( weapon && !weapon->is_gun() && weapon->current_reach_range( you ).first > 1 ) {
+    if( weapon && !weapon->is_gun() && weapon->current_reach_range( you ) > 1 ) {
         reach_attack( you );
         return;
     }
