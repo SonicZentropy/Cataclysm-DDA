@@ -70,7 +70,7 @@
     "command": "cmd",
     "args": [
       "/c",
-      "\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\VC\\Auxiliary\\Build\\vcvarsall.bat\" x64 && msbuild MyProject.sln /t:Clean /p:Platform=x64",
+      "\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\VC\\Auxiliary\\Build\\vcvarsall.bat\" x64 && msbuild msvc-full-features/Cataclysm-vcpkg-static.vcxproj /t:Clean /p:Configuration=Release /p:Platform=x64"
     ],
     "cwd": "$ZED_WORKTREE_ROOT",
   },
