@@ -2,8 +2,8 @@
   {
     "type": "npc_class",
     "id": "NC_BANDIT_TRADER",
-    "name": { "str": "Supplier" },
-    "job_description": "I sell all sorts of things.",
+    "name": { "str": "Fenceman" },
+    "job_description": "I sell illegal things.",
     "common": false,
     "traits": [
       { "group": "BG_survival_story_CRIMINAL" },
@@ -57,8 +57,8 @@
   {
     "type": "npc_class",
     "id": "NC_BANDIT_LEADER",
-    "name": { "str": "Survivor Leader" },
-    "job_description": "I lead a group of survivors.",
+    "name": { "str": "Bandit Leader" },
+    "job_description": "I lead a bandit clan.",
     "common": false,
     "traits": [
       { "group": "BG_survival_story_CRIMINAL" },

@@ -37,7 +37,7 @@
     "type": "npc",
     "id": "derelict_dweller",
     "//": "Crazy Person.",
-    "name_suffix": "Survivor",
+    "name_suffix": "Psycho",
     "class": "NC_THUG",
     "attitude": 8,
     "mission": "NULL",
