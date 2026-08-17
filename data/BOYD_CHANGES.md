@@ -95,3 +95,4 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - Purifier tablets work as they used to
 - Knife spears don't suck (but do take more knowledge to make)
 - Multicooker lives again
+- Bandits return, because humanity is going to have bandits until we're extinct.
