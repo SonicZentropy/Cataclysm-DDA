@@ -12,6 +12,7 @@
 #include <sstream>
 
 #include "debug.h"
+#include "filesystem.h"
 #include "zlib.h"
 
 tgz_archiver::~tgz_archiver()
@@ -34,7 +35,7 @@ std::string tgz_archiver::_gen_tar_header( std::filesystem::path const &file_nam
     std::string buf( tar_block_size, '\0' );
     std::ostringstream ss( buf );
     ss.imbue( std::locale::classic() );
-    ss << file_name.generic_u8string();
+    ss << fs_generic_u8string( file_name );
     ss.seekp( 100 );
     ss << std::oct << std::setfill( '0' );
     ss << std::setw( 7 ) << perms << '\0';
@@ -47,7 +48,7 @@ std::string tgz_archiver::_gen_tar_header( std::filesystem::path const &file_nam
     ss.seekp( 257 );
     ss << "ustar" << '\0' << "00";
     ss.seekp( 345 );
-    ss << prefix.generic_u8string();
+    ss << fs_generic_u8string( prefix );
     std::string const tmp = ss.str();
     unsigned const checksum = std::accumulate( tmp.cbegin(), tmp.cend(), 0 );
     ss.seekp( 148 );
@@ -62,10 +63,10 @@ bool tgz_archiver::add_file( std::filesystem::path const &real_path,
         return false;
     }
 
-    std::size_t const archived_path_size = archived_path.generic_u8string().size();
+    std::size_t const archived_path_size = fs_generic_u8string( archived_path ).size();
     std::size_t const prefix_len = archived_path_size > 100 ? archived_path_size - 100 : 0;
 
-    if( archived_path.filename().generic_u8string().size() > 100 ||
+    if( fs_generic_u8string( archived_path.filename() ).size() > 100 ||
         prefix_len > 150 ) {
         DebugLog( DebugLevel::D_WARNING, DebugClass::D_MAIN )
                 << "file skipped (path too long): " << archived_path << std::endl;
@@ -78,7 +79,7 @@ bool tgz_archiver::add_file( std::filesystem::path const &real_path,
         std::size_t len = 0;
         for( std::filesystem::path const &it : archived_path ) {
             prefix /= it;
-            len += it.generic_u8string().size() + 1;
+            len += fs_generic_u8string( it ).size() + 1;
             if( len >= prefix_len ) {
                 break;
             }

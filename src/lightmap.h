@@ -59,7 +59,6 @@ constexpr inline int LIGHT_RANGE( float b )
 // Per-tile accumulated light color energy (float RGB).
 // Stored as raw energy, not display-ready; the renderer converts to uint8.
 struct light_color_rgb {
-    light_color_rgb() = default;
     float r;
     float g;
     float b;

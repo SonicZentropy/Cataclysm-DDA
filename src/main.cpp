@@ -561,8 +561,8 @@ bool assure_essential_dirs_exist()
         savedir(),
         templatedir(),
         user_font(),
-        user_sound().get_unrelative_path().u8string(),
-        user_gfx().get_unrelative_path().u8string()
+        fs_u8string( user_sound().get_unrelative_path() ),
+        fs_u8string( user_gfx().get_unrelative_path() )
     };
     for( const std::string &path : essential_paths ) {
         if( !assure_dir_exist( path ) ) {
