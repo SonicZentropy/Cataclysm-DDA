@@ -16,6 +16,7 @@
   {
     "id": "camping",
     "type": "item_group",
+    "subtype": "collection",
     "copy-from": "camping",
     "extend": { "items": [["atomic_light", 1]] }
   },

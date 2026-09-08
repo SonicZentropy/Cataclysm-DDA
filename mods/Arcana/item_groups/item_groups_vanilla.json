@@ -478,6 +478,7 @@
     "id": "tools_robotics",
     "copy-from": "tools_robotics",
     "type": "item_group",
+    "subtype": "collection",
     "extend": { "items": [["recipe_lab_arcana", 2]] }
   },
   {
