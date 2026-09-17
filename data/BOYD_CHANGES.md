@@ -96,3 +96,5 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - Knife spears don't suck (but do take more knowledge to make)
 - Multicooker lives again
 - Bandits return, because humanity is going to have bandits until we're extinct.
+- Remove killing zombie kids being a moral panic, they're fucking monsters yo
+- Put phase immersion suit back in LIXA, RM-13 can stay on the hub dude
