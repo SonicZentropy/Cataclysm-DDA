@@ -527,10 +527,10 @@ else
 endif
 
 ifeq ($(OS),Cygwin)
-  CXX_STD = -std=gnu++23
+  CXX_STD = -std=gnu++17
   C_STD = -std=gnu17
 else
-  CXX_STD = -std=c++23
+  CXX_STD = -std=c++17
   C_STD = -std=c17
 endif
 

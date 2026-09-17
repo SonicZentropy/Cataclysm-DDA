@@ -12,20 +12,6 @@
 #include "compatibility.h"
 #include "path_info.h"
 
-// In C++20 std::filesystem::path::u8string()/generic_u8string() return
-// std::u8string (char8_t), which cannot be implicitly converted to std::string.
-inline std::string fs_u8string( const std::filesystem::path &path )
-{
-    const std::u8string u8 = path.u8string();
-    return std::string( reinterpret_cast<const char *>( u8.data() ), u8.size() );
-}
-
-inline std::string fs_generic_u8string( const std::filesystem::path &path )
-{
-    const std::u8string u8 = path.generic_u8string();
-    return std::string( reinterpret_cast<const char *>( u8.data() ), u8.size() );
-}
-
 bool assure_dir_exist( const std::string &path );
 bool dir_exist( const std::string &path );
 bool file_exist( const std::string &path );

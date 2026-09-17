@@ -143,8 +143,7 @@ class cata_path
         }
 
         inline std::string generic_u8string() const {
-            const std::u8string u8str = get_unrelative_path().generic_u8string();
-            return std::string( reinterpret_cast<const char *>( u8str.data() ), u8str.size() );
+            return get_unrelative_path().generic_u8string();
         }
 
     private:

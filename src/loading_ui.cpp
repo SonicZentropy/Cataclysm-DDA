@@ -199,7 +199,7 @@ static void update_state( const std::string &context, const std::string &step )
             }
             gLUI->chosen_load_img = random_entry( imgs );
         }
-        SDL_Surface_Ptr surf = load_image( fs_u8string( gLUI->chosen_load_img.get_unrelative_path() ).c_str() );
+        SDL_Surface_Ptr surf = load_image( gLUI->chosen_load_img.get_unrelative_path().u8string().c_str() );
         // calculate max size of image, decreasing it by the size of text below
         const ImVec2 max_img_size = { screen_size.x, screen_size.y - gLUI->text_height };
         // preserve aspect ratio by finding the longest **relative** side and scaling both sides by its ratio to max_img_size

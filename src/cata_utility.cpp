@@ -460,7 +460,7 @@ bool read_from_file( const std::filesystem::path &path,
     try {
         reader( *finp );
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), fs_generic_u8string( path ).c_str(), err.what() );
+        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), path.generic_u8string().c_str(), err.what() );
         return false;
     }
     return true;
@@ -508,7 +508,7 @@ std::unique_ptr<std::istream> read_maybe_compressed_file( const std::filesystem:
         }
 
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), fs_generic_u8string( path ).c_str(), err.what() );
+        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), path.generic_u8string().c_str(), err.what() );
     }
     return nullptr;
 }
@@ -548,7 +548,7 @@ std::optional<std::string> read_whole_file( const std::filesystem::path &path )
 
         return std::optional<std::string>( std::move( outstring ) );
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), fs_generic_u8string( path ).c_str(), err.what() );
+        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), path.generic_u8string().c_str(), err.what() );
     }
     return std::nullopt;
 }
@@ -615,7 +615,7 @@ bool read_from_zzip_optional( const zzip &z,
         reader( sv );
         return true;
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), fs_generic_u8string( file ).c_str(),
+        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), file.generic_u8string().c_str(),
                   err.what() );
         return false;
     }
@@ -634,7 +634,7 @@ bool read_from_zzip_optional( const std::shared_ptr<zzip_stack> &z,
         reader( sv );
         return true;
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), fs_generic_u8string( file ).c_str(),
+        debugmsg( _( "Failed to read from \"%1$s\": %2$s" ), file.generic_u8string().c_str(),
                   err.what() );
         return false;
     }
