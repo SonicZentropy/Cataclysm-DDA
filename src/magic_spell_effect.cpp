@@ -1717,7 +1717,7 @@ void spell_effect::guilt( const spell &sp, Creature &caster, const tripoint_bub_
         monster &z = *caster.as_monster();
         const int kill_count = g->get_kill_tracker().guilt_kill_count( z.type->id );
         // this is when the player stops caring altogether.
-        const int max_kills = sp.damage( caster );
+        const int max_kills = 3; //sp.damage( caster );
         // this determines how strong the morale penalty will be
         const int guilt_mult = sp.get_effective_level();
 
@@ -1741,7 +1741,7 @@ void spell_effect::guilt( const spell &sp, Creature &caster, const tripoint_bub_
             // player no longer cares
             if( kill_count == max_kills ) {
                 //~ Message after killing a lot of monsters which would normally affect the morale negatively. %s is the monster name, it most likely will be pluralized.
-                guy.add_msg_if_player( m_good, _( "After killing so many bloody %s you no longer care "
+                guy.add_msg_if_player( m_good, _( "After killing so many %s you no longer care "
                                                   "about their deaths anymore." ), z.name( max_kills ) );
             }
             return;

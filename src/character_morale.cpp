@@ -162,7 +162,7 @@ void Character::apply_persistent_morale()
     }
 }
 
-int Character::get_morale_level() const
+int Character::get_morale_level(bool raw) const
 {
     return morale->get_level();
 }
