@@ -71,7 +71,6 @@
 #include "generic_factory.h"
 #include "global_vars.h"
 #include "gun_mode.h"
-#include "help.h"
 #include "input.h"
 #include "input_context.h"
 #include "input_enums.h"
@@ -1869,18 +1868,6 @@ std::string dialogue::dynamic_line( const talk_topic &the_topic )
                 return _( "&You yell." );
             }
         }
-    } else if( topic == "TALK_SIZE_UP" ) {
-        return actor( true )->evaluation_by( *actor( false ) );
-    } else if( topic == "TALK_ASSESS_PERSON" ) {
-        return actor( true )->view_personality_traits();
-    } else if( topic == "TALK_LOOK_AT" ) {
-        if( actor( false )->can_see() ) {
-            return "&" + actor( true )->short_description();
-        } else {
-            return string_format( _( "&You're blind and can't look at %s." ), actor( true )->disp_name() );
-        }
-    } else if( topic == "TALK_OPINION" ) {
-        return "&" + actor( true )->opinion_text();
     } else if( topic == "TALK_MIND_CONTROL" ) {
         if( actor( true )->enslave_mind() ) {
             return _( "YES, MASTER!" );
@@ -1903,6 +1890,25 @@ void dialogue::apply_speaker_effects( const talk_topic &the_topic )
             npc_effect.apply( *this );
         }
     }
+}
+
+std::optional<character_portrait_id> dialogue::portrait_or_nullopt()
+const
+{
+    if( !topic_stack.empty() ) {
+        const std::string &topic = topic_stack.back().id;
+        const auto iter = json_talk_topics.find( topic );
+        if( iter != json_talk_topics.end() && iter->second.get_portrait_override().has_value() ) {
+            return iter->second.get_portrait_override();
+        }
+    }
+
+    Character *partner = actor( true )->get_character();
+    if( partner ) {
+        return partner->portrait_filename;
+    }
+
+    return std::nullopt;
 }
 
 talk_response &dialogue::add_response( const std::string &text, const std::string &r,
@@ -9245,6 +9251,12 @@ void json_talk_topic::load( const JsonObject &jo, std::string_view src )
             }
         }
     }
+    if( jo.has_member( "portrait_override" ) ) {
+        portrait_override = character_portrait_id( jo.get_member( "portrait_override" ) );
+    } else {
+        // FIXME: Use real null IDs not std::optional juggling :(
+        portrait_override = std::nullopt;
+    }
     bool insert_above_bottom = false;
     if( jo.has_bool( "insert_before_standard_exits" ) ) {
         insert_above_bottom = jo.get_bool( "insert_before_standard_exits" );
@@ -9351,6 +9363,11 @@ std::string json_talk_topic::get_dynamic_line( dialogue &d ) const
 std::vector<json_dynamic_line_effect> json_talk_topic::get_speaker_effects() const
 {
     return speaker_effects;
+}
+
+std::optional<character_portrait_id> json_talk_topic::get_portrait_override() const
+{
+    return portrait_override;
 }
 
 void json_talk_topic::check_consistency() const

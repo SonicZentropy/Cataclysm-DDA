@@ -200,7 +200,7 @@
     "id": "rolling_cigs",
     "entries": [
       { "item": "tobacco", "count": 20, "container-item": "null", "entry-wrapper": "bag_plastic" },
-      { "item": "rolling_paper", "charges": 20 }
+      { "item": "rolling_paper", "count": 20 }
     ]
   },
   {
@@ -2596,7 +2596,7 @@
           { "group": "starter_wallet_full" },
           { "group": "charged_flashlight" },
           { "item": "lighter", "charges": 100 },
-          { "group": "knife_rambo_full" },
+          { "group": "knife_rambo_full", "container-item": "sheath" },
           { "item": "tshirt", "variant": "generic_tshirt" }
         ]
       },
@@ -5350,7 +5350,7 @@
           { "item": "wristwatch" },
           { "group": "charged_smart_phone" },
           { "group": "starter_wallet_full" },
-          { "item": "rucksack", "custom-flags": [ "FIT" ] },
+          { "group": "guardsman_profession_bag", "custom-flags": [ "FIT" ] },
           { "item": "tshirt", "variant": "generic_tshirt" }
         ]
       },

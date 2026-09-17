@@ -62,18 +62,22 @@
 std::map<std::string, cata_path> TILESETS; // All found tilesets: <name, tileset_dir>
 std::map<std::string, cata_path> SOUNDPACKS; // All found soundpacks: <name, soundpack_dir>
 
-namespace {
-    generic_factory<option_slider> option_slider_factory("option slider");
+namespace
+{
+
+generic_factory<option_slider> option_slider_factory( "option slider" );
+
 } // namespace
 
 /** @relates string_id */
-template <>
-const option_slider& string_id<option_slider>::obj() const {
-    return option_slider_factory.obj(*this);
+template<>
+const option_slider &string_id<option_slider>::obj() const
+{
+    return option_slider_factory.obj( *this );
 }
 
 /** @relates string_id */
-template <>
+template<>
 bool string_id<option_slider>::is_valid() const {
     return option_slider_factory.is_valid(*this);
 }
@@ -1244,7 +1248,9 @@ void options_manager::search_resource(
     }
 }
 
-std::vector<options_manager::id_and_option> options_manager::build_tilesets_list() {
+std::vector<options_manager::id_and_option> options_manager::build_tilesets_list(
+    bool only_portraits )
+{
     std::vector<id_and_option> result;
 
     search_resource(TILESETS, result, {PATH_INFO::user_gfx(), PATH_INFO::gfxdir()},
@@ -1256,6 +1262,20 @@ std::vector<options_manager::id_and_option> options_manager::build_tilesets_list
         result.emplace_back("hoder", to_translation("Hoder's"));
         result.emplace_back("deon", to_translation("Deon's"));
     }
+
+    if( only_portraits ) {
+        for( auto iter = result.begin(); iter != result.end(); ) {
+            // Portrait packs must contain the string "Portrait" (case-sensitive) somewhere in their ID.
+            // I would like this check to be less dumb, but we're working with only a std::string here.
+            if( iter->first.find( "Portrait" ) == std::string::npos ) {
+                iter = result.erase( iter );
+            } else {
+                ++iter;
+            }
+        }
+    }
+
+
     return result;
 }
 
@@ -2050,9 +2070,14 @@ void options_manager::add_options_interface() {
         * Example 3: Press → while holding Shift and ← results in input rejection
 
         */
-        to_translation("Allows diagonal movement with cursor keys using CTRL and SHIFT modifiers.  Diagonal movement action keys are taken from keybindings, so you need these to be configured."), {
-            {"none", to_translation("None")}, {"mode1", to_translation("Mode 1: Numpad Emulation")}, {"mode2", to_translation("Mode 2: CW/CCW")}, {"mode3", to_translation("Mode 3: L/R Tilt")}, {"mode4", to_translation("Mode 4: Diagonal Lock")}
-        },
+         to_translation( "Allows diagonal movement with cursor keys using CTRL and SHIFT modifiers.  Diagonal movement action keys are taken from keybindings, so you need these to be configured.  See the movement category in the help menu for full descriptions of the options." ),
+    {
+        { "none", to_translation( "None" ) },
+        { "mode1", to_translation( "Mode 1: Numpad Emulation" ) },
+        { "mode2", to_translation( "Mode 2: CW/CCW" ) },
+        { "mode3", to_translation( "Mode 3: L/R Tilt" ) },
+        { "mode4", to_translation( "Mode 4: Diagonal Lock" ) }
+    },
         "none", COPT_CURSES_HIDE);
 
     add_empty_line();
@@ -2485,7 +2510,13 @@ void options_manager::add_options_graphics() {
                              1, 4, 2, COPT_CURSES_HIDE
                          ); // populate the options dynamically
 
+        add( "PORTRAIT_TILES", page_id, to_translation( "Choose portrait pack" ),
+             to_translation( "Choose the tileset you want to use for NPC or player portraits." ),
+             build_tilesets_list( /*bool only_portraits=*/ true ), "Test_Portrait_Pack", COPT_CURSES_HIDE
+           ); // populate the options dynamically
+
                          get_option("TILES").setPrerequisite("USE_TILES");
+        get_option( "PORTRAIT_TILES" ).setPrerequisite( "USE_TILES" );
                          get_option("USE_DISTANT_TILES").setPrerequisite("USE_TILES");
                          get_option("DISTANT_TILES").setPrerequisite("USE_DISTANT_TILES");
                          get_option("SWAP_ZOOM").setPrerequisite("USE_DISTANT_TILES");
@@ -2781,6 +2812,10 @@ void options_manager::add_options_world_default() {
     add("SPAWN_DENSITY", "world_default", translation(), translation(), 0.0, 50.0, 1.0, 0.1,
         COPT_ALWAYS_HIDE
     );
+
+    add( "ITEM_SPAWNRATE", "world_default", translation(), translation(), 0.01, 10.0, 1.0, 0.01,
+         COPT_ALWAYS_HIDE
+       );
 
     add("NPC_SPAWNTIME", "world_default", translation(), translation(), 0.0, 100.0, 4.0, 0.01,
         COPT_ALWAYS_HIDE
@@ -3405,6 +3440,18 @@ static void refresh_tiles(bool used_tiles_changed, bool pixel_minimap_height_cha
                 use_tiles = false;
                 use_tiles_overmap = false;
             }
+        }
+        try {
+            portrait_tilecontext->reinit();
+            portrait_tilecontext->load_tileset( get_option<std::string>( "PORTRAIT_TILES" ),
+                                                /*precheck=*/false, /*force=*/false,
+                                                /*pump_events=*/true, /*terrain=*/true );
+            //game_ui::init_ui is called when zoom is changed
+            g->reset_zoom();
+            g->mark_main_ui_adaptor_resize();
+        } catch( const std::exception &err ) {
+            popup( _( "Loading the portrait tileset failed: %s" ), err.what() );
+            use_tiles = false;
         }
         try {
             overmap_tilecontext->reinit();
@@ -4176,7 +4223,7 @@ void options_manager::deserialize(const JsonArray& ja) {
         std::vector<std::string> removed_options = {
             "DISTANCE_INITIAL_VISIBILITY", "FOV_3D_Z_RANGE", "SAFEMODE",
             "INITIAL_STAT_POINTS", "INITIAL_TRAIT_POINTS", "INITIAL_SKILL_POINTS", "MAX_TRAIT_POINTS",
-            "SKILL_TRAINING_SPEED", "PROFICIENCY_TRAINING_SPEED", "CITY_SPACING", "CITY_SIZE"
+                                                     "SKILL_TRAINING_SPEED", "PROFICIENCY_TRAINING_SPEED", "CITY_SPACING", "CITY_SIZE", "NPC_SPAWNTIME"
         };
 
         const std::string name = migrateOptionName(joOptions.get_string("name"));
