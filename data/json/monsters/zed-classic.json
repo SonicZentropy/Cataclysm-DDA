@@ -29,7 +29,7 @@
     "special_attacks": [
       [ "PARROT", 400 ],
       [ "PARROT_AT_DANGER", 0 ],
-      { "id": "grab", "cooldown": 2 },
+      { "id": "grab", "cooldown": 10 },
       { "id": "bite_humanoid", "cooldown": 5 },
       { "id": "scratch_humanoid" }
     ],
@@ -111,7 +111,7 @@
     "vision_day": 10,
     "weakpoint_sets": [ "wps_humanoid_head_big" ],
     "special_attacks": [
-      { "id": "grab", "attack_upper": false },
+      { "id": "grab", "attack_upper": false, "cooldown": 10 },
       { "id": "bite_humanoid", "attack_upper": false, "cooldown": 5 },
       { "id": "scratch_humanoid", "attack_upper": false }
     ],

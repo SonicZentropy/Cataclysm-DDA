@@ -97,3 +97,4 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - Bandits return, because humanity is going to have bandits until we're extinct.
 - Remove killing zombie kids being a moral panic, they're fucking monsters yo. Now it's shocking the first time, kinda bad a few more, then you're good.
 - Put phase immersion suit back in LIXA so there's some reward for all the misery, RM-13 can stay on the hub dude since that's a fun excursion
+- Zed grabs returned to 10s cooldown instead of 2s
