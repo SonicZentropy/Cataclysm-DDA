@@ -11,7 +11,8 @@
     "locations": [ "land" ],
     "city_distance": [ 7, -1 ],
     "city_sizes": [ 2, 10 ],
-    "occurrences": [ 0, 0 ]
+    "occurrences": [ 20, 100 ],
+    "flags": [ "OVERMAP_UNIQUE" ]
   },
   {
     "type": "overmap_special",
@@ -26,7 +27,8 @@
     "locations": [ "land" ],
     "city_distance": [ 15, -1 ],
     "city_sizes": [ 2, 10 ],
-    "occurrences": [ 0, 0 ]
+    "occurrences": [ 20, 100 ],
+    "flags": [ "OVERMAP_UNIQUE" ]
   },
   {
     "type": "overmap_special",
