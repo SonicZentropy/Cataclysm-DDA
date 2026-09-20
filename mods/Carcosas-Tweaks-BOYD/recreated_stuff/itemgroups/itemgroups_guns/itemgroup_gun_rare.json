@@ -19,7 +19,7 @@
           "prob": 29
         },
         { "group": "nested_mr73", "prob": 8 },
-        { "item": "colt_lightning_recreated", "prob": 50 },
+        { "item": "fnc_colt_lightning", "prob": 50 },
         { "group": "nested_cop_38", "prob": 50 },
         { "item": "j22_recreated", "prob": 20 },
         { "group": "nested_raging_judge", "prob": 20 },
@@ -44,7 +44,7 @@
       "items": [
         { "item": "fn1910_recreated", "prob": 10 },
         { "group": "nested_mr73", "prob": 10 },
-        { "item": "colt_lightning_recreated", "prob": 15 },
+        { "item": "fnc_colt_lightning", "prob": 15 },
         { "item": "j22_recreated", "prob": 3 },
         { "group": "nested_raging_judge", "prob": 4 },
         { "item": "ppsh_recreated", "prob": 10 },

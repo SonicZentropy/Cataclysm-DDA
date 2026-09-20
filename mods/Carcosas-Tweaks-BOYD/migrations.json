@@ -1,0 +1,13 @@
+[
+  { "id": "40_speedloader6_recreated", "type": "MIGRATION", "replace": "40_speedloader6" },
+  { "id": "sw_610_recreated", "type": "MIGRATION", "replace": "sw_610" },
+  { "id": "cz600_recreated", "type": "MIGRATION", "replace": "cz600" },
+  { "id": "colt_lightning_recreated", "type": "MIGRATION", "replace": "fnc_colt_lightning" },
+  { "id": "retool_cz600_223rem_recreated", "type": "MIGRATION", "replace": "retool_cz600_223rem" },
+  { "id": "retool_cz600_762_recreated", "type": "MIGRATION", "replace": "retool_cz600_762" },
+  { "id": "factory_handguard_recreated", "type": "MIGRATION", "replace": "fnc_factory_handguard" },
+  { "id": "fs2000_recreated", "type": "MIGRATION", "replace": "fnc_fs2000" },
+  { "id": "bfg50_recreated", "type": "MIGRATION", "replace": "bfg50" },
+  { "id": "bucket_O_chicken_inactive", "type": "MIGRATION", "replace": "bot_chickenbot" },
+  { "id": "bucket_O_chicken_spilled", "type": "MIGRATION", "replace": "bot_chickenbot" }
+]

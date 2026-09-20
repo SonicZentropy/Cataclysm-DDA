@@ -5,6 +5,6 @@
     "subtype": "collection",
     "//": "tools and equipment you might find on robotics laboratories.",
     "copy-from": "tools_robotics",
-    "extend": { "entries": [ { "item": "fcl_atomic_lamp", "prob": 1 } ] }
+    "extend": { "entries": [ { "item": "atomic_lamp_on", "prob": 1 } ] }
   }
 ]

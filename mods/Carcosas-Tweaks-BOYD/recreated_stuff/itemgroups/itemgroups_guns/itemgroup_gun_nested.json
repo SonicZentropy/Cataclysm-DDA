@@ -18,7 +18,7 @@
     "//": "this is a distribution for the gun, reasonable number of backup mags, and some ammo to repack",
     "subtype": "collection",
     "ammo": 100,
-    "entries": [ { "item": "sw_610_recreated", "charges": [ 0, 6 ] }, { "group": "on_hand_10mm" } ]
+    "entries": [ { "item": "sw_610", "charges": [ 0, 6 ] }, { "group": "on_hand_10mm" } ]
   },
   {
     "id": "nested_TDI_10",
@@ -139,7 +139,7 @@
     "//": "this is a distribution for the gun, reasonable number of backup mags, and some ammo to repack",
     "subtype": "collection",
     "ammo": 100,
-    "entries": [ { "item": "bfg50_recreated", "charges": [ 0, 1 ] }, { "group": "on_hand_50" } ]
+    "entries": [ { "item": "bfg50", "charges": [ 0, 1 ] }, { "group": "on_hand_50" } ]
   },
   {
     "id": "nested_draco",
@@ -238,7 +238,7 @@
     "//": "this is a distribution for the gun, reasonable number of backup mags, and some ammo to repack",
     "subtype": "collection",
     "ammo": 100,
-    "entries": [ { "item": "colt_lightning_recreated", "charges": [ 0, 14 ] }, { "group": "on_hand_45colt" } ]
+    "entries": [ { "item": "fnc_colt_lightning", "charges": [ 0, 14 ] }, { "group": "on_hand_45colt" } ]
   },
   {
     "id": "nested_fs2000",
@@ -247,7 +247,7 @@
     "subtype": "collection",
     "ammo": 100,
     "entries": [
-      { "item": "fs2000_recreated", "charges": [ 0, 30 ] },
+      { "item": "fnc_fs2000", "charges": [ 0, 30 ] },
       { "group": "stanag_30_random" },
       { "group": "stanag_30_random", "prob": 50 },
       { "group": "on_hand_223" }

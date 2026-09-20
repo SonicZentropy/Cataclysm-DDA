@@ -1,6 +1,6 @@
 [
   {
-    "result": "fcl_atompot",
+    "result": "atompot",
     "type": "uncraft",
     "activity_level": "LIGHT_EXERCISE",
     "skill_used": "electronics",
@@ -22,7 +22,7 @@
     ]
   },
   {
-    "result": "fcl_atomic_smartphone",
+    "result": "atomic_smartphone",
     "type": "uncraft",
     "activity_level": "NO_EXERCISE",
     "skill_used": "electronics",

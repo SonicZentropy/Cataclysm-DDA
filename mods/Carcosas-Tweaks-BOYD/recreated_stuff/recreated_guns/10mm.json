@@ -1,45 +1,6 @@
 [
       {
         "//":"83780",
-        "id": "sw_610_recreated",
-        "copy-from": "gun_base_handgun_manual",
-        "looks_like": "sw_619",
-        "type": "ITEM",
-        "subtypes": [ "GUN" ],
-        "name": { "str": "10mm/.40 revolver" },
-        "description": "A classic six-shooter revolver chambered for 10mm and .40 rounds.",
-        "variant_type": "gun",
-        "variants": [
-            {
-                "id": "sw_610_recreated",
-                "name": { "str": "S&W 610 revolver" },
-                "description": "The Smith and Wesson 610 is a classic six-shooter revolver chambered for 10mm rounds, or for S&W's own .40 round."
-            }
-        ],
-        "ascii_picture": "sw_610",
-        "weight": "1420 g",
-        "volume": "754 ml",
-        "longest_side": "332 mm",
-        "barrel_length": "197 mm",
-        "//2": "165mm + 32mm max OAL for 10mm. Revolvers just built different.",
-        "price": "740 USD",
-        "price_postapoc": "22 USD 50 cent",
-        "material": [ "steel", "wood" ],
-        "ammo": [ "10mm", "40" ],
-        "dispersion": 320,
-        "valid_mod_locations": [ [ "barrel", 1 ], [ "mechanism", 2 ], [ "sights mount", 1 ], [ "stock mount", 1 ] ],
-        "clip_size": 6,
-        "pocket_data": [    
-            {    
-                "pocket_type": "MAGAZINE",    
-                "rigid": true,    
-                "ammo_restriction": { "10mm": 6, "40": 6 },    
-                "allowed_speedloaders": [ "40_speedloader6" ]    
-            }    
-        ]
-    },
-    {
-        "//":"83780",
         "id": "TDI_10_recreated",
         "copy-from": "gun_base_10mm_semi_pistol",
         "looks_like": "TDI",

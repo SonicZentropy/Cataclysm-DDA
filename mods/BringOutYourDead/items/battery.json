@@ -1,41 +1,52 @@
 [
   {
-    "id": "light_minus_atomic_battery_cell",
-    "type": "ITEM",
-    "subtypes": ["MAGAZINE"],
-    "category": "spare_parts",
-    "name": {
-      "str": "ultra-light plutonium fuel battery",
-      "str_pl": "ultra-light plutonium fuel batteries"
-    },
-    "description": "A battery that uses a thin plutonium-244 rod to stabilize an exotic nanocompound.  It is universally compatible with small devices.  Although it stores a huge amount of power, it cannot be recharged.",
-    "weight": "80 g",
-    "volume": "1 ml",
-    "price": "150 USD",
-    "price_postapoc": "2 USD",
-    "material": ["iron", "plastic"],
-    "symbol": "=",
-    "color": "green",
-    "ammo_type": ["battery"],
-    "count": 500,
-    "capacity": 500,
-    "looks_like": "battery",
-    "flags": [
-      "NO_SALVAGE",
-      "NO_UNLOAD",
-      "NO_RELOAD",
-      "LEAK_DAM",
-      "RADIOACTIVE",
-      "BATTERY_ULTRA_LIGHT"
-    ],
-    "pocket_data": [
-      {
-        "pocket_type": "MAGAZINE",
-        "rigid": true,
-        "ammo_restriction": { "battery": 500 }
-      }
-    ]
+  "id": "light_minus_atomic_battery_cell",
+  "type": "ITEM",
+  "subtypes": [
+    "MAGAZINE"
+  ],
+  "category": "tool_magazine",
+  "name": {
+    "str": "ultra-light plutonium fuel battery",
+    "str_pl": "ultra-light plutonium fuel batteries"
   },
+  "description": "A battery that uses a thin plutonium-244 rod to stabilize an exotic nanocompound, designed for small size over everything else.",
+  "ascii_picture": "light_minus_atomic_battery_cell",
+  "weight": "15 g",
+  "volume": "1 ml",
+  "longest_side": "1 mm",
+  "price": "300 USD",
+  "price_postapoc": "4 USD",
+  "material": [
+    "plut_cell",
+    "plastic"
+  ],
+  "symbol": "=",
+  "color": "green",
+  "ammo_type": [
+    "battery"
+  ],
+  "count": 500,
+  "capacity": 500,
+  "looks_like": "battery",
+  "flags": [
+    "NO_SALVAGE",
+    "NO_UNLOAD",
+    "NO_RELOAD",
+    "LEAK_DAM",
+    "RADIOACTIVE",
+    "BATTERY_ULTRA_LIGHT"
+  ],
+  "pocket_data": [
+    {
+      "pocket_type": "MAGAZINE",
+      "rigid": true,
+      "ammo_restriction": {
+        "battery": 500
+      }
+    }
+  ]
+},
   {
     "id": "light_minus_disposable_cell",
     "name": { "str": "ultra-light battery", "str_pl": "ultra-light batteries" },
@@ -114,42 +125,53 @@
     ]
   },
   {
-    "id": "light_atomic_battery_cell",
-    "type": "ITEM",
-    "subtypes": ["MAGAZINE"],
-    "category": "spare_parts",
-    "name": {
-      "str": "light plutonium fuel battery",
-      "str_pl": "light plutonium fuel batteries"
-    },
-    "description": "A battery that uses a thin plutonium-244 rod to stabilize an exotic nanocompound.  It is universally compatible with all kinds of personal electronic devices.  Although it stores a huge amount of power, it cannot be recharged.",
-    "weight": "160 g",
-    "volume": "35ml",
-    "price": "500 USD",
-    "price_postapoc": "4 USD",
-    "material": ["iron", "plastic"],
-    "symbol": "=",
-    "color": "green",
-    "ammo_type": ["battery"],
-    "count": 1000,
-    "capacity": 1000,
-    "looks_like": "battery",
-    "flags": [
-      "NO_SALVAGE",
-      "NO_UNLOAD",
-      "NO_RELOAD",
-      "LEAK_DAM",
-      "RADIOACTIVE",
-      "BATTERY_LIGHT"
-    ],
-    "pocket_data": [
-      {
-        "pocket_type": "MAGAZINE",
-        "rigid": true,
-        "ammo_restriction": { "battery": 1000 }
-      }
-    ]
+  "id": "light_atomic_battery_cell",
+  "type": "ITEM",
+  "subtypes": [
+    "MAGAZINE"
+  ],
+  "category": "tool_magazine",
+  "name": {
+    "str": "light plutonium fuel battery",
+    "str_pl": "light plutonium fuel batteries"
   },
+  "description": "A battery that uses a thin plutonium-244 rod to stabilize an exotic nanocompound.  It is universally compatible with all kinds of small devices.  Although it stores a huge amount of power, it cannot be recharged.",
+  "ascii_picture": "light_atomic_battery_cell",
+  "weight": "85 g",
+  "volume": "8 ml",
+  "longest_side": "50 mm",
+  "price": "1000 USD",
+  "price_postapoc": "8 USD",
+  "material": [
+    "plut_cell",
+    "plastic"
+  ],
+  "symbol": "=",
+  "color": "green",
+  "ammo_type": [
+    "battery"
+  ],
+  "count": 1000,
+  "capacity": 1000,
+  "looks_like": "battery",
+  "flags": [
+    "NO_SALVAGE",
+    "NO_UNLOAD",
+    "NO_RELOAD",
+    "LEAK_DAM",
+    "RADIOACTIVE",
+    "BATTERY_LIGHT"
+  ],
+  "pocket_data": [
+    {
+      "pocket_type": "MAGAZINE",
+      "rigid": true,
+      "ammo_restriction": {
+        "battery": 1000
+      }
+    }
+  ]
+},
   {
     "id": "light_disposable_cell",
     "type": "ITEM",
@@ -287,42 +309,53 @@
     ]
   },
   {
-    "id": "medium_atomic_battery_cell",
-    "type": "ITEM",
-    "subtypes": ["MAGAZINE"],
-    "category": "spare_parts",
-    "name": {
-      "str": "medium plutonium fuel battery",
-      "str_pl": "medium plutonium fuel batteries"
-    },
-    "description": "A battery that uses a thin plutonium-244 rod to stabilize an exotic nanocompound.  It is universally compatible with all kinds of appliances and power tools.  Although it stores a huge amount of power, it cannot be recharged.",
-    "weight": "1000 g",
-    "volume": "525ml",
-    "price": "100 USD",
-    "price_postapoc": "10 USD",
-    "material": ["iron", "plastic"],
-    "symbol": "=",
-    "color": "green",
-    "ammo_type": ["battery"],
-    "count": 5000,
-    "capacity": 5000,
-    "looks_like": "battery",
-    "flags": [
-      "NO_SALVAGE",
-      "NO_UNLOAD",
-      "NO_RELOAD",
-      "LEAK_DAM",
-      "RADIOACTIVE",
-      "BATTERY_MEDIUM"
-    ],
-    "pocket_data": [
-      {
-        "pocket_type": "MAGAZINE",
-        "rigid": true,
-        "ammo_restriction": { "battery": 5000 }
-      }
-    ]
+  "id": "medium_atomic_battery_cell",
+  "type": "ITEM",
+  "subtypes": [
+    "MAGAZINE"
+  ],
+  "category": "tool_magazine",
+  "name": {
+    "str": "medium plutonium fuel battery",
+    "str_pl": "medium plutonium fuel batteries"
   },
+  "description": "A battery that uses a thin plutonium-244 rod to stabilize an exotic nanocompound.  It is universally compatible with all kinds of appliances and power tools.  Although it stores a huge amount of power, it cannot be recharged.",
+  "ascii_picture": "medium_atomic_battery_cell",
+  "weight": "130 g",
+  "volume": "53 ml",
+  "longest_side": "65 mm",
+  "price": "2000 USD",
+  "price_postapoc": "20 USD",
+  "material": [
+    "plut_cell",
+    "plastic"
+  ],
+  "symbol": "=",
+  "color": "green",
+  "ammo_type": [
+    "battery"
+  ],
+  "count": 5000,
+  "capacity": 5000,
+  "looks_like": "battery",
+  "flags": [
+    "NO_SALVAGE",
+    "NO_UNLOAD",
+    "NO_RELOAD",
+    "LEAK_DAM",
+    "RADIOACTIVE",
+    "BATTERY_MEDIUM"
+  ],
+  "pocket_data": [
+    {
+      "pocket_type": "MAGAZINE",
+      "rigid": true,
+      "ammo_restriction": {
+        "battery": 5000
+      }
+    }
+  ]
+},
   {
     "id": "medium_disposable_cell",
     "type": "ITEM",

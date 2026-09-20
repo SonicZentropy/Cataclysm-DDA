@@ -28,24 +28,6 @@
     "clip_size": 1
   },
   {
-    "id": "factory_handguard_recreated",
-    "copy-from": "modern_handguard",
-    "type": "ITEM",
-    "subtypes": [ "GUNMOD" ],
-    "name": { "str": "factory handguard" },
-    "description": "A removable molded grip that comes standard on guns without rails.  It's not as efficient as a proper forward grip or bipod at controlling recoil, but it's better than nothing.",
-    "weight": "246 g",
-    "volume": "568ml",
-    "price": "60 USD",
-    "install_time": "5 m",
-    "material": [ "plastic" ],
-    "symbol": ":",
-    "color": "light_gray",
-    "location": "underbarrel mount",
-    "mod_targets": [ "fs2000_recreated" ],
-    "handling_modifier": 2
-  },
-  {
     "id": "ksg25_aux_shotgun_recreated",
     "copy-from": "underbarrel_base",
     "type": "ITEM",

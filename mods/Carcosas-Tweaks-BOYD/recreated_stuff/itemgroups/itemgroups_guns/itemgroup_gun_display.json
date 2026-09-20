@@ -25,7 +25,7 @@
     "id": "guns_pistol_common_display_10mm",
     "copy-from": "guns_pistol_common_display_10mm",
     "type": "item_group",
-    "extend": { "items": [ { "item": "TDI_10_recreated", "prob": 183 }, { "item": "sw_610_recreated", "prob": 34 } ] }
+    "extend": { "items": [ { "item": "TDI_10_recreated", "prob": 183 }, { "item": "sw_610", "prob": 34 } ] }
   },
   {
     "id": "guns_pistol_common_display_32",

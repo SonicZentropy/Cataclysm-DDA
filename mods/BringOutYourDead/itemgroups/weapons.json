@@ -21,19 +21,6 @@
     ]
   },
   {
-    "id": "nested_fs2000",
-    "type": "item_group",
-    "//": "this is a distribution for the gun, reasonable number of backup mags, and some ammo to repack",
-    "subtype": "collection",
-    "ammo": 100,
-    "entries": [
-      { "item": "fnc_fs2000", "charges": [0, 30] },
-      { "group": "stanag_30_random" },
-      { "group": "stanag_30_random", "prob": 50 },
-      { "group": "on_hand_223" }
-    ]
-  },
-  {
     "id": "SUS_hunting_rifle",
     "type": "item_group",
     "copy-from": "SUS_hunting_rifle",

@@ -5,7 +5,7 @@
     "copy-from": "nanofab_recipes",
     "extend": {
       "items": [
-        [ "fcl_atomic_coffeemaker", 10 ],
+        [ "atomic_coffeepot", 10 ],
         [ "fcl_plasma_gun", 10 ],
         [ "fcl_plasma_rifle", 10 ],
         [ "fcl_heavy_rail_rifle", 10 ],

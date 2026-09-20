@@ -1,23 +1,68 @@
 [
 	{
-		"id": "atomic_coffeepot",
-		"type": "ITEM",
-		"category": "tools",
-		"name": { "str": "atomic coffeemaker" },
-		"looks_like": "coffeemaker",
-		"description": "This is a Curie-G coffeemaker, by CuppaTech.  Normally the water is heated using energy stored in a capacitor, and makes ordinary coffee. However, as a special feature, water from the RTG containment area can be used, giving the coffee a very special kick. The Curie-G is illegal in most countries.",
-		"weight": "6102 g",
-		"volume": "1500 ml",
-		"longest_side": "20 cm",
-		"price": "1000 USD",
-		"price_postapoc": "30 USD",
-		"material": ["plastic", "aluminum", "lead", "steel"],
-		"qualities": [["BOIL", 2]],
-		"symbol": ",",
-		"color": "light_green",
-		"use_action": ["HOTPLATE_ATOMIC"],
-		"flags": ["LEAK_DAM", "RADIOACTIVE", "DURABLE_MELEE"]
-	},
+  "id": "atomic_coffeepot",
+  "type": "ITEM",
+  "subtypes": [
+    "TOOL"
+  ],
+  "name": {
+    "str": "atomic coffeemaker"
+  },
+  "description": "This is a Curie-G coffeemaker, by CuppaTech.  It famously uses a radioactive generator to heat water for coffee, reducing the amount of total electricity it consumes.  Consumer safety concerns led to it being banned in the EU as well as many other countries, but don't let that stop you from brewing your morning Joe with the power of the atom™!",
+  "weight": "6102 g",
+  "volume": "1500 ml",
+  "longest_side": "20 cm",
+  "price": "300 USD",
+  "price_postapoc": "50 USD",
+  "to_hit": {
+    "grip": "bad",
+    "length": "hand",
+    "surface": "any",
+    "balance": "clumsy"
+  },
+  "material": [
+    "steel",
+    "plastic"
+  ],
+  "symbol": ";",
+  "color": "light_gray",
+  "flags": [
+    "LEAK_DAM",
+    "RADIOACTIVE",
+    "DURABLE_MELEE",
+    "WATER_BREAK",
+    "ALLOWS_REMOTE_USE"
+  ],
+  "qualities": [
+    [
+      "BOIL",
+      1
+    ],
+    [
+      "HOTPLATE",
+      1
+    ]
+  ],
+  "pocket_data": [
+    {
+      "max_contains_volume": "1 L",
+      "max_contains_weight": "2400 g",
+      "watertight": true,
+      "rigid": true
+    }
+  ],
+  "use_action": [
+    "HEAT_LIQUID_ITEMS",
+    {
+      "type": "link_up",
+      "cable_length": 2,
+      "charge_rate": "1 kW"
+    }
+  ],
+  "melee_damage": {
+    "bash": 2
+  }
+},
 	{
 		"id": "atomic_headlamp",
 		"type": "ITEM",
@@ -65,25 +110,92 @@
 		"melee_damage": { "bash": 2 }
 	},
 	{
-		"id": "atomic_headlamp_on",
-		"copy-from": "atomic_headlamp",
-		"type": "ITEM",
-		"subtypes": ["TOOL", "ARMOR"],
-		"looks_like": "wearable_light",
-		"light": 15,
-		"name": {
-			"str": "atomic headlamp (active)",
-			"str_pl": "atomic headlamps (active)"
-		},
-		"description": "A custom-made headlamp, salvaged from an atomic lamp.  While the weight on your head is light, you had to awkwardly find a way to carry the base of the lamp, which provided the actual power.  The base now proudly sits strapped to your back.  It is now covered, concealing the light.",
-		"flags": ["OVERSIZE", "PADDED", "ALLOWS_NATURAL_ATTACKS"],
-		"use_action": {
-			"type": "transform",
-			"msg": "You close the headlamp's cover.",
-			"menu_text": "Close cover",
-			"target": "atomic_headlamp"
-		}
-	},
+  "id": "atomic_headlamp_on",
+  "type": "ITEM",
+  "subtypes": [
+    "TOOL",
+    "ARMOR"
+  ],
+  "category": "clothing",
+  "symbol": "[",
+  "color": "blue",
+  "looks_like": "wearable_light_on",
+  "name": {
+    "str": "atomic headlamp"
+  },
+  "description": "A custom-made, reinforced headlamp powered by the magic of nuclear decay, focused for more usable brightness.  The adjustable strap allows it to be comfortably worn on your head or attached to your helmet.  Use it to close the cover and hide the light.",
+  "price": "40 USD",
+  "price_postapoc": "15 USD",
+  "material": [
+    "aluminum",
+    "nylon"
+  ],
+  "flags": [
+    "LEAK_DAM",
+    "RADIOACTIVE",
+    "STURDY",
+    "OVERSIZE",
+    "BELTED",
+    "PADDED",
+    "ALLOWS_NATURAL_ATTACKS",
+    "SPAWN_ACTIVE"
+  ],
+  "light": 15,
+  "weight": "4 kg",
+  "volume": "1500 ml",
+  "use_action": {
+    "type": "transform",
+    "msg": "You close the headlamp's cover.",
+    "menu_text": "Close cover",
+    "target": "atomic_headlamp"
+  },
+  "armor": [
+    {
+      "material": [
+        {
+          "type": "nylon",
+          "covered_by_mat": 100,
+          "thickness": 2
+        }
+      ],
+      "encumbrance": 1,
+      "layers": [
+        "BELTED"
+      ],
+      "coverage": 50,
+      "covers": [
+        "head"
+      ],
+      "specifically_covers": [
+        "head_crown",
+        "head_forehead"
+      ]
+    },
+    {
+      "material": [
+        {
+          "type": "aluminum",
+          "covered_by_mat": 100,
+          "thickness": 5
+        }
+      ],
+      "encumbrance": 5,
+      "layers": [
+        "NORMAL"
+      ],
+      "coverage": 50,
+      "covers": [
+        "torso"
+      ],
+      "specifically_covers": [
+        "torso_hanging_back"
+      ]
+    }
+  ],
+  "melee_damage": {
+    "bash": 2
+  }
+},
 	{
 		"id": "atomic_lamp",
 		"type": "ITEM",
@@ -111,21 +223,42 @@
 		"melee_damage": { "bash": 8 }
 	},
 	{
-		"id": "atomic_lamp_on",
-		"copy-from": "atomic_lamp",
-		"type": "ITEM",
-		"category": "tools",
-		"name": { "str": "atomic lamp", "str_pl": "atomic lamps" },
-		"description": "A fairly hefty and frankly ugly lamp with a thick base and an odd spheroidal \"shade\".  While this is a commercial product, early versions were made from scavenged landing or spacecraft lights.  While the appeal of them there was to lower the maintence burden, as a lamp it's nothing more than a gimmick of infinite, albeit dim light.",
-		"light": 15,
-		"use_action": {
-			"target": "atomic_lamp",
-			"msg": "You close the lamp's cover.",
-			"menu_text": "Close cover",
-			"type": "transform"
-		},
-		"flags": ["ALLOWS_REMOTE_USE"]
-	},
+  "id": "atomic_lamp_on",
+  "type": "ITEM",
+  "category": "tools",
+  "name": {
+    "str": "atomic lamp"
+  },
+  "looks_like": "ap_standing_lamp",
+  "description": "Powered by the magic of nuclear decay and low-energy LEDs, this very expensive lamp will emit a small amount of light for at least a decade.  Before the Cataclysm, it was mostly an expensive way to show off your preparedness.  Now, it's actually really useful.  Use it to close the cover and hide the light.",
+  "weight": "6 kg",
+  "volume": "2 L",
+  "price": "1 kUSD 750 USD",
+  "price_postapoc": "40 USD",
+  "material": [
+    "plastic",
+    "aluminum"
+  ],
+  "symbol": ",",
+  "color": "light_green",
+  "use_action": {
+    "target": "atomic_lamp",
+    "msg": "You close the lamp's cover.",
+    "menu_text": "Close cover",
+    "type": "transform"
+  },
+  "flags": [
+    "LEAK_DAM",
+    "RADIOACTIVE",
+    "ALLOWS_REMOTE_USE",
+    "DURABLE_MELEE",
+    "SPAWN_ACTIVE"
+  ],
+  "light": 15,
+  "melee_damage": {
+    "bash": 8
+  }
+},
 	{
 		"id": "atomic_light",
 		"type": "ITEM",
@@ -149,24 +282,41 @@
 		"melee_damage": { "bash": 4 }
 	},
 	{
-		"id": "atomic_light_on",
-		"copy-from": "atomic_light",
-		"type": "ITEM",
-		"category": "tools",
-		"name": {
-			"str": "atomic reading light (active)",
-			"str_pl": "atomic reading lights (active)"
-		},
-		"description": "A commercially produced reading light, with the gimmick of never having to replace batteries thanks to its nuclear decay powered power source.  Instead of having an on/off switch, there is instead a cover you close over it.",
-		"light": 10,
-		"use_action": {
-			"target": "atomic_light",
-			"msg": "You close the nightlight's cover.",
-			"menu_text": "Close cover",
-			"type": "transform"
-		},
-		"flags": ["LEAK_DAM", "RADIOACTIVE", "ALLOWS_REMOTE_USE"]
-	},
+  "id": "atomic_light_on",
+  "type": "ITEM",
+  "category": "tools",
+  "name": {
+    "str": "atomic reading light"
+  },
+  "description": "Powered by the magic of nuclear decay and low-energy LEDs, this extremely expensive little light will provide just enough light to read by for at least a decade.  It is also available with a cute cartoon bear cover to turn it into a nightlight for a very wealthy child with a fear of the dark.  Use it to close the cover and hide the light.",
+  "weight": "214 g",
+  "volume": "250 ml",
+  "price": "1 kUSD 250 USD",
+  "price_postapoc": "40 USD",
+  "material": [
+    "plastic",
+    "aluminum"
+  ],
+  "symbol": ",",
+  "color": "light_green",
+  "use_action": {
+    "target": "atomic_light",
+    "msg": "You close the lamp's cover.",
+    "menu_text": "Close cover",
+    "type": "transform"
+  },
+  "flags": [
+    "LEAK_DAM",
+    "RADIOACTIVE",
+    "DURABLE_MELEE",
+    "ALLOWS_REMOTE_USE",
+    "SPAWN_ACTIVE"
+  ],
+  "light": 10,
+  "melee_damage": {
+    "bash": 4
+  }
+},
 	{
 		"type": "recipe",
 		"activity_level": "LIGHT_EXERCISE",

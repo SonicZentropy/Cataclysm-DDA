@@ -6,7 +6,7 @@
     "subtype": "collection",
     "extend": {
       "entries": [
-        { "item": "colt_lightning_recreated", "prob": 2, "charges": [ 0, 10 ] },
+        { "item": "fnc_colt_lightning", "prob": 2, "charges": [ 0, 10 ] },
         { "item": "raging_judge_recreated", "prob": 15 }
       ]
     }

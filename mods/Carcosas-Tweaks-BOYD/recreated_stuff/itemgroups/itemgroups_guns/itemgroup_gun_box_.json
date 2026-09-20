@@ -97,7 +97,7 @@
     "subtype": "distribution",
     "id": "boxed_sw_610",
     "container-item": { "item": "box_longarm", "variant": "box_longarm_handgun" },
-    "items": [ { "item": "sw_610_recreated" }, { "group": "firearm_box_extras" }, { "item": "40_speedloader6", "prob": 5 } ]
+    "items": [ { "item": "sw_610" }, { "group": "firearm_box_extras" }, { "item": "40_speedloader6", "prob": 5 } ]
   },
   {
     "type": "item_group",

@@ -2,11 +2,11 @@
   {
     "type": "vehicle_part_migration",
     "from": "atomic_lamp",
-    "to": "fcl_atomic_lamp"
+    "to": "atomic_lamp_on"
   },
   {
     "type": "vehicle_part_migration",
     "from": "atomic_light",
-    "to": "fcl_atomic_light"
+    "to": "atomic_light_on"
   }
 ]

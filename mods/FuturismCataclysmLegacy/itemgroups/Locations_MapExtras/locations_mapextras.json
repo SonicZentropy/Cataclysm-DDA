@@ -3,6 +3,6 @@
     "id": "drugdealer",
     "type": "item_group",
     "copy-from": "drugdealer",
-    "extend": { "items": [ [ "fcl_atomic_smartphone", 2 ] ] }
+    "extend": { "items": [ [ "atomic_smartphone", 2 ] ] }
   }
 ]

@@ -1,9 +1,9 @@
 [
   {
-    "id": "fcl_atomic_lamp",
+    "id": "atomic_lamp_on",
     "type": "vehicle_part",
     "name": { "str": "atomic lamp" },
-    "item": "fcl_atomic_lamp",
+    "item": "atomic_lamp_on",
     "location": "on_ceiling",
     "categories": [ "lighting" ],
     "color": "light_blue",
@@ -21,11 +21,11 @@
     "variants": [ { "symbols": "*", "symbols_broken": "*" } ]
   },
   {
-    "id": "fcl_atomic_light",
-    "copy-from": "fcl_atomic_lamp",
+    "id": "atomic_light_on",
+    "copy-from": "atomic_lamp_on",
     "type": "vehicle_part",
     "name": { "str": "atomic nightlight" },
-    "item": "fcl_atomic_light",
+    "item": "atomic_light_on",
     "description": "A very dim light, self-powered by an atomic decay reaction that never stops.  When turned on, it illuminates a single square inside the vehicle that isn't suitable for crafting.",
     "bonus": 5,
     "folded_volume": "500 ml"

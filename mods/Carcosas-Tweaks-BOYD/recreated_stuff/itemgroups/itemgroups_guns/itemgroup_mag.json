@@ -3,13 +3,13 @@
     "id": "mags_pistol_hunting",
     "copy-from": "mags_pistol_hunting",
     "type": "item_group",
-    "extend": { "items": [ { "item": "40_speedloader6_recreated", "prob": 5 } ] }
+    "extend": { "items": [ { "item": "40_speedloader6", "prob": 5 } ] }
   },
   {
     "id": "common_magazines_10mm",
     "copy-from": "common_magazines_10mm",
     "type": "item_group",
-    "extend": { "items": [ { "item": "40_speedloader6_recreated", "prob": 16 } ] }
+    "extend": { "items": [ { "item": "40_speedloader6", "prob": 16 } ] }
   },
   {
     "id": "common_magazines_32",
@@ -36,7 +36,7 @@
     "copy-from": "common_magazines_restricted_10mm",
     "type": "item_group",
     "subtype": "distribution",
-    "extend": { "items": [ { "item": "40_speedloader6_recreated", "prob": 16 } ] }
+    "extend": { "items": [ { "item": "40_speedloader6", "prob": 16 } ] }
   },
   {
     "id": "common_magazines_restricted_22lr",

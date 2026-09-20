@@ -11,6 +11,6 @@
     "type": "item_group",
     "subtype": "collection",
     "copy-from": "SUS_oven",
-    "extend": { "items": [ [ "fcl_atompot", 3 ] ] }
+    "extend": { "items": [ [ "atompot", 3 ] ] }
   }
 ]

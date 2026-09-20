@@ -16,7 +16,7 @@
     "qualities": [ { "id": "SCREW", "level": 1 }, { "id": "SAW_M", "level": 1 } ],
     "components": [
       [ [ "omnicamera", 1 ] ],
-      [ [ "fcl_bot_eyebot", 1 ], [ "broken_fcl_eyebot", 2 ] ],
+      [ [ "bot_eyebot", 1 ], [ "broken_eyebot", 2 ] ],
       [ [ "power_supply", 1 ] ],
       [ [ "cable", 2 ] ]
     ]

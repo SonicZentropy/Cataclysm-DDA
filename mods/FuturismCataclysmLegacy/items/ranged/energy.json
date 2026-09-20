@@ -92,7 +92,7 @@
     "price": "150 kUSD 500 USD",
     "price_postapoc": "175 USD",
     "range": 58,
-    "ranged_damage": { "damage_type": "fcl_plasma", "amount": 75, "armor_penetration": 60 },
+    "ranged_damage": { "damage_type": "plasma", "amount": 75, "armor_penetration": 60 },
     "material": [ "steel", "superalloy", "plastic" ],
     "skill": "rifle",
     "dispersion": 30,

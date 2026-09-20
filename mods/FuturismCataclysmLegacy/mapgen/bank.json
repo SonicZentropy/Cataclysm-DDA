@@ -34,7 +34,7 @@
       "palettes": [ "bank_palette" ],
       "terrain": { " ": [ [ "t_region_groundcover_urban", 10 ], "t_region_shrub_decorative" ] },
       "nested": { "§": { "chunks": [ "fire_extinguisher" ] } },
-      "place_monster": [ { "monster": "mon_fcl_copbot", "x": [ 7, 18 ], "y": [ 7, 18 ], "chance": 30, "repeat": 4 } ]
+      "place_monster": [ { "monster": "mon_copbot", "x": [ 7, 18 ], "y": [ 7, 18 ], "chance": 30, "repeat": 4 } ]
     }
   },
   {
@@ -75,7 +75,7 @@
         "1": { "chunks": [ [ "bank_office_nest_no_safe", 3 ], [ "bank_office_nest_safe", 7 ] ] },
         "§": { "chunks": [ "fire_extinguisher" ] }
       },
-      "place_monster": [ { "monster": "mon_fcl_copbot", "x": [ 7, 18 ], "y": [ 7, 18 ], "chance": 30, "repeat": 4 } ]
+      "place_monster": [ { "monster": "mon_copbot", "x": [ 7, 18 ], "y": [ 7, 18 ], "chance": 30, "repeat": 4 } ]
     }
   }
 ]

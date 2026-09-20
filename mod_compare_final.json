@@ -1,0 +1,552 @@
+{
+  "mods": {
+    "boyd": "Z:\\workspace\\Cataclysm\\Cataclysm-BOYD\\mods\\BringOutYourDead",
+    "Carcosa_Add": "Z:\\workspace\\Cataclysm\\Cataclysm-BOYD\\mods\\Carcosas-Tweaks-BOYD",
+    "catalegacy_future": "Z:\\workspace\\Cataclysm\\Cataclysm-BOYD\\mods\\FuturismCataclysmLegacy"
+  },
+  "duplicate_definition_within_mod": [],
+  "multiple_overrides_within_mod": [
+    {
+      "mod": "boyd",
+      "type": "item_group",
+      "id": "bedroom",
+      "files": [
+        "boyd/itemgroups\\domestic.json",
+        "boyd/itemgroups\\item_groups.json"
+      ]
+    },
+    {
+      "mod": "boyd",
+      "type": "item_group",
+      "id": "bionics_mil",
+      "files": [
+        "boyd/itemgroups\\bionics.json",
+        "boyd/items\\zen_bionics.json"
+      ]
+    },
+    {
+      "mod": "boyd",
+      "type": "item_group",
+      "id": "book_martial_rare",
+      "files": [
+        "boyd/itemgroups\\books.json",
+        "boyd/zen_martial_arts.json"
+      ]
+    },
+    {
+      "mod": "boyd",
+      "type": "item_group",
+      "id": "consumer_electronics",
+      "files": [
+        "boyd/itemgroups\\electronics.json",
+        "boyd/itemgroups\\item_groups.json"
+      ]
+    },
+    {
+      "mod": "boyd",
+      "type": "item_group",
+      "id": "electronics",
+      "files": [
+        "boyd/itemgroups\\electronics.json",
+        "boyd/itemgroups\\item_groups.json"
+      ]
+    },
+    {
+      "mod": "boyd",
+      "type": "item_group",
+      "id": "lab_dorm",
+      "files": [
+        "boyd/itemgroups\\item_groups.json",
+        "boyd/itemgroups\\locations.json"
+      ]
+    },
+    {
+      "mod": "boyd",
+      "type": "item_group",
+      "id": "livingroom",
+      "files": [
+        "boyd/itemgroups\\domestic.json",
+        "boyd/itemgroups\\item_groups.json"
+      ]
+    },
+    {
+      "mod": "boyd",
+      "type": "item_group",
+      "id": "nanofab_recipes",
+      "files": [
+        "boyd/itemgroups\\bionics.json",
+        "boyd/itemgroups\\item_groups.json",
+        "boyd/itemgroups\\weapons.json"
+      ]
+    },
+    {
+      "mod": "boyd",
+      "type": "item_group",
+      "id": "subway",
+      "files": [
+        "boyd/itemgroups\\item_groups.json",
+        "boyd/itemgroups\\locations.json"
+      ]
+    }
+  ],
+  "id_collision_across_mods": [
+    {
+      "type": "item_group",
+      "id": "EXODII_CBM_unlocks_weapons_heavy",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\exodii_merchant_itemlist.json",
+        "catalegacy_future/npcs\\exodii\\exodii_merchant_itemlist.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "SUS_hunting_rifle",
+      "mods": [
+        "Carcosa_Add",
+        "boyd"
+      ],
+      "kinds": [
+        "Carcosa_Add:override",
+        "boyd:override"
+      ],
+      "files": [
+        "Carcosa_Add/recreated_stuff\\itemgroups\\itemgroups_loot\\itemgroup_gun.json",
+        "boyd/itemgroups\\weapons.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "Zomborg_CBM_harvest_ranged_weapons",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\harvest_cbm.json",
+        "catalegacy_future/itemgroups\\harvest_cbm.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "ammo_casings",
+      "mods": [
+        "Carcosa_Add",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "Carcosa_Add:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "Carcosa_Add/recreated_stuff\\itemgroups\\itemgroups_guns\\itemgroup_ammo.json",
+        "catalegacy_future/itemgroups\\Weapons_Mods_Ammo\\ammo.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "bedroom",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\domestic.json",
+        "boyd/itemgroups\\item_groups.json",
+        "catalegacy_future/itemgroups\\collections_domestic.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "bionics",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\bionics.json",
+        "catalegacy_future/itemgroups\\bionics.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "bionics_mil",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\bionics.json",
+        "boyd/items\\zen_bionics.json",
+        "catalegacy_future/itemgroups\\bionics.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "consumer_electronics",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\electronics.json",
+        "boyd/itemgroups\\item_groups.json",
+        "catalegacy_future/itemgroups\\electronics.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "drugdealer",
+      "mods": [
+        "Carcosa_Add",
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "Carcosa_Add:override",
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "Carcosa_Add/recreated_stuff\\itemgroups\\itemgroups_loot\\itemgroup_loot_pol.json",
+        "boyd/itemgroups\\item_groups.json",
+        "catalegacy_future/itemgroups\\Locations_MapExtras\\locations_mapextras.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "electronics",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\electronics.json",
+        "boyd/itemgroups\\item_groups.json",
+        "catalegacy_future/itemgroups\\electronics.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "guns_energy",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\weapons.json",
+        "catalegacy_future/itemgroups\\Weapons_Mods_Ammo\\guns.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "guns_rifle_milspec",
+      "mods": [
+        "Carcosa_Add",
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "Carcosa_Add:override",
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "Carcosa_Add/recreated_stuff\\itemgroups\\itemgroups_loot\\itemgroup_loot_mil.json",
+        "boyd/itemgroups\\weapons.json",
+        "catalegacy_future/itemgroups\\Weapons_Mods_Ammo\\guns.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "hospital_medical_items",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\locations.json",
+        "catalegacy_future/itemgroups\\Locations_MapExtras\\locations.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "kitchen",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\item_groups.json",
+        "catalegacy_future/itemgroups\\collections_domestic.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "lab_dorm",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\item_groups.json",
+        "boyd/itemgroups\\locations.json",
+        "catalegacy_future/itemgroups\\Locations_MapExtras\\locations.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "launchers",
+      "mods": [
+        "Carcosa_Add",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "Carcosa_Add:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "Carcosa_Add/recreated_stuff\\itemgroups\\itemgroups_loot\\itemgroup_gun.json",
+        "catalegacy_future/itemgroups\\main.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "livingroom",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\domestic.json",
+        "boyd/itemgroups\\item_groups.json",
+        "catalegacy_future/itemgroups\\collections_domestic.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "nanofab_recipes",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "boyd:override",
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\bionics.json",
+        "boyd/itemgroups\\item_groups.json",
+        "boyd/itemgroups\\weapons.json",
+        "catalegacy_future/itemgroups\\main.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "robofac_basic_trade",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\locations.json",
+        "catalegacy_future/itemgroups\\Locations_MapExtras\\robofac_trade.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "schematics",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\science_and_tech.json",
+        "catalegacy_future/itemgroups\\science_and_tech.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "science",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\science_and_tech.json",
+        "catalegacy_future/itemgroups\\science_and_tech.json"
+      ]
+    },
+    {
+      "type": "item_group",
+      "id": "subway",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/itemgroups\\item_groups.json",
+        "boyd/itemgroups\\locations.json",
+        "catalegacy_future/itemgroups\\Locations_MapExtras\\locations.json"
+      ]
+    },
+    {
+      "type": "monstergroup",
+      "id": "GROUP_ROBOT",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:define",
+        "catalegacy_future:define"
+      ],
+      "files": [
+        "boyd/monstergroups\\military.json",
+        "catalegacy_future/monstergroups\\robots.json"
+      ]
+    },
+    {
+      "type": "monstergroup",
+      "id": "GROUP_YOUR_FEARS",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:define",
+        "catalegacy_future:define"
+      ],
+      "files": [
+        "boyd/monstergroups\\misc.json",
+        "catalegacy_future/monstergroups\\misc.json"
+      ]
+    },
+    {
+      "type": "region_settings_city",
+      "id": "default",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/regional_overlay.json",
+        "catalegacy_future/region_settings\\regional_map_settings.json"
+      ]
+    },
+    {
+      "type": "requirement",
+      "id": "water_boiling_heat",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:define",
+        "catalegacy_future:define"
+      ],
+      "files": [
+        "boyd/recipes\\requirements.json",
+        "catalegacy_future/requirements\\cooking_tools.json"
+      ]
+    },
+    {
+      "type": "vehicle_part",
+      "id": "veh_tools_kitchen",
+      "mods": [
+        "boyd",
+        "catalegacy_future"
+      ],
+      "kinds": [
+        "boyd:override",
+        "catalegacy_future:override"
+      ],
+      "files": [
+        "boyd/vehicleparts\\vehicle_parts.json",
+        "catalegacy_future/vehicleparts\\vehicle_parts.json"
+      ]
+    }
+  ],
+  "name_collision_across_mods": [],
+  "parse_errors": {}
+}

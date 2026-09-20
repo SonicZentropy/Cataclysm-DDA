@@ -10,7 +10,7 @@
     "copy-from": "guns_pistol_common_everyday_carry_10mm",
     "type": "item_group",
     "extend": {
-      "items": [ { "item": "sw_610_recreated", "prob": 3, "charges": [ 0, -1 ] }, { "item": "sw_610_recreated", "prob": 5, "charges": [ 0, -1 ] } ]
+      "items": [ { "item": "sw_610", "prob": 3, "charges": [ 0, -1 ] }, { "item": "sw_610", "prob": 5, "charges": [ 0, -1 ] } ]
     }
   },
   {
