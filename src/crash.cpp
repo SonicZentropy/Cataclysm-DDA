@@ -2,8 +2,6 @@
 
 // IWYU pragma: no_include <sys/signal.h>
 
-#if defined(BACKTRACE)
-
 #include <cerrno>
 #include <csignal>
 #include <cstdio>
@@ -218,11 +216,3 @@ void init_crash_handlers()
     }
     std::set_terminate( crash_terminate_handler );
 }
-
-#else // !BACKTRACE
-
-void init_crash_handlers()
-{
-}
-
-#endif

@@ -83,6 +83,7 @@
     "flags": [ "PSEUDO", "PERPETUAL" ],
     "symbol": "?",
     "color": "cyan",
+    "phase": "liquid",
     "count": 1,
     "ammo_type": "essence_fake_type"
   },

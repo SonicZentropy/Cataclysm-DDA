@@ -44,8 +44,7 @@
       "CARGO",
       "OBSTACLE",
       "FRIDGE",
-      "COVERED",
-      "FOLDABLE"
+      "COVERED"
     ]
   },
   {
@@ -89,7 +88,6 @@
     },
     "flags": [
       "FLOATS",
-      "FOLDABLE",
       "EXTRA_DRAG",
       "SHARP",
       "TRACKED"
@@ -136,8 +134,7 @@
       }
     },
     "flags": [
-      "SEATBELT",
-      "FOLDABLE"
+      "SEATBELT"
     ]
   },
   {
@@ -160,7 +157,6 @@
     "color": "light_green",
     "broken_color": "light_green",
     "durability": 250,
-    "size": "5000 L",
     "damage_modifier": 10,
     "folded_volume": "20 L",
     "breaks_into": [
@@ -181,8 +177,7 @@
       }
     },
     "flags": [
-      "FOLDABLE",
-      "FUEL_TANK"
+      "FLUIDTANK"
     ]
   },
   {
@@ -196,7 +191,6 @@
       "str": "gel tank (60L)"
     },
     "item": "gloople_tank_large",
-    "size": "60000 L",
     "folded_volume": "240 L"
   },
   {
@@ -239,8 +233,7 @@
       }
     },
     "flags": [
-      "ARMOR",
-      "FOLDABLE"
+      "ARMOR"
     ]
   },
   {
@@ -283,8 +276,7 @@
       }
     },
     "flags": [
-      "ROOF",
-      "FOLDABLE"
+      "ROOF"
     ]
   },
   {
@@ -375,8 +367,7 @@
     },
     "flags": [
       "CARGO",
-      "COVERED",
-      "FOLDABLE"
+      "COVERED"
     ]
   },
   {
@@ -432,8 +423,7 @@
     },
     "flags": [
       "AISLE",
-      "BOARDABLE",
-      "FOLDABLE"
+      "BOARDABLE"
     ]
   },
   {
@@ -493,8 +483,7 @@
       "OBSTACLE",
       "OPENABLE",
       "BOARDABLE",
-      "WINDOW",
-      "FOLDABLE"
+      "WINDOW"
     ]
   },
   {
@@ -540,8 +529,7 @@
       "OBSTACLE",
       "OPAQUE",
       "OPENABLE",
-      "BOARDABLE",
-      "FOLDABLE"
+      "BOARDABLE"
     ]
   },
   {
@@ -587,8 +575,7 @@
     "description": "A living blob, formed to act as a scoop.  Use the vehicle controls to turn it on or off.  When turned on, it will scoop up any loose items that it travels over, putting them into the vehicle’s storage.",
     "flags": [
       "SCOOP",
-      "CARGO",
-      "FOLDABLE"
+      "CARGO"
     ]
   },
   {
@@ -632,8 +619,7 @@
       }
     },
     "flags": [
-      "SEATBELT",
-      "FOLDABLE"
+      "SEATBELT"
     ]
   },
   {
@@ -656,7 +642,6 @@
     "color": "light_gray",
     "broken_color": "light_gray",
     "durability": 1000,
-    "size": "10000 L",
     "damage_modifier": 10,
     "folded_volume": "40 L",
     "breaks_into": [
@@ -677,8 +662,7 @@
       }
     },
     "flags": [
-      "FOLDABLE",
-      "FUEL_TANK"
+      "FLUIDTANK"
     ]
   },
   {
@@ -692,7 +676,6 @@
       "str": "gray tank (100L)"
     },
     "item": "gray_tank_large",
-    "size": "100000 L",
     "folded_volume": "400 L"
   },
   {
@@ -735,8 +718,7 @@
       }
     },
     "flags": [
-      "ARMOR",
-      "FOLDABLE"
+      "ARMOR"
     ]
   },
   {
@@ -779,8 +761,7 @@
       }
     },
     "flags": [
-      "ROOF",
-      "FOLDABLE"
+      "ROOF"
     ]
   },
   {
@@ -871,8 +852,7 @@
     },
     "flags": [
       "CARGO",
-      "COVERED",
-      "FOLDABLE"
+      "COVERED"
     ]
   },
   {
@@ -928,8 +908,7 @@
     },
     "flags": [
       "AISLE",
-      "BOARDABLE",
-      "FOLDABLE"
+      "BOARDABLE"
     ]
   },
   {
@@ -989,8 +968,7 @@
       "OBSTACLE",
       "OPENABLE",
       "BOARDABLE",
-      "WINDOW",
-      "FOLDABLE"
+      "WINDOW"
     ]
   },
   {
@@ -1036,8 +1014,7 @@
       "OBSTACLE",
       "OPAQUE",
       "OPENABLE",
-      "BOARDABLE",
-      "FOLDABLE"
+      "BOARDABLE"
     ]
   },
 
@@ -1084,8 +1061,7 @@
     "description": "A living blob, formed to act as a scoop.  Use the vehicle controls to turn it on or off.  When turned on, it will scoop up any loose items that it travels over, putting them into the vehicle’s storage.",
     "flags": [
       "SCOOP",
-      "CARGO",
-      "FOLDABLE"
+      "CARGO"
     ]
   },
   {
@@ -1129,8 +1105,7 @@
       }
     },
     "flags": [
-      "SEATBELT",
-      "FOLDABLE"
+      "SEATBELT"
     ]
   },
   {
@@ -1153,7 +1128,6 @@
     "color": "green",
     "broken_color": "green",
     "durability": 500,
-    "size": "7500 L",
     "damage_modifier": 10,
     "folded_volume": "30 L",
     "breaks_into": [
@@ -1174,8 +1148,7 @@
       }
     },
     "flags": [
-      "FOLDABLE",
-      "FUEL_TANK"
+      "FLUIDTANK"
     ]
   },
   {
@@ -1189,7 +1162,6 @@
       "str": "ooze tank (80L)"
     },
     "item": "oozle_tank_large",
-    "size": "8000 L",
     "folded_volume": "320 L"
   },
   {
@@ -1232,8 +1204,7 @@
       }
     },
     "flags": [
-      "ARMOR",
-      "FOLDABLE"
+      "ARMOR"
     ]
   },
   {
@@ -1276,8 +1247,7 @@
       }
     },
     "flags": [
-      "ROOF",
-      "FOLDABLE"
+      "ROOF"
     ]
   },
   {
@@ -1368,8 +1338,7 @@
     },
     "flags": [
       "CARGO",
-      "COVERED",
-      "FOLDABLE"
+      "COVERED"
     ]
   },
   {
@@ -1425,8 +1394,7 @@
     },
     "flags": [
       "AISLE",
-      "BOARDABLE",
-      "FOLDABLE"
+      "BOARDABLE"
     ]
   },
   {
@@ -1486,8 +1454,7 @@
       "OBSTACLE",
       "OPENABLE",
       "BOARDABLE",
-      "WINDOW",
-      "FOLDABLE"
+      "WINDOW"
     ]
   },
   {
@@ -1533,8 +1500,7 @@
       "OBSTACLE",
       "OPAQUE",
       "OPENABLE",
-      "BOARDABLE",
-      "FOLDABLE"
+      "BOARDABLE"
     ]
   },
   {
@@ -1585,7 +1551,6 @@
     "flags": [
       "BOARDABLE",
       "BELTABLE",
-      "FOLDABLE",
       "ENGINE",
       "CONTROLS",
       "CTRL_ELECTRONIC",

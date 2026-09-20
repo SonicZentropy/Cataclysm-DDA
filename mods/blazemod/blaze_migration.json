@@ -128,5 +128,65 @@
     "id": "xsolar_panel_v2",
     "type": "MIGRATION",
     "replace": "solar_panel_v2"
+  },
+  {
+    "id": "can_food_unsealed",
+    "type": "MIGRATION",
+    "replace": "can_food"
+  },
+  {
+    "id": "can_drink_unsealed",
+    "type": "MIGRATION",
+    "replace": "can_drink"
+  },
+  {
+    "id": "fertilizer_bomb",
+    "type": "MIGRATION",
+    "replace": "homemade_bomb"
+  },
+  {
+    "id": "helsing",
+    "type": "MIGRATION",
+    "replace": "compositecrossbow"
+  },
+  {
+    "id": "nailrifle",
+    "type": "MIGRATION",
+    "replace": "nailgun"
+  },
+  {
+    "id": "rebar_rifle",
+    "type": "MIGRATION",
+    "replace": "coilgun"
+  },
+  {
+    "id": "tihar",
+    "type": "MIGRATION",
+    "replace": "varmint_airgun"
+  },
+  {
+    "id": "cerberus_laser",
+    "type": "MIGRATION",
+    "replace": "laser_rifle"
+  },
+  {
+    "id": "bio_blaster",
+    "type": "MIGRATION",
+    "replace": "laser_rifle"
+  },
+  {
+    "id": "40mm_incendiary",
+    "type": "MIGRATION",
+    "replace": "40x46mm_m433"
+  },
+  {
+    "id": "acid",
+    "type": "MIGRATION",
+    "replace": "chem_sulphuric_acid"
+  },
+  {
+    "id": "water_acid",
+    "type": "MIGRATION",
+    "replace": "blood_acid"
   }
 ]

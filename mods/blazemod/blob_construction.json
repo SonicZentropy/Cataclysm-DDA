@@ -1,4 +1,9 @@
 [
+ {
+    "type": "construction_group",
+    "id": "harvest_blob_feed",
+    "name": "Harvest Blob Feed"
+  },
   {
     "type": "construction",
     "id": "constr_blaze_blob_pit",
@@ -43,6 +48,7 @@
       "sound_fail": "squish!",
       "items": [ { "item": "bfeed", "count": [ 250, 500 ] } ]
     },
+    "deconstruct": { "ter_set": "t_pit", "items": [ { "item": "bfeed", "count": [ 250, 500 ] } ] },
     "flags": [ "WALL", "TRANSPARENT", "EASY_DECONSTRUCT" ]
   },
   {
@@ -61,6 +67,7 @@
       "sound_fail": "squish!",
       "items": [ { "item": "bfeed", "count": [ 50, 250 ] } ]
     },
+    "deconstruct": { "ter_set": "t_dirt", "items": [ { "item": "bfeed", "count": [ 50, 250 ] } ] },
     "flags": [ "WALL", "TRANSPARENT", "EASY_DECONSTRUCT" ]
   }
 ]

@@ -5,7 +5,7 @@
     "categories": ["vehicle"],
     "copy-from": "gloople_horizontal",
     "variants": [ { "symbols": "c", "symbols_broken": "#" } ],
-    "flags": [ "FOLDABLE", "MOUNTABLE", "INITIAL_PART" ]
+    "flags": [ "MOUNTABLE", "INITIAL_PART" ]
   },
   {
     "id": "gloople_horizontal",
@@ -23,7 +23,7 @@
     "breaks_into": [ { "item": "glooplegrow" } ],
     "description": "A living blob, shaped to provide attachment points for other blobs.  Other vehicle components and blobs can be mounted on it.  If all the frames and components of a vehicle are foldable or made from blobs, the vehicle can be folding into a small package and picked up as a normal item.",
     "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
-    "flags": [ "FOLDABLE", "MOUNTABLE" ]
+    "flags": [ "MOUNTABLE" ]
   },
   {
     "id": "gloople_horizontal_2",
@@ -80,7 +80,7 @@
     "categories": ["vehicle"],
     "copy-from": "gray_horizontal",
     "variants": [ { "symbols": "c", "symbols_broken": "#" } ],
-    "flags": [ "FOLDABLE", "MOUNTABLE", "INITIAL_PART" ]
+    "flags": [ "MOUNTABLE", "INITIAL_PART" ]
   },
   {
     "id": "gray_horizontal",
@@ -98,7 +98,7 @@
     "breaks_into": [ { "item": "graygrow" } ],
     "description": "A living blob, shaped to provide attachment points for other blobs.  Other vehicle components and blobs can be mounted on it.  If all the frames and components of a vehicle are foldable or made from blobs, the vehicle can be folding into a small package and picked up as a normal item.",
     "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
-    "flags": [ "FOLDABLE", "MOUNTABLE" ]
+    "flags": [ "MOUNTABLE" ]
   },
   {
     "id": "gray_horizontal_2",
@@ -155,7 +155,7 @@
     "categories": ["vehicle"],
     "copy-from": "oozle_horizontal",
     "variants": [ { "symbols": "c", "symbols_broken": "#" } ],
-    "flags": [ "FOLDABLE", "MOUNTABLE", "INITIAL_PART" ]
+    "flags": [ "MOUNTABLE", "INITIAL_PART" ]
   },
   {
     "id": "oozle_horizontal",
@@ -173,7 +173,7 @@
     "breaks_into": [ { "item": "oozlegrow" } ],
     "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
     "description": "A living blob, shaped to provide attachment points for other blobs.  Other vehicle components and blobs can be mounted on it.  If all the frames and components of a vehicle are foldable or made from blobs, the vehicle can be folding into a small package and picked up as a normal item.",
-    "flags": [ "FOLDABLE", "MOUNTABLE" ]
+    "flags": [ "MOUNTABLE" ]
   },
   {
     "id": "oozle_horizontal_2",

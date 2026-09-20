@@ -265,7 +265,7 @@ void options_manager::addOptionToPage(const std::string& name, const std::string
     // Don't add duplicate options to the page
     for (const PageItem& i : p.items_) {
         if (i.type == ItemType::Option && i.data == name) {
-            debugmsg("Option with id '%s' already assigned.", page);
+            debugmsg("Option with id '%s' on page '%s' already assigned.", name, page);
             return;
         }
     }
@@ -2813,9 +2813,9 @@ void options_manager::add_options_world_default() {
         COPT_ALWAYS_HIDE
     );
 
-    add( "ITEM_SPAWNRATE", "world_default", translation(), translation(), 0.01, 10.0, 1.0, 0.01,
-         COPT_ALWAYS_HIDE
-       );
+    // add( "ITEM_SPAWNRATE", "world_default", translation(), translation(), 0.01, 10.0, 1.0, 0.01,
+    //      COPT_ALWAYS_HIDE
+    //    );
 
     add("NPC_SPAWNTIME", "world_default", translation(), translation(), 0.0, 100.0, 4.0, 0.01,
         COPT_ALWAYS_HIDE

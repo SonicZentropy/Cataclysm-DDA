@@ -763,7 +763,6 @@
   },
   {
     "type": "ITEM",
-    "subtypes": ["AMMO"],
     "id": "electric_primer_120mm",
     "//": "I'm not sure if 105mm and 120mm electric primers are interchangeable, but as with most in-game primers they're represented in abstract.",
     "category": "spare_parts",
@@ -776,13 +775,10 @@
     "material": ["steel", "powder"],
     "volume": "250 ml",
     "weight": "40 g",
-    "ammo_type": "components",
-    "count": 10,
-    "effects": ["COOKOFF"]
+    "stackable": true
   },
   {
     "type": "ITEM",
-    "subtypes": ["AMMO"],
     "id": "primer_155mm",
     "category": "spare_parts",
     "price": "30 USD",
@@ -794,9 +790,7 @@
     "material": ["steel", "powder"],
     "volume": "250 ml",
     "weight": "80 g",
-    "ammo_type": "components",
-    "count": 5,
-    "effects": ["COOKOFF"]
+    "stackable": true
   },
   {
     "id": "25mm_autocannon",

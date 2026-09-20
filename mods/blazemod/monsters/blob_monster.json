@@ -17,13 +17,18 @@
     "sound": "\"SQUEE!\"",
     "volume": 50
   },
+  
+  {
+    "type": "MONSTER_FACTION",
+    "name": "blob",
+    "neutral": [ "zombie" ]
+  },
   {
     "id": "mon_gloople",
     "type": "MONSTER",
     "name": { "str": "gelatinous mass", "str_pl": "gelatinous masses" },
     "description": "An escaping noisy blob, catch it before it brings in every zombie for miles!",
     "default_faction": "blob",
-    "species": [ "BLOB" ],
     "volume": "30000 ml",
     "weight": "40750 g",
     "hp": 1,
@@ -51,7 +56,6 @@
     "name": { "str": "gray mass", "str_pl": "gray masses" },
     "description": "An escaping noisy blob, catch it before it brings in every zombie for miles!",
     "default_faction": "blob",
-    "species": [ "BLOB" ],
     "volume": "875000 ml",
     "weight": "200 kg",
     "hp": 1,
@@ -79,7 +83,6 @@
     "name": { "str": "gelatinous mass", "str_pl": "gelatinous masses" },
     "description": "An escaping noisy blob, catch it before it brings in every zombie for miles!",
     "default_faction": "blob",
-    "species": [ "BLOB" ],
     "volume": "92500 ml",
     "weight": "120 kg",
     "hp": 1,

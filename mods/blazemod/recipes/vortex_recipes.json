@@ -61,7 +61,7 @@
     "components": [
       [ [ "metal_tank_little", 1 ] ],
       [ [ "pipe", 2 ] ],
-      [ [ "helsing", 1 ] ],
+      [ [ "compositecrossbow", 1 ] ],
       [ [ "steel_chunk", 9 ], [ "steel_lump", 3 ] ],
       [ [ "plastic_chunk", 6 ] ],
       [ [ "vortex_stone", 1 ] ]
@@ -83,7 +83,7 @@
     "components": [
       [ [ "metal_tank_little", 1 ] ],
       [ [ "pipe", 2 ] ],
-      [ [ "tihar", 1 ] ],
+      [ [ "varmint_airgun", 1 ] ],
       [ [ "steel_chunk", 9 ], [ "steel_lump", 3 ] ],
       [ [ "plastic_chunk", 6 ] ],
       [ [ "vortex_stone", 1 ] ]

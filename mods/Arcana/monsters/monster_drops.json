@@ -649,8 +649,7 @@
 			{ "group": "sewer", "prob": 20 },
 			{ "group": "SUS_trash_trashcan", "prob": 5 },
 			{ "group": "bedroom", "prob": 5 },
-			{ "group": "dresser", "prob": 10 },
-			{ "group": "ammo", "prob": 18 }
+			{ "group": "dresser", "prob": 10 }
 		]
 	},
 	{

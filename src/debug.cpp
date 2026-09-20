@@ -56,7 +56,7 @@
 #   endif
 #endif
 
-#if defined(BACKTRACE)
+#if 1 // BACKTRACE always enabled (gate removed)
 #   if defined(_WIN32)
 #       include <dbghelp.h>
 #       if defined(LIBBACKTRACE)
@@ -342,7 +342,7 @@ static void debug_error_prompt(
             text, funcname, filename, line, getVersionString()
         );
 
-#if defined(BACKTRACE)
+#if 1 // BACKTRACE always enabled (gate removed)
     std::string backtrace_instructions =
         string_format(
             _( "See %s for a full stack backtrace" ),
@@ -356,12 +356,12 @@ static void debug_error_prompt(
                                           " -----------------------------------------------------------\n"
                                           "%s"
                                           " -----------------------------------------------------------\n"
-#if defined(BACKTRACE)
+#if 1 // BACKTRACE always enabled (gate removed)
                                           " %s\n" // translated user string: where to find backtrace
 #endif
                                           , _( "An error has occurred!  Written below is the error report:" ),
                                           formatted_report
-#if defined(BACKTRACE)
+#if 1 // BACKTRACE always enabled (gate removed)
                                           , backtrace_instructions
 #endif
                                       );
@@ -928,7 +928,7 @@ static std::ostream &operator<<( std::ostream &out, DebugClass cl )
     return out;
 }
 
-#if defined(BACKTRACE)
+#if 1 // BACKTRACE always enabled (gate removed)
 #if !defined(_WIN32) && !defined(__CYGWIN__) && !defined(__ANDROID__) && !defined(LIBBACKTRACE)
 // Verify that a string is safe for passing as an argument to addr2line.
 // In particular, we want to avoid any characters of significance to the shell.
@@ -1556,7 +1556,7 @@ std::ostream &DebugLog( DebugLevel lev, DebugClass cl )
         out << ": ";
 
         // Backtrace on error.
-#if defined(BACKTRACE)
+#if 1 // BACKTRACE always enabled (gate removed)
         // Push the first retrieved value back by a second so it won't match.
         static time_t next_backtrace = time( nullptr ) - 1;
         time_t now = time( nullptr );

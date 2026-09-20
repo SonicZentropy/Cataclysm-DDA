@@ -177,10 +177,10 @@
 		"items": [
 			{ "item": "pitchfork", "prob": 30, "damage": [0, 2] },
 			{ "item": "spear_knife", "prob": 25, "damage": [0, 2] },
-			{ "item": "spear_forked", "prob": 10, "damage": [0, 2] },
+			{ "item": "spear_spike", "prob": 10, "damage": [0, 2] },
 			{ "item": "spear_rebar", "prob": 10, "damage": [0, 2] },
 			{ "item": "spear_pipe", "prob": 10, "damage": [0, 2] },
-			{ "item": "spear_survivor", "prob": 5, "damage": [0, 2] },
+			{ "item": "naginata", "prob": 5, "damage": [0, 2] },
 			{ "item": "machete", "prob": 30, "damage": [0, 2] },
 			{ "item": "makeshift_machete", "prob": 25, "damage": [0, 2] },
 			{ "item": "sword_crude", "prob": 20, "damage": [0, 2] },

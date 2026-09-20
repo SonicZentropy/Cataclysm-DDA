@@ -66,9 +66,9 @@
     "dispersion": 450,
     "sight_dispersion": 150,
     "durability": 10,
-    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "water": 100 } } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "watertight": true, "ammo_restriction": { "water": 100 } } ],
     "ammo_effects": [ "WIDE" ],
-    "flags": [ "NEVER_JAMS", "MOUNTED_GUN", "NO_RELOAD", "FIRE_20" ]
+    "flags": [ "NEVER_JAMS", "MOUNTED_GUN", "NO_RELOAD" ]
   },
   {
     "id": "fuzzle",
@@ -139,9 +139,9 @@
     "dispersion": 450,
     "sight_dispersion": 150,
     "durability": 10,
-    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "gasoline": 250 } } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "watertight": true, "ammo_restriction": { "gasoline": 250 } } ],
     "ammo_effects": [ "JET", "BEANBAG", "BLINDS_EYES", "RECOVER_100", "WIDE", "CUSTOM_EXPLOSION" ],
-    "flags": [ "NEVER_JAMS", "MOUNTED_GUN", "FIRE_20" ]
+    "flags": [ "NEVER_JAMS", "MOUNTED_GUN" ]
   },
   {
     "id": "meltie",
@@ -163,9 +163,9 @@
     "dispersion": 900,
     "sight_dispersion": 150,
     "durability": 10,
-    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "water": 250 } } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "watertight": true, "ammo_restriction": { "water": 250 } } ],
     "ammo_effects": [ "JET", "ACID_BOMB", "WIDE" ],
-    "flags": [ "NEVER_JAMS", "MOUNTED_GUN", "FIRE_20" ]
+    "flags": [ "NEVER_JAMS", "MOUNTED_GUN" ]
   },
   {
     "id": "razorqueen",
@@ -189,7 +189,7 @@
     "durability": 10,
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "bfeed": 250 } } ],
     "ammo_effects": [ "FRAG", "WIDE" ],
-    "flags": [ "NEVER_JAMS", "MOUNTED_GUN", "FIRE_20" ]
+    "flags": [ "NEVER_JAMS", "MOUNTED_GUN" ]
   },
   {
     "id": "spouterqueen",
@@ -211,10 +211,10 @@
     "ranged_damage": { "damage_type": "bullet", "amount": 10 },
     "sight_dispersion": 150,
     "durability": 10,
-    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "water": 1000 } } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "watertight": true, "ammo_restriction": { "water": 1000 } } ],
     "ammo_effects": [ "WIDE", "ACT_ON_RANGED_HIT", "RECOVER_100", "NO_EMBED", "CUSTOM_EXPLOSION" ],
     "qualities": [ [ "JACK", 12 ] ],
-    "flags": [ "NEVER_JAMS", "MOUNTED_GUN", "FIRE_100" ]
+    "flags": [ "NEVER_JAMS", "MOUNTED_GUN" ]
   },
   {
     "id": "sharp",
@@ -305,9 +305,9 @@
     "dispersion": 900,
     "sight_dispersion": 150,
     "durability": 10,
-    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "water": 500 } } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "watertight": true, "ammo_restriction": { "water": 500 } } ],
     "ammo_effects": [ "JET", "BEANBAG", "WIDE" ],
-    "flags": [ "NEVER_JAMS", "MOUNTED_GUN", "FIRE_20" ]
+    "flags": [ "NEVER_JAMS", "MOUNTED_GUN" ]
   },
   {
     "id": "torchie",
@@ -331,9 +331,9 @@
     "sight_dispersion": 150,
     "durability": 10,
     "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "AUTO", "auto", 3 ] ],
-    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "gasoline": 180 } } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "watertight": true, "ammo_restriction": { "gasoline": 180 } } ],
     "ammo_effects": [ "INCENDIARY", "FLARE", "WIDE", "STREAM" ],
-    "flags": [ "NEVER_JAMS", "MOUNTED_GUN", "FIRE_20" ]
+    "flags": [ "NEVER_JAMS", "MOUNTED_GUN" ]
   },
   {
     "id": "voideater",

@@ -17,7 +17,7 @@
       "removal": { "skills": [ [ "mechanics", 1 ] ], "time": "10 m" },
       "repair": { "skills": [ [ "mechanics", 1 ] ], "time": "5 m", "using": [ [ "blobrep", 1 ] ] }
     },
-    "flags": [ "TURRET_MOUNT", "FOLDABLE" ],
+    "flags": [ "TURRET_MOUNT" ],
     "breaks_into": [ { "item": "queengrow" } ],
     "damage_reduction": { "all": 54 }
   },
@@ -36,7 +36,7 @@
       "repair": { "skills": [ [ "mechanics", 1 ] ], "time": "5 m", "using": [ [ "blobrep", 1 ] ] }
     },
     "description": "A living blob turned into a heavy vehicle weapon.",
-    "flags": [ "TURRET", "FOLDABLE" ]
+    "flags": [ "TURRET" ]
   },
   {
     "id": "mounted_biter",
@@ -51,7 +51,7 @@
     "broken_color": "blue",
     "durability": 400,
     "breaks_into": [ { "item": "bitergrow" } ],
-    "flags": [ "TURRET", "FOLDABLE", "OBSTACLE" ]
+    "flags": [ "TURRET", "OBSTACLE" ]
   },
   {
     "id": "mounted_clutter",
@@ -91,7 +91,7 @@
     "broken_color": "brown",
     "durability": 600,
     "breaks_into": [ { "item": "fuzzlegrow" } ],
-    "flags": [ "TURRET", "FOLDABLE", "OBSTACLE" ]
+    "flags": [ "TURRET", "OBSTACLE" ]
   },
   {
     "id": "mounted_spouterqueen",
@@ -105,7 +105,7 @@
     "color": "red",
     "broken_color": "red",
     "breaks_into": [ { "item": "queengrow" } ],
-    "flags": [ "TURRET", "FOLDABLE", "USE_TANKS" ]
+    "flags": [ "TURRET", "USE_TANKS" ]
   },
   {
     "id": "mounted_razorqueen",
@@ -166,7 +166,7 @@
     "color": "yellow",
     "broken_color": "yellow",
     "breaks_into": [ { "item": "stickiegrow" } ],
-    "flags": [ "TURRET", "FOLDABLE", "USE_TANKS" ]
+    "flags": [ "TURRET", "USE_TANKS" ]
   },
   {
     "id": "mounted_torchie",
@@ -179,7 +179,7 @@
     "color": "light_red",
     "broken_color": "light_red",
     "breaks_into": [ { "item": "torchiegrow" } ],
-    "flags": [ "TURRET", "FOLDABLE", "USE_TANKS" ]
+    "flags": [ "TURRET", "USE_TANKS" ]
   },
   {
     "id": "mounted_voideater",

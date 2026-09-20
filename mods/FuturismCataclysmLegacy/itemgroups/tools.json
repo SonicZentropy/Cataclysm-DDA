@@ -1,8 +1,7 @@
 [
   {
-  	"id": "tools_robotics",  
-    "type": "item_group",
     "id": "tools_robotics",
+    "type": "item_group",
     "subtype": "collection",
     "//": "tools and equipment you might find on robotics laboratories.",
     "copy-from": "tools_robotics",

@@ -8,7 +8,6 @@
     "item": "vortexaccelerator",
     "color": "pink",
     "broken_color": "pink",
-    "size": "1000 L",
     "folded_volume": "10 L",
     "breaks_into": [ { "item": "vortexaccelerator", "count": [ 0, 1 ] } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }
@@ -22,7 +21,6 @@
     "item": "vortexbolter",
     "color": "pink",
     "broken_color": "pink",
-    "size": "10 L",
     "folded_volume": "10 L",
     "breaks_into": [ { "item": "vortexbolter", "count": [ 0, 1 ] } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }
@@ -36,7 +34,6 @@
     "item": "vortexcannon",
     "color": "pink",
     "broken_color": "pink",
-    "size": "10 L",
     "folded_volume": "20 L",
     "breaks_into": [ { "item": "vortexcannon", "count": [ 0, 1 ] } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }
@@ -50,7 +47,6 @@
     "item": "vortexrifle",
     "color": "pink",
     "broken_color": "pink",
-    "size": "40 L",
     "folded_volume": "10 L",
     "breaks_into": [ { "item": "vortexrifle", "count": [ 0, 1 ] } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }

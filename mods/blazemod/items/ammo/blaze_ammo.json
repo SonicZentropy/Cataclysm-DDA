@@ -10,8 +10,7 @@
     "color": "red",
     "ammo_type": "h_projectile",
     "range": 10,
-    "effects": [ "NEVER_MISFIRES", "COOKOFF" ],
-    "flags": [ "" ]
+    "effects": [ "NEVER_MISFIRES", "COOKOFF" ]
   },
   {
     "id": "canbomb",
@@ -105,8 +104,7 @@
     "stack_size": 2,
     "ammo_type": "h_projectile",
     "damage": { "damage_type": "bullet", "amount": 14 },
-    "effects": [ "MININUKE_MOD", "NEVER_MISFIRES" ],
-    "flags": [ "LEAK_RAD" ]
+    "effects": [ "MININUKE_MOD", "NEVER_MISFIRES" ]
   },
   {
     "id": "harpoon",
@@ -140,8 +138,7 @@
     "stack_size": 1,
     "ammo_type": "hbolt",
     "damage": { "damage_type": "bullet", "amount": 14 },
-    "effects": [ "NEVER_MISFIRES", "COOKOFF" ],
-    "flags": [ "" ]
+    "effects": [ "NEVER_MISFIRES", "COOKOFF" ]
   },
   {
     "id": "hbolt_boom",
@@ -234,8 +231,7 @@
     "stack_size": 2,
     "ammo_type": "hbolt",
     "damage": { "damage_type": "bullet", "amount": 14 },
-    "effects": [ "MININUKE_MOD", "NEVER_MISFIRES" ],
-    "flags": [ "LEAK_RAD" ]
+    "effects": [ "MININUKE_MOD", "NEVER_MISFIRES" ]
   },
   {
     "id": "hbolt_wood",

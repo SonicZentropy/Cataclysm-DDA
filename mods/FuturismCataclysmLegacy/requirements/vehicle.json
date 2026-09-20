@@ -3,5 +3,21 @@
     "id": "solar_panel_v3",
     "type": "requirement",
     "components": [ [ [ "solar_cell_v3", 3 ] ], [ [ "cable", 2 ] ] ]
+  },
+  {
+    "id": "repair_welding_superalloy",
+    "type": "requirement",
+    "//": "Repair of superalloy items - per 10 cm of weld (150 seconds each), done this way to use 1 alloy sheet per 10 cm",
+    "qualities": [ { "id": "GLARE", "level": 1 }, { "id": "HAMMER", "level": 2 } ],
+    "tools": [
+      [
+        [ "welder", 300 ],
+        [ "welding_kit", 300 ],
+        [ "welder_crude", 600 ],
+        [ "integrated_welder", 450 ],
+        [ "oxy_torch", 15 ]
+      ]
+    ],
+    "components": [ [ [ "alloy_sheet", 1 ] ] ]
   }
 ]

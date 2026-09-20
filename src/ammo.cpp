@@ -84,7 +84,18 @@ const ammunition_type &string_id<ammunition_type>::obj() const
         return it->second;
     }
 
-    debugmsg( "Tried to get invalid ammunition: %s", c_str() );
+    // Diagnostic to help locate what requested the invalid ammunition type.
+    std::ostream &log = DebugLog(D_ERROR, D_MAIN);
+    const std::string requested = str(); // this->str(), the untranslated id text
+    log << "Tried to get invalid ammunition: \"" << requested << "\" (size " << requested.size() << ")\n";
+
+    //log << "Tried to get invalid ammunition: " << c_str() << "\n";
+#if 1 // BACKTRACE always enabled (gate removed)
+    debug_write_backtrace( log );
+#endif
+debugmsg( "Tried to get invalid ammunition: \"%s\" (see debug.log for the backtrace)",
+         requested.empty() ? "<EMPTY/UNSET>" : requested.c_str() );
+
     static const ammunition_type null_ammunition;
     return null_ammunition;
 }

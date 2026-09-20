@@ -40,7 +40,6 @@
   },
   {
     "type": "ITEM",
-    "subtypes": [ "AMMO" ],
     "id": "secro_flesh_boneneedle",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -51,13 +50,7 @@
     "material": [ "bone" ],
     "volume": "80 ml",
     "weight": "3 g",
-    "ammo_type": "secro_flesh_boneneedle",
-    "damage": { "damage_type": "stab", "amount": 8 },
-    "dispersion": 100,
-    "count": 20,
-    "stack_size": 20,
-    "loudness": 2,
-    "effects": [ "NOGIB", "NEVER_MISFIRES", "NON_FOULING" ]
+    "stackable": true
   },
   {
     "id": "secro_flesh_container_devices",

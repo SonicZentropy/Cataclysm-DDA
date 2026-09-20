@@ -310,12 +310,10 @@ std::string filter_name( debug_filter value );
 // running under the debugger or has a debugger attached post facto).
 bool isDebuggerActive();
 
-#if defined(BACKTRACE)
 /**
  * Write a stack backtrace to the given ostream
  */
 void debug_write_backtrace( std::ostream &out );
-#endif
 
 // vim:tw=72:sw=4:fdm=marker:fdl=0:
 #endif // CATA_SRC_DEBUG_H

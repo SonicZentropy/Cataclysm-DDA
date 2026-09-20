@@ -840,7 +840,7 @@
       },
       {
         "distribution": [
-          { "item": "chainmail_hood", "prob": 50 },
+          { "item": "lc_chainmail_hood", "prob": 50 },
           { "item": "helmet_galea", "prob": 15 },
           { "item": "helmet_nasal", "prob": 10 },
           { "item": "kufi", "prob": 10 },
@@ -975,8 +975,8 @@
     "magazine": 100,
     "items": [
       ["sten", 15],
-      ["surv_six_shooter", 10],
-      ["surv_hand_cannon", 10],
+      ["hptjcpmag", 10],
+      ["hptjhpmag", 10],
       ["2_shot_special", 10],
       ["ruger_mini", 5],
       { "item": "knife_huge", "variant": "knife_butcher", "prob": 15 },
@@ -1242,7 +1242,7 @@
       { "item": "sheath", "contents-item": "knife_hunting" },
       {
         "item": "colt_saa",
-        "ammo-item": "reloaded_45colt_jhp",
+        "ammo-item": "45colt_jhp",
         "charges": 6,
         "container-item": "holster"
       },
@@ -1272,7 +1272,7 @@
       { "item": "water_clean" },
       { "item": "matches" },
       { "item": "bandages" },
-      { "item": "reloaded_45colt_jhp", "charges": [40, 60] },
+      { "item": "45colt_jhp", "charges": [40, 60] },
       { "item": "reloaded_4570_pen", "charges": [30, 50] }
     ]
   },

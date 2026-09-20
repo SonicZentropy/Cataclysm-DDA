@@ -8,7 +8,6 @@
     "item": "diamondlance",
     "color": "white",
     "broken_color": "white",
-    "size": "10 L",
     "folded_volume": "22 L",
     "breaks_into": [ { "item": "diamondlance", "count": [ 0, 1 ] } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }
@@ -22,7 +21,6 @@
     "item": "diamondnova",
     "color": "white",
     "broken_color": "white",
-    "size": "10 L",
     "folded_volume": "22 L",
     "breaks_into": [ { "item": "diamondnova", "count": [ 0, 1 ] } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }

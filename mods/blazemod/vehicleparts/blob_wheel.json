@@ -18,7 +18,7 @@
     "rolling_resistance": 1.5,
 
     "contact_area": 153,
-    "flags": [ "WHEEL", "FOLDABLE", "EXTRA_DRAG", "SHARP", "TRACKED" ]
+    "flags": [ "WHEEL", "EXTRA_DRAG", "SHARP", "TRACKED", "STABLE" ]
   },
   {
     "id": "gloople_wheel",
@@ -39,7 +39,7 @@
     "rolling_resistance": 1.75,
 
     "contact_area": 153,
-    "flags": [ "WHEEL", "FOLDABLE", "TRACKED" ]
+    "flags": [ "WHEEL", "TRACKED", "STABLE" ]
   },
   {
     "id": "gray_wheel",
@@ -60,7 +60,7 @@
     "rolling_resistance": 1.25,
 
     "contact_area": 153,
-    "flags": [ "WHEEL", "FOLDABLE", "TRACKED" ]
+    "flags": [ "WHEEL", "TRACKED", "STABLE" ]
   },
   {
     "id": "grinder",
@@ -79,7 +79,7 @@
     "requirements": { "repair": { "time": "5 m", "using": [ [ "blobrep", 1 ] ] } },
     "rolling_resistance": 6,
     "contact_area": 500,
-    "flags": [ "WHEEL", "FOLDABLE", "PROTRUSION", "STABLE", "TRACKED" ]
+    "flags": [ "WHEEL", "PROTRUSION", "STABLE", "TRACKED" ]
   },
   {
     "id": "oozle_wheel",
@@ -99,6 +99,6 @@
     "rolling_resistance": 1.5,
 
     "contact_area": 153,
-    "flags": [ "WHEEL", "FOLDABLE", "TRACKED" ]
+    "flags": [ "WHEEL", "TRACKED", "STABLE" ]
   }
 ]

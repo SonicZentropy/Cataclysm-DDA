@@ -584,24 +584,25 @@ void put_into_vehicle_or_drop( Character &you, item_drop_reason reason,
         return;
     }
 
+	// Horrible change leaving commented as a reminder how awful this is
     // If dropping on the ground and it's on purpose, then it's now property of whoever owns this place.
-    if( reason == item_drop_reason::deliberate ) {
-        std::optional<basecamp *> bcp = overmap_buffer.find_camp( you.pos_abs_omt().xy() );
-        if( bcp ) {
-            if( basecamp *actual_camp = *bcp; actual_camp ) {
-                if( !actual_camp->allowed_access_by( you, true ) ) {
-                    std::list<item> copy_items = items;
-                    for( item &copy : copy_items ) {
-                        copy.set_owner( actual_camp->get_owner() );
-                        copy.set_var( "Forfeited_at", to_turn<int>( calendar::turn ) );
-                        copy.set_old_owner( you.get_faction_id() );
-                    }
-                    drop_on_map( you, reason, copy_items, here, where );
-                    return;
-                }
-            }
-        }
-    }
+    // if( reason == item_drop_reason::deliberate ) {
+    //     std::optional<basecamp *> bcp = overmap_buffer.find_camp( you.pos_abs_omt().xy() );
+    //     if( bcp ) {
+    //         if( basecamp *actual_camp = *bcp; actual_camp ) {
+    //             if( !actual_camp->allowed_access_by( you, true ) ) {
+    //                 std::list<item> copy_items = items;
+    //                 for( item &copy : copy_items ) {
+    //                     copy.set_owner( actual_camp->get_owner() );
+    //                     copy.set_var( "Forfeited_at", to_turn<int>( calendar::turn ) );
+    //                     copy.set_old_owner( you.get_faction_id() );
+    //                 }
+    //                 drop_on_map( you, reason, copy_items, here, where );
+    //                 return;
+    //             }
+    //         }
+    //     }
+    // }
 
     drop_on_map( you, reason, items, here, where );
 }

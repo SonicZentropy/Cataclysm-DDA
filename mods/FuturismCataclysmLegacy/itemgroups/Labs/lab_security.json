@@ -1,11 +1,5 @@
 [
   {
-    "id": "SUS_electromagnetic_loot",
-    "type": "item_group",
-    "copy-from": "SUS_electromagnetic_loot",
-    "extend": { "items": [ { "group": "fcl_SUS_heavy_rail_rifle", "prob": 60 } ] }
-  },
-  {
     "id": "fcl_SUS_heavy_rail_rifle",
     "type": "item_group",
     "subtype": "collection",
@@ -40,21 +34,24 @@
     ]
   },
   {
-    "id": "SUS_rivtech_40mm_rm",
+    "id": "SUS_rivtech_8x40",
     "type": "item_group",
-    "copy-from": "SUS_rivtech_40mm_rm",
+    "subtype": "collection",
+    "copy-from": "SUS_rivtech_8x40",
+    "extend": {
+      "items": [
+        { "item": "fcl_8x40_250_mag", "prob": 10 },
+        { "item": "fcl_8x40_500_mag", "prob": 10 },
+        { "item": "fcl_rm298", "prob": 30 },
+        { "item": "fcl_rm614_lmg", "prob": 50 }
+      ]
+    }
+  },
+  {
+    "id": "SUS_rivtech_40mm",
+    "type": "item_group",
+    "subtype": "collection",
+    "copy-from": "SUS_rivtech_40mm",
     "extend": { "items": [ { "item": "fcl_rm802", "prob": 80, "charges": [ 0, 4 ] } ] }
-  },
-  {
-    "id": "SUS_rivtech_8x40_mag",
-    "type": "item_group",
-    "copy-from": "SUS_rivtech_8x40_mag",
-    "extend": { "items": [ { "item": "fcl_8x40_250_mag", "prob": 10 }, { "item": "fcl_8x40_500_mag", "prob": 10 } ] }
-  },
-  {
-    "id": "SUS_rivtech_8x40_rm",
-    "type": "item_group",
-    "copy-from": "SUS_rivtech_8x40_rm",
-    "extend": { "items": [ { "item": "fcl_rm298", "prob": 30 }, { "item": "fcl_rm614_lmg", "prob": 50 } ] }
   }
 ]

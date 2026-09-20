@@ -12,7 +12,7 @@
     "using": [ [ "soldering_standard", 10 ], [ "adhesive", 1 ] ],
     "qualities": [ { "id": "CUT", "level": 1 } ],
     "components": [
-      [ [ "can_food_unsealed", 1 ], [ "can_drink_unsealed", 1 ], [ "canister_empty", 1 ], [ "clay_canister", 1 ] ],
+      [ [ "can_food", 1 ], [ "can_drink", 1 ], [ "canister_empty", 1 ], [ "clay_canister", 1 ] ],
       [
         [ "gunpowder", 216 ],
         [ "gasoline", 600 ],
@@ -33,6 +33,7 @@
   },
   {
     "result": "canbomb2",
+    "charges": 5,
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
     "category": "CC_AMMO",
@@ -44,11 +45,11 @@
     "using": [ [ "soldering_standard", 10 ], [ "adhesive", 1 ] ],
     "qualities": [ { "id": "CUT", "level": 1 } ],
     "components": [
-      [ [ "can_food_unsealed", 5 ], [ "can_drink_unsealed", 5 ], [ "canister_empty", 5 ], [ "clay_canister", 5 ] ],
+      [ [ "can_food", 5 ], [ "can_drink", 5 ], [ "canister_empty", 5 ], [ "clay_canister", 5 ] ],
       [
         [ "dynamite", 1 ],
         [ "c4", 1 ],
-        [ "fertilizer_bomb", 1 ],
+        [ "homemade_bomb", 1 ],
         [ "chem_rdx", 5 ],
         [ "chem_hmtd", 10 ],
         [ "chem_anfo", 50 ]
@@ -76,7 +77,7 @@
     "using": [ [ "soldering_standard", 5 ], [ "adhesive", 1 ] ],
     "qualities": [ { "id": "CUT", "level": 1 } ],
     "components": [
-      [ [ "can_food_unsealed", 1 ], [ "can_drink_unsealed", 1 ], [ "canister_empty", 1 ], [ "clay_canister", 1 ] ],
+      [ [ "can_food", 1 ], [ "can_drink", 1 ], [ "canister_empty", 1 ], [ "clay_canister", 1 ] ],
       [
         [ "hard_liquor_chem", 7, "LIST" ],
         [ "lamp_oil", 150 ],
@@ -109,7 +110,7 @@
     "qualities": [ { "id": "CUT", "level": 1 }, { "id": "BOIL", "level": 1 } ],
     "tools": [ [ [ "surface_heat", 3, "LIST" ] ] ],
     "components": [
-      [ [ "can_food_unsealed", 1 ], [ "can_drink_unsealed", 1 ], [ "canister_empty", 1 ], [ "clay_canister", 1 ] ],
+      [ [ "can_food", 1 ], [ "can_drink", 1 ], [ "canister_empty", 1 ], [ "clay_canister", 1 ] ],
       [
         [ "hard_liquor_chem", 21, "LIST" ],
         [ "lamp_oil", 600 ],
@@ -140,7 +141,7 @@
     "using": [ [ "soldering_standard", 10 ], [ "adhesive", 1 ] ],
     "qualities": [ { "id": "CUT", "level": 1 } ],
     "components": [
-      [ [ "can_food_unsealed", 1 ], [ "can_drink_unsealed", 1 ], [ "canister_empty", 1 ], [ "clay_canister", 1 ] ],
+      [ [ "can_food", 1 ], [ "can_drink", 1 ], [ "canister_empty", 1 ], [ "clay_canister", 1 ] ],
       [
         [ "gunpowder", 72 ],
         [ "gasoline", 200 ],
@@ -162,6 +163,7 @@
   },
   {
     "result": "harpoon",
+    "charges": 10,
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
     "category": "CC_AMMO",
@@ -237,7 +239,7 @@
     "qualities": [ { "id": "CUT", "level": 1 } ],
     "components": [
       [ [ "hbolt_wood", 1 ], [ "hbolt_metal", 1 ] ],
-      [ [ "canbombfire2", 1 ], [ "40mm_incendiary", 1 ], [ "grenade_inc", 1 ] ],
+      [ [ "canbombfire2", 1 ], [ "40x46mm_m433", 1 ], [ "grenade_inc", 1 ] ],
       [ [ "cordage", 1, "LIST" ], [ "adhesive", 1, "LIST" ] ]
     ]
   },
@@ -260,6 +262,7 @@
   },
   {
     "result": "hbolt_metal",
+    "charges": 5,
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
     "category": "CC_AMMO",
@@ -292,6 +295,7 @@
   },
   {
     "result": "hbolt_wood",
+    "charges": 5,
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
     "category": "CC_AMMO",
@@ -316,11 +320,12 @@
     "reversible": true,
     "decomp_learn": 1,
     "autolearn": true,
-    "tools": [ [ [ "crucible", -1 ] ], [ [ "surface_heat", 20, "LIST" ] ], [ [ "mold_plastic", -1 ] ] ],
+    "tools": [ [ [ "crucible", -1 ] ], [ [ "surface_heat", 20, "LIST" ] ], [ [ "vac_mold", -1 ] ] ],
     "components": [ [ [ "lead", 100 ] ] ]
   },
   {
     "result": "ripdisk",
+    "charges": 20,
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
     "category": "CC_AMMO",
@@ -335,6 +340,7 @@
   },
   {
     "result": "shards",
+    "charges": 250,
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
     "category": "CC_AMMO",

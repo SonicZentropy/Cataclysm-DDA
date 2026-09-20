@@ -37,6 +37,7 @@
   },
   {
     "result": "bfeedfuel",
+    "charges": 250,
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
     "category": "CC_CHEM",
@@ -49,6 +50,7 @@
   },
   {
     "result": "bfeed",
+    "charges": 25,
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
     "category": "CC_OTHER",
@@ -77,6 +79,7 @@
   },
   {
     "result": "bfeed",
+    "charges": 25,
     "type": "recipe",
     "id_suffix": "blob assisted",
     "activity_level": "LIGHT_EXERCISE",
@@ -446,7 +449,7 @@
       [ [ "clutter", 1 ] ],
       [ [ "bfeed", 250 ] ],
       [ [ "stomach", 8 ], [ "stomach_large", 4 ], [ "hstomach", 8 ], [ "hstomach_large", 4 ], [ "plant_sac", 2 ] ],
-      [ [ "acid", 5 ], [ "water_acid", 10 ], [ "acidbomb", 1 ] ],
+      [ [ "chem_sulphuric_acid", 5 ], [ "blood_acid", 10 ], [ "chem_muriatic_acid", 5 ] ],
       [ [ "mutagen", 1 ] ]
     ]
   },

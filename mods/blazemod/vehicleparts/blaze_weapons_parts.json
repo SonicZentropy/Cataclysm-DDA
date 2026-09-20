@@ -39,8 +39,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "Remington ACR turret" },
-    "item": "acr",
-    "breaks_into": [ { "item": "acr", "prob": 50 } ],
+    "item": "modular_ar15",
+    "breaks_into": [ { "item": "modular_ar15", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -69,8 +69,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "AK74 turret" },
-    "item": "ak74",
-    "breaks_into": [ { "item": "ak74", "prob": 50 } ],
+    "item": "ak74_semi",
+    "breaks_into": [ { "item": "ak74_semi", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -125,8 +125,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "AN94 turret" },
-    "item": "an94",
-    "breaks_into": [ { "item": "an94", "prob": 50 } ],
+    "item": "ak74_semi",
+    "breaks_into": [ { "item": "ak74_semi", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -157,8 +157,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "AR-15 turret" },
-    "item": "ar15",
-    "breaks_into": [ { "item": "ar15", "prob": 50 } ],
+    "item": "modular_ar15",
+    "breaks_into": [ { "item": "modular_ar15", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -272,8 +272,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "Calico M960 turret" },
-    "item": "calico",
-    "breaks_into": [ { "item": "calico", "prob": 50 } ],
+    "item": "rugerpcc",
+    "breaks_into": [ { "item": "rugerpcc", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -321,8 +321,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "Cx4 Storm turret" },
-    "item": "cx4",
-    "breaks_into": [ { "item": "cx4", "prob": 50 } ],
+    "item": "m9",
+    "breaks_into": [ { "item": "m9", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -331,10 +331,10 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "simple flamethrower turret" },
-    "item": "flamethrower_simple",
+    "item": "flamethrower",
     "color": "red",
     "broken_color": "red",
-    "breaks_into": [ { "item": "flamethrower_simple", "prob": 50 } ],
+    "breaks_into": [ { "item": "flamethrower", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 5 ] ] }, "removal": { "skills": [ [ "mechanics", 3 ] ] } },
     "extend": { "flags": [ "USE_TANKS" ] }
   },
@@ -370,8 +370,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "FN FAL turret" },
-    "item": "fn_fal",
-    "breaks_into": [ { "item": "fn_fal", "prob": 50 } ],
+    "item": "m1a",
+    "breaks_into": [ { "item": "m1a", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -390,8 +390,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "H&K 416A5 turret" },
-    "item": "h&k416a5",
-    "breaks_into": [ { "item": "h&k416a5", "prob": 50 } ],
+    "item": "modular_m27_assault_rifle",
+    "breaks_into": [ { "item": "modular_m27_assault_rifle", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -400,8 +400,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "heavy rail rifle turret" },
-    "item": "heavy_rail_rifle",
-    "breaks_into": [ { "item": "heavy_rail_rifle", "prob": 50 } ],
+    "item": "coilgun",
+    "breaks_into": [ { "item": "coilgun", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 5 ] ] }, "removal": { "skills": [ [ "mechanics", 3 ] ] } }
   },
   {
@@ -420,8 +420,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "H&K G36 turret" },
-    "item": "hk_g36",
-    "breaks_into": [ { "item": "hk_g36", "prob": 50 } ],
+    "item": "sig_assault_rifle",
+    "breaks_into": [ { "item": "sig_assault_rifle", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -450,8 +450,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "H&K MP7 turret" },
-    "item": "hk_mp7",
-    "breaks_into": [ { "item": "hk_mp7", "prob": 50 } ],
+    "item": "fn_p90",
+    "breaks_into": [ { "item": "fn_p90", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -460,8 +460,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "H&K UMP45 turret" },
-    "item": "hk_ump45",
-    "breaks_into": [ { "item": "hk_ump45", "prob": 50 } ],
+    "item": "modular_ump",
+    "breaks_into": [ { "item": "modular_ump", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -490,8 +490,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "40mm launcher turret" },
-    "item": "launcher_simple",
-    "breaks_into": [ { "item": "launcher_simple", "prob": 50 } ],
+    "item": "m79",
+    "breaks_into": [ { "item": "m79", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }
   },
   {
@@ -550,8 +550,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "M27 IAR turret" },
-    "item": "m27iar",
-    "breaks_into": [ { "item": "m27iar", "prob": 50 } ],
+    "item": "modular_m27_assault_rifle",
+    "breaks_into": [ { "item": "modular_m27_assault_rifle", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -560,8 +560,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": ".50 caliber turret" },
-    "item": "m2browning_sawn",
-    "breaks_into": [ { "item": "m2browning_sawn", "prob": 50 } ],
+    "item": "m2browning",
+    "breaks_into": [ { "item": "m2browning", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -580,8 +580,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "M4A1 turret" },
-    "item": "m4a1",
-    "breaks_into": [ { "item": "m4a1", "prob": 50 } ],
+    "item": "modular_ar15",
+    "breaks_into": [ { "item": "modular_ar15", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -650,8 +650,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "nail rifle turret" },
-    "item": "nailrifle",
-    "breaks_into": [ { "item": "nailrifle", "prob": 50 } ],
+    "item": "nailgun",
+    "breaks_into": [ { "item": "nailgun", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }
   },
   {
@@ -660,8 +660,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "RM216 SPIW turret" },
-    "item": "needlegun",
-    "breaks_into": [ { "item": "needlegun", "prob": 50 } ],
+    "item": "nailgun",
+    "breaks_into": [ { "item": "nailgun", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -690,8 +690,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "rail rifle turret" },
-    "item": "rebar_rifle",
-    "breaks_into": [ { "item": "rebar_rifle", "prob": 50 } ],
+    "item": "coilgun",
+    "breaks_into": [ { "item": "coilgun", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 5 ] ] }, "removal": { "skills": [ [ "mechanics", 3 ] ] } }
   },
   {
@@ -752,8 +752,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": ".308 pipe rifle turret" },
-    "item": "rifle_308",
-    "breaks_into": [ { "item": "rifle_308", "prob": 50 } ],
+    "item": "rifle_38",
+    "breaks_into": [ { "item": "rifle_38", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }
   },
   {
@@ -762,8 +762,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "9x19mm pipe rifle turret" },
-    "item": "rifle_9mm",
-    "breaks_into": [ { "item": "rifle_9mm", "prob": 50 } ],
+    "item": "rifle_38",
+    "breaks_into": [ { "item": "rifle_38", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }
   },
   {
@@ -824,8 +824,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "RM802 turret" },
-    "item": "rm802",
-    "breaks_into": [ { "item": "rm802", "prob": 50 } ],
+    "item": "m203",
+    "breaks_into": [ { "item": "m203", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }
   },
   {
@@ -886,8 +886,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "Savage 111F turret" },
-    "item": "savage_111f",
-    "breaks_into": [ { "item": "savage_111f", "prob": 50 } ],
+    "item": "remington_700_308",
+    "breaks_into": [ { "item": "remington_700_308", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -968,8 +968,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "223 carbine turret" },
-    "item": "surv_carbine_223",
-    "breaks_into": [ { "item": "surv_carbine_223", "prob": 50 } ],
+    "item": "modular_ar15",
+    "breaks_into": [ { "item": "modular_ar15", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 4 ] ] }, "removal": { "skills": [ [ "mechanics", 2 ] ] } }
   },
   {
@@ -978,8 +978,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "survivor special turret" },
-    "item": "survivor_special_700",
-    "breaks_into": [ { "item": "survivor_special_700", "prob": 50 } ],
+    "item": "m2010",
+    "breaks_into": [ { "item": "m2010", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -988,8 +988,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "TEC-9 turret" },
-    "item": "tec9",
-    "breaks_into": [ { "item": "tec9", "prob": 50 } ],
+    "item": "glock_17",
+    "breaks_into": [ { "item": "glock_17", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 3 ] ] }, "removal": { "skills": [ [ "mechanics", 1 ] ] } }
   },
   {
@@ -1018,8 +1018,8 @@
     "type": "vehicle_part",
     "categories": ["vehicle"],
     "name": { "str": "LACP laser turret" },
-    "item": "v29_cheap",
-    "breaks_into": [ { "item": "v29_cheap", "prob": 50 } ],
+    "item": "v29",
+    "breaks_into": [ { "item": "v29", "prob": 50 } ],
     "requirements": { "install": { "skills": [ [ "mechanics", 6 ] ] }, "removal": { "skills": [ [ "mechanics", 4 ] ] } }
   }
 ]

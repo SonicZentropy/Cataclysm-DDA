@@ -1,7 +1,6 @@
 [
   {
     "id": "aapc-gl",
-    "color_palette": "military_standard",
     "type": "vehicle",
     "name": "Mechanized Infantry Carrier",
     "//": "grenade launcher version",
@@ -109,7 +108,6 @@
   },
   {
     "id": "aapc-mg",
-    "color_palette": "military_standard",
     "type": "vehicle",
     "name": "Mechanized Infantry Carrier",
     "parts": [

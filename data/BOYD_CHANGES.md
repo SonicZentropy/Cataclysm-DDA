@@ -86,7 +86,6 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - Gold is valuable again PF
 - Unnerf joint torsion ratchet CBM
 - Revert window movement cost reduction - PF of course it would take zombies a long time to climb through a window. You pay the same cost.
-- Revert all 328493849566 of the charges to count changes, this is simply a terrible change in every way as it stands. Please send help my CPU is on fire
 - Revert Psychopaths not being able to swap to other NPCs - the hell?
 - Psychopathic cannibals can eat people without morale loss again. Considering removing the morale penalty to eating people for all characters except squeamish/veg type traits. I'm pretty sure I would get hungry enough I got over eating Martha from down the street pretty fast. Unrealistic reactions to emergency situations always irks me in games. Rimworld why are yall cranky about nutrient paste 2 days into a crash landing?
 - Revert the removal of bundles - no good reason whatsoever to remove this functionality. If you don't wanna use bundles don't make bundles.
@@ -96,5 +95,5 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - Knife spears don't suck (but do take more knowledge to make)
 - Multicooker lives again
 - Bandits return, because humanity is going to have bandits until we're extinct.
-- Remove killing zombie kids being a moral panic, they're fucking monsters yo
-- Put phase immersion suit back in LIXA, RM-13 can stay on the hub dude
+- Remove killing zombie kids being a moral panic, they're fucking monsters yo. Now it's shocking the first time, kinda bad a few more, then you're good.
+- Put phase immersion suit back in LIXA so there's some reward for all the misery, RM-13 can stay on the hub dude since that's a fun excursion

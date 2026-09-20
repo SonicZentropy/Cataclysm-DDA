@@ -2,6 +2,7 @@
   {
     "id": "tread1",
     "type": "ITEM",
+    "subtypes": ["WHEEL"],
     "category": "veh_parts",
     "name": { "str": "rubber caterpillar track" },
     "description": "A short, interlocking set of hard rubber tracks reinforced by stiff wire held in place by a set of smaller wheels.  Similar with what you might see used on light construction vehicles.  It's significantly stronger than regular tires due to not being at risk of bursting; but is quite heavy.",
@@ -12,11 +13,14 @@
     "melee_damage": { "bash": 30 },
     "material": [ "plastic", "steel" ],
     "symbol": "]",
-    "color": "white"
+    "color": "white",
+    "diameter": 30,
+    "width": 15
   },
   {
     "id": "tread2",
     "type": "ITEM",
+    "subtypes": ["WHEEL"],
     "category": "veh_parts",
     "name": { "str": "steel caterpillar track" },
     "description": "A short, interlocking set of shaped steel tracks held in place by a set of smaller wheels.  Similar with what you might see used on large construction vehicles.  It's significantly stronger than regular tires due to not being at risk of bursting; but is very heavy.",
@@ -27,11 +31,14 @@
     "melee_damage": { "bash": 30 },
     "material": [ "steel" ],
     "symbol": "]",
-    "color": "white"
+    "color": "white",
+    "diameter": 50,
+    "width": 25
   },
   {
     "id": "tread3",
     "type": "ITEM",
+    "subtypes": ["WHEEL"],
     "category": "veh_parts",
     "name": { "str": "reinforced caterpillar track" },
     "description": "A short, interlocking set of shaped steel tracks held in place by a set of smaller wheels.  Similar with what you might see used on APCs and armored vehicles.  It's significantly stronger than regular tires due to not being at risk of bursting; but is extremely heavy.",
@@ -40,8 +47,10 @@
     "price": "755 USD",
     "to_hit": -3,
     "melee_damage": { "bash": 30 },
-    "material": [ "hardsteel", "steel" ],
+    "material": [ "hc_steel", "steel" ],
     "symbol": "]",
-    "color": "white"
+    "color": "white",
+    "diameter": 60,
+    "width": 30
   }
 ]

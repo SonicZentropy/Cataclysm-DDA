@@ -22,7 +22,7 @@
     "weight": "0 g",
     "volume": "0 ml",
     "melee_damage": { "bash": 1 },
-    "phase": "solid",
+    "phase": "liquid",
     "material": "vpower_fuel_material",
     "flags": [ "PSEUDO", "PERPETUAL" ],
     "symbol": "?",

@@ -607,7 +607,12 @@ void Item_factory::finalize_pre( itype &obj )
     };
 
     if( obj.magazine ) {
-        // ensure default_ammo is set
+        // Diagnostic: when migrating a magazine's ammo set, name the magazine
+        // so an invalid ammo lookup (e.g. an ammotype of "null") can be traced
+        // back to the magazine that owns it.
+        DebugLog( D_INFO, D_MAIN ) << "Finalizing magazine " << obj.id << " (ammo set size "
+                                   << obj.magazine->type.size() << ")\n";
+        // ensure default_ammo is set'
         if( obj.magazine->default_ammo.is_null() ) {
             obj.magazine->default_ammo = ammotype( *obj.magazine->type.begin() )->default_ammotype();
         }
