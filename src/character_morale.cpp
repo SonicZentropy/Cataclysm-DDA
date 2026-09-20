@@ -256,5 +256,5 @@ void Character::disp_morale()
         pain_penalty = calc_focus_equilibrium( true ) - equilibrium - sleepiness_penalty;
     }
 
-    morale->display( equilibrium, pain_penalty, sleepiness_penalty );
+    morale->display( equilibrium, pain_penalty, sleepiness_penalty, *this );
 }
