@@ -3,22 +3,19 @@
     "id": "immortal_path_qi_desc",
     "type": "widget",
     "style": "text",
-    "label": "境界",
-    "//en_us_label": "Realm",
-    "//": "文字描述：显示当前炼气境层数（未入门 / 一层~十三层）。用 clauses + math 判定。/ Text descriptor: current Qi Refining layer.",
+    "label": "Realm",
+    "//": "Text descriptor: shows the current Qi Refining layer (Uninitiated / layer 1 through 13). Uses clauses + math to decide.",
     "flags": [ "W_DISABLED_WHEN_EMPTY" ],
     "clauses": [
       {
         "id": "uninitiated",
-        "text": "未入门",
-        "//en_us_text": "Uninitiated",
+        "text": "Uninitiated",
         "color": "c_dark_gray",
         "condition": { "math": [ "u_spell_level('realm_qi_refining') < 0" ] }
       },
       {
         "id": "qi_refining",
-        "text": "炼气 <u_val:qi_refining_layer> 层",
-        "//en_us_text": "Qi Refining, layer N",
+        "text": "Qi Refining, layer <u_val:qi_refining_layer>",
         "color": "c_light_cyan",
         "parse_tags": true,
         "condition": { "math": [ "u_spell_level('realm_qi_refining') >= 0" ] }
@@ -29,9 +26,8 @@
     "id": "immortal_path_qi_num",
     "type": "widget",
     "style": "number",
-    "label": "灵气",
-    "//en_us_label": "Qi",
-    "//": "灵气数值 widget：当前灵气 / 动态上限。值与上限均走 math 内置接口。/ Qi number widget: current qi over dynamic cap.",
+    "label": "Qi",
+    "//": "Qi number widget: current qi over the dynamic cap. Both the value and the cap go through math built-ins.",
     "var": "custom",
     "custom_var": { "value": { "math": [ "u_vitamin('qi')" ] }, "range": [ 0, { "math": [ "immortal_path_qi_max()" ] } ] },
     "colors": [ "c_light_blue", "c_cyan", "c_light_cyan" ]
@@ -40,9 +36,8 @@
     "id": "immortal_path_qi_power_num",
     "type": "widget",
     "style": "number",
-    "label": "灵气强度",
-    "//en_us_label": "Qi power",
-    "//": "灵气强度数值 widget：显示 qi_power 通道当前值（基础 100、炼气圆满约 196）。它是攻击/破坏类法术威力的绝对评判标准之一——法术伤害取 qi_power/100 作系数,值越高威力越大。仅在已入门（有炼气士特性、qi_power 偏离基础 100）时有意义,故 W_DISABLED_WHEN_EMPTY 配合范围。值走 jmath immortal_path_qi_power,与火弹术伤害同源。/ Qi power number widget: the qi_power channel value (base 100, ~196 at full Qi Refining). One of the absolute power metrics for attack arts; damage uses qi_power/100 as a multiplier. Same jmath source as Fireball damage.",
+    "label": "Qi power",
+    "//": "Qi power number widget: shows the current qi power (base 100, 204 at Qi Refining completion = stage 13 × 8). It is one of the absolute metrics for the power of attack/destruction arts — art damage takes qi_power/100 as its multiplier, so the higher the value the greater the power. It only exceeds the base once the character has entered Qi Refining, so W_DISABLED_WHEN_EMPTY works together with the range. The value goes through the jmath immortal_path_qi_power, the same source as Fireball's damage.",
     "var": "custom",
     "custom_var": {
       "value": { "math": [ "immortal_path_qi_power()" ] },
@@ -54,9 +49,8 @@
     "id": "immortal_path_qi_graph",
     "type": "widget",
     "style": "graph",
-    "label": "灵气",
-    "//en_us_label": "Qi",
-    "//": "灵气进度条 widget：按动态上限自动缩放（range 上限调用 jmath immortal_path_qi_max，与 qi_clamp EOC 同源）。/ Qi graph widget: scales to the dynamic cap via the shared jmath function.",
+    "label": "Qi",
+    "//": "Qi graph widget: scales automatically to the dynamic cap (the range's upper bound calls the jmath immortal_path_qi_max, the same source as the qi_clamp EOC).",
     "var": "custom",
     "custom_var": { "value": { "math": [ "u_vitamin('qi')" ] }, "range": [ 0, { "math": [ "immortal_path_qi_max()" ] } ] },
     "width": 20,
@@ -69,9 +63,8 @@
     "type": "widget",
     "style": "layout",
     "arrange": "columns",
-    "label": "境界",
-    "//en_us_label": "Realm",
-    "//": "境界文字分区。顶层 layout 需带 label——它是侧边栏排序栏里显示的名字（原版顶层 layout 如 Stats/Movement 皆有 label）。/ Realm descriptor section. Top-level layouts need a label: it's the name shown in the sidebar options/sort menu.",
+    "label": "Realm",
+    "//": "Realm descriptor section. A top-level layout needs a label — it is the name shown in the sidebar's sort/options bar (vanilla top-level layouts like Stats/Movement all have labels).",
     "widgets": [ "immortal_path_qi_desc" ]
   },
   {
@@ -79,9 +72,8 @@
     "type": "widget",
     "style": "layout",
     "arrange": "columns",
-    "label": "灵气",
-    "//en_us_label": "Qi",
-    "//": "灵气数值分区。/ Qi number section.",
+    "label": "Qi",
+    "//": "Qi number section.",
     "widgets": [ "immortal_path_qi_num" ]
   },
   {
@@ -89,9 +81,8 @@
     "type": "widget",
     "style": "layout",
     "arrange": "columns",
-    "label": "灵气强度",
-    "//en_us_label": "Qi power",
-    "//": "灵气强度数值分区。/ Qi power number section.",
+    "label": "Qi power",
+    "//": "Qi power number section.",
     "widgets": [ "immortal_path_qi_power_num" ]
   },
   {
@@ -99,16 +90,15 @@
     "type": "widget",
     "style": "layout",
     "arrange": "columns",
-    "label": "灵气槽",
-    "//en_us_label": "Qi bar",
-    "//": "灵气进度条分区。label 用「灵气槽」与数值分区「灵气」区分，避免排序栏出现两个同名「灵气」。/ Qi graph section. Labeled distinctly from the Qi number section so the sort menu doesn't show two identical 'Qi' entries.",
+    "label": "Qi bar",
+    "//": "Qi graph section. The label is set to 'Qi bar' to distinguish it from the 'Qi' number section, so the sort menu does not show two entries named 'Qi'.",
     "widgets": [ "immortal_path_qi_graph" ]
   },
   {
     "copy-from": "custom_sidebar",
     "type": "widget",
     "id": "custom_sidebar",
-    "//": "把灵气分区 extend 进各原版侧边栏预设。/ Extend each vanilla sidebar preset with the qi sections.",
+    "//": "Extend each vanilla sidebar preset with the qi sections.",
     "extend": {
       "widgets": [
         "immortal_path_qi_desc_layout",

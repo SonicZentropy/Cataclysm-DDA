@@ -510,56 +510,6 @@
     "replace": "letter"
   },
   {
-    "id": "waterproof_smart_phone_case_migration",
-    "type": "MIGRATION",
-    "replace": "waterproof_smart_phone_case"
-  },
-  {
-    "id": "schematics_eyebot",
-    "type": "MIGRATION",
-    "replace": "novel_scifi"
-  },
-  {
-    "id": "schematics_copbot",
-    "type": "MIGRATION",
-    "replace": "novel_scifi"
-  },
-  {
-    "id": "schematics_riotbot",
-    "type": "MIGRATION",
-    "replace": "novel_scifi"
-  },
-  {
-    "id": "bot_copbot",
-    "type": "MIGRATION",
-    "replace": "broken_science_bot"
-  },
-  {
-    "id": "bot_eyebot",
-    "type": "MIGRATION",
-    "replace": "broken_science_bot"
-  },
-  {
-    "id": "bot_riotbot",
-    "type": "MIGRATION",
-    "replace": "broken_science_bot"
-  },
-  {
-    "id": "broken_eyebot",
-    "type": "MIGRATION",
-    "replace": "broken_science_bot"
-  },
-  {
-    "id": "broken_copbot",
-    "type": "MIGRATION",
-    "replace": "broken_science_bot"
-  },
-  {
-    "id": "broken_riotbot",
-    "type": "MIGRATION",
-    "replace": "broken_science_bot"
-  },
-  {
     "id": "RPG",
     "type": "MIGRATION",
     "replace": "m3_carlgustav"
@@ -583,16 +533,6 @@
     "id": "RPG-7_og7v",
     "type": "MIGRATION",
     "replace": "84x246mm_he"
-  },
-  {
-    "id": "broken_mininuke_hack",
-    "type": "MIGRATION",
-    "replace": "broken_science_bot"
-  },
-  {
-    "id": "mininuke_payload",
-    "type": "MIGRATION",
-    "replace": "broken_science_bot"
   },
   {
     "id": "rm802",

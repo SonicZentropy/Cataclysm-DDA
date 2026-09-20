@@ -1,46 +1,56 @@
-## 属性机制
+Attribute Mechanics
 
-本模组采取附魔策略，来跟踪新加入的属性。
+This mod uses an enchantment-based approach to track newly added attributes.
 
-应该加入的属性有：
-- 灵气上限（基础100）
-- 灵气强度（基础100）
-- 金/木/水/火/土/冰/风/雷属性极化（基础1）
+The attributes that should be added are:
 
-这里给出一个数值设计参考：
-- 跨大境界的提升可能提高一个量级
-- 一个境界中，前中后期也有大到以倍计算的实力划分，但是不是不可逾越
+    Qi Max (base 100)
 
-### 修炼
-修炼很大程度受功法影响，但总的来说有一些共性：
-- 单日内不能修炼过多次，防止变成枯燥的打坐游戏。（已落地：打坐单次施法 ≈16 分钟，连约 4 次心神疲惫满、收益归零截断为「一轮」；疲惫慢退使每日自然约 2 轮。见 `magic/meditation.json` 与 `vitamins/qi_fatigue.json`。）
-- 非本系属性（相生属性除外）极化会阻碍修炼。（已落地，见下「极化阻碍修炼」。）
+    Qi Power (base 100)
 
-#### 极化阻碍修炼（已实现）
-判定「本系」= **当前所修吐纳功法的所属五行**（按功法判，不靠主修系识别）。五行中除自身与相生外，其余正是两个**相克邻位**（克我者 + 我克者），故「非本系且非相生」恰等于这两个相克通道。打坐经验在共享结算 EOC 里**除以相克阻碍除数** = 这两个相克通道极化之积，除数上限 4（最多慢到 1/4），下限 1（无惩罚）：
+    Metal/Wood/Water/Fire/Earth/Ice/Wind/Lightning polarization (base 1)
 
-| 所修系 | 克我者 | 我克者 | 阻碍除数 |
-|------|------|------|---------|
-| 木 | 金（金克木） | 土（木克土） | `polarization_metal × polarization_earth` |
-| 火 | 水（水克火） | 金（火克金） | `polarization_water × polarization_metal` |
-| 土 | 木（木克土） | 水（土克水） | `polarization_wood × polarization_water` |
-| 金 | 火（火克金） | 木（金克木） | `polarization_fire × polarization_wood` |
-| 水 | 土（土克水） | 火（水克火） | `polarization_earth × polarization_fire` |
+Here is a numerical design reference:
 
-- **专修一门**或只叠**相生**组合（如火+土，火生土）时，两个相克通道恒为中性 1，除数 1，无惩罚——鼓励专精与相生搭配。
-- **混修相克两系**（如火+水）时相应相克通道被抬高（载体特性本系 +0.3→1.3），除数随之增大，越偏越慢。
-- 落地方式：各五行吐纳的 `effect_str` 指向各自的 **phase 包装 EOC**（`EOC_immortal_path_meditate_phase_<art>`），包装先置 `u_qi_pol_hinder` 再 `run_eocs` 共享结算 EOC；基础吐纳/魔功走 `_phase_neutral`（除数 1）。中性吐纳无五行偏向、不受罚。
+    A breakthrough across a major realm may increase values by an order of magnitude
 
-### 属性通道落地
+    Within a single realm, early/mid/late stages also have power divisions measured in multiples, but they are not insurmountable
 
-三类属性都走 fork 的**字符串键 enchantment 通道**（C++ 已支持 `u_enchant_val('<key>', <base>)`，引擎自动累加任意来源的 add/multiply，结果 = `(base + Σadd) × (1 + Σmultiply)`），各配一个 jmath 读取函数（`jmath/qi_formulas.json`），无需为新属性再改 C++：
+Cultivation
 
-| 属性 | enchant 键 | 基础 | jmath 函数 | 主要来源 |
-|------|-----------|------|-----------|----------|
-| 灵气上限 | `qi_max` | 100 | `immortal_path_qi_max()` | 炼气士 层数×20；渊渟 +30 |
-| 灵气强度 | `qi_power` | 100 | `immortal_path_qi_power()` | 炼气士 层数×8 |
-| 属性极化（八系） | `polarization_<phase>` | 1 | `immortal_path_polarization_<phase>()` | 各五行载体特性本系 +0.3 |
+Cultivation is heavily influenced by cultivation arts, but overall there are some commonalities:
 
-- **境界走 add、心法/丹药走 multiply**：境界（炼气士）用 add 把绝对值抬上去；「+X% 上限/强度」类的功法/丹药应走 multiply，因 base 当参数传入，会连基础带境界加成一起放大，符合直觉。
-- **极化基础 1 = 中性**：未修某系也能放该系法术，只是没有偏向加成。冰/风/雷暂无配套功法，通道先就位、值恒为 1，留待后续。
-- 法术威力公式见 [spell-design](spell-design.md)：威力 = 基础 × (qi_power/100) × 对应极化，熟练度不入威力。
+    You cannot cultivate too many times in a single day, to prevent the game from turning into a boring meditation simulator. (Implemented: a single meditation cast ≈ 16 minutes; about 4 consecutive sessions fill mental fatigue, and gains are cut off to zero as one "round"; slow fatigue recovery makes roughly 2 rounds per day natural. See magic/meditation.json and vitamins/qi_fatigue.json.)
+
+    Polarization in non-native attributes (except for generating attributes) hinders cultivation. (Implemented, see "Polarization Hinders Cultivation" below.)
+
+Polarization Hinders Cultivation (Implemented)
+
+Determining the "native system" = the five-phase element of the currently practiced breathing art (judged by the art, not by identifying the main cultivation system). Among the five phases, aside from itself and its generating phase, the rest are exactly the two overcoming-adjacent positions (the one that overcomes me + the one I overcome), so "non-native and non-generating" is exactly these two overcoming channels. Meditation experience in the shared resolution EOC is divided by the overcoming hindrance divisor = the product of the polarization of these two overcoming channels, with a divisor cap of 4 (at most slowed to 1/4) and a minimum of 1 (no penalty):
+Practiced System	What Overcomes Me	What I Overcome	Hindrance Divisor
+Wood	Metal (Metal overcomes Wood)	Earth (Wood overcomes Earth)	polarization_metal × polarization_earth
+Fire	Water (Water overcomes Fire)	Metal (Fire overcomes Metal)	polarization_water × polarization_metal
+Earth	Wood (Wood overcomes Earth)	Water (Earth overcomes Water)	polarization_wood × polarization_water
+Metal	Fire (Fire overcomes Metal)	Wood (Metal overcomes Wood)	polarization_fire × polarization_wood
+Water	Earth (Earth overcomes Water)	Fire (Water overcomes Fire)	polarization_earth × polarization_fire
+
+    Specializing in one path or stacking only generating combinations (e.g., Fire + Earth, Fire generates Earth) keeps both overcoming channels at neutral 1, divisor 1, no penalty—encouraging specialization and generating pairings.
+
+    Mixing two overcoming systems (e.g., Fire + Water) raises the corresponding overcoming channel (carrier trait native system +0.3→1.3), increasing the divisor and slowing things down the more imbalanced it becomes.
+
+    Implementation: each five-phase breathing art's effect_str points to its own phase wrapper EOC (EOC_immortal_path_meditate_phase_<art>), which first sets u_qi_pol_hinder and then run_eocs the shared resolution EOC; basic breathing arts/demonic arts go through _phase_neutral (divisor 1). Neutral breathing arts have no five-phase bias and are not penalized.
+
+Attribute Channel Implementation
+
+This fork has no string-keyed enchantment channel (`u_enchant_val` does not exist here), so the attributes are implemented purely in JSON by deriving them from the character's realm stage and carrier traits. Each attribute has a jmath read function in `jmath/qi_formulas.json`, and the formulas read `u_spell_level('realm_qi_refining')` and `u_has_trait(...)` directly, so they are always in sync with no recompute pass:
+Attribute	Read Function	Base	Formula / Sources
+Qi Max	immortal_path_qi_max()	100	(100 + Qi Refining stage × 20 + Still as the Deep × 30) × (1 + u_qi_max_mult)
+Qi Power	immortal_path_qi_power()	100	(100 + Qi Refining stage × 8) × (1 + u_qi_power_mult)
+Attribute polarization (eight systems)	immortal_path_polarization_<phase>()	1	1 + carrier trait × 0.3, times (1 + u_polarization_<phase>_mult)
+
+    Real enchantments are still used for the non-attribute passives (HP regen, stamina regen, melee damage, armor, knockback/knockdown resist, cold resistance, MOD_HEALTH), which the engine already supports via the mutation `enchantments` `values` array. Only the new attributes (qi cap, qi power, polarization) are derived in jmath.
+    The reserved `u_*_mult` variables are the multiplicative channel for future elixirs/magic tools: an unset variable reads as 0, i.e. ×1, so nothing is required until such content exists. Adding a new additive source means adding a term to the relevant jmath formula (or, for a trait, a `u_has_trait` term).
+
+    Polarization base 1 = neutral: even without cultivating a system, you can still cast that system's spells, just without bias bonuses. Ice/Wind/Lightning currently have no supporting cultivation arts; the channels are in place first, with values fixed at 1, reserved for later.
+
+    For spell power formulas, see spell-design: power = base × (qi_power/100) × corresponding polarization; proficiency does not enter power.

@@ -1,17 +1,19 @@
-## 设定
+Setting
 
-灾变仙路背景与原版游戏基本相同，但是在其基础上多出了灵气的设定：随着空间风暴而来的不只有各种怪物，还有灵气。灵气是一种具有拥有感染能力的不明存在，通常表现出气体性质，会给生命体带来多种变化。灵气的出现伴随一些遗迹的涌入，其中有利用灵气的知识————功法。
+The background of the Cataclysmic Immortal Path is basically the same as the original game, but on top of it, a setting for qi has been added: what comes with the spatial storms is not only all kinds of monsters, but also qi. Qi is an unidentified existence with infectious capability, usually exhibiting gaseous properties, and it brings various changes to living beings. The appearance of qi is accompanied by the influx of some ruins, among which is knowledge for using qi——cultivation arts.
 
-设定中，只有拥有感知、主动吸收灵气的人类才在Blob的感染中保持理智。换言之，所有幸存者都是潜在的灵根拥有者。
+In the setting, only humans who have perception and can actively absorb qi remain sane during Blob infection. In other words, all survivors are potential spirit-root possessors.
+Cultivation Tiers
 
-### 修炼分层
+The information recorded in the ruins divides cultivation into 5 stages: Qi Refining, Foundation Establishment, Golden Core, Nascent Soul, Spirit Transformation. Legend says that after reaching Spirit Transformation, one can ascend out of the human world.
 
-遗迹中记载的信息把修炼分为了5个阶段：练气，筑基，金丹，元婴，化神。传说到达化神后就可以飞升出人界。
-- 练气：大体上和普通人一致，仍有各种凡人的需求。比凡人多出了**灵气**，因而可以释放法术，使用法器、福禄。使用破坏法术能够破坏墙体结构。耳聪目明，同时可以通过开启灵识跨墙感知。
-- 筑基：辟谷，不再需要进食。可以靠短时间的打坐代替睡眠。可以驾驶飞行法器。使用破坏法术可以破坏中小型建筑。
+    Qi Refining: largely the same as ordinary people, still having various mortal needs. Compared with ordinary people, they have qi, and therefore can cast spells, use magical tools, and talismans. Using destructive spells can destroy wall structures. Sharp hearing and sight, and can also perceive through walls by opening spirit sense.
 
-### 法术/秘术/
-参考[spell-design](spell-design.md)
+    Foundation Establishment: grain avoidance, no longer needing to eat. Can replace sleep with short periods of meditation. Can pilot flying magical tools. Using destructive spells can destroy small and medium-sized buildings.
 
-### 功法
-应该强调功法的来源是多样的，因此不应该形成明显的对称风格。物品描述中可以加入一些功法的背景，勾勒出修仙界万宗林立的一角。
+Spells/Secret Arts/
+
+Refer to spell-design
+Cultivation Arts
+
+It should be emphasized that the sources of cultivation arts are diverse, so an obviously symmetrical style should not be formed. Some background for cultivation arts can be added to item descriptions, sketching out a corner of the immortal cultivation world with its myriad sects.

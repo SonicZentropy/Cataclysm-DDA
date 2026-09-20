@@ -2,7 +2,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_immortal_path_bind_realm_trait",
-    "//": "「法术派系即变异」的即时绑定：监听 character_learns_spell 事件，一旦学会炼气境 spell（realm_qi_refining）就授予其 spell_class 特性 immortal_path_qi_cultivator。引擎在 learn_spell 路径会自动 set_mutation(spell_class)，但 set_spell_level 路径不会——本 EOC 补上这条，使无论以何种方式获得境界 spell，载体特性都到位。事件 EOC 的 spell id 通过上下文变量传入。/ Event-driven binding: when the realm spell is learned by any path, grant its spell_class trait (the engine only auto-grants via learn_spell, not set_spell_level).",
+    "//": "Immediate binding for 'spell school as mutation': listens for the character_learns_spell event, and once the Qi Refining realm spell (realm_qi_refining) is learned, grants its spell_class trait immortal_path_qi_cultivator. The engine automatically calls set_mutation(spell_class) on the learn_spell path, but not on the set_spell_level path — this EOC fills that gap, so that no matter how the realm spell is obtained, the carrier trait is in place. The event EOC's spell id is passed in via a context variable.",
     "eoc_type": "EVENT",
     "required_event": "character_learns_spell",
     "condition": {
@@ -16,7 +16,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_immortal_path_ensure_realm_trait",
-    "//": "定期检测兜底：RECURRING 周期检查「已会炼气境 spell 但缺炼气士特性」的角色并补发。覆盖两种漏发场景：(1) 旧存档——角色在本特性机制加入前就已修炼，game_avatar_new 与 learn 事件都已错过；(2) 任何其它途径授予境界 spell 时的遗漏。幂等：有特性即跳过。与即时绑定 EOC 并行，双保险。/ RECURRING safety net: periodically grant the carrier trait to anyone who knows the realm spell but lacks it. Covers old saves (predating this trait) and any missed grant path. Idempotent.",
+    "//": "Periodic check as a safety net: a RECURRING cycle checks characters who already know the Qi Refining realm spell but lack the Qi Cultivator trait, and grants it retroactively. Covers two missed-grant scenarios: (1) old saves — the character was already cultivating before this trait mechanic was added, so both game_avatar_new and the learn event were missed; (2) any omission when the realm spell is granted through other means. Idempotent: skipped if the trait is already present. Runs in parallel with the immediate-binding EOC for double insurance.",
     "recurrence": [ "30 seconds", "90 seconds" ],
     "global": true,
     "run_for_npcs": false,
@@ -31,7 +31,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_immortal_path_ensure_basic_elixir_recipe",
-    "//": "炼气入门后授予基础聚气丹配方。用 RECURRING 兜底，覆盖旧存档与任何非 learn_spell 路径获得境界 spell 的角色；已有配方则跳过。/ Grant the basic Qi-Gathering Pill recipe after entering Qi Refining. RECURRING covers old saves and any non-learn_spell grant path; skip if already known.",
+    "//": "Grants the basic Qi-Gathering Pill recipe after entering Qi Refining. Uses RECURRING as a safety net, covering old saves and characters who obtained the realm spell through any non-learn_spell path; skipped if the recipe is already known.",
     "recurrence": [ "30 seconds", "90 seconds" ],
     "global": true,
     "run_for_npcs": false,
@@ -46,7 +46,7 @@
   {
     "type": "effect_on_condition",
     "id": "EOC_immortal_path_bind_art_traits",
-    "//": "学功法即授五行/魔功载体特性：监听 character_learns_spell，按已会的吐纳变体 spell 分支授予对应载体特性（草木同春/阳炎附骨/…）。各分支幂等（已有特性即跳过 u_add_trait 不重复）。这些载体特性携带五行被动 enchantment（含属性极化）；境界进度共用 realm_qi_refining，与本绑定无关（境界特性炼气士由上面的 EOC 单独授予）。一个角色可同时修炼多门功法、叠加多个载体特性——是否限制「只能主修一门」留待后续设计。/ Grant the elemental/demonic carrier trait when its breathing variant is learned. Each branch is idempotent. Multiple arts can stack for now; 'one core method only' is a later design choice.",
+    "//": "Learning a cultivation technique grants its carrier trait: listens for character_learns_spell, and based on which qi breathing variant spell is already known, branches to grant the corresponding carrier trait (One Spring with All Things / Yang-Flame in the Marrow / …). Each branch is idempotent (skipped if the trait is already present, so u_add_trait does not duplicate). These carrier traits carry the Five Phases passive enchantments (including phase polarization); realm progression shares realm_qi_refining and is unrelated to this binding (the realm trait Qi Cultivator is granted separately by the EOC above). A character can cultivate multiple techniques simultaneously and stack multiple carrier traits — whether to restrict 'only one core method' is left for later design.",
     "eoc_type": "EVENT",
     "required_event": "character_learns_spell",
     "effect": [

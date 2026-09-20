@@ -9,6 +9,9 @@
     "//": "Spiritual successor to blazemod, do not use together with the legacy blazemod unless you know what you are doing.",
     "category": "boyd",
     "obsolete": false,
+   	"conflicts": [
+			"blazemod"
+		],
     "dependencies": ["dda"]
   }
 ]

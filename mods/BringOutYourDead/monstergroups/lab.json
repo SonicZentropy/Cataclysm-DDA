@@ -26,5 +26,10 @@
     "monsters": [
       { "monster": "mon_zombie_bio_op2", "weight": 10, "cost_multiplier": 10 }
     ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_LAB_MAINTENANCE",
+    "monsters": [ { "monster": "mon_eyebot", "weight": 5 } ]
   }
 ]

@@ -102,16 +102,7 @@
     "id": "bio_forcefield_ballistic_heavy",
     "replace": "bio_shield_heavy"
   },
-  {
-    "id": [ "bot_eyebot" ],
-    "type": "MIGRATION",
-    "replace": "afs_bot_eyebot"
-  },
-  {
-    "id": [ "broken_eyebot" ],
-    "type": "MIGRATION",
-    "replace": "broken_afs_eyebot"
-  },
+ 
   {
     "id": [ "afs_broken_eyebot" ],
     "type": "MIGRATION",

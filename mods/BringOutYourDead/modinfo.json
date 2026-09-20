@@ -4,7 +4,7 @@
     "id": "boyd",
     "name": "<color_cyan>Bring Out Your Dead</color>",
     "authors": ["SonicZentropy"],
-    "description": "For when you don't hate fun",
+    "description": "For when you don't hate fun. Shoutout to Carcosa's Tweaks and FuturismCataclysmLegacy for lots of data",
     "category": "boyd",
     "dependencies": ["dda"]
   }
