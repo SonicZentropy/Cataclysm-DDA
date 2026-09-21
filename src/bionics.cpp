@@ -483,6 +483,19 @@ void bionic_data::load_bionic_migration( const JsonObject &jo, std::string_view 
     }
 }
 
+void cata::lua_platform::detail::insert_platform_bionic_migration(
+    const platform_migration_data &value )
+{
+    bionic_data::migrations[bionic_id( value.from_id )] =
+        bionic_id( value.to_id );
+}
+
+void cata::lua_platform::detail::erase_platform_bionic_migration(
+    const platform_migration_data &value )
+{
+    bionic_data::migrations.erase( bionic_id( value.from_id ) );
+}
+
 void bionic_data::finalize_bionic()
 {
     bionic_factory.finalize();

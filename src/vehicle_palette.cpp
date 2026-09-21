@@ -1,8 +1,16 @@
 #include "vehicle_palette.h"
+#include "lua_platform_content.h"
 
 // Minimal dropped-feature stub: see vehicle_palette.h.  Only the native
 // registry used by the Lua-first Platform runtime is provided; JSON loading and
 // per-part color application are intentionally absent.
+
+template<>
+const string_id<VehiclePalette> &string_id<VehiclePalette>::NULL_ID()
+{
+    static string_id<VehiclePalette> id = string_id<VehiclePalette>( "" );
+    return id;
+}
 
 namespace
 {

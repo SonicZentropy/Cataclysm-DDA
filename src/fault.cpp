@@ -7,6 +7,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "item.h"
+#include "lua_platform_content.h"
 #include "requirements.h"
 #include "rng.h"
 
@@ -45,6 +46,21 @@ std::multimap<fault_fix_id, std::pair<std::string, int>> reqs_temp_storage;
 std::map<std::string, std::vector<fault_id>> faults_by_type;
 
 } // namespace
+
+generic_factory<fault> &cata::lua_platform::detail::fault_registry()
+{
+    return fault_factory;
+}
+
+generic_factory<fault_fix> &cata::lua_platform::detail::fault_fix_registry()
+{
+    return fault_fixes_factory;
+}
+
+generic_factory<fault_group> &cata::lua_platform::detail::fault_group_registry()
+{
+    return fault_group_factory;
+}
 
 std::vector<fault_id> faults::all_of_type( const std::string &type )
 {

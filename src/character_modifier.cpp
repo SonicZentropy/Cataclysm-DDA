@@ -14,6 +14,7 @@
 #include "flexbuffer_json.h"
 #include "game_constants.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "messages.h"
 #include "move_mode.h"
 #include "output.h"
@@ -36,6 +37,11 @@ namespace
 generic_factory<character_modifier> character_modifier_factory( "character modifier" );
 
 } // namespace
+
+generic_factory<character_modifier> &cata::lua_platform::detail::character_modifier_registry()
+{
+    return character_modifier_factory;
+}
 
 /** @relates string_id */
 template<>

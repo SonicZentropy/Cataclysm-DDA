@@ -5,11 +5,17 @@
 #include "damage.h"
 #include "debug.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 
 namespace
 {
 generic_factory<bash_damage_profile> damage_profile_factory( "bash_damage_profile" );
 } // namespace
+
+generic_factory<bash_damage_profile> &cata::lua_platform::detail::bash_damage_profile_registry()
+{
+    return damage_profile_factory;
+}
 
 // boilerplate
 void bash_damage_profile::load_all( const JsonObject &jo, const std::string &src )
@@ -39,6 +45,12 @@ template<>
 const bash_damage_profile &string_id<bash_damage_profile>::obj() const
 {
     return damage_profile_factory.obj( *this );
+}
+
+template<>
+bool string_id<bash_damage_profile>::is_valid() const
+{
+    return damage_profile_factory.is_valid( *this );
 }
 // end boilerplate
 

@@ -10,6 +10,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "localized_comparator.h"
+#include "lua_platform_content.h"
 #include "mission.h"
 #include "mutation.h"
 #include "options.h"
@@ -25,6 +26,11 @@ namespace
 {
 generic_factory<scenario> all_scenarios( "scenario" );
 } // namespace
+
+generic_factory<scenario> &cata::lua_platform::detail::scenario_registry()
+{
+    return all_scenarios;
+}
 
 /** @relates string_id */
 template<>
@@ -393,6 +399,23 @@ void scen_blacklist::load( const JsonObject &jo, std::string_view )
 
     for( const std::string line : jo.get_array( "scenarios" ) ) {
         scenarios.emplace( line );
+    }
+}
+
+void cata::lua_platform::detail::insert_platform_scenario_blacklist(
+    const platform_blacklist_data &value )
+{
+    sc_blacklist.whitelist = value.whitelist;
+    for( const std::string &entry : value.entries ) {
+        sc_blacklist.scenarios.emplace( entry );
+    }
+}
+
+void cata::lua_platform::detail::erase_platform_scenario_blacklist(
+    const platform_blacklist_data &value )
+{
+    for( const std::string &entry : value.entries ) {
+        sc_blacklist.scenarios.erase( string_id<scenario>( entry ) );
     }
 }
 

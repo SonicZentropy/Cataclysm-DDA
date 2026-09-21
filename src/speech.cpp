@@ -8,6 +8,7 @@
 
 #include "flexbuffer_json.h"
 #include "rng.h"
+#include "lua_platform_content.h"
 
 static std::map<std::string, std::vector<SpeechBubble>> speech;
 

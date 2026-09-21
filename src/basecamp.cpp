@@ -71,6 +71,7 @@
 #include "string_formatter.h"
 #include "translations.h"
 #include "type_id.h"
+#include "lua_platform_content.h"
 
 #if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
     #include "lua_platform_handle.h"

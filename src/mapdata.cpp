@@ -61,6 +61,16 @@ generic_factory<furn_t> furniture_data( "furniture" );
 
 using namespace mapdata;
 
+generic_factory<furn_t> &cata::lua_platform::detail::furniture_registry()
+{
+    return furniture_data;
+}
+
+generic_factory<ter_t> &cata::lua_platform::detail::terrain_registry()
+{
+    return terrain_data;
+}
+
 /** @relates int_id */
 template<>
 inline bool int_id<ter_t>::is_valid() const
@@ -372,6 +382,13 @@ void cata::lua_platform::detail::connect_group_registry_set( const connect_group
 void cata::lua_platform::detail::connect_group_registry_erase( const std::string &id )
 {
     ter_connects_map.erase( id );
+}
+
+/** @relates string_id */
+template<>
+bool connect_group_id::is_valid() const
+{
+    return ter_connects_map.find( str() ) != ter_connects_map.end();
 }
 
 connect_group get_connect_group( const std::string &name )

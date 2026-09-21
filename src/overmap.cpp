@@ -30,6 +30,7 @@
 #include "game.h"
 #include "horde_entity.h"
 #include "line.h"
+#include "lua_platform_content.h"
 #include "map.h"
 #include "map_extras.h"
 #include "map_iterator.h"
@@ -1588,6 +1589,18 @@ void overmap::load_oter_id_migration( const JsonObject &jo )
             oter_id_migrations.insert_or_assign( old_id, new_id );
         }
     }
+}
+
+void cata::lua_platform::detail::insert_platform_oter_migration(
+    const platform_migration_data &value )
+{
+    oter_id_migrations.insert_or_assign( value.from_id, value.to_id );
+}
+
+void cata::lua_platform::detail::erase_platform_oter_migration(
+    const platform_migration_data &value )
+{
+    oter_id_migrations.erase( value.from_id );
 }
 
 void overmap::load_oter_id_camp_migration( const JsonObject &jo )

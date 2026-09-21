@@ -15,6 +15,7 @@
 #include "string_formatter.h"
 #include "translations.h"
 #include "type_id.h"
+#include "lua_platform_content.h"
 
 // activity_type functions
 static std::map< activity_id, activity_type > activity_type_all;

@@ -7,10 +7,10 @@
 #include <optional>
 #include <string>
 
+#include "translation.h"
 #include "type_id.h"
 
 class JsonObject;
-class translation;
 struct mapgen_arguments;
 
 namespace recipe_group

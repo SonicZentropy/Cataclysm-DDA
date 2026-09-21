@@ -30,6 +30,7 @@
 #include "item_pocket.h"
 #include "itype.h"
 #include "iuse.h"
+#include "lua_platform_content.h"
 #include "map.h"
 #include "output.h"
 #include "pimpl.h"
@@ -247,6 +248,25 @@ const item_action &item_action_generator::get_action( const item_action_id &id )
 
     debugmsg( "Couldn't find item action named %s", id.c_str() );
     return nullaction;
+}
+
+const item_action *cata::lua_platform::detail::item_action_registry_find(
+    const item_action_id &id )
+{
+    const auto iter = item_action_generator::generator().item_actions.find( id );
+    return iter == item_action_generator::generator().item_actions.end() ?
+           nullptr : &iter->second;
+}
+
+void cata::lua_platform::detail::item_action_registry_set( const item_action &value )
+{
+    item_action_generator::generator().item_actions[value.id] = value;
+}
+
+void cata::lua_platform::detail::item_action_registry_erase(
+    const item_action_id &id )
+{
+    item_action_generator::generator().item_actions.erase( id );
 }
 
 void item_action_generator::load_item_action( const JsonObject &jo )

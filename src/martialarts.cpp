@@ -90,6 +90,11 @@ generic_factory<weapon_category> &cata::lua_platform::detail::weapon_category_re
     return weapon_category_factory;
 }
 
+generic_factory<attack_vector> &cata::lua_platform::detail::attack_vector_registry()
+{
+    return attack_vector_factory;
+}
+
 /** @relates string_id */
 template<>
 const attack_vector &string_id<attack_vector>::obj() const
@@ -677,6 +682,35 @@ class ma_buff_effect_type : public effect_type
         }
 };
 } // namespace
+
+void cata::lua_platform::detail::refresh_attack_vector_registry()
+{
+    attack_vector_factory.finalize();
+    for( attack_vector &vector : attack_vector_factory.get_all_mod() ) {
+        vector.limbs = vector.authored_limbs;
+        vector.contact_area = vector.authored_contact_area;
+        if( vector.strict_limb_definition ) {
+            continue;
+        }
+        std::vector<bodypart_str_id> similar_bp;
+        for( const bodypart_str_id &bp : vector.authored_limbs ) {
+            for( const bodypart_str_id &similar : bp->get_all_combined_similar_bodyparts() ) {
+                similar_bp.emplace_back( similar );
+            }
+        }
+        vector.limbs.insert( vector.limbs.end(), similar_bp.begin(), similar_bp.end() );
+
+        std::vector<sub_bodypart_str_id> similar_sbp;
+        for( const sub_bodypart_str_id &sbp : vector.authored_contact_area ) {
+            for( const sub_bodypart_str_id &similar :
+                 sbp->get_all_combined_similar_sub_bodyparts() ) {
+                similar_sbp.emplace_back( similar );
+            }
+        }
+        vector.contact_area.insert( vector.contact_area.end(), similar_sbp.begin(),
+                                    similar_sbp.end() );
+    }
+}
 
 void finalize_martial_arts()
 {

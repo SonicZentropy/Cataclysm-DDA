@@ -1,5 +1,6 @@
 #include "gates.h"
 
+#include <type_id.h>
 #include <algorithm>
 #include <array>
 #include <functional>
@@ -7,7 +8,6 @@
 #include <memory>
 #include <optional>
 #include <string_view>
-#include <utility>
 #include <vector>
 
 #include "activity_actor_definitions.h"
@@ -25,6 +25,7 @@
 #include "iexamine.h"
 #include "item.h"
 #include "itype.h"
+#include "lua_platform_content.h"
 #include "map.h"
 #include "mapdata.h"
 #include "messages.h"
@@ -49,50 +50,31 @@ static const material_id material_glass( "glass" );
 
 // Gates namespace
 
-namespace
-{
-
-struct gate_data;
-
-using gate_id = string_id<gate_data>;
-
-struct gate_data {
-
-    gate_data() :
-        moves( 0 ),
-        bash_dmg( 0 ),
-        was_loaded( false ) {}
-
-    gate_id id;
-    std::vector<std::pair<gate_id, mod_id>> src;
-
-    ter_str_id door;
-    ter_str_id floor;
-    std::vector<ter_str_id> walls;
-
-    translation pull_message;
-    translation open_message;
-    translation close_message;
-    translation fail_message;
-
-    int moves;
-    int bash_dmg;
-    bool was_loaded;
-
-    void load( const JsonObject &jo, std::string_view src );
-    void check() const;
-
-    bool is_suitable_wall( const tripoint_bub_ms &pos ) const;
-};
-
-gate_id get_gate_id( const tripoint_bub_ms &pos )
+static gate_id get_gate_id( const tripoint_bub_ms &pos )
 {
     return gate_id( get_map().ter( pos ).id().str() );
 }
 
 generic_factory<gate_data> gates_data( "gate type" );
 
-} // namespace
+generic_factory<gate_data> &cata::lua_platform::detail::gate_registry()
+{
+    return gates_data;
+}
+
+/** @relates string_id */
+template<>
+bool string_id<gate_data>::is_valid() const
+{
+    return gates_data.is_valid( *this );
+}
+
+/** @relates string_id */
+template<>
+const gate_data &string_id<gate_data>::obj() const
+{
+    return gates_data.obj( *this );
+}
 
 void gate_data::load( const JsonObject &jo, std::string_view )
 {
@@ -595,7 +577,7 @@ bool doors::unlock_door( map &m, Creature &who, const tripoint_bub_ms &lockp )
             // TODO: Separate this out into a function or something not awful.
             // It's a lambda right now so we don't have to check it unless we need it.
             auto has_broken_window = [&]() {
-                std::vector<vehicle_part *> parts_at_target = veh->get_parts_at( &m, lockp, "LOCKABLE_DOOR",
+                std::vector<vehicle_part *> parts_at_target = veh->get_parts_at( &m, lockp, "WINDOW",
                         part_status_flag::available );
                 return !parts_at_target.empty() && parts_at_target.front()->has_fault( fault_broken_window );
             };

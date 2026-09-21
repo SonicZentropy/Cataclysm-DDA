@@ -43,6 +43,11 @@ generic_factory<damage_type> &cata::lua_platform::detail::damage_type_registry()
     return damage_type_factory;
 }
 
+generic_factory<damage_info_order> &cata::lua_platform::detail::damage_info_order_registry()
+{
+    return damage_info_order_factory;
+}
+
 /** @relates string_id */
 template<>
 const damage_type &string_id<damage_type>::obj() const
@@ -300,6 +305,11 @@ void damage_info_order::finalize_all()
     prepare_sorted_lists( sorted_order_lists[info_type::PET], info_type::PET );
     prepare_sorted_lists( sorted_order_lists[info_type::MELEE], info_type::MELEE );
     prepare_sorted_lists( sorted_order_lists[info_type::ABLATE], info_type::ABLATE );
+}
+
+void cata::lua_platform::detail::refresh_damage_info_order_registry()
+{
+    damage_info_order::finalize_all();
 }
 
 void damage_info_order::finalize()

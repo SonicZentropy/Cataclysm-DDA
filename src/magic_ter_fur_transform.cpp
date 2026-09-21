@@ -12,6 +12,7 @@
 #include "field.h"
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "magic_ter_furn_transform.h"
 #include "map.h"
 #include "mapdata.h"
@@ -27,6 +28,12 @@ namespace
 {
 generic_factory<ter_furn_transform> ter_furn_transform_factory( "ter_furn_transform" );
 } // namespace
+
+generic_factory<ter_furn_transform> &
+cata::lua_platform::detail::ter_furn_transform_registry()
+{
+    return ter_furn_transform_factory;
+}
 
 template<>
 const ter_furn_transform &string_id<ter_furn_transform>::obj() const

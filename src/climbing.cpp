@@ -9,6 +9,7 @@
 #include "debug.h"
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "map.h"
 #include "vpart_position.h"
 
@@ -21,6 +22,16 @@ namespace
 {
 generic_factory<climbing_aid> climbing_aid_factory( "climbing_aid" );
 } // namespace
+
+generic_factory<climbing_aid> &cata::lua_platform::detail::climbing_aid_registry()
+{
+    return climbing_aid_factory;
+}
+
+void cata::lua_platform::detail::refresh_climbing_aid_registry()
+{
+    climbing_aid::finalize_all();
+}
 
 static climbing_aid::lookup climbing_lookup;
 

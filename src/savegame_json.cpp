@@ -83,6 +83,7 @@
 #include "json.h"
 #include "kill_tracker.h"
 #include "lru_cache.h"
+#include "lua_platform_content.h"
 #include "magic.h"
 #include "magic_teleporter_list.h"
 #include "map.h"
@@ -3394,6 +3395,34 @@ void load_temperature_removal_blacklist( const JsonObject &jo, std::string_view/
     temperature_removal_blacklist.insert( new_blacklist.begin(), new_blacklist.end() );
 }
 
+void cata::lua_platform::detail::insert_platform_savegame_blacklist(
+    const platform_blacklist_data &value )
+{
+    if( value.kind == "charge_removal" ) {
+        for( const std::string &entry : value.entries ) {
+            charge_removal_blacklist.insert( itype_id( entry ) );
+        }
+    } else if( value.kind == "temperature_removal" ) {
+        for( const std::string &entry : value.entries ) {
+            temperature_removal_blacklist.insert( itype_id( entry ) );
+        }
+    }
+}
+
+void cata::lua_platform::detail::erase_platform_savegame_blacklist(
+    const platform_blacklist_data &value )
+{
+    if( value.kind == "charge_removal" ) {
+        for( const std::string &entry : value.entries ) {
+            charge_removal_blacklist.erase( itype_id( entry ) );
+        }
+    } else if( value.kind == "temperature_removal" ) {
+        for( const std::string &entry : value.entries ) {
+            temperature_removal_blacklist.erase( itype_id( entry ) );
+        }
+    }
+}
+
 template<typename Archive>
 void item::io( Archive &archive )
 {
@@ -5392,6 +5421,37 @@ void trap_migrations::check()
 }
 
 static std::unordered_map<field_type_str_id, field_type_str_id> field_migrations;
+
+void cata::lua_platform::detail::insert_platform_savegame_migration(
+    const platform_migration_data &value )
+{
+    if( value.kind == "trap" ) {
+        tr_migrations[trap_str_id( value.from_id )] = trap_str_id( value.to_id );
+    } else if( value.kind == "terrain" ) {
+        ter_migrations[ter_str_id( value.from_id )] =
+            std::make_pair( ter_str_id( value.to_id ), furn_str_id::NULL_ID() );
+    } else if( value.kind == "furniture" ) {
+        furn_migrations[furn_str_id( value.from_id )] =
+            std::make_pair( ter_str_id::NULL_ID(), furn_str_id( value.to_id ) );
+    } else if( value.kind == "field_type" ) {
+        field_migrations[field_type_str_id( value.from_id )] =
+            field_type_str_id( value.to_id );
+    }
+}
+
+void cata::lua_platform::detail::erase_platform_savegame_migration(
+    const platform_migration_data &value )
+{
+    if( value.kind == "trap" ) {
+        tr_migrations.erase( trap_str_id( value.from_id ) );
+    } else if( value.kind == "terrain" ) {
+        ter_migrations.erase( ter_str_id( value.from_id ) );
+    } else if( value.kind == "furniture" ) {
+        furn_migrations.erase( furn_str_id( value.from_id ) );
+    } else if( value.kind == "field_type" ) {
+        field_migrations.erase( field_type_str_id( value.from_id ) );
+    }
+}
 
 void field_type_migrations::load( const JsonObject &jo )
 {

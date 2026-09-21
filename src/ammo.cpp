@@ -23,6 +23,7 @@
 #include "type_id.h"
 #include "value_ptr.h"
 #include "worldfactory.h"
+#include "lua_platform_content.h"
 
 static const ammotype ammo_120mm( "120mm" );
 static const ammotype ammo_afs_titanium_small( "afs_titanium_small" );

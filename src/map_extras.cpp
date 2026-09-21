@@ -23,6 +23,7 @@
 #include "fungal_effects.h"
 #include "generic_factory.h"
 #include "item_group.h"
+#include "lua_platform_content.h"
 #include "line.h"
 #include "map.h"
 #include "map_iterator.h"
@@ -199,6 +200,11 @@ namespace
 generic_factory<map_extra> extras( "map extra" );
 
 } // namespace
+
+generic_factory<map_extra> &cata::lua_platform::detail::map_extra_registry()
+{
+    return extras;
+}
 
 /** @relates string_id */
 template<>

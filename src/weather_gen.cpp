@@ -15,6 +15,7 @@
 #include "flexbuffer_json.h"
 #include "game_constants.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "math_defines.h"
 #include "pimpl.h"
 #include "point.h"
@@ -52,6 +53,12 @@ namespace
 {
 generic_factory<weather_generator> weather_generator_factory( "weather_generator" );
 } // namespace
+
+generic_factory<weather_generator> &cata::lua_platform::detail::weather_generator_registry()
+{
+    return weather_generator_factory;
+}
+
 template<>
 const weather_generator &string_id<weather_generator>::obj() const
 {

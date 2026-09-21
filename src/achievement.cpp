@@ -16,6 +16,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "json.h"
+#include "lua_platform_content.h"
 #include "past_achievements_info.h"
 #include "stats_tracker.h"
 #include "string_formatter.h"
@@ -74,6 +75,38 @@ template<>
 bool string_id<achievement>::is_valid() const
 {
     return achievement_factory.is_valid( *this );
+}
+
+void cata::lua_platform::detail::insert_platform_achievement(
+    const platform_achievement_data &source )
+{
+    achievement native;
+    native.id = achievement_id( source.id );
+    native.name_ = no_translation( source.name );
+    native.description_ = no_translation( source.description );
+    native.is_conduct_ = source.is_conduct;
+    for( const std::string &hidden : source.hidden_by ) {
+        native.hidden_by_.push_back( achievement_id( hidden ) );
+    }
+    native.was_loaded = true;
+    achievement_factory.insert( native );
+}
+
+void cata::lua_platform::detail::erase_platform_achievement(
+    const std::string &id )
+{
+    achievement_factory.erase( achievement_id( id ) );
+}
+
+void cata::lua_platform::detail::finalize_platform_achievements()
+{
+    achievement_factory.finalize();
+}
+
+bool cata::lua_platform::detail::platform_achievement_is_valid(
+    const std::string &id )
+{
+    return achievement_id( id ).is_valid();
 }
 
 namespace

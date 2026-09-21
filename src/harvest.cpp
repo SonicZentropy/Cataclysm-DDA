@@ -10,6 +10,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "item.h"
+#include "lua_platform_content.h"
 #include "item_group.h"
 #include "output.h"
 #include "string_formatter.h"
@@ -26,6 +27,16 @@ namespace
 generic_factory<harvest_drop_type> harvest_drop_type_factory( "harvest_drop_type" );
 generic_factory<harvest_list> harvest_list_factory( "harvest_list" );
 } //namespace
+
+generic_factory<harvest_drop_type> &cata::lua_platform::detail::harvest_drop_type_registry()
+{
+    return harvest_drop_type_factory;
+}
+
+generic_factory<harvest_list> &cata::lua_platform::detail::harvest_list_registry()
+{
+    return harvest_list_factory;
+}
 
 /** @relates string_id */
 template<>

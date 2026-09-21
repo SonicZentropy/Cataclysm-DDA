@@ -81,6 +81,7 @@
 #include "cuboid_rectangle.h"  // for half_open_rectangle
 #include "cursesport.h"        // for get_scaling_factor (??)
 #include "sdltiles.h"          // for tilecontext
+#include "lua_platform_content.h"
 #endif
 
 static const activity_id ACT_MULTIPLE_CONSTRUCTION( "ACT_MULTIPLE_CONSTRUCTION" );
@@ -232,6 +233,11 @@ namespace
 {
 generic_factory<construction> construction_factory( "construction" );
 } // namespace
+
+generic_factory<construction> &cata::lua_platform::detail::construction_registry()
+{
+    return construction_factory;
+}
 
 template<>
 const construction &string_id<construction>::obj() const

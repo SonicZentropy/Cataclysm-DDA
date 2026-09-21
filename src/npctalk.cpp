@@ -148,6 +148,7 @@
 #include "units.h"
 #include "veh_type.h"
 #include "vehicle.h"
+#include "lua_platform_content.h"
 #include "visitable.h"
 #include "vitamin.h"
 #include "vpart_position.h"

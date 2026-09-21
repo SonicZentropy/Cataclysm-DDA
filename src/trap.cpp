@@ -15,6 +15,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "item.h"
+#include "lua_platform_content.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "messages.h"
@@ -40,6 +41,11 @@ namespace
 generic_factory<trap> trap_factory( "trap" );
 
 } // namespace
+
+generic_factory<trap> &cata::lua_platform::detail::trap_registry()
+{
+    return trap_factory;
+}
 
 /** @relates string_id */
 template<>

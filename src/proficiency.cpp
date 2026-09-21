@@ -686,6 +686,23 @@ void proficiency_migration::load( const JsonObject &jo )
     prof_migrations.emplace( migration.id_old, migration );
 }
 
+void cata::lua_platform::detail::insert_platform_proficiency_migration(
+    const platform_migration_data &value )
+{
+    proficiency_migration migration;
+    migration.id_old = proficiency_id( value.from_id );
+    migration.id_new = value.to_id.empty() ?
+                       std::nullopt :
+                       std::optional<proficiency_id>( proficiency_id( value.to_id ) );
+    prof_migrations.emplace( migration.id_old, migration );
+}
+
+void cata::lua_platform::detail::erase_platform_proficiency_migration(
+    const platform_migration_data &value )
+{
+    prof_migrations.erase( proficiency_id( value.from_id ) );
+}
+
 void proficiency_migration::reset()
 {
     prof_migrations.clear();

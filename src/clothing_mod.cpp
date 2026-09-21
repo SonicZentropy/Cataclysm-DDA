@@ -10,6 +10,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "item.h"
+#include "lua_platform_content.h"
 
 namespace
 {
@@ -19,6 +20,16 @@ generic_factory<clothing_mod> all_clothing_mods( "clothing mods" );
 } // namespace
 
 static std::map<clothing_mod_type, std::vector<clothing_mod>> clothing_mods_by_type;
+
+generic_factory<clothing_mod> &cata::lua_platform::detail::clothing_mod_registry()
+{
+    return all_clothing_mods;
+}
+
+void cata::lua_platform::detail::refresh_clothing_mod_registry_cache()
+{
+    clothing_mods_by_type.clear();
+}
 
 /** @relates string_id */
 template<>

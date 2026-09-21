@@ -4,11 +4,17 @@
 
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 
 namespace
 {
 generic_factory<speed_description> speed_description_factory( "speed_description" );
 } // namespace
+
+generic_factory<speed_description> &cata::lua_platform::detail::speed_description_registry()
+{
+    return speed_description_factory;
+}
 
 template<>
 const speed_description &speed_description_id::obj() const

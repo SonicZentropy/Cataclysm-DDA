@@ -1,6 +1,7 @@
 #include "construction_group.h"
 
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 
 namespace
 {
@@ -8,6 +9,12 @@ namespace
 generic_factory<construction_group> all_construction_groups( "construction groups" );
 
 } // namespace
+
+generic_factory<construction_group> &
+cata::lua_platform::detail::construction_group_registry()
+{
+    return all_construction_groups;
+}
 
 /** @relates string_id */
 template<>

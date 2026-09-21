@@ -16,6 +16,7 @@
 #include "effect_on_condition.h"
 #include "enums.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "rng.h"
 #include "talker.h"
 #include "text_snippets.h"
@@ -37,6 +38,11 @@ namespace
 generic_factory<add_type> add_type_factory( "addiction" );
 
 } // namespace
+
+generic_factory<add_type> &cata::lua_platform::detail::addiction_type_registry()
+{
+    return add_type_factory;
+}
 
 /** @relates string_id */
 template<>

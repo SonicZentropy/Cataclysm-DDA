@@ -29,6 +29,7 @@
 #include "json.h"
 #include "json_loader.h"
 #include "kill_tracker.h"
+#include "lua_platform_content.h"
 #include "map.h"
 #include "mapgen_post_process.h"
 #include "messages.h"
@@ -1974,6 +1975,19 @@ void global_variables::load_migrations( const JsonObject &jo, std::string_view )
                            ? jo.get_string( "to" )
                            : "NULL_VALUE";
     get_globals().migrations.emplace( from, to );
+}
+
+void cata::lua_platform::detail::insert_platform_var_migration(
+    const platform_migration_data &value )
+{
+    get_globals().migrations.emplace(
+        value.from_id, value.to_id.empty() ? "NULL_VALUE" : value.to_id );
+}
+
+void cata::lua_platform::detail::erase_platform_var_migration(
+    const platform_migration_data &value )
+{
+    get_globals().migrations.erase( value.from_id );
 }
 
 void timed_event_manager::serialize_all( JsonOut &jsout )

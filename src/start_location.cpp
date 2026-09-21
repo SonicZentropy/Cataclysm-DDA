@@ -21,6 +21,7 @@
 #include "field_type.h"
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "map.h"
 #include "map_extras.h"
 #include "map_iterator.h"
@@ -59,6 +60,11 @@ namespace
 {
 generic_factory<start_location> all_start_locations( "start locations" );
 } // namespace
+
+generic_factory<start_location> &cata::lua_platform::detail::start_location_registry()
+{
+    return all_start_locations;
+}
 
 /** @relates string_id */
 template<>
