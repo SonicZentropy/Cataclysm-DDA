@@ -209,6 +209,7 @@ options_manager::options_manager() {
     pages_.emplace_back("general", to_translation("General"));
     pages_.emplace_back("interface", to_translation("Interface"));
     pages_.emplace_back("graphics", to_translation("Graphics"));
+    pages_.emplace_back("performance", to_translation("Performance"));
     // when sharing maps only admin is allowed to change these.
     if (!MAP_SHARING::isCompetitive() || MAP_SHARING::isAdmin()) {
         pages_.emplace_back("world_default", to_translation("World Defaults"));
@@ -1459,6 +1460,7 @@ void options_manager::init() {
     add_options_general();
     add_options_interface();
     add_options_graphics();
+    add_options_performance();
     add_options_world_default();
     add_options_debug();
     add_options_android();
@@ -2791,6 +2793,26 @@ void options_manager::add_options_graphics() {
                              "1", COPT_CURSES_HIDE);
 #endif
                      });
+}
+
+void options_manager::add_options_performance() {
+    add( "MULTITHREADING_ENABLED", "performance",
+         to_translation( "Enable multithreading (highly unstable)" ),
+         to_translation( "Enable the persistent worker thread pool for parallelizing "
+                         "game-logic work.  Highly unstable: most subsystems are not yet "
+                         "wired to the pool.  Requires a restart after changing." ),
+         false
+       );
+
+    add( "THREAD_POOL_WORKERS", "performance",
+         to_translation( "Thread pool workers" ),
+         to_translation( "Number of worker threads in the pool when multithreading is enabled.  "
+                         "0 = auto (hardware_concurrency - 1, leaving one core for the main / "
+                         "SDL thread).  Lower this if the game stutters from worker contention "
+                         "or you want to reserve cores for other programs.  Requires a restart "
+                         "after changing." ),
+         0, 64, 0
+       );
 }
 
 void options_manager::add_options_world_default() {

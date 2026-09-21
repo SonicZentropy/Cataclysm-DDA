@@ -1,5 +1,19 @@
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third-party)
 
+if (CATA_ENABLE_LUA_PLATFORM)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/lua)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/sol)
+endif()
+
+# Configure a target's Lua platform compile definition and optional runtime dependency.
+function(configure_lua_platform TARGET)
+    target_compile_definitions(${TARGET} PUBLIC
+        CATA_ENABLE_LUA_PLATFORM=$<BOOL:${CATA_ENABLE_LUA_PLATFORM}>)
+    if (CATA_ENABLE_LUA_PLATFORM)
+        target_link_libraries(${TARGET} PUBLIC libsol)
+    endif()
+endfunction()
+
 set(MAIN_CPP ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp)
 set(MESSAGES_CPP ${CMAKE_CURRENT_SOURCE_DIR}/messages.cpp)
 set(RESOURCE_RC ${CMAKE_CURRENT_SOURCE_DIR}/resource.rc)
@@ -34,6 +48,23 @@ endif()
 
 list(REMOVE_ITEM CATACLYSM_DDA_SOURCES ${MAIN_CPP} ${MESSAGES_CPP})
 
+# These sources are compiled only when the Lua platform is enabled; the
+# disabled build substitutes lua_platform_disabled.cpp for them.
+set(LUA_PLATFORM_ENABLED_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/lua_platform_dialogue.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/lua_platform_mapgen_dispatch.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/lua_platform_snapshots.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/lua_platform_registry.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/lua_platform_services.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/lua_platform_state.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/lua_platform_values.cpp)
+if (CATA_ENABLE_LUA_PLATFORM)
+    list(REMOVE_ITEM CATACLYSM_DDA_SOURCES
+        ${CMAKE_CURRENT_SOURCE_DIR}/lua_platform_disabled.cpp)
+else()
+    list(REMOVE_ITEM CATACLYSM_DDA_SOURCES ${LUA_PLATFORM_ENABLED_SOURCES})
+endif()
+
 file(GLOB CATACLYSM_DDA_HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/*.h)
 
 # Get GIT version strings
@@ -56,6 +87,7 @@ if (TILES)
     target_include_directories(cataclysm-tiles-common INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 
     target_link_libraries(cataclysm-tiles-common PUBLIC third-party)
+    configure_lua_platform(cataclysm-tiles-common)
 
     if (WIN32)
         add_definitions(-DUSE_WINMAIN)
@@ -269,6 +301,7 @@ if (CURSES)
             ${CATACLYSM_DDA_HEADERS})
     target_include_directories(cataclysm-common INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
     target_link_libraries(cataclysm-common PUBLIC third-party)
+    configure_lua_platform(cataclysm-common)
 
     if (WIN32)
         add_executable(cataclysm
