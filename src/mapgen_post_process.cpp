@@ -23,6 +23,7 @@
 #include "map.h"
 #include "map_scale_constants.h"
 #include "mapdata.h"
+#include "options.h"
 #include "overmapbuffer.h"
 #include "point.h"
 #include "rng.h"
@@ -504,10 +505,6 @@ static void execute_add_fire( map &md,
                               int days_since_cataclysm,
                               const pp_sub_generator &sg )
 {
-    if (get_option<bool>("REMOVE_RIOT_FIRES")) {
-        return;
-    }
-
     const int percent_chance = std::max( sg.scaling_days_end - days_since_cataclysm, 0 );
 
     for( int i = 0; i < sg.attempts; i++ ) {
@@ -858,9 +855,20 @@ void pp_generator::execute( map &md, const tripoint_abs_omt &p,
 
     const int days_since_cataclysm = to_days<int>( calendar::turn - calendar::start_of_cataclysm );
 
+    // When riot fires are disabled, skip the fire-related sub-generators
+    // entirely rather than just suppressing the fire placement. This also
+    // skips their overmap_special decision resolution, so no decisions are
+    // persisted for effects that will never run.
+    const bool remove_fires = get_option<bool>( "REMOVE_RIOT_FIRES" );
+
     std::map<sub_generator_type, uint8_t> type_counts;
     for( const pp_sub_generator &sg : sub_generators_ ) {
         const uint8_t ordinal = type_counts[sg.type]++;
+
+        if( remove_fires && ( sg.type == sub_generator_type::add_fire ||
+                              sg.type == sub_generator_type::pre_burn ) ) {
+            continue;
+        }
 
         // applied/skipped mapping is type-specific and lives in each case below.
         pp_sub_decision *dec = nullptr;
