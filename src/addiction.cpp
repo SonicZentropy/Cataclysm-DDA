@@ -17,6 +17,7 @@
 #include "enums.h"
 #include "generic_factory.h"
 #include "lua_platform_content.h"
+#include "lua_platform_runtime.h"
 #include "rng.h"
 #include "talker.h"
 #include "text_snippets.h"
@@ -353,6 +354,11 @@ static const std::map<std::string, std::function<bool( Character &, addiction & 
 
 bool addiction::run_effect( Character &u )
 {
+    if( const std::optional<bool> lua_result =
+            cata::lua_platform::invoke_addiction_type_handler(
+                type.str(), u, intensity, to_turns<std::int64_t>( sated ) ) ) {
+        return *lua_result;
+    }
     bool ret = false;
     if( !type->get_effect().is_null() ) {
         dialogue d( get_talker_for( u ), nullptr );

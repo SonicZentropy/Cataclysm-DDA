@@ -15,6 +15,7 @@
 #include "game_constants.h"
 #include "generic_factory.h"
 #include "lua_platform_content.h"
+#include "lua_platform_runtime.h"
 #include "messages.h"
 #include "move_mode.h"
 #include "output.h"
@@ -346,6 +347,11 @@ static float call_builtin( const std::string &builtin, const Character &c, const
 // for straight limb_score: nominator == 0, subtractor == 0, max_val == 0, min_val == 0
 float character_modifier::modifier( const Character &c, const skill_id &skill ) const
 {
+    if( const std::optional<double> lua_result =
+            cata::lua_platform::invoke_character_modifier_handler(
+                id.str(), c, skill.str() ) ) {
+        return static_cast<float>( *lua_result );
+    }
     // use builtin to calculate modifier
     if( !builtin.empty() ) {
         return call_builtin( builtin, c, skill );

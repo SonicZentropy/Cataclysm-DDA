@@ -61,6 +61,8 @@
 #include "lightmap.h"
 #include "line.h"
 #include "localized_comparator.h"
+#include "lua_platform_hooks.h"
+#include "lua_platform_runtime.h"
 #include "magic.h"
 #include "magic_enchantment.h"
 #include "map.h"
@@ -2409,6 +2411,9 @@ void Character::process_turn()
         }
     }
     effect_on_conditions::process_effect_on_conditions( *this );
+#if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
+    cata::lua_platform::runtime_process_character_recurring( *this );
+#endif
 }
 
 // This must be called when any of the following change:
@@ -4459,9 +4464,23 @@ bool Character::invoke_item( item *used )
     return invoke_item( used, pos_bub() );
 }
 
-bool Character::invoke_item( item *, const tripoint_bub_ms &, int )
+bool Character::invoke_item( item *used, const tripoint_bub_ms &pt,
+                             int pre_obtain_moves )
 {
-    return false;
+    if( used == nullptr ||
+        !cata::lua_platform::has_platform_item_use_handler( used->typeId().str() ) ) {
+        return false;
+    }
+    const std::optional<int> result =
+        cata::lua_platform::invoke_platform_item_use_handler(
+            this, *used, &get_map(), pt );
+    if( !result ) {
+        if( pre_obtain_moves >= 0 ) {
+            set_moves( pre_obtain_moves );
+        }
+        return false;
+    }
+    return true;
 }
 
 bool Character::invoke_item( item *used, const std::string &method )

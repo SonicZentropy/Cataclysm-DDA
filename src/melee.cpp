@@ -49,6 +49,8 @@
 #include "item_location.h"
 #include "itype.h"
 #include "line.h"
+#include "lua_platform_hooks.h"
+#include "lua_platform_runtime.h"
 #include "magic.h"
 #include "magic_enchantment.h"
 #include "map.h"
@@ -982,6 +984,13 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
         dealt_projectile_attack dp = dealt_projectile_attack();
         t.as_character()->on_hit( &here, this, bodypart_str_id::NULL_ID().id(), 0.0f, &dp );
     }
+    cata::lua_platform::dispatch_native_hook(
+    "on_creature_melee_attacked", {
+        { "attacker", static_cast<const Character *>( this ) },
+        { "target", static_cast<const Creature *>( &t ) },
+        { "weapon", static_cast<const item *>( &cur_weap ) },
+        { "success", hits }
+    } );
     return true;
 }
 

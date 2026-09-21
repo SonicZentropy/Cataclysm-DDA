@@ -60,6 +60,8 @@
 #include "itype.h"
 #include "iuse.h"
 #include "line.h"
+#include "lua_platform_hooks.h"
+#include "lua_platform_runtime.h"
 #include "magic.h"
 #include "magic_enchantment.h"
 #include "magic_type.h"
@@ -3728,6 +3730,31 @@ void Character::complete_craft( item &craft, const std::optional<tripoint_bub_ms
         if( add_faults_to_results ) {
             for( item &craft_result : newits ) {
                 craft_result.set_random_fault_of_type( "crafting_defect" );
+            }
+        }
+        if( cata::lua_platform::has_native_hook( "on_craft_result" ) ) {
+            for( item &craft_result : newits ) {
+                cata::lua_platform::dispatch_native_hook(
+                "on_craft_result", {
+                    {
+                        "character",
+                        static_cast<const Character *>( this )
+                    },
+                    {
+                        "recipe",
+                        cata::lua_platform::native_callback_id {
+                            "recipe", making.ident().str()
+                        }
+                    },
+                    {
+                        "result",
+                        static_cast<const item *>( &craft_result )
+                    },
+                    {
+                        "batch",
+                        static_cast<std::int64_t>( batch_size )
+                    }
+                } );
             }
         }
         // only wield crafted items if there's only one

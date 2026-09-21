@@ -37,6 +37,7 @@
 #include "item.h"
 #include "itype.h"
 #include "level_cache.h"
+#include "lua_platform_runtime.h"
 #include "map.h"
 #include "map_field.h"
 #include "map_iterator.h"
@@ -2161,10 +2162,19 @@ void map::emit_field( const tripoint_bub_ms &pos, const emit_id &src, float mul 
     }
 
     dialogue d( get_talker_for( get_avatar() ), nullptr );
-    const float chance = src->chance( d ) * mul;
+    const field_type_id fallback_field = src->field( d );
+    const cata::lua_platform::emission_profile fallback = {
+        fallback_field.id().str(), src->intensity( d ), src->qty( d ), src->chance( d )
+    };
+    const cata::lua_platform::emission_profile profile =
+        cata::lua_platform::invoke_emission_profile_handler(
+            src.str(), pos, fallback ).value_or( fallback );
+    const float chance = profile.chance * mul;
     if( x_in_y( chance, 100 ) ) {
-        const int qty = chance > 100.0f ? roll_remainder( src->qty( d ) * chance / 100.0f ) : src->qty( d );
-        propagate_field( pos, src->field( d ), qty, src->intensity( d ) );
+        const int qty = chance > 100.0f ?
+                        roll_remainder( profile.quantity * chance / 100.0f ) :
+                        profile.quantity;
+        propagate_field( pos, field_type_id( profile.field ), qty, profile.intensity );
     }
 }
 
