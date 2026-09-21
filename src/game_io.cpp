@@ -587,6 +587,13 @@ void game::load_world_modfiles()
                                   platform_error );
     }
     cata::lua_platform::commit_prepared_mods();
+    if constexpr( cata::lua_platform::is_enabled() ) {
+        const std::vector<std::string> active = cata::lua_platform::loaded_mod_ids();
+        DebugLog( D_INFO, D_MAIN ) << "Lua-first Platform active Mods: " << active.size();
+        for( const std::string &id : active ) {
+            DebugLog( D_INFO, D_MAIN ) << "  Lua-first Mod: " << id;
+        }
+    }
 }
 
 void game::load_packs( const std::string &msg, const std::vector<mod_id> &packs )
