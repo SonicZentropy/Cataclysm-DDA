@@ -535,6 +535,23 @@ void cata_tiles::reinit()
     RenderClear( renderer );
 }
 
+const texture *cata_tiles::ui_sprite( const std::string &id ) const
+{
+    if( !tileset_ptr ) {
+        return nullptr;
+    }
+    const tile_type *tile = tileset_ptr->find_tile_type( id );
+    if( tile == nullptr ) {
+        return nullptr;
+    }
+    const std::vector<int> *sprites = tile->fg.pick( 0 );
+    if( sprites == nullptr || sprites->empty() ) {
+        sprites = tile->bg.pick( 0 );
+    }
+    return sprites == nullptr || sprites->empty() ? nullptr :
+           tileset_ptr->get_tile( static_cast<std::size_t>( sprites->front() ) );
+}
+
 void cata_tiles::set_draw_scale( int scale )
 {
     cata_assert( tileset_ptr );

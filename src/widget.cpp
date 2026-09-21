@@ -24,6 +24,7 @@
 #include "enum_conversions.h"
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "magic.h"
 #include "magic_enchantment.h"
 #include "npc.h"
@@ -50,6 +51,11 @@ namespace
 {
 generic_factory<widget> widget_factory( "widgets" );
 } // namespace
+
+generic_factory<widget> &cata::lua_platform::detail::widget_registry()
+{
+    return widget_factory;
+}
 
 template<>
 const widget &string_id<widget>::obj() const

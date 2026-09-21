@@ -15,6 +15,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "item_group.h"
+#include "lua_platform_content.h"
 #include "mutation.h"
 #include "npc.h"
 #include "rng.h"
@@ -30,6 +31,11 @@ class item;
 static const character_portrait_id character_portrait_GENERIC_NPC( "GENERIC_NPC" );
 
 static generic_factory<npc_class> npc_class_factory( "npc_class" );
+
+generic_factory<npc_class> &cata::lua_platform::detail::npc_class_registry()
+{
+    return npc_class_factory;
+}
 
 /** @relates string_id */
 template<>
@@ -203,7 +209,8 @@ bool shopkeeper_item_group::can_sell( npc const &guy ) const
     faction *const fac = guy.get_faction();
 
     return ( fac == nullptr || trust <= guy.get_faction()->trusts_u ) &&
-           ( !condition || condition( temp ) );
+           ( !condition || condition( temp ) ) &&
+           ( !platform_condition || platform_condition( guy ) );
 }
 
 bool shopkeeper_item_group::can_restock( npc const &guy ) const

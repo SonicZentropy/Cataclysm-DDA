@@ -4039,7 +4039,7 @@ bool Character::can_continue_craft( item &craft, const requirement_data &continu
 }
 const requirement_data *Character::select_requirements(
     const std::vector<const requirement_data *> &alternatives, int batch,
-    const temp_crafting_inventory &inv,
+    const read_only_visitable &inv,
     const std::function<bool( const item & )> &filter ) const
 {
     cata_assert( !alternatives.empty() );

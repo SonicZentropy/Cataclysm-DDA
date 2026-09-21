@@ -7,6 +7,7 @@
 #include "dialogue.h"
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "math_parser.h"
 #include "math_parser_diag.h"
 #include "string_formatter.h"
@@ -19,6 +20,11 @@ generic_factory<jmath_func> &get_all_jmath_func()
     return jmath_func_factory;
 }
 } // namespace
+
+generic_factory<jmath_func> &cata::lua_platform::detail::jmath_func_registry()
+{
+    return get_all_jmath_func();
+}
 
 /** @relates string_id */
 template <>

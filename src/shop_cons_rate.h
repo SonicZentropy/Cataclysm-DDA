@@ -16,7 +16,14 @@ class JsonObject;
 class JsonValue;
 class item;
 class npc;
+class Character;
 struct const_dialogue;
+
+namespace cata::lua_platform
+{
+class content_transaction;
+} // namespace cata::lua_platform
+
 
 constexpr char const *SHOPKEEPER_CONSUMPTION_RATES = "shopkeeper_consumption_rates";
 constexpr char const *SHOPKEEPER_BLACKLIST = "shopkeeper_blacklist";
@@ -29,9 +36,14 @@ struct icg_entry {
     translation message;
 
     std::function<bool( const_dialogue const & )> condition;
+    std::function<bool( item const &, npc const & )> platform_condition;
 
     bool operator==( icg_entry const &rhs ) const;
     bool matches( item const &it, npc const &beta ) const;
+    // The legacy overload keeps its native player/avatar semantics.  Platform
+    // trade supplies the exact other Character through this overload.
+    bool matches( item const &it, npc const &beta,
+                  const Character &counterparty ) const;
 };
 
 class icg_entry_reader : public generic_typed_reader<icg_entry_reader>
@@ -52,6 +64,7 @@ struct shopkeeper_cons_rate_entry: public icg_entry {
 
 struct shopkeeper_cons_rates {
     shopkeeper_cons_rates_id id;
+    friend class cata::lua_platform::content_transaction;
     bool was_loaded = false;
 
     int default_rate = -1;
@@ -74,6 +87,7 @@ struct shopkeeper_cons_rates {
 
 struct shopkeeper_blacklist {
     shopkeeper_blacklist_id id;
+    friend class cata::lua_platform::content_transaction;
     bool was_loaded = false;
 
     std::vector<icg_entry> entries;
@@ -84,14 +98,20 @@ struct shopkeeper_blacklist {
     static void finalize_all();
     void load( const JsonObject &jo, std::string_view src );
     icg_entry const *matches( item const &it, npc const &beta ) const;
+    icg_entry const *matches( item const &it, npc const &beta,
+                              const Character &counterparty ) const;
 };
 
 struct shopkeeper_whitelist {
     shopkeeper_whitelist_id id;
+    friend class cata::lua_platform::content_transaction;
     bool was_loaded = false;
 
     std::vector<icg_entry> entries;
     translation message;
+    icg_entry lua_match;
+    std::string lua_mod_id;
+    std::string lua_predicate;
 
     static void reset();
     static const std::vector<shopkeeper_whitelist> &get_all();
@@ -99,6 +119,8 @@ struct shopkeeper_whitelist {
     static void finalize_all();
     void load( const JsonObject &jo, std::string_view src );
     icg_entry const *matches( item const &it, npc const &beta ) const;
+    icg_entry const *matches( item const &it, npc const &beta,
+                              const Character &counterparty ) const;
 };
 
 #endif // CATA_SRC_SHOP_CONS_RATE_H

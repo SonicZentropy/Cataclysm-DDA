@@ -23,6 +23,7 @@
 #include "compatibility.h"
 #include "coordinates.h"
 #include "creature.h"
+#include "monster_uid.h"
 #include "type_id.h"
 #include "units_fwd.h"
 #include "value_ptr.h"
@@ -99,6 +100,13 @@ class monster : public Creature
         const monster *as_monster() const override {
             return this;
         }
+
+        const monster_uid &uid() const {
+            return uid_;
+        }
+        void ensure_uid();
+        // Transfer between active and overmap storage without creating a new entity.
+        monster copy_for_persistence() const;
 
         mfaction_id get_monster_faction() const override {
             return faction.id();
@@ -558,6 +566,7 @@ class monster : public Creature
         int anger = 0;
         int morale = 2;
     private:
+        monster_uid uid_;
         int amount_eaten = 0;
         void recheck_fed_status();
     public:

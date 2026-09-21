@@ -20,6 +20,12 @@
 
 class JsonObject;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+class presentation_content_transaction;
+}
+
 enum message_modifier {
     MM_NORMAL = 0, // Normal message
     MM_SUBTITLE, // Formatted subtitle
@@ -51,6 +57,9 @@ class help_data
             return _help_categories;
         }
     private:
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::presentation_content_transaction;
+
         void load_object( const JsonObject &jo, const std::string &src );
         std::map<const int, const help_category> _help_categories;
         // Only persists per load, intentionally resets on menu -> game, game -> menu
@@ -58,7 +67,11 @@ class help_data
         // Modifier for each mods order
         int current_order_start = 0;
         std::string current_src;
+        std::map<int, std::pair<translation, std::vector<translation>>> help_texts;
+        std::map<std::string, int> platform_help_topic_orders;
 };
+
+using help = help_data;
 
 help_data &get_help();
 

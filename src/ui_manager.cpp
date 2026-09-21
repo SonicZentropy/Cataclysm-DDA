@@ -35,7 +35,8 @@ static uint64_t prev_clip_rect_generation = 0;
 #endif
 static ui_stack_t ui_stack;
 
-ui_adaptor::ui_adaptor() : is_imgui( false ), disabling_uis_below( false ),
+ui_adaptor::ui_adaptor() : is_imgui( false ), redraw_uis_below( false ),
+    disabling_uis_below( false ),
     is_debug_message_ui( false ),
     invalidated( false ), deferred_resize( false )
 {
@@ -43,6 +44,7 @@ ui_adaptor::ui_adaptor() : is_imgui( false ), disabling_uis_below( false ),
 }
 
 ui_adaptor::ui_adaptor( ui_adaptor::disable_uis_below ) : is_imgui( false ),
+    redraw_uis_below( false ),
     disabling_uis_below( true ),
     is_debug_message_ui( false ), invalidated( false ), deferred_resize( false )
 {
@@ -50,6 +52,7 @@ ui_adaptor::ui_adaptor( ui_adaptor::disable_uis_below ) : is_imgui( false ),
 }
 
 ui_adaptor::ui_adaptor( ui_adaptor::debug_message_ui ) : is_imgui( false ),
+    redraw_uis_below( false ),
     disabling_uis_below( true ),
     is_debug_message_ui( true ), invalidated( false ), deferred_resize( false )
 {

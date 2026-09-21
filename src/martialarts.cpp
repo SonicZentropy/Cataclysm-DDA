@@ -34,6 +34,7 @@
 #include "item_location.h"
 #include "itype.h"
 #include "localized_comparator.h"
+#include "lua_platform_content.h"
 #include "messages.h"
 #include "output.h"
 #include "pimpl.h"
@@ -73,6 +74,21 @@ generic_factory<martialart> martialarts( "martial art style" );
 generic_factory<ma_buff> ma_buffs( "martial art buff" );
 generic_factory<attack_vector> attack_vector_factory( "attack vector" );
 } // namespace
+
+generic_factory<ma_technique> &cata::lua_platform::detail::ma_technique_registry()
+{
+    return ma_techniques;
+}
+
+generic_factory<martialart> &cata::lua_platform::detail::martialart_registry()
+{
+    return martialarts;
+}
+
+generic_factory<weapon_category> &cata::lua_platform::detail::weapon_category_registry()
+{
+    return weapon_category_factory;
+}
 
 /** @relates string_id */
 template<>
@@ -360,6 +376,11 @@ void ma_technique::load( const JsonObject &jo, std::string_view src )
 void ma_technique::verify_ma_techniques()
 {
     ma_techniques.check();
+}
+
+const std::vector<ma_technique> &ma_technique::get_all()
+{
+    return ma_techniques.get_all();
 }
 
 void ma_technique::check() const

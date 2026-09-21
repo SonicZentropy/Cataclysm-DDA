@@ -28,6 +28,19 @@ class stats_tracker;
 struct achievement_requirement;
 template <typename E> struct enum_traits;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+namespace detail
+{
+struct platform_achievement_data;
+void insert_platform_achievement( const platform_achievement_data & );
+void erase_platform_achievement( const std::string &id );
+void finalize_platform_achievements();
+bool platform_achievement_is_valid( const std::string &id );
+} // namespace detail
+} // namespace cata::lua_platform
+
 enum class achievement_comparison : int {
     equal,
     less_equal,
@@ -57,6 +70,9 @@ class achievement
 {
     public:
         achievement() = default;
+        friend class cata::lua_platform::content_transaction;
+        friend void cata::lua_platform::detail::insert_platform_achievement(
+            const cata::lua_platform::detail::platform_achievement_data & );
 
         void load( const JsonObject &, std::string_view );
         void finalize();
@@ -116,6 +132,7 @@ class achievement
         const std::vector<achievement_requirement> &requirements() const {
             return requirements_;
         }
+        std::size_t requirement_count() const;
 
         bool is_manually_given() const {
             return manually_given_;
@@ -206,6 +223,8 @@ class achievements_tracker : public event_subscriber
         std::vector<const achievement *> valid_achievements() const;
 
         void report_achievement( const achievement *, achievement_completion );
+        bool report_manual_achievement( const achievement &, achievement_completion );
+        bool reset_manual_achievement( const achievement & );
 
         void write_json_achievements(
             std::ostream &achievement_file, const std::string &avatar_name ) const;

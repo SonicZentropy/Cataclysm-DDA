@@ -813,6 +813,46 @@ void achievements_tracker::report_achievement( const achievement *a, achievement
     }
 }
 
+bool achievements_tracker::report_manual_achievement(
+    const achievement &entry,
+    const achievement_completion completion )
+{
+    if( !entry.is_manually_given() ||
+        completion == achievement_completion::pending ||
+        !initial_achievements_.count( entry.id ) ||
+        trackers_.find( entry.id ) == trackers_.end() ||
+        is_completed( entry.id ) !=
+        achievement_completion::pending ) {
+        return false;
+    }
+    report_achievement( &entry, completion );
+    return true;
+}
+
+bool achievements_tracker::reset_manual_achievement(
+    const achievement &entry )
+{
+    if( !active_ ||
+        !entry.is_manually_given() ||
+        !initial_achievements_.count(
+            entry.id ) ) {
+        return false;
+    }
+    trackers_.erase( entry.id );
+    achievements_status_.erase( entry.id );
+    trackers_.emplace(
+        std::piecewise_construct,
+        std::forward_as_tuple( entry.id ),
+        std::forward_as_tuple(
+            entry, *this, *stats_ ) );
+    return true;
+}
+
+std::size_t achievement::requirement_count() const
+{
+    return requirements_.size();
+}
+
 achievement_completion achievements_tracker::is_completed( const achievement_id &id ) const
 {
     auto it = achievements_status_.find( id );

@@ -109,6 +109,9 @@ using end_screen_id = string_id<end_screen>;
 class event_statistic;
 using event_statistic_id = string_id<event_statistic>;
 
+struct explosion_light;
+using explosion_light_str_id = string_id<explosion_light>;
+
 class faction_mission;
 using faction_mission_id = string_id<faction_mission>;
 
@@ -393,6 +396,9 @@ using vpart_location_id = string_id<vpart_location>;
 
 struct vehicle_prototype;
 using vproto_id = string_id<vehicle_prototype>;
+
+class VehiclePalette;
+using vpalette_id = string_id<VehiclePalette>;
 
 class weather_generator;
 using weather_generator_id = string_id<weather_generator>;

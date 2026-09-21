@@ -8,6 +8,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "json.h"
+#include "lua_platform_content.h"
 #include "rng.h"
 
 enum class bp_type;
@@ -47,6 +48,11 @@ generic_factory<wound_type> wound_type_factory( "wound" );
 // we'll store requirement_ids here and wait for requirements to load in, then we can actualize them
 std::multimap<wound_fix_id, std::pair<std::string, int>> reqs_temp_storage;
 } // namespace
+
+generic_factory<wound_type> &cata::lua_platform::detail::wound_type_registry()
+{
+    return wound_type_factory;
+}
 
 void wound_type::load_wounds( const JsonObject &jo, const std::string &src )
 {
@@ -90,6 +96,7 @@ const std::vector<wound_type> &wound_type::get_all()
 void wound_type::finalize_all()
 {
     wound_type_factory.finalize();
+    cata::lua_platform::detail::refresh_body_part_wound_cache();
 }
 
 void wound_type::finalize()
@@ -101,6 +108,26 @@ namespace
 {
 generic_factory<wound_fix> wound_fix_factory( "wound_fix" );
 } // namespace
+
+generic_factory<wound_fix> &cata::lua_platform::detail::wound_fix_registry()
+{
+    return wound_fix_factory;
+}
+
+void cata::lua_platform::detail::refresh_wound_fix_links()
+{
+    for( wound_type &wound_def : wound_type_factory.get_all_mod() ) {
+        wound_def.fixes.clear();
+    }
+
+    for( const wound_fix &fix : wound_fix_factory.get_all() ) {
+        for( const wound_type_id &wound_id : fix.wounds_removed ) {
+            if( wound_id.is_valid() ) {
+                const_cast<wound_type &>( *wound_id ).fixes.emplace( fix.id );
+            }
+        }
+    }
+}
 
 void wound_fix::load_wound_fixes( const JsonObject &jo, const std::string &src )
 {
@@ -173,6 +200,7 @@ void wound_fix::check() const
 void wound_fix::finalize_all()
 {
     wound_fix_factory.finalize();
+    cata::lua_platform::detail::refresh_wound_fix_links();
 }
 
 void wound_fix::finalize()
@@ -348,9 +376,19 @@ int wound::get_pain() const
     return pain * ( 1 - healing_percentage() );
 }
 
+int wound::get_base_pain() const
+{
+    return pain;
+}
+
 time_duration wound::get_healing_time() const
 {
     return healing_time;
+}
+
+time_duration wound::get_healing_progress() const
+{
+    return healing_progress;
 }
 
 bool wound::update_wound( const time_duration time_passed )

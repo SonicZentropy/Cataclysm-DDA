@@ -2516,6 +2516,14 @@ void monster::load( const JsonObject &data )
 {
     Creature::load( data );
 
+    int64_t loaded_uid = 0;
+    if( data.read( "uid", loaded_uid ) ) {
+        uid_.deserialize( loaded_uid );
+        if( g ) {
+            g->observe_monster_uid( uid_.get_value() );
+        }
+    }
+
     // TEMPORARY until 0.G
     if( !data.has_member( "location" ) ) {
         set_pos_abs_only( get_map().get_abs( read_legacy_creature_pos( data ) ) );
@@ -2704,6 +2712,7 @@ void monster::serialize( JsonOut &json ) const
 void monster::store( JsonOut &json ) const
 {
     Creature::store( json );
+    json.member( "uid", uid_ );
     json.member( "typeid", type->id );
     json.member( "unique_name", unique_name );
     json.member( "nickname", nickname );
@@ -3999,6 +4008,14 @@ void vehicle::deserialize( const JsonObject &data )
     int fdir = 0;
     int mdir = 0;
 
+    int64_t loaded_uid = 0;
+    if( data.read( "uid", loaded_uid ) ) {
+        uid_.deserialize( loaded_uid );
+        if( g ) {
+            g->observe_vehicle_uid( uid_.get_value() );
+        }
+    }
+
     data.read( "type", type );
     data.read( "posx", pos.x() );
     data.read( "posy", pos.y() );
@@ -4101,6 +4118,7 @@ void vehicle::deserialize( const JsonObject &data )
     // make it instantly fire all its turrets upon load.
     of_turn = 0;
     recalculate_enchantment_cache();
+    ensure_uid();
 }
 
 void vehicle::deserialize_parts( const JsonArray &data )
@@ -4122,6 +4140,7 @@ void vehicle::serialize( JsonOut &json ) const
 {
     map &here = get_map();
     json.start_object();
+    json.member( "uid", uid_ );
     json.member( "type", type );
     json.member( "posx", pos.x() );
     json.member( "posy", pos.y() );
@@ -4269,6 +4288,8 @@ void mission::deserialize( const JsonObject &jo )
     jo.read( "good_fac_id", good_fac_id );
     jo.read( "bad_fac_id", bad_fac_id );
     jo.read( "player_id", player_id );
+    generic_reward_claimed_ = false;
+    jo.read( "generic_reward_claimed", generic_reward_claimed_ );
 }
 
 void mission::serialize( JsonOut &json ) const
@@ -4305,6 +4326,7 @@ void mission::serialize( JsonOut &json ) const
     json.member( "step", step );
     json.member( "follow_up", follow_up );
     json.member( "player_id", player_id );
+    json.member( "generic_reward_claimed", generic_reward_claimed_ );
 
     json.end_object();
 }

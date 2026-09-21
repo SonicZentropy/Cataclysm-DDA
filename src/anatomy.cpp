@@ -12,6 +12,7 @@
 #include "enums.h"
 #include "flag.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "messages.h"
 #include "output.h"
 #include "rng.h"
@@ -34,6 +35,11 @@ namespace
 generic_factory<anatomy> anatomy_factory( "anatomy" );
 
 } // namespace
+
+generic_factory<anatomy> &cata::lua_platform::detail::anatomy_registry()
+{
+    return anatomy_factory;
+}
 
 template<>
 bool anatomy_id::is_valid() const

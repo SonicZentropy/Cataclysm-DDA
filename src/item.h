@@ -1125,6 +1125,11 @@ class item : public visitable
         void compress_charges_or_liquid( int &compcount );
 
         /**
+         * Return true if this item's type is stackable
+         */
+        bool is_stackable() const;
+
+        /**
          * If count_by_charges(), returns charges, otherwise 1
          */
         int count() const;
@@ -2157,16 +2162,21 @@ class item : public visitable
          * surfaces the fault's "message" JSON (with %s substituted by tname()) to the
          * player log. Pass nullptr (default) for silent application. Some callers that
          * already emit bespoke per-damage text should pass nullptr to avoid duplicates.
+         * `skip_rate_mult`, if true, skips the durability flag fault rate multiplier;
+         * intended for content and state driven applications.
          */
         bool set_fault( const fault_id &f_id, bool force = false,
-                        const Character *holder = nullptr );
+                        const Character *holder = nullptr,
+                        bool skip_rate_mult = false );
 
         /** Check if item can have any fault of type, and if yes, applies it.
         * `force`, if true, bypasses the check and applies the fault item do not define.
         * `holder`, see set_fault. Pass nullptr (default) for silent application.
+        * `skip_rate_mult`, see set_fault.
         */
         void set_random_fault_of_type( const std::string &fault_type, bool force = false,
-                                       const Character *holder = nullptr );
+                                       const Character *holder = nullptr,
+                                       bool skip_rate_mult = false );
 
         /** Removes the fault from the item, if such is presented. Returns true if a fault was removed */
         bool remove_fault( const fault_id &fault_id );
@@ -2584,6 +2594,12 @@ class item : public visitable
          * the same type are not affected by this.
          */
         void add_technique( const matec_id &tech );
+        /**
+         * Remove a technique added to this item instance.  Techniques supplied
+         * by the item type are unaffected.
+         * @return true when an instance technique was removed.
+         */
+        bool remove_technique( const matec_id &tech );
         /*@}*/
 
         /** Returns all toolmods currently attached to this item (always empty if item not a tool) */

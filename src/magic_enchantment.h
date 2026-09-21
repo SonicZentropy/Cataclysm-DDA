@@ -257,8 +257,28 @@ class enchantment
         std::map<skill_id, dbl_or_var> skill_values_add; // NOLINT(cata-serialize)
         std::map<skill_id, dbl_or_var> skill_values_multiply; // NOLINT(cata-serialize)
 
+        // mod-defined string-keyed values. Not interpreted by the engine; read from JSON
+        // math via enchant_val('key'). Lets third-party content add to the same key and
+        // have the engine sum every source automatically (e.g. a custom "qi_max").
+        std::map<std::string, dbl_or_var> custom_values_add; // NOLINT(cata-serialize)
+        std::map<std::string, dbl_or_var> custom_values_multiply; // NOLINT(cata-serialize)
+
         std::map<bodypart_str_id, dbl_or_var> encumbrance_values_add; // NOLINT(cata-serialize)
         std::map<bodypart_str_id, dbl_or_var> encumbrance_values_multiply; // NOLINT(cata-serialize)
+
+        // per-bodypart maximum HP modifiers, keyed by bodypart ("all" acts as a wildcard)
+        std::map<bodypart_str_id, dbl_or_var> max_hp_values_add; // NOLINT(cata-serialize)
+        std::map<bodypart_str_id, dbl_or_var> max_hp_values_multiply; // NOLINT(cata-serialize)
+
+        // a single limb score modifier entry; a NULL_ID part means the modifier is global
+        struct limb_score_mod_bp {
+            limb_score_id score;
+            bodypart_str_id part;
+            dbl_or_var add;
+            dbl_or_var mult;
+        };
+        // limb score modifiers, optionally restricted to a single bodypart
+        std::vector<limb_score_mod_bp> limb_score_mods; // NOLINT(cata-serialize)
 
         std::map<damage_type_id, dbl_or_var> damage_values_add; // NOLINT(cata-serialize)
         std::map<damage_type_id, dbl_or_var> damage_values_multiply; // NOLINT(cata-serialize)
@@ -285,10 +305,14 @@ class enchantment
             std::vector<special_vision_descriptions> special_vision_descriptions_vector;
             std::function<bool( const_dialogue const & )> condition;
             dbl_or_var range;
+            std::function<double( const_dialogue const & )> platform_range;
             bool precise = false;
             bool ignores_aiming_cone = false;
+            double range_value( const_dialogue const &d ) const {
+                return platform_range ? platform_range( d ) : range.evaluate( d );
+            }
             bool is_empty( const_dialogue &d ) const {
-                return range.evaluate( d ) <= 0;
+                return range_value( d ) <= 0;
             }
         };
 
@@ -302,6 +326,15 @@ class enchantment
 
         std::map<time_duration, std::vector<fake_spell>> intermittent_activation;
 
+        struct platform_modifier {
+            std::string kind;
+            std::string target;
+            std::string part;
+            std::function<double( const_dialogue const & )> add;
+            std::function<double( const_dialogue const & )> multiply;
+        };
+        std::vector<platform_modifier> platform_modifiers;
+
         std::pair<has, condition> active_conditions;
         std::function<bool( const_dialogue const & )> dialog_condition; // NOLINT(cata-serialize)
 
@@ -314,6 +347,8 @@ class enchant_cache : public enchantment
 
         double modify_value( enchant_vals::mod mod_val, double value ) const;
         double modify_value( const skill_id &mod_val, double value ) const;
+        // applies a mod-defined string-keyed value (add then multiply) to a base value
+        double modify_value( const std::string &mod_val, double value ) const;
         units::energy modify_value( enchant_vals::mod mod_val, units::energy value ) const;
         units::mass modify_value( enchant_vals::mod mod_val, units::mass value ) const;
         units::volume modify_value( enchant_vals::mod mod_val, units::volume value ) const;
@@ -345,11 +380,13 @@ class enchant_cache : public enchantment
         int mult_bonus( enchant_vals::mod value_type, int base_value ) const;
 
         double get_skill_value_add( const skill_id &value ) const;
+        double get_custom_value_add( const std::string &value ) const;
         int get_damage_add( const damage_type_id &value ) const;
         int get_armor_add( const damage_type_id &value ) const;
         int get_encumbrance_add( const bodypart_str_id &value ) const;
         int get_extra_damage_add( const damage_type_id &value ) const;
         double get_skill_value_multiply( const skill_id &value ) const;
+        double get_custom_value_multiply( const std::string &value ) const;
         double get_damage_multiply( const damage_type_id &value ) const;
         double get_armor_multiply( const damage_type_id &value ) const;
         double get_encumbrance_multiply( const bodypart_str_id &value ) const;
@@ -422,6 +459,10 @@ class enchant_cache : public enchantment
         // the exact same as above, though specifically for skills
         std::map<skill_id, double> skill_values_add; // NOLINT(cata-serialize)
         std::map<skill_id, double> skill_values_multiply; // NOLINT(cata-serialize)
+
+        // mod-defined string-keyed values, summed across all sources. See enchantment::custom_values_add.
+        std::map<std::string, double> custom_values_add; // NOLINT(cata-serialize)
+        std::map<std::string, double> custom_values_multiply; // NOLINT(cata-serialize)
 
         std::map<bodypart_str_id, double> encumbrance_values_add; // NOLINT(cata-serialize)
         std::map<bodypart_str_id, double> encumbrance_values_multiply; // NOLINT(cata-serialize)

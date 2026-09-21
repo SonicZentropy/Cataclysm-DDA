@@ -10,6 +10,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "item.h"
+#include "lua_platform_content.h"
 
 static const damage_type_id damage_heat( "heat" );
 
@@ -19,6 +20,11 @@ namespace
 generic_factory<material_type> material_data( "material" );
 
 } // namespace
+
+generic_factory<material_type> &cata::lua_platform::detail::material_registry()
+{
+    return material_data;
+}
 
 /** @relates string_id */
 template<>

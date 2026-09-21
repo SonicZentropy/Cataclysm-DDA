@@ -181,7 +181,7 @@ class DynamicDataLoader
         /**
          * Loads and then removes entries from @param data
          */
-        void load_deferred( deferred_json &data );
+        void load_deferred( deferred_json &data, bool final_pass = true );
 
         /**
          * Returns whether the data is finalized and ready to be utilized.

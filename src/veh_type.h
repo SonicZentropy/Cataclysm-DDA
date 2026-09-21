@@ -16,6 +16,7 @@
 
 #include "calendar.h"
 #include "color.h"
+#include "hsv_color.h"
 #include "lightmap.h"
 #include "coordinates.h"
 #include "memory_fast.h"
@@ -27,6 +28,18 @@
 
 class Character;
 class JsonObject;
+class vpart_category;
+
+namespace cata::lua_platform
+{
+class content_transaction;
+class world_content_transaction;
+namespace detail
+{
+int vehicle_part_category_priority( const vpart_category & );
+} // namespace detail
+} // namespace cata::lua_platform
+
 class JsonOut;
 class JsonValue;
 class vehicle;
@@ -98,6 +111,7 @@ enum vpart_bitflags : int {
     VPFLAG_CURTAIN,
     VPFLAG_CARGO,
     VPFLAG_CARGO_PASSABLE,
+    VPFLAG_CARGO_PASSABLE_BY_STORED,
     VPFLAG_INTERNAL,
     VPFLAG_SOLAR_PANEL,
     VPFLAG_WATER_WHEEL,
@@ -108,6 +122,7 @@ enum vpart_bitflags : int {
     VPFLAG_AUTOCLAVE,
     VPFLAG_WASHING_MACHINE,
     VPFLAG_DISHWASHER,
+    VPFLAG_AUTO_COOKER,
     VPFLAG_FLUIDTANK,
     VPFLAG_REACTOR,
     VPFLAG_RAIL,
@@ -122,9 +137,13 @@ enum vpart_bitflags : int {
     VPFLAG_INOPERABLE_SMALL,
     VPFLAG_IGNORE_HEIGHT_REQUIREMENT,
     VPFLAG_NL_BOILER,
+    VPFLAG_BALLOON,
+    VPFLAG_PROPELLER,
+    VPFLAG_LADDER,
 
     NUM_VPFLAGS
 };
+
 
 struct vpslot_engine {
     bool was_loaded = false;
@@ -171,6 +190,25 @@ struct vpslot_rotor {
 
     void deserialize( const JsonObject &jo );
 };
+
+struct vpslot_propeller {
+    bool was_loaded = false;
+
+    int propeller_diameter = 1;
+
+    void deserialize( const JsonObject &jo );
+};
+
+struct vpslot_balloon {
+    bool was_loaded = false;
+    float height = 0.0f;
+    void deserialize( const JsonObject &jo );
+};
+
+struct vpslot_ladder {
+    int length = 0;
+};
+
 
 struct vpslot_workbench {
     // Base multiplier applied for crafting here
@@ -236,6 +274,9 @@ class vpart_category
         }
 
     private:
+        friend class cata::lua_platform::content_transaction;
+        friend int cata::lua_platform::detail::vehicle_part_category_priority(
+            const vpart_category & );
         std::string id_;
         translation name_;
         translation short_name_;
@@ -244,6 +285,7 @@ class vpart_category
 
 class vpart_variant
 {
+        friend class cata::lua_platform::world_content_transaction;
     public:
         std::string id;
         std::array<char32_t, 8> symbols;
@@ -274,6 +316,7 @@ class vpart_variant
 
 class vpart_info
 {
+        friend class cata::lua_platform::world_content_transaction;
     public:
         vpart_id id;
 
@@ -296,6 +339,10 @@ class vpart_info
             return bitflags.test( flag );
         }
         void set_flag( const std::string &flag );
+
+        int ladder_length() const {
+            return has_flag( "LADDER" ) ? ladder_info->length : 0;
+        }
 
         /** Gets all categories of this part */
         const std::set<std::string> &get_categories() const;
@@ -335,7 +382,11 @@ class vpart_info
         std::optional<vpslot_engine> engine_info;
         std::optional<vpslot_wheel> wheel_info;
         std::optional<vpslot_rotor> rotor_info;
+        std::optional<vpslot_propeller> propeller_info;
+        std::optional<vpslot_balloon> balloon_info;
+        std::optional<vpslot_ladder> ladder_info;
         std::optional<vpslot_terrain_transform> transform_terrain_info;
+
         //Enchantments
         std::vector<enchantment_id> enchantments;
         std::optional<effect_on_condition_id> activatable_eoc;
@@ -419,6 +470,8 @@ class vpart_info
         /** Color of part for different states */
         nc_color color = c_light_gray;
         nc_color color_broken = c_light_gray;
+        /** Optional default tiles tint for this vehicle part. */
+        std::optional<RGBColor> default_tint_color;
 
         /** Fuel type of engine or tank */
         itype_id fuel_type = itype_id::NULL_ID();
@@ -431,6 +484,9 @@ class vpart_info
 
         /** Cargo location volume */
         units::volume size = 0_ml;
+
+        /** Volume threshold for CARGO_PASSABLE_BY_STORED */
+        std::optional<units::volume> cargo_passable_size = std::nullopt;
 
         /** hint to tilesets for what tile to use if this part doesn't have one */
         std::string looks_like;
@@ -490,6 +546,9 @@ class vpart_info
         /** cargo weight modifier (percentage) */
         int cargo_weight_modifier = 100;
 
+        /** spoilage rate modifier for items stored in this part (percentage) */
+        int cargo_spoil_multiplier = 100;
+
         /*Comfort data for sleeping in vehicles*/
         int comfort = 0;
         units::temperature_delta floor_bedding_warmth = 0_C_delta;
@@ -497,6 +556,7 @@ class vpart_info
 
     private:
         bool was_loaded = false; // used by generic_factory
+        std::optional<std::string> default_tint_color_string;
         std::vector<std::pair<vpart_id, mod_id>> src;
         friend class generic_factory<vpart_info>;
         friend struct mod_tracker;
@@ -521,6 +581,7 @@ struct vehicle_item_spawn {
  * is a nullptr. Creating a new vehicle copies the blueprint vehicle.
  */
 struct vehicle_prototype {
+        friend class cata::lua_platform::world_content_transaction;
     public:
         struct part_def {
             point_rel_ms pos;
@@ -557,6 +618,11 @@ struct vehicle_prototype {
         std::vector<vehicle_item_spawn> item_spawns;
         std::vector<zone_def> zone_defs;
         std::vector<std::pair<vproto_id, mod_id>> src;
+
+        /** Optional random color palette applied to parts when the vehicle spawns. */
+        vpalette_id color_palette;
+        /** Built during finalization: part-id string -> palette color-group index. */
+        std::map<std::string, int> color_match;
 
         shared_ptr_fast<vehicle> blueprint;
 

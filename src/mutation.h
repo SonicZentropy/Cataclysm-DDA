@@ -36,6 +36,12 @@ struct const_dialogue;
 struct dream;
 template <typename E> struct enum_traits;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+class creatures_content_transaction;
+} // namespace cata::lua_platform
+
 extern std::vector<dream> dreams;
 extern std::map<mutation_category_id, std::vector<trait_id> > mutations_category;
 
@@ -44,6 +50,8 @@ struct dream {
         std::vector<translation> raw_messages; // The messages that the dream will give
 
     public:
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::creatures_content_transaction;
         std::vector<std::string> messages() const;
 
         mutation_category_id category; // The category that will trigger the dream
@@ -404,6 +412,10 @@ struct mutation_branch {
          * Returns bionic slot bonus on a given body part granted by this mutation
          */
         int bionic_slot_bonus( const bodypart_str_id &part ) const;
+        void set_platform_text( const std::string &name, const std::string &description );
+        void set_platform_spawn_item( const std::string &item, const std::string &message );
+        void set_platform_ranged_mutation( const std::string &item, const std::string &message );
+        void set_platform_bionic_slot_bonus( const bodypart_str_id &part, int amount );
         /**
          * All known mutations. Key is the mutation id, value is the mutation_branch that you would
          * also get by calling @ref get.
@@ -552,6 +564,9 @@ struct mutation_category_trait {
         static void check_consistency();
 
         static void load( const JsonObject &jsobj );
+
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::creatures_content_transaction;
 };
 
 void load_mutation_type( const JsonObject &jsobj );

@@ -2,6 +2,7 @@
 
 #include "generic_factory.h"
 #include "itype.h"
+#include "lua_platform_content.h"
 #include "string_formatter.h"
 
 namespace
@@ -10,6 +11,11 @@ namespace
 generic_factory<morale_type_data> morale_data( "morale type" );
 
 } // namespace
+
+generic_factory<morale_type_data> &cata::lua_platform::detail::morale_type_registry()
+{
+    return morale_data;
+}
 
 template<>
 const morale_type_data &morale_type::obj() const

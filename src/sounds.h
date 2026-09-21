@@ -99,6 +99,40 @@ struct enum_traits<sounds::sound_t> {
 
 namespace sfx
 {
+
+struct playlist_entry_definition {
+    std::string file;
+    int volume = 100;
+    // Platform-owned playlists may use a validated absolute mod asset path.
+    bool absolute_path = false;
+};
+
+struct playlist_definition {
+    std::string id;
+    bool shuffle = false;
+    std::vector<playlist_entry_definition> entries;
+};
+
+std::optional<playlist_definition> playlist_registry_get( std::string_view id );
+void playlist_registry_set( const playlist_definition &value );
+void playlist_registry_erase( std::string_view id );
+
+/** Play a local one-shot effect.  Absolute paths are reserved for validated internal assets. */
+void play_sound_file( std::string_view file, int volume, bool absolute_path = false );
+
+struct sound_effect_key {
+    std::string id;
+    std::string variant;
+    std::string season;
+    std::optional<bool> indoors;
+    std::optional<bool> night;
+};
+
+void register_sound_effect( const sound_effect_key &key, int volume,
+                            const std::vector<std::string> &files );
+void register_sound_effect_preload( const sound_effect_key &key );
+void erase_sound_effect( const sound_effect_key &key );
+void erase_sound_effect_preload( const sound_effect_key &key );
 //Channel assignments:
 enum class channel : int {
     any = -1,                   //Finds the first available channel

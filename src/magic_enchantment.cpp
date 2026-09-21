@@ -19,6 +19,7 @@
 #include "generic_factory.h"
 #include "item.h"
 #include "json.h"
+#include "lua_platform_content.h"
 #include "map.h"
 #include "mod_tracker.h"
 #include "monster.h"
@@ -193,6 +194,11 @@ namespace
 {
 generic_factory<enchantment> spell_factory( "enchantment" );
 } // namespace
+
+generic_factory<enchantment> &cata::lua_platform::detail::enchantment_registry()
+{
+    return spell_factory;
+}
 
 template<>
 const enchantment &string_id<enchantment>::obj() const
@@ -867,6 +873,15 @@ void enchant_cache::force_add( const enchant_cache &rhs )
         skill_values_multiply[pair_values.first] += pair_values.second;
     }
 
+    for( const std::pair<const std::string, double> &pair_values : rhs.custom_values_add ) {
+        custom_values_add[pair_values.first] += pair_values.second;
+    }
+    for( const std::pair<const std::string, double> &pair_values :
+         rhs.custom_values_multiply ) {
+        // values do not multiply against each other, they add.
+        custom_values_multiply[pair_values.first] += pair_values.second;
+    }
+
     for( const std::pair<const damage_type_id, double> &pair_values : rhs.damage_values_add ) {
         damage_values_add[pair_values.first] += pair_values.second;
     }
@@ -985,6 +1000,25 @@ void enchant_cache::force_add_with_dialogue( const enchantment &rhs, const const
         // values do not multiply against each other, they add.
         // so +10% and -10% will add to 0%
         skill_values_multiply[pair_values.first] += pair_values.second.evaluate( d );
+    }
+
+    for( const std::pair<const std::string, dbl_or_var> &pair_values :
+         rhs.custom_values_add ) {
+        custom_values_add[pair_values.first] += pair_values.second.evaluate( d );
+    }
+    for( const std::pair<const std::string, dbl_or_var> &pair_values :
+         rhs.custom_values_multiply ) {
+        // values do not multiply against each other, they add.
+        // so +10% and -10% will add to 0%
+        custom_values_multiply[pair_values.first] += pair_values.second.evaluate( d );
+    }
+    for( const enchantment::platform_modifier &modifier : rhs.platform_modifiers ) {
+        if( modifier.kind == "custom" ) {
+            const double add = modifier.add ? modifier.add( d ) : 0.0;
+            const double multiply = modifier.multiply ? modifier.multiply( d ) : 0.0;
+            custom_values_add[modifier.target] += add;
+            custom_values_multiply[modifier.target] += multiply;
+        }
     }
 
     for( const std::pair<const bodypart_str_id, dbl_or_var> &pair_values :
@@ -1165,6 +1199,11 @@ double enchant_cache::get_skill_value_add( const skill_id &value ) const
     return get_value<skill_id>( value, skill_values_add );
 }
 
+double enchant_cache::get_custom_value_add( const std::string &value ) const
+{
+    return get_value<std::string>( value, custom_values_add );
+}
+
 int enchant_cache::get_encumbrance_add( const bodypart_str_id &value ) const
 {
     return get_value<bodypart_str_id>( value,
@@ -1194,6 +1233,11 @@ double enchant_cache::get_value_multiply( const enchant_vals::mod value ) const
 double enchant_cache::get_skill_value_multiply( const skill_id &value ) const
 {
     return get_value<skill_id>( value, skill_values_multiply );
+}
+
+double enchant_cache::get_custom_value_multiply( const std::string &value ) const
+{
+    return get_value<std::string>( value, custom_values_multiply );
 }
 
 double enchant_cache::get_encumbrance_multiply( const bodypart_str_id &value ) const
@@ -1274,6 +1318,13 @@ double enchant_cache::modify_value( const skill_id &mod_val, double value ) cons
 {
     value += get_skill_value_add( mod_val );
     value *= 1.0 + get_skill_value_multiply( mod_val );
+    return value;
+}
+
+double enchant_cache::modify_value( const std::string &mod_val, double value ) const
+{
+    value += get_custom_value_add( mod_val );
+    value *= 1.0 + get_custom_value_multiply( mod_val );
     return value;
 }
 
@@ -1492,6 +1543,8 @@ void enchant_cache::clear()
     values_multiply.clear();
     skill_values_add.clear();
     skill_values_multiply.clear();
+    custom_values_add.clear();
+    custom_values_multiply.clear();
     damage_values_add.clear();
     damage_values_multiply.clear();
     armor_values_add.clear();

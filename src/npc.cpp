@@ -183,11 +183,6 @@ static void starting_inv_ammo( npc &who, std::list<item> &res, int multiplier );
 
 template <typename T> struct enum_traits;
 
-template<>
-struct enum_traits<npc_mission> {
-    static constexpr npc_mission last = npc_mission::NPC_MISSION_LAST;
-};
-
 namespace io
 {
 template<>
@@ -268,11 +263,21 @@ std::vector<activity_id> job_data::get_prioritised_vector() const
     return ret;
 }
 
+static std::atomic<std::uint64_t> next_platform_npc_identity_generation { 1 };
+
+static std::uint64_t allocate_platform_npc_identity_generation()
+{
+    const std::uint64_t result = next_platform_npc_identity_generation.fetch_add(
+                                     1, std::memory_order_relaxed );
+    return result;
+}
+
 npc::npc()
     : restock( calendar::turn_zero )
     , companion_mission_time( calendar::before_time_starts )
     , companion_mission_time_ret( calendar::before_time_starts )
 {
+    platform_identity_generation_ = allocate_platform_npc_identity_generation();
     last_updated = calendar::turn;
     last_player_seen_pos = std::nullopt;
     last_seen_player_turn = 999;
@@ -3983,6 +3988,11 @@ void npc::set_unique_id( const std::string &id )
 std::string npc::get_unique_id() const
 {
     return unique_id;
+}
+
+std::uint64_t npc::platform_identity_generation() const noexcept
+{
+    return platform_identity_generation_;
 }
 
 void npc::set_mission( npc_mission new_mission )

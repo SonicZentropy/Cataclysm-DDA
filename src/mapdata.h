@@ -37,6 +37,11 @@ struct itype;
 struct ter_t;
 template <typename T> class generic_factory;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+} // namespace cata::lua_platform
+
 namespace mapdata
 {
 
@@ -518,6 +523,7 @@ void init_mapdata();
 
 //handles data common between terrain and furniture
 struct map_data_common_t {
+        friend class cata::lua_platform::content_transaction;
         std::set<emit_id> emissions;
         translation lockpick_message; // Lockpick action: message when successfully lockpicked
         cata::value_ptr<map_shoot_info> shoot;
@@ -695,6 +701,7 @@ struct map_data_common_t {
 * Short for terrain type. This struct defines all of the metadata for a given terrain id (an enum below).
 */
 struct ter_t : map_data_common_t {
+    friend class cata::lua_platform::content_transaction;
 
     std::vector<std::pair<ter_str_id, mod_id>> src;
 
@@ -761,6 +768,7 @@ void reset_furn_ter();
  */
 
 struct furn_t : map_data_common_t {
+    friend class cata::lua_platform::content_transaction;
 
     std::vector<std::pair<furn_str_id, mod_id>> src;
 

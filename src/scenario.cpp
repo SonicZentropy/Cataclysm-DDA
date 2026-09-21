@@ -51,6 +51,19 @@ scenario::scenario()
 {
 }
 
+void scenario::initialize_default_calendar()
+{
+    // Match the option-dependent defaults used by a fresh JSON scenario.
+    const int default_start_of_game_day = 1 + get_option<int>( "SEASON_LENGTH" ) / 3 * 2;
+    // The cataclysm started five days before game start.
+    const int default_start_of_cataclysm_day = default_start_of_game_day - 5;
+    _default_start_of_cataclysm = calendar::turn_zero +
+                                  1_days * ( default_start_of_cataclysm_day - 1 );
+    _default_start_of_game = calendar::turn_zero + 1_hours * 8 +
+                             1_days * ( default_start_of_game_day - 1 );
+    reset_calendar();
+}
+
 void scenario::load_scenario( const JsonObject &jo, const std::string &src )
 {
     all_scenarios.load( jo, src );

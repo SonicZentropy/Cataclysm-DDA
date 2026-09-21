@@ -59,6 +59,7 @@
 #include "mapbuffer.h"
 #include "mapdata.h"
 #include "material.h"
+#include "vehicle_uid.h"
 #include "math_defines.h"
 #include "math_parser_diag_value.h"
 #include "messages.h"
@@ -240,7 +241,7 @@ units::volume vehicle_stack::stored_volume() const
 
 // Vehicle class methods.
 
-vehicle::vehicle( const vproto_id &proto_id )
+vehicle::vehicle( const vproto_id &proto_id ) : uid_()
 {
     face.init( 0_degrees );
     move.init( 0_degrees );
@@ -259,6 +260,14 @@ vehicle::vehicle( const vproto_id &proto_id )
         // so translated the prototype name again.
         name = proto.name.translated();
         refresh( );
+    }
+    ensure_uid();
+}
+
+void vehicle::ensure_uid()
+{
+    if( !uid_.is_valid() ) {
+        uid_.deserialize( generate_next_vehicle_uid() );
     }
 }
 
@@ -4826,6 +4835,41 @@ bool vehicle::is_rotorcraft( map &here ) const
            has_sufficient_rotorlift( here );
 }
 
+double vehicle::total_balloon_lift() const
+{
+    // Buoyant lift in newtons. Each balloon part declares a "balloon_height" value
+    // which we treat as the effective volume of lifting gas in cubic meters.
+    // Net lift of a helium/hydrogen envelope near sea level is roughly 1.1 kg/m^3.
+    // Damaged envelopes leak gas, scaling lift down with their remaining health.
+    constexpr double net_lift_kg_per_m3 = 1.1;
+    double lift_kg = 0.0;
+    for( const int balloon : balloons ) {
+        const vehicle_part &vp = parts[balloon];
+        if( vp.is_broken() || vp.removed ) {
+            continue;
+        }
+        if( !vp.info().balloon_info ) {
+            continue;
+        }
+        lift_kg += vp.info().balloon_info->height * net_lift_kg_per_m3 * vp.health_percent();
+    }
+    // convert to newtons.
+    return lift_kg * 9.8;
+}
+
+bool vehicle::has_sufficient_balloonlift( map &here ) const
+{
+    // comparison of newton to newton - convert kg to newton.
+    return total_balloon_lift() >= to_kilogram( total_mass( here ) ) * 9.8;
+}
+
+bool vehicle::is_airship( map &here ) const
+{
+    // A lighter-than-air craft floats on its balloons and is steered by propellers.
+    // Buoyancy keeps it aloft whether or not a pilot is aboard.
+    return !balloons.empty() && has_sufficient_balloonlift( here );
+}
+
 bool vehicle::is_flyable() const
 {
     return flyable;
@@ -5908,6 +5952,25 @@ vehicle *vehicle::find_vehicle( const map &here, const tripoint_abs_ms &where )
     return nullptr;
 }
 
+vehicle *vehicle::find_vehicle_by_uid( map &here, const int64_t uid )
+{
+    if( uid <= 0 ) {
+        return nullptr;
+    }
+
+    vehicle *found = nullptr;
+    for( const wrapped_vehicle &wrapped : here.get_vehicles() ) {
+        if( wrapped.v == nullptr || wrapped.v->uid().get_value() != uid ) {
+            continue;
+        }
+        if( found != nullptr && found != wrapped.v ) {
+            return nullptr;
+        }
+        found = wrapped.v;
+    }
+    return found;
+}
+
 vehicle *vehicle::find_vehicle_using_parts( const map &here,  const tripoint_abs_ms &where )
 {
     // Is it in the reality bubble?
@@ -6830,6 +6893,7 @@ void vehicle::refresh( const bool remove_fakes )
     wheelcache.clear();
     rail_wheelcache.clear();
     rotors.clear();
+    balloons.clear();
     steering.clear();
     speciality.clear();
     floating.clear();
@@ -6915,6 +6979,9 @@ void vehicle::refresh( const bool remove_fakes )
         }
         if( vpi.has_flag( VPFLAG_ROTOR ) ) {
             rotors.push_back( p );
+        }
+        if( vpi.balloon_info ) {
+            balloons.push_back( p );
         }
         if( vp.part().is_battery() && !vp.part().has_flag( vp_flag::carried_flag ) ) {
             batteries.push_back( p );

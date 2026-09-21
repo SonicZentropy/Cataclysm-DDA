@@ -54,6 +54,14 @@ class mission;
 class monster;
 class talker;
 class vehicle;
+template<typename E>
+struct enum_traits;
+
+namespace io
+{
+template<typename E>
+std::string enum_to_string( E );
+} // namespace io
 
 namespace npc_factions
 {
@@ -178,6 +186,17 @@ enum npc_mission : int {
     NPC_MISSION_CAMP_RESIDENT, // Attached to camp, works jobs + has free time
     NPC_MISSION_LAST
 };
+
+template<>
+struct enum_traits<npc_mission> {
+    static constexpr npc_mission last = npc_mission::NPC_MISSION_LAST;
+};
+
+namespace io
+{
+template<>
+std::string enum_to_string<npc_mission>( npc_mission data );
+} // namespace io
 
 struct npc_companion_mission {
     mission_id miss_id;
@@ -1677,6 +1696,8 @@ class npc : public Character
         attitude_group get_attitude_group( npc_attitude att ) const;
         void set_unique_id( const std::string &id );
         std::string get_unique_id() const;
+        /** Stable persisted identity generation for Platform task ownership. */
+        std::uint64_t platform_identity_generation() const noexcept;
     protected:
         void store( JsonOut &json ) const;
         void load( const JsonObject &data );
@@ -1700,6 +1721,7 @@ class npc : public Character
         npc_companion_mission comp_mission;
 
         std::string unique_id;
+        std::uint64_t platform_identity_generation_ = 0; // NOLINT(cata-serialize)
 };
 
 /** An NPC with standard stats */

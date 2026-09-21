@@ -2,6 +2,7 @@
 #ifndef CATA_SRC_MONGROUP_H
 #define CATA_SRC_MONGROUP_H
 
+#include <cstdint>
 #include <map>
 #include <set>
 #include <string>
@@ -16,8 +17,22 @@
 #include "point.h"
 #include "type_id.h"
 
+#if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
+    #include "lua_platform_identity.h"
+#endif
+
 class JsonObject;
 class JsonOut;
+
+namespace cata::lua_platform::detail
+{
+void insert_platform_monster_blacklist( const std::vector<std::string> &,
+                                        bool );
+void erase_platform_monster_blacklist( const std::vector<std::string> &,
+                                       bool );
+std::vector<std::string> monster_blacklist_snapshot();
+std::vector<std::string> monster_whitelist_snapshot();
+} // namespace cata::lua_platform::detail
 // from overmap.h
 class overmap;
 struct MonsterGroupEntry;
@@ -171,6 +186,11 @@ struct mongroup {
         type( ptype ), abs_pos( ppos ), population( ppop ), target( ptarget ),
         interest( pint ), dying( pdie ), horde( phorde ) { }
     mongroup() = default;
+#if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
+    std::uint64_t lua_identity() const noexcept {
+        return lua_identity_.value();
+    }
+#endif
     bool is_safe() const;
     bool empty() const;
     void clear();
@@ -228,6 +248,10 @@ struct mongroup {
     void deserialize( const JsonObject &jo );
     void deserialize_legacy( const JsonObject &jo );
     void serialize( JsonOut &json ) const;
+
+#if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
+    cata::lua_platform::native_object_identity lua_identity_;
+#endif
 };
 
 template<>
@@ -238,6 +262,14 @@ struct enum_traits<mongroup::horde_behaviour> {
 class MonsterGroupManager
 {
     public:
+        friend void cata::lua_platform::detail::insert_platform_monster_blacklist(
+            const std::vector<std::string> &, bool );
+        friend void cata::lua_platform::detail::erase_platform_monster_blacklist(
+            const std::vector<std::string> &, bool );
+        friend std::vector<std::string>
+        cata::lua_platform::detail::monster_blacklist_snapshot();
+        friend std::vector<std::string>
+        cata::lua_platform::detail::monster_whitelist_snapshot();
         static void LoadMonsterGroup( const JsonObject &jo );
         static void LoadMonsterBlacklist( const JsonObject &jo );
         static void LoadMonsterWhitelist( const JsonObject &jo );

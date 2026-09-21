@@ -39,6 +39,12 @@ class talker;
 class const_talker;
 struct construction;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+class presentation_content_transaction;
+}
+
 inline const faction_id your_fac( "your_followers" );
 const std::string type_fac_hash_str = "__FAC__";
 
@@ -47,6 +53,8 @@ extern const std::vector<zone_type_id> ignorable_zone_types;
 class zone_type
 {
     private:
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::presentation_content_transaction;
         translation name_;
         translation desc_;
         field_type_str_id field_;
@@ -411,6 +419,11 @@ class zone_data
         tripoint_abs_ms cached_shift;
         shared_ptr_fast<zone_options> options;
         bool is_displayed;
+        // Transient object identity for generation-safe native handles.  Copies
+        // and moves of the same logical zone retain the anchor, while a newly
+        // constructed or deserialized zone receives a distinct identity.
+        std::shared_ptr<const void> lifetime_identity =
+            std::make_shared<unsigned char>( 0 ); // NOLINT(cata-serialize)
 
     public:
         zone_data() {
@@ -474,6 +487,7 @@ class zone_data
 
         // returns true if name is changed
         bool set_name();
+        bool set_name( const std::string &new_name );
         // returns true if type is changed
         bool set_type();
         // We need to be able to suppress the display of zones when the movement is part of a map rotation, as the underlying
@@ -553,6 +567,15 @@ class zone_data
             }
             return end;
         }
+        std::weak_ptr<const void> get_lifetime_identity() const {
+            return lifetime_identity;
+        }
+        tripoint_rel_ms get_personal_start_point() const {
+            return personal_start;
+        }
+        tripoint_rel_ms get_personal_end_point() const {
+            return personal_end;
+        }
         void update_cached_shift( const tripoint_abs_ms &player_loc ) {
             cached_shift = player_loc;
         }
@@ -628,17 +651,18 @@ class zone_manager
         void clear();
 
         // For addition of regular and vehicle zones
-        void add( const std::string &name, const zone_type_id &type, const faction_id &faction,
-                  bool invert, bool enabled,
-                  const tripoint_abs_ms &start, const tripoint_abs_ms &end,
-                  const shared_ptr_fast<zone_options> &options = nullptr,
-                  bool silent = false, map *pmap = nullptr );
+        zone_data *add( const std::string &name, const zone_type_id &type, const faction_id &faction,
+                        bool invert, bool enabled,
+                        const tripoint_abs_ms &start, const tripoint_abs_ms &end,
+                        const shared_ptr_fast<zone_options> &options = nullptr,
+                        bool silent = false, map *pmap = nullptr,
+                        bool allow_vehicle_binding = true );
 
         // For addition of personal zones
-        void add( const std::string &name, const zone_type_id &type, const faction_id &faction,
-                  bool invert, bool enabled,
-                  const tripoint_rel_ms &start, const tripoint_rel_ms &end,
-                  const shared_ptr_fast<zone_options> &options = nullptr );
+        zone_data *add( const std::string &name, const zone_type_id &type, const faction_id &faction,
+                        bool invert, bool enabled,
+                        const tripoint_rel_ms &start, const tripoint_rel_ms &end,
+                        const shared_ptr_fast<zone_options> &options = nullptr );
 
         // get first matching zone
         const zone_data *get_zone_at( const tripoint_abs_ms &where, const zone_type_id &type,
@@ -646,8 +670,8 @@ class zone_manager
         // get all matching zones (useful for LOOT_CUSTOM and LOOT_ITEM_GROUP)
         std::vector<zone_data const *> get_zones_at( const tripoint_abs_ms &where, const zone_type_id &type,
                 const faction_id &fac = your_fac ) const;
-        void create_vehicle_loot_zone( class vehicle &vehicle, const point_rel_ms &mount_point,
-                                       zone_data &new_zone, map *pmap = nullptr );
+        zone_data *create_vehicle_loot_zone( class vehicle &vehicle, const point_rel_ms &mount_point,
+                                             zone_data &new_zone, map *pmap = nullptr );
 
         bool remove( zone_data &zone );
 

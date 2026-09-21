@@ -1,5 +1,12 @@
 #include "faction.h"
 
+#include <character_id.h>
+#include <color.h>
+#include <generic_factory.h>
+#include <plf/list.h>
+#include <shop_cons_rate.h>
+#include <stomach.h>
+#include <translation.h>
 #include <algorithm>
 #include <bitset>
 #include <map>
@@ -13,6 +20,7 @@
 #include "debug.h"
 #include "flexbuffer_json.h"
 #include "game.h"
+#include "lua_platform_content.h"
 #include "pimpl.h"
 #include "string_formatter.h"
 #include "translations.h"
@@ -25,6 +33,11 @@ namespace npc_factions
 {
 static std::vector<faction_template> all_templates;
 } // namespace npc_factions
+
+std::vector<faction_template> &cata::lua_platform::detail::faction_template_registry()
+{
+    return npc_factions::all_templates;
+}
 
 faction_template::faction_template()
 {

@@ -46,6 +46,7 @@
 #include "item_location.h"
 #include "itype.h"
 #include "localized_comparator.h"
+#include "lua_platform_content.h"
 #include "magic_type.h"
 #include "mutation.h"
 #include "options.h"
@@ -111,6 +112,11 @@ std::string character_requirement_text( const scaling_stat stat, const int requi
 }
 
 } // namespace
+
+generic_factory<crafting_category> &cata::lua_platform::detail::crafting_category_registry()
+{
+    return craft_cat_list;
+}
 
 template<>
 const crafting_category &string_id<crafting_category>::obj() const

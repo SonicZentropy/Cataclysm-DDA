@@ -208,6 +208,7 @@ class window
         virtual void draw_controls() = 0;
         void draw_filter( const input_context &ctxt, bool filtering_active );
         void hide_if_hidden() const;
+        void set_redraw_underlay( bool value );
 };
 
 #ifdef TUI
@@ -221,8 +222,12 @@ bool InputFloat( const char *label, float *v, float step = 0.0f, float step_fast
 
 void PushGuiFont();
 void PushMonoFont();
+void PushGuiFontScaled( float scale );
+void PopGuiFontScaled();
 void PushGuiFont1_5x();
 void PopGuiFont1_5x();
+
+bool interaction_suppressed();
 
 bool BeginRightAlign( const char *str_id );
 void EndRightAlign();

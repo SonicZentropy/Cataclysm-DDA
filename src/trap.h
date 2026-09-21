@@ -13,6 +13,11 @@
 #include "color.h"
 #include "coords_fwd.h"
 #include "flat_set.h"
+
+namespace cata::lua_platform
+{
+class content_transaction;
+} // namespace cata::lua_platform
 #include "magic.h"
 #include "translation.h"
 #include "type_id.h"
@@ -119,6 +124,7 @@ struct trap {
 
         int sym = 0;
         nc_color color;
+        friend class cata::lua_platform::content_transaction;
     private:
         /**
          * How easy it is to spot the trap. Smaller values means it's easier to spot.
@@ -143,6 +149,8 @@ struct trap {
         update_mapgen_id map_regen;
         trap_function act;
         translation name_;
+        std::string lua_platform_mod;
+        std::string lua_platform_trigger_handler;
 
         std::optional<translation> memorial_male;
         std::optional<translation> memorial_female;

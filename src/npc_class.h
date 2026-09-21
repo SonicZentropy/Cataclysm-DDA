@@ -19,6 +19,11 @@ class JsonObject;
 class Trait_group;
 class item;
 class npc;
+
+namespace cata::lua_platform
+{
+class world_content_transaction;
+} // namespace cata::lua_platform
 struct const_dialogue;
 struct shopkeeper_blacklist;
 struct shopkeeper_whitelist;
@@ -59,6 +64,7 @@ struct shopkeeper_item_group {
     bool strict = false;
     translation refusal;
     std::function<bool( const_dialogue const & )> condition;
+    std::function<bool( npc const & )> platform_condition;
 
     // Rigid shopkeeper groups will be processed a single time. Default groups are not rigid, and will be processed until the shopkeeper has no more room or remaining value to populate goods with.
     bool rigid = false;
@@ -76,6 +82,7 @@ struct shopkeeper_item_group {
 
 class npc_class
 {
+        friend class cata::lua_platform::world_content_transaction;
     private:
         translation name;
         translation job_description;

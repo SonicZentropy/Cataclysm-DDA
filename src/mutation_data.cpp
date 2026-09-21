@@ -20,6 +20,7 @@
 #include "generic_factory.h"
 #include "json.h"
 #include "localized_comparator.h"
+#include "lua_platform_content.h"
 #include "magic_enchantment.h"
 #include "memory_fast.h"
 #include "npc.h"
@@ -53,9 +54,49 @@ namespace
 generic_factory<mutation_branch> trait_factory( "trait" );
 } // namespace
 
+generic_factory<mutation_branch> &cata::lua_platform::detail::mutation_registry()
+{
+    return trait_factory;
+}
+
 std::vector<dream> dreams;
+
+void cata::lua_platform::detail::append_dream( const dream &value )
+{
+    dreams.push_back( value );
+}
+
+std::size_t cata::lua_platform::detail::dream_count()
+{
+    return dreams.size();
+}
+
+void cata::lua_platform::detail::truncate_dreams( const std::size_t count )
+{
+    if( count <= dreams.size() ) {
+        dreams.resize( count );
+    }
+}
 std::map<mutation_category_id, std::vector<trait_id> > mutations_category;
 static std::map<mutation_category_id, mutation_category_trait> mutation_category_traits;
+
+const mutation_category_trait *
+cata::lua_platform::detail::mutation_category_registry_find( const std::string &id )
+{
+    const auto found = mutation_category_traits.find( mutation_category_id( id ) );
+    return found == mutation_category_traits.end() ? nullptr : &found->second;
+}
+
+void cata::lua_platform::detail::mutation_category_registry_set(
+    const mutation_category_trait &value )
+{
+    mutation_category_traits[value.id] = value;
+}
+
+void cata::lua_platform::detail::mutation_category_registry_erase( const std::string &id )
+{
+    mutation_category_traits.erase( mutation_category_id( id ) );
+}
 
 template<>
 const mutation_branch &string_id<mutation_branch>::obj() const
@@ -573,6 +614,33 @@ int mutation_branch::bionic_slot_bonus( const bodypart_str_id &part ) const
     }
 }
 
+void mutation_branch::set_platform_text( const std::string &name,
+        const std::string &description )
+{
+    raw_name = no_translation( name );
+    raw_desc = no_translation( description );
+}
+
+void mutation_branch::set_platform_spawn_item( const std::string &item,
+        const std::string &message )
+{
+    spawn_item = itype_id( item );
+    raw_spawn_item_message = no_translation( message );
+}
+
+void mutation_branch::set_platform_ranged_mutation( const std::string &item,
+        const std::string &message )
+{
+    ranged_mutation = itype_id( item );
+    raw_ranged_mutation_message = no_translation( message );
+}
+
+void mutation_branch::set_platform_bionic_slot_bonus( const bodypart_str_id &part,
+        const int amount )
+{
+    bionic_slot_bonuses[part] = amount;
+}
+
 std::string mutation_branch::spawn_item_message() const
 {
     return raw_spawn_item_message.translated();
@@ -925,6 +993,22 @@ void mutation_branch::load_trait_blacklist( const JsonObject &jsobj )
     }
 }
 
+void cata::lua_platform::detail::insert_platform_trait_blacklist(
+    const std::vector<std::string> &entries )
+{
+    for( const std::string &entry : entries ) {
+        trait_blacklist.insert( trait_id( entry ) );
+    }
+}
+
+void cata::lua_platform::detail::erase_platform_trait_blacklist(
+    const std::vector<std::string> &entries )
+{
+    for( const std::string &entry : entries ) {
+        trait_blacklist.erase( trait_id( entry ) );
+    }
+}
+
 bool mutation_branch::trait_is_blacklisted( const trait_id &tid )
 {
     return trait_blacklist.count( tid );
@@ -974,7 +1058,14 @@ void mutation_branch::finalize()
 void mutation_branch::finalize_all()
 {
     trait_factory.finalize();
-    for( const mutation_branch &branch : get_all() ) {
+    cata::lua_platform::detail::refresh_mutation_registry_cache();
+    finalize_trait_blacklist();
+}
+
+void cata::lua_platform::detail::refresh_mutation_registry_cache()
+{
+    mutations_category.clear();
+    for( const mutation_branch &branch : mutation_branch::get_all() ) {
         for( const mutation_category_id &cat : branch.category ) {
             mutations_category[cat].emplace_back( branch.id );
         }
@@ -984,7 +1075,6 @@ void mutation_branch::finalize_all()
             mutations_category[mutation_category_ANY].emplace_back( branch.id );
         }
     }
-    finalize_trait_blacklist();
 }
 
 void mutation_branch::finalize_trait_blacklist()
@@ -1001,6 +1091,29 @@ void mutation_branch::load_trait_group( const JsonObject &jsobj )
     const trait_group::Trait_group_tag group_id( jsobj.get_string( "id" ) );
     const std::string subtype = jsobj.get_string( "subtype", "old" );
     load_trait_group( jsobj, group_id, subtype );
+}
+
+void cata::lua_platform::detail::insert_platform_trait_group(
+    const std::string &id,
+    const std::vector<platform_trait_group_entry> &entries )
+{
+    auto group = make_shared_fast<Trait_group_collection>( 100 );
+    for( const platform_trait_group_entry &entry : entries ) {
+        if( entry.group ) {
+            group->add_group_entry( trait_group::Trait_group_tag( entry.id ),
+                                    static_cast<int>( entry.weight ) );
+        } else {
+            group->add_trait_entry( trait_id( entry.id ), entry.variant,
+                                    static_cast<int>( entry.weight ) );
+        }
+    }
+    trait_groups[trait_group::Trait_group_tag( id )] = std::move( group );
+}
+
+void cata::lua_platform::detail::erase_platform_trait_group(
+    const std::string &id )
+{
+    trait_groups.erase( trait_group::Trait_group_tag( id ) );
 }
 
 static Trait_group &make_group_or_throw( const trait_group::Trait_group_tag &gid,

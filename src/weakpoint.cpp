@@ -21,6 +21,8 @@
 #include "map.h"
 #include "generic_factory.h"
 #include "item.h"
+#include "lua_platform_content.h"
+#include "lua_platform_runtime.h"
 #include "magic_enchantment.h"
 #include "messages.h"
 #include "monster.h"
@@ -49,6 +51,11 @@ namespace
 generic_factory<weakpoints> weakpoints_factory( "weakpoint sets" );
 
 } // namespace
+
+generic_factory<weakpoints> &cata::lua_platform::detail::weakpoint_set_registry()
+{
+    return weakpoints_factory;
+}
 
 /** @relates string_id */
 template<>
@@ -314,6 +321,10 @@ void weakpoint_effect::apply_to( Creature &target, int total_damage,
                     get_talker_for( target ) );
         eoc->activate( d );
     }
+    cata::lua_platform::invoke_weakpoint_effect_handler(
+        lua_platform_set_id, lua_platform_weakpoint_id,
+        lua_platform_mod, lua_platform_handler,
+        target, total_damage, attack );
 
     if( x_in_y( rng( instant_death_chance.first, instant_death_chance.second ), 100 ) ) {
         target.die( &get_map(), attack.source == nullptr ? nullptr : attack.source );

@@ -41,6 +41,12 @@ using mon_action_defend = void ( * )( monster &, Creature *, dealt_projectile_at
 using bodytype_id = std::string;
 class JsonObject;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+class creatures_content_transaction;
+} // namespace cata::lua_platform
+
 // These are triggers which may affect the monster's anger or morale.
 // They are handled in monster::check_triggers(), in monster.cpp
 enum class mon_trigger : int {
@@ -299,6 +305,8 @@ struct monster_death_effect {
     std::optional<effect_on_condition_id> eoc;
     translation death_message;
     mdeath_type corpse_type = mdeath_type::NORMAL;
+    std::string lua_platform_mod;
+    std::string lua_platform_handler;
 
     void load( const JsonObject &jo );
     void deserialize( const JsonObject &data );
@@ -343,6 +351,8 @@ struct revive_type {
 struct mtype {
     private:
         friend class MonsterGenerator;
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::creatures_content_transaction;
 
         enum_bitset<mon_trigger> anger;
         enum_bitset<mon_trigger> fear;
@@ -444,6 +454,8 @@ struct mtype {
     public:
         // special attack frequencies and function pointers
         std::map<std::string, mtype_special_attack> special_attacks;
+        std::string lua_platform_attack_mod;
+        std::map<std::string, std::string> lua_platform_attack_handlers;
         /** Emission sources that cycle each turn the monster remains alive */
         std::map<emit_id, time_duration> emit_fields;
         std::optional<resistances> armor_proportional; /**load-time only*/
@@ -620,6 +632,7 @@ struct mtype {
         std::string get_footsteps() const;
         void set_strategy();
         void add_goal( const std::string &goal_id );
+        void rebuild_goals();
         const behavior::node_t *get_goals() const;
         std::string get_difficulty_description() const;
         std::string get_size_name() const;

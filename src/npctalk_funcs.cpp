@@ -1,13 +1,16 @@
 #include "npctalk.h" // IWYU pragma: associated
 
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <list>
 #include <memory>
 #include <optional>
 #include <ostream>
 #include <set>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -31,6 +34,7 @@
 #include "event.h"
 #include "event_bus.h"
 #include "faction.h"
+#include "fault.h"
 #include "flexbuffer_json.h"
 #include "game.h"
 #include "game_constants.h"
@@ -41,6 +45,7 @@
 #include "magic.h"
 #include "map.h"
 #include "martialarts.h"
+#include "math_parser_diag_value.h"
 #include "messages.h"
 #include "mission.h"
 #include "monster.h"
@@ -61,6 +66,9 @@
 #include "translation.h"
 #include "translations.h"
 #include "uilist.h"
+#include "units.h"
+#include "veh_type.h"
+#include "vehicle.h"
 #include "viewer.h"
 
 static const efftype_id effect_allow_sleep( "allow_sleep" );
@@ -311,6 +319,258 @@ void talk_function::do_vehicle_deconstruct( npc &p )
 void talk_function::do_vehicle_repair( npc &p )
 {
     p.assign_activity( multi_vehicle_repair_activity_actor() );
+}
+
+// Vehicle repair service hooks. The interactive part repair/install/remove UI and
+// the deferred repair activity actors are not part of this port; these entry
+// points provide the NPC diag-value contract consumed by the Lua vehicle service
+// bindings.
+static const std::string vehicle_part_repair_target = "vehicle_part_repair_target";
+static const std::string vehicle_part_repair_price_multiplier =
+    "vehicle_part_repair_price_multiplier";
+static const std::string vehicle_full_repair_valid = "vehicle_full_repair_selection_valid";
+static const std::string vehicle_full_repair_vehicle_name = "vehicle_full_repair_vehicle_name";
+static const std::string vehicle_full_repair_part_count = "vehicle_full_repair_part_count";
+static const std::string vehicle_full_repair_cost = "vehicle_full_repair_cost";
+static const std::string vehicle_full_repair_cost_text = "vehicle_full_repair_cost_text";
+static const std::string vehicle_full_repair_time = "vehicle_full_repair_time";
+static const std::string vehicle_full_repair_time_text = "vehicle_full_repair_time_text";
+static const std::string vehicle_full_repair_status = "vehicle_full_repair_status";
+static const std::string vehicle_full_repair_snapshot = "vehicle_full_repair_snapshot";
+static const std::string vehicle_part_install_price_multiplier =
+    "vehicle_part_install_price_multiplier";
+static const std::string vehicle_part_service_status = "vehicle_part_service_status";
+
+static vehicle *marked_vehicle_part_repair_target( map &here )
+{
+    avatar &player_character = get_avatar();
+    for( wrapped_vehicle &wrapped : here.get_vehicles() ) {
+        vehicle &veh = *wrapped.v;
+        const diag_value *marker = veh.maybe_get_value( vehicle_part_repair_target );
+        if( marker && marker->is_str() && marker->str() == "yes" &&
+            veh.is_owned_by( player_character ) &&
+            !veh.player_in_control( here, player_character ) ) {
+            return &veh;
+        }
+    }
+    return nullptr;
+}
+
+static bool vehicle_part_repair_is_selectable( const vehicle_part &part )
+{
+    return !part.removed && !part.is_fake && part.max_damage() > 0 &&
+           ( part.damage() > 0 || part.degradation() > 0 || !part.faults().empty() );
+}
+
+static std::string vehicle_part_repair_fault_snapshot( const vehicle_part &part )
+{
+    std::string result;
+    for( const fault_id &fault : part.faults() ) {
+        if( !result.empty() ) {
+            result += '\n';
+        }
+        result += fault.str();
+    }
+    return result;
+}
+
+static std::string vehicle_service_state_snapshot( const vehicle &veh )
+{
+    std::ostringstream result;
+    for( int index = 0; index < veh.part_count(); ++index ) {
+        const vehicle_part &part = veh.part( index );
+        if( part.removed || part.is_fake ) {
+            continue;
+        }
+        const std::string part_id = part.info().id.str();
+        const std::string faults = vehicle_part_repair_fault_snapshot( part );
+        result << index << ':' << part_id.size() << ':' << part_id << ':'
+               << part.mount.x() << ':' << part.mount.y() << ':' << part.damage() << ':'
+               << part.degradation() << ':' << faults.size() << ':' << faults << ';';
+    }
+    return result.str();
+}
+
+static void clear_vehicle_full_repair_quote( npc &p )
+{
+    p.set_value( vehicle_full_repair_valid, 0 );
+    p.set_value( vehicle_full_repair_vehicle_name, "" );
+    p.set_value( vehicle_full_repair_part_count, 0 );
+    p.set_value( vehicle_full_repair_cost, 0 );
+    p.set_value( vehicle_full_repair_cost_text, format_money( 0 ) );
+    p.set_value( vehicle_full_repair_time, 0 );
+    p.set_value( vehicle_full_repair_time_text, "" );
+    p.set_value( vehicle_full_repair_status, "cancelled" );
+}
+
+static double vehicle_part_repair_multiplier( const npc &mechanic )
+{
+    const diag_value *value = mechanic.maybe_get_value( vehicle_part_repair_price_multiplier );
+    return value && value->is_dbl() && value->dbl() > 0.0 ? value->dbl() : 1.0;
+}
+
+static time_duration vehicle_part_repair_service_time( const vehicle_part &part,
+        const Character &mechanic )
+{
+    const vpart_info &info = part.info();
+    if( part.is_broken() ) {
+        return std::max( 1_seconds, info.install_time( mechanic ) );
+    }
+    const int damage_levels = std::max( 1, part.get_base().damage_level() );
+    return std::max( 1_seconds, info.repair_time( mechanic ) * damage_levels );
+}
+
+static void restore_vehicle_part_to_pristine( vehicle_part &part )
+{
+    item restored_base( part.get_base() );
+    restored_base.faults.clear();
+    restored_base.set_degradation( 0 );
+    restored_base.force_set_damage( 0 );
+    part.set_base( std::move( restored_base ) );
+}
+
+static std::vector<int> vehicle_full_repair_part_indices( const vehicle &veh )
+{
+    std::vector<int> result;
+    for( int index = 0; index < veh.part_count(); ++index ) {
+        if( vehicle_part_repair_is_selectable( veh.part( index ) ) ) {
+            result.push_back( index );
+        }
+    }
+    return result;
+}
+
+static int vehicle_part_repair_service_cost( const vehicle_part &part,
+        const double price_multiplier )
+{
+    if( !vehicle_part_repair_is_selectable( part ) || price_multiplier <= 0.0 ) {
+        return 0;
+    }
+    const int pristine_value = units::to_cent( part.info().base_item->price_post );
+    if( pristine_value <= 0 ) {
+        return 0;
+    }
+    const double damage_ratio = std::clamp( part.damage_percent(), 0.0, 1.0 );
+    double fault_value_multiplier = 1.0;
+    for( const fault_id &fault : part.faults() ) {
+        fault_value_multiplier *= std::clamp( fault->price_mod(), 0.0, 1.0 );
+    }
+    const double repair_ratio = damage_ratio +
+                                ( 1.0 - damage_ratio ) * ( 1.0 - fault_value_multiplier );
+    const double calculated_cost = std::ceil( pristine_value * repair_ratio * price_multiplier );
+    return std::max( 1, static_cast<int>( std::min<double>( calculated_cost,
+                                          std::numeric_limits<int>::max() ) ) );
+}
+
+static int add_vehicle_repair_service_cost( const int total, const int cost )
+{
+    if( cost >= std::numeric_limits<int>::max() - total ) {
+        return std::numeric_limits<int>::max();
+    }
+    return total + cost;
+}
+
+static int vehicle_full_repair_service_cost( const vehicle &veh,
+        const std::vector<int> &part_indices, const double price_multiplier )
+{
+    int result = 0;
+    for( const int index : part_indices ) {
+        result = add_vehicle_repair_service_cost( result,
+                 vehicle_part_repair_service_cost( veh.part( index ), price_multiplier ) );
+    }
+    return result;
+}
+
+void talk_function::quote_vehicle_full_repair( npc &p )
+{
+    clear_vehicle_full_repair_quote( p );
+    vehicle *veh = marked_vehicle_part_repair_target( get_map() );
+    if( veh == nullptr ) {
+        p.set_value( vehicle_full_repair_status, "no_vehicle" );
+        return;
+    }
+
+    veh->remove_value( vehicle_full_repair_snapshot );
+    const std::vector<int> part_indices = vehicle_full_repair_part_indices( *veh );
+    p.set_value( vehicle_full_repair_vehicle_name, veh->name );
+    p.set_value( vehicle_full_repair_part_count, static_cast<int>( part_indices.size() ) );
+    if( part_indices.empty() ) {
+        p.set_value( vehicle_full_repair_status, "no_repairs" );
+        return;
+    }
+
+    const int cost = vehicle_full_repair_service_cost( *veh, part_indices,
+                     vehicle_part_repair_multiplier( p ) );
+    if( cost <= 0 ) {
+        p.set_value( vehicle_full_repair_status, "no_value" );
+        return;
+    }
+
+    constexpr time_duration maximum_repair_time = 3_hours;
+    time_duration repair_time = 0_seconds;
+    for( const int index : part_indices ) {
+        repair_time = std::min( maximum_repair_time,
+                                repair_time + std::min( maximum_repair_time,
+                                        vehicle_part_repair_service_time( veh->part( index ), p ) ) );
+    }
+    veh->set_value( vehicle_full_repair_snapshot, vehicle_service_state_snapshot( *veh ) );
+    p.set_value( vehicle_full_repair_valid, 1 );
+    p.set_value( vehicle_full_repair_cost, cost );
+    p.set_value( vehicle_full_repair_cost_text, format_money( cost ) );
+    p.set_value( vehicle_full_repair_time, to_turns<int>( repair_time ) );
+    p.set_value( vehicle_full_repair_time_text, to_string_approx( repair_time ) );
+    p.set_value( vehicle_full_repair_status, "quoted" );
+}
+
+void talk_function::start_vehicle_full_repair( npc &p )
+{
+    vehicle *veh = marked_vehicle_part_repair_target( get_map() );
+    const diag_value *cost_value = p.maybe_get_value( vehicle_full_repair_cost );
+    const int cost = cost_value && cost_value->is_dbl() ? static_cast<int>( cost_value->dbl() ) : 0;
+    const diag_value *count_value = p.maybe_get_value( vehicle_full_repair_part_count );
+    const diag_value *snapshot = veh ? veh->maybe_get_value( vehicle_full_repair_snapshot ) : nullptr;
+    if( veh == nullptr || cost <= 0 || count_value == nullptr || !count_value->is_dbl() ||
+        snapshot == nullptr || !snapshot->is_str() ||
+        snapshot->str() != vehicle_service_state_snapshot( *veh ) ) {
+        clear_vehicle_full_repair_quote( p );
+        p.set_value( vehicle_full_repair_status, "invalidated" );
+        add_msg( m_bad,
+                 _( "The vehicle changed before refurbishment could begin.  %s credits you for the payment." ),
+                 p.get_name() );
+        return;
+    }
+
+    const std::vector<int> part_indices = vehicle_full_repair_part_indices( *veh );
+    if( static_cast<int>( part_indices.size() ) != static_cast<int>( count_value->dbl() ) ||
+        vehicle_full_repair_service_cost( *veh, part_indices,
+                                          vehicle_part_repair_multiplier( p ) ) != cost ) {
+        clear_vehicle_full_repair_quote( p );
+        p.set_value( vehicle_full_repair_status, "invalidated" );
+        return;
+    }
+
+    veh->remove_value( vehicle_full_repair_snapshot );
+    for( const int index : part_indices ) {
+        restore_vehicle_part_to_pristine( veh->part( index ) );
+    }
+    veh->refresh();
+    clear_vehicle_full_repair_quote( p );
+    p.set_value( vehicle_full_repair_status, "complete" );
+    p.remove_effect( effect_currently_busy );
+    add_msg( m_good, _( "%1$s completely refurbishes the %2$s, restoring %3$d parts." ),
+             p.get_name(), veh->name, static_cast<int>( part_indices.size() ) );
+}
+
+void talk_function::select_vehicle_part_service( npc &p )
+{
+    p.set_value( vehicle_part_service_status, "cancelled" );
+    vehicle *veh = marked_vehicle_part_repair_target( get_map() );
+    if( veh == nullptr ) {
+        p.set_value( vehicle_part_service_status, "no_vehicle" );
+        return;
+    }
+    // The interactive part repair/install/remove UI is not part of this port.
+    p.set_value( vehicle_part_service_status, "unsupported" );
 }
 
 void talk_function::do_chop_trees( npc &p )
@@ -592,6 +852,11 @@ void talk_function::bionic_install( npc &p )
     bionic_install_common( p, pc, pc );
 }
 
+void talk_function::bionic_install( npc &p, Character &patient )
+{
+    bionic_install_common( p, get_player_character(), patient );
+}
+
 void talk_function::bionic_install_allies( npc &p )
 {
     npc *patient = pick_follower();
@@ -653,6 +918,11 @@ static void bionic_remove_common( npc &p, Character &patient )
 void talk_function::bionic_remove( npc &p )
 {
     bionic_remove_common( p, get_player_character() );
+}
+
+void talk_function::bionic_remove( npc &p, Character &patient )
+{
+    bionic_remove_common( p, patient );
 }
 
 void talk_function::bionic_remove_allies( npc &p )

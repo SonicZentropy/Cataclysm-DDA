@@ -10,6 +10,7 @@
 #include "cursesdef.h"
 #include "debug.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "map.h"
 #include "output.h"
 #include "point.h"
@@ -270,6 +271,11 @@ namespace
 {
 generic_factory<scent_type> scent_factory( "scent_type" );
 } // namespace
+
+generic_factory<scent_type> &cata::lua_platform::detail::scent_type_registry()
+{
+    return scent_factory;
+}
 
 template<>
 const scent_type &string_id<scent_type>::obj() const

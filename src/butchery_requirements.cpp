@@ -13,12 +13,19 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "item.h"
+#include "lua_platform_content.h"
 #include "requirements.h"
 
 namespace
 {
 generic_factory<butchery_requirements> butchery_req_factory( "butchery_requirements" );
 } // namespace
+
+generic_factory<butchery_requirements> &
+cata::lua_platform::detail::butchery_requirements_registry()
+{
+    return butchery_req_factory;
+}
 
 template<>
 const butchery_requirements &string_id<butchery_requirements>::obj() const
@@ -108,7 +115,7 @@ void butchery_requirements::check_consistency()
 }
 
 std::pair<float, requirement_id> butchery_requirements::get_fastest_requirements(
-    const Character *actor, const temp_crafting_inventory &crafting_inv, creature_size size,
+    const Character *actor, const read_only_visitable &crafting_inv, creature_size size,
     butcher_type butcher ) const
 {
     for( const std::pair<const float, std::map<creature_size, std::map<butcher_type, requirement_id>>>

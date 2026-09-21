@@ -248,7 +248,7 @@ static int compute_kill_xp( const mtype_id &mon_type )
     return mon_type->get_total_difficulty() + mon_type->get_difficulty_adjustment();
 }
 
-monster::monster()
+monster::monster() : uid_( generate_next_monster_uid() )
 {
     unset_dest();
     moves = 0;
@@ -333,6 +333,20 @@ monster::monster( monster && ) noexcept( map_is_noexcept ) = default;
 monster::~monster() = default;
 monster &monster::operator=( const monster & ) = default;
 monster &monster::operator=( monster && ) noexcept( string_is_noexcept ) = default;
+
+monster monster::copy_for_persistence() const
+{
+    monster result( *this );
+    result.uid_.deserialize( uid_.get_value() );
+    return result;
+}
+
+void monster::ensure_uid()
+{
+    if( !uid_.is_valid() ) {
+        uid_.deserialize( generate_next_monster_uid() );
+    }
+}
 
 void monster::on_move( const tripoint_abs_ms &old_pos )
 {

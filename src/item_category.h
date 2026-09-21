@@ -16,6 +16,30 @@
 class JsonObject;
 class item;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+class items_content_transaction;
+namespace detail
+{
+struct item_category_snapshot_entry {
+    std::string id;
+    std::string header;
+    std::string noun;
+    int sort_rank = 0;
+    std::string zone;
+    struct priority_rule {
+        std::string zone;
+        bool filthy = false;
+        std::vector<std::string> flags;
+    };
+    std::vector<priority_rule> priority_zones;
+    float spawn_rate = 1.0F;
+};
+std::vector<item_category_snapshot_entry> item_category_snapshot();
+} // namespace detail
+} // namespace cata::lua_platform
+
 // this is a helper struct with rules for picking a zone
 struct zone_priority_data {
     bool was_loaded = false;
@@ -35,6 +59,10 @@ struct zone_priority_data {
  */
 class item_category
 {
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::items_content_transaction;
+        friend std::vector<cata::lua_platform::detail::item_category_snapshot_entry>
+        cata::lua_platform::detail::item_category_snapshot();
     private:
         /** Name of category for displaying to the user */
         translation name_header_; // in inventory UI headers etc
@@ -73,6 +101,7 @@ class item_category
         std::optional<zone_type_id> zone() const;
         int sort_rank() const;
         void set_spawn_rate( const float &rate ) const;
+        float get_spawn_rate() const;
 
         /**
          * Comparison operators
@@ -102,6 +131,11 @@ struct item_category_spawn_rates {
             return instance;
         }
         void set_spawn_rate( const item_category_id &id, const float &rate );
+        // Apply a prevalidated group of updates atomically.  The snapshot is
+        // captured before the first write so an allocation failure during the
+        // commit cannot leave the shared rate store partially updated.
+        void set_spawn_rates(
+            const std::vector<std::pair<item_category_id, float>> &updates );
         float get_spawn_rate( const item_category_id &id );
     private:
         std::map<item_category_id, float> spawn_rates;

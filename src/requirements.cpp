@@ -33,6 +33,7 @@
 #include "itype.h"
 #include "json.h"
 #include "localized_comparator.h"
+#include "lua_platform_content.h"
 #include "output.h"
 #include "pocket_type.h"
 #include "string_formatter.h"
@@ -65,6 +66,11 @@ static const quality_id qual_SEW( "SEW" );
 static const trait_id trait_DEBUG_HS( "DEBUG_HS" );
 
 static std::map<requirement_id, requirement_data> requirements_all;
+
+std::map<requirement_id, requirement_data> &requirement_data::registry()
+{
+    return requirements_all;
+}
 
 static bool a_satisfies_b( const quality_requirement &a, const quality_requirement &b );
 static bool a_satisfies_b( const std::vector<quality_requirement> &a,
@@ -146,6 +152,11 @@ namespace
 {
 generic_factory<quality> quality_factory( "tool quality" );
 } // namespace
+
+generic_factory<quality> &cata::lua_platform::detail::tool_quality_registry()
+{
+    return quality_factory;
+}
 
 void quality::reset()
 {
@@ -833,7 +844,7 @@ void requirement_data::reset()
 
 std::vector<std::string> requirement_data::get_folded_components_list( const Character *actor,
         int width, nc_color col,
-        const temp_crafting_inventory &crafting_inv, const std::function<bool( const item & )> &filter,
+        const read_only_visitable &crafting_inv, const std::function<bool( const item & )> &filter,
         int batch,
         std::string_view hilite, requirement_display_flags flags ) const
 {
@@ -852,7 +863,7 @@ std::vector<std::string> requirement_data::get_folded_components_list( const Cha
 
 template<typename T>
 std::vector<std::string> requirement_data::get_folded_list( const Character *actor, int width,
-        const temp_crafting_inventory &crafting_inv, const std::function<bool( const item & )> &filter,
+        const read_only_visitable &crafting_inv, const std::function<bool( const item & )> &filter,
         const std::vector< std::vector<T> > &objs, int batch, std::string_view hilite,
         requirement_display_flags flags ) const
 {
@@ -921,7 +932,7 @@ std::vector<std::string> requirement_data::get_folded_list( const Character *act
 
 std::vector<std::string> requirement_data::get_folded_tools_list( const Character *actor, int width,
         nc_color col,
-        const temp_crafting_inventory &crafting_inv, int batch ) const
+        const read_only_visitable &crafting_inv, int batch ) const
 {
     std::vector<std::string> output_buffer;
     output_buffer.reserve( 2 );
@@ -942,7 +953,7 @@ std::vector<std::string> requirement_data::get_folded_tools_list( const Characte
 }
 
 bool requirement_data::can_make_with_inventory( const Character *actor,
-        const temp_crafting_inventory &crafting_inv,
+        const read_only_visitable &crafting_inv,
         const std::function<bool( const item & )> &filter, int batch, craft_flags flags,
         bool restrict_volume ) const
 {
@@ -970,7 +981,7 @@ bool requirement_data::can_make_with_inventory( const Character *actor,
 
 template<typename T>
 bool requirement_data::has_comps( const Character *actor,
-                                  const temp_crafting_inventory &crafting_inv,
+                                  const read_only_visitable &crafting_inv,
                                   const std::vector< std::vector<T> > &vec,
                                   const std::function<bool( const item & )> &filter,
                                   int batch, craft_flags flags )
@@ -1013,7 +1024,7 @@ bool requirement_data::has_comps( const Character *actor,
 
 bool quality_requirement::has(
     const Character *actor,
-    const temp_crafting_inventory &crafting_inv, const std::function<bool( const item & )> &, int,
+    const read_only_visitable &crafting_inv, const std::function<bool( const item & )> &, int,
     craft_flags, const std::function<void( int )> & ) const
 {
     if( actor != nullptr && actor->has_trait( trait_DEBUG_HS ) ) {
@@ -1027,7 +1038,7 @@ bool quality_requirement::has(
 }
 
 nc_color quality_requirement::get_color( const Character *actor, bool has_one,
-        const temp_crafting_inventory &,
+        const read_only_visitable &,
         const std::function<bool( const item & )> &, int ) const
 {
     if( ( actor != nullptr && actor->has_trait( trait_DEBUG_HS ) ) ||
@@ -1038,7 +1049,7 @@ nc_color quality_requirement::get_color( const Character *actor, bool has_one,
 }
 
 bool tool_comp::has(
-    const Character *actor, const temp_crafting_inventory &crafting_inv,
+    const Character *actor, const read_only_visitable &crafting_inv,
     const std::function<bool( const item & )> &filter,
     int batch,
     craft_flags flags, const std::function<void( int )> &visitor ) const
@@ -1069,7 +1080,7 @@ bool tool_comp::has(
 }
 
 nc_color tool_comp::get_color( const Character *actor, bool has_one,
-                               const temp_crafting_inventory &crafting_inv,
+                               const read_only_visitable &crafting_inv,
                                const std::function<bool( const item & )> &filter, int batch ) const
 {
     if( available == available_status::a_insufficient ) {
@@ -1081,7 +1092,7 @@ nc_color tool_comp::get_color( const Character *actor, bool has_one,
 }
 
 bool item_comp::has(
-    const Character *actor, const temp_crafting_inventory &crafting_inv,
+    const Character *actor, const read_only_visitable &crafting_inv,
     const std::function<bool( const item & )> &filter,
     int batch,
     craft_flags, const std::function<void( int )> & ) const
@@ -1098,19 +1109,20 @@ bool item_comp::has(
 }
 
 nc_color item_comp::get_color( const Character *actor, bool has_one,
-                               const temp_crafting_inventory &crafting_inv,
+                               const read_only_visitable &crafting_inv,
                                const std::function<bool( const item & )> &filter, int batch ) const
 {
     if( available == available_status::a_insufficient ) {
         return c_brown;
     } else if( has( actor, crafting_inv, filter, batch ) ) {
+        const temp_crafting_inventory *inv = static_cast<const temp_crafting_inventory *>( &crafting_inv );
         // Will use non-empty liquid container
         if( std::any_of( type->pockets.begin(), type->pockets.end(), []( const pocket_data & d ) {
         return d.type == pocket_type::CONTAINER && d.watertight;
-    } ) &&  crafting_inv.must_use_liq_container( type, count * batch ) ) {
+    } ) && inv != nullptr && inv->must_use_liq_container( type, count * batch ) ) {
             return c_magenta;
         }
-        if( crafting_inv.must_use_hallu_poison( type, count * batch ) ) {
+        if( inv != nullptr && inv->must_use_hallu_poison( type, count * batch ) ) {
             return c_magenta;
         }
         // Will use favorited component
@@ -1140,7 +1152,7 @@ const T *requirement_data::find_by_type( const std::vector< std::vector<T> > &ve
 }
 
 bool requirement_data::check_enough_materials( const Character *actor,
-        const temp_crafting_inventory &crafting_inv,
+        const read_only_visitable &crafting_inv,
         const std::function<bool( const item & )> &filter, int batch, bool restrict_volume ) const
 {
     bool retval = true;
@@ -1175,7 +1187,7 @@ bool requirement_data::check_enough_materials( const Character *actor,
 }
 
 bool requirement_data::check_enough_materials( const Character *actor, const item_comp &comp,
-        const temp_crafting_inventory &crafting_inv,
+        const read_only_visitable &crafting_inv,
         const std::function<bool( const item & )> &filter, int batch ) const
 {
     if( comp.available != available_status::a_true ) {
@@ -1825,7 +1837,7 @@ deduped_requirement_data::deduped_requirement_data( const requirement_data &in,
 
 bool deduped_requirement_data::can_make_with_inventory(
     const Character *actor,
-    const temp_crafting_inventory &crafting_inv, const std::function<bool( const item & )> &filter,
+    const read_only_visitable &crafting_inv, const std::function<bool( const item & )> &filter,
     int batch, craft_flags flags ) const
 {
     return std::any_of( alternatives().begin(), alternatives().end(),
@@ -1835,7 +1847,7 @@ bool deduped_requirement_data::can_make_with_inventory(
 }
 
 std::vector<const requirement_data *> deduped_requirement_data::feasible_alternatives(
-    const Character *actor, const temp_crafting_inventory &crafting_inv,
+    const Character *actor, const read_only_visitable &crafting_inv,
     const std::function<bool( const item & )> &filter,
     int batch, craft_flags flags ) const
 {
@@ -1856,7 +1868,7 @@ const requirement_data *deduped_requirement_data::select_alternative(
 }
 
 const requirement_data *deduped_requirement_data::select_alternative(
-    Character &crafter, const temp_crafting_inventory &inv,
+    Character &crafter, const read_only_visitable &inv,
     const std::function<bool( const item & )> &filter,
     int batch, craft_flags flags ) const
 {

@@ -53,6 +53,7 @@
 #include "item_location.h"
 #include "itype.h"
 #include "json.h"
+#include "lua_platform_content.h"
 #include "magic_enchantment.h"
 #include "map.h"
 #include "map_iterator.h"
@@ -189,6 +190,21 @@ namespace
 generic_factory<bionic_data> bionic_factory( "bionic" );
 std::vector<bionic_id> faulty_bionics;
 } //namespace
+
+generic_factory<bionic_data> &cata::lua_platform::detail::bionic_registry()
+{
+    return bionic_factory;
+}
+
+void cata::lua_platform::detail::refresh_bionic_registry_cache()
+{
+    faulty_bionics.clear();
+    for( const bionic_data &value : bionic_factory.get_all() ) {
+        if( value.has_flag( json_flag_BIONIC_FAULTY ) ) {
+            faulty_bionics.push_back( value.id );
+        }
+    }
+}
 
 void bionic::initialize_pseudo_items( bool create_weapon )
 {

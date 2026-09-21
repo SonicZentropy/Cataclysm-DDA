@@ -171,6 +171,10 @@ class texture
         const SDL_Rect &get_srcrect() const {
             return srcrect;
         }
+        /// Source rectangle inside the shared atlas texture.
+        const SDL_Rect &get_source_rect() const {
+            return srcrect;
+        }
         /// Returns the opaque pixel bounding box relative to the sprite origin.
         const SDL_Rect &get_opaque_rect() const {
             return opaque_rect;
@@ -634,6 +638,13 @@ class cata_tiles
         bool is_valid() {
             return tileset_ptr != nullptr;
         }
+
+        /**
+         * Resolve one already-loaded tile sprite for native UI presentation.
+         * The returned texture remains owned by this tile context and must not
+         * escape the current UI frame.
+         */
+        const texture *ui_sprite( const std::string &id ) const;
 
         /** Draw to screen */
         void draw( const point &dest, const tripoint_bub_ms &center, int width, int height,

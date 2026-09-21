@@ -84,6 +84,7 @@
 #include "kill_tracker.h"
 #include "line.h"
 #include "localized_comparator.h"
+#include "lua_platform_hooks.h"
 #include "magic.h"
 #include "magic_teleporter_list.h"
 #include "map.h"
@@ -1672,14 +1673,19 @@ std::string dialog_helper::bye_message( const npc *npc_actor )
                                  bye_snippet.value() ) ) ).translated();
 }
 
-void avatar::talk_to( std::unique_ptr<talker> talk_with, bool radio_contact,
-                      bool is_computer, bool is_not_conversation, const std::string &debug_topic,
-                      const std::string &remote_name )
+avatar_talk_to_result avatar::talk_to( std::unique_ptr<talker> talk_with, bool radio_contact,
+                                       bool is_computer, bool is_not_conversation,
+                                       const std::string &debug_topic,
+                                       const std::string &remote_name, bool force_debug_topic )
 {
     const bool has_mind_control = has_trait( trait_DEBUG_MIND_CONTROL );
-    const bool force_topic = !debug_topic.empty();
-    if( !talk_with->will_talk_to_u( *this, has_mind_control || force_topic ) ) {
-        return;
+    const bool has_explicit_topic = !debug_topic.empty();
+    if( !talk_with ) {
+        return avatar_talk_to_result::not_started;
+    }
+    if( !talk_with->will_talk_to_u(
+            *this, has_mind_control || ( has_explicit_topic && force_debug_topic ) ) ) {
+        return avatar_talk_to_result::rejected;
     }
     dialogue d( get_talker_for( *this ), std::move( talk_with ), {} );
     d.by_radio = radio_contact;
@@ -1691,7 +1697,7 @@ void avatar::talk_to( std::unique_ptr<talker> talk_with, bool radio_contact,
             d.missions_assigned.push_back( mission );
         }
     }
-    if( !force_topic ) {
+    if( !has_explicit_topic ) {
         for( const std::string &topic_id : d.actor( true )->get_topics( radio_contact ) ) {
             d.add_topic( topic_id );
         }
@@ -1708,7 +1714,7 @@ void avatar::talk_to( std::unique_ptr<talker> talk_with, bool radio_contact,
         // don't query certain activities that are started from dialogue
     } else if( activity.id() == ACT_TRAIN || activity.id() == ACT_WAIT_NPC ||
                activity.id() == ACT_SOCIALIZE || activity.index == d.actor( true )->getID().get_value() ) {
-        return;
+        return avatar_talk_to_result::completed;
     }
 
     if( uistate.distraction_conversation &&
@@ -1717,6 +1723,7 @@ void avatar::talk_to( std::unique_ptr<talker> talk_with, bool radio_contact,
                                             string_format( _( "%s talked to you." ),
                                                     d.actor( true )->disp_name() ) );
     }
+    return avatar_talk_to_result::completed;
 }
 
 std::string dialogue::speaker_name( const dialogue_imgui_impl &d_img ) const
@@ -2598,15 +2605,34 @@ void parse_tags( std::string &phrase, const_talker const &u, const_talker const 
 }
 
 void dialogue::add_gen_response( const talk_response &resp, bool insert_front,
-                                 bool condition_exists, bool condition_result )
+                                 bool condition_exists, bool condition_result,
+                                 bool insert_before_standard_exits )
 {
     if( insert_front ) {
         responses.insert( responses.begin(), resp );
+        response_condition_exists.insert( response_condition_exists.begin(), condition_exists );
+        response_condition_eval.insert( response_condition_eval.begin(), condition_result );
+    } else if( insert_before_standard_exits ) {
+        std::size_t dec_count = 0;
+        if( !responses.empty() &&
+            responses.back().success.next_topic.id == "TALK_DONE" ) {
+            dec_count = 1;
+        }
+        if( responses.size() >= 2 &&
+            responses[ responses.size() - 2 ].success.next_topic.id == "TALK_NONE" ) {
+            dec_count = 2;
+        }
+        const std::size_t position = responses.size() - dec_count;
+        responses.insert( responses.begin() + position, resp );
+        response_condition_exists.insert(
+            response_condition_exists.begin() + position, condition_exists );
+        response_condition_eval.insert(
+            response_condition_eval.begin() + position, condition_result );
     } else {
         responses.push_back( resp );
+        response_condition_exists.emplace_back( condition_exists );
+        response_condition_eval.emplace_back( condition_result );
     }
-    response_condition_exists.emplace_back( condition_exists );
-    response_condition_eval.emplace_back( condition_result );
 }
 
 void dialogue::add_topic( const std::string &topic_id )
@@ -3058,6 +3084,10 @@ talk_topic dialogue::opt_imgui( dialogue_imgui_impl &d_img, const talk_topic &to
     ui_manager::redraw();
 
     talk_topic ret_topic =  effects.apply( *this );
+    if( chosen.lua_response_id ) {
+        ret_topic = cata::lua_platform::apply_lua_dialogue_response(
+                        *this, *chosen.lua_response_id, ret_topic, success );
+    }
     talk_effect_t::update_missions( *this );
     return ret_topic;
 }

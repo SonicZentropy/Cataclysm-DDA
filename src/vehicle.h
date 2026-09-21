@@ -48,6 +48,7 @@
 #include "tileray.h"
 #include "type_id.h"
 #include "units.h"
+#include "vehicle_uid.h"
 #include "vpart_position.h"
 #include "vpart_range.h"
 
@@ -964,6 +965,7 @@ class vehicle
          * @param where Location of the other vehicle's origin tile.
          */
         static vehicle *find_vehicle( const map &here, const tripoint_abs_ms &where );
+        static vehicle *find_vehicle_by_uid( map &here, int64_t uid );
         // find_vehicle, but it compares the provided position to the position of
         // every vehicle part instead of just the vehicle's position
         static vehicle *find_vehicle_using_parts( const map &here,  const tripoint_abs_ms &where );
@@ -988,6 +990,12 @@ class vehicle
         vehicle( const vehicle & ) = delete;
         ~vehicle();
         vehicle &operator=( vehicle && ) = default;
+
+        /** Persistent unique identifier for this vehicle instance. */
+        const vehicle_uid &uid() const {
+            return uid_;
+        }
+        void ensure_uid();
 
     private:
         vehicle &operator=( const vehicle & ) = default;
@@ -1833,11 +1841,17 @@ class vehicle
          * is the vehicle flying? is it a rotorcraft?
          */
         double lift_thrust_of_rotorcraft( map &here, bool fuelled, bool safe = false ) const;
+        // Total lift in newtons provided by balloon parts (lighter-than-air gas bags)
+        double total_balloon_lift() const;
         bool has_sufficient_rotorlift( map &here ) const;
+        // True when buoyant balloon lift meets or exceeds the vehicle's weight
+        bool has_sufficient_balloonlift( map &here ) const;
         int get_z_change() const;
         bool is_flying_in_air() const;
         void set_flying( bool new_flying_value );
         bool is_rotorcraft( map &here ) const;
+        // A lighter-than-air craft: kept aloft by balloons, driven by propellers
+        bool is_airship( map &here ) const;
         // Can the vehicle safely fly? E.g. there haven't been any player modifications
         // of non-simple parts
         bool is_flyable() const;
@@ -2424,6 +2438,7 @@ class vehicle
         std::vector<int> loose_parts; // NOLINT(cata-serialize)
         std::vector<int> wheelcache; // NOLINT(cata-serialize)
         std::vector<int> rotors; // NOLINT(cata-serialize)
+        std::vector<int> balloons; // NOLINT(cata-serialize)
         std::vector<int> rail_wheelcache; // NOLINT(cata-serialize)
         std::vector<int> steering; // NOLINT(cata-serialize)
         // Intended to be a misc list, but currently only security systems.
@@ -2472,6 +2487,7 @@ class vehicle
         bool has_tag( const std::string &tag ) const;
 
     private:
+        vehicle_uid uid_; // persistent unique identifier, survives save/load
         safe_reference_anchor anchor; // NOLINT(cata-serialize)
         mutable units::mass mass_cache; // NOLINT(cata-serialize)
         // cached pivot point

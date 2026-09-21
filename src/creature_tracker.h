@@ -34,6 +34,12 @@ class creature_tracker
         shared_ptr_fast<monster> find( const tripoint_abs_ms &pos ) const;
 
         /**
+         * Returns the loaded, live monster with the given UID.
+         * If there is no such monster, or the UID is invalid, returns nullptr.
+         */
+        shared_ptr_fast<monster> find_by_uid( int64_t uid ) const;
+
+        /**
          * Returns the reachable creature matching the given predicate.
          *  - CreaturePredicateFn: bool(Creature*)
          * If there is no creature, it returns a `nullptr`.

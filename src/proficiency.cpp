@@ -11,6 +11,7 @@
 #include "generic_factory.h"
 #include "json.h"
 #include "localized_comparator.h"
+#include "lua_platform_content.h"
 #include "options.h"
 
 const float book_proficiency_bonus::default_time_factor = 0.5f;
@@ -24,6 +25,16 @@ namespace
 generic_factory<proficiency> proficiency_factory( "proficiency" );
 generic_factory<proficiency_category> proficiency_category_factory( "proficiency category" );
 } // namespace
+
+generic_factory<proficiency_category> &cata::lua_platform::detail::proficiency_category_registry()
+{
+    return proficiency_category_factory;
+}
+
+generic_factory<proficiency> &cata::lua_platform::detail::proficiency_registry()
+{
+    return proficiency_factory;
+}
 
 template<>
 const proficiency &proficiency_id::obj() const

@@ -5,6 +5,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "json.h"
+#include "lua_platform_content.h"
 #include "math_parser_jmath.h"
 
 // LOADING
@@ -14,6 +15,11 @@ namespace
 {
 generic_factory<magic_type> magic_type_factory( "magic_type" );
 } // namespace
+
+generic_factory<magic_type> &cata::lua_platform::detail::magic_type_registry()
+{
+    return magic_type_factory;
+}
 
 template<>
 const magic_type &string_id<magic_type>::obj() const

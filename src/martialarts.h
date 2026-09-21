@@ -27,6 +27,12 @@ struct itype;
 template <typename T> class generic_factory;
 enum class bp_type;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+class items_content_transaction;
+} // namespace cata::lua_platform
+
 const matec_id tec_none( "tec_none" );
 
 class weapon_category
@@ -57,6 +63,8 @@ class weapon_category
     private:
         friend class generic_factory<weapon_category>;
         friend struct mod_tracker;
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::items_content_transaction;
 
         weapon_category_id id;
         std::vector<std::pair<weapon_category_id, mod_id>> src;
@@ -76,10 +84,13 @@ struct attack_vector {
 
     // Explicit bodypart definitions
     std::vector<bodypart_str_id> limbs;
+    // Authored values used to rebuild substitution expansions idempotently.
+    std::vector<bodypart_str_id> authored_limbs;
     // If true no limb substitution step happens
     bool strict_limb_definition = false;
     // The actual contact area for unarmed damage calcs
     std::vector<sub_bodypart_str_id> contact_area;
+    std::vector<sub_bodypart_str_id> authored_contact_area;
     // If we have any bodypart count restrictions
     std::vector<std::pair<bp_type, int>> limb_req;
     // Do we care about armor damage bonuses
@@ -168,6 +179,7 @@ class ma_technique
         void load( const JsonObject &jo, std::string_view src );
         static void verify_ma_techniques();
         static void finalize_all();
+        static const std::vector<ma_technique> &get_all();
         void check() const;
 
         matec_id id;
@@ -236,6 +248,10 @@ class ma_technique
         bonus_container bonuses;
 
         std::vector<tech_effect_data> tech_effects;
+
+        // Lua-first post-application callback owned by the defining mod.
+        std::string lua_platform_mod;
+        std::string lua_platform_apply_handler;
 
         float damage_bonus( const Character &u, const damage_type_id &type ) const;
         float damage_multiplier( const Character &u, const damage_type_id &type ) const;

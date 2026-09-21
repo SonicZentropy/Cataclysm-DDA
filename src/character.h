@@ -2879,6 +2879,8 @@ class Character : public Creature, public visitable
         bool male = false;
 
         std::vector<effect_on_condition_id> death_eocs;
+        std::string lua_platform_death_mod;
+        std::string lua_platform_death_handler;
         outfit worn;
         bool nv_cached = false;
         // Means player sit inside vehicle on the tile he is now
@@ -3860,7 +3862,7 @@ class Character : public Creature, public visitable
         void complete_disassemble( item_location &target, const recipe &dis );
 
         const requirement_data *select_requirements(
-            const std::vector<const requirement_data *> &, int batch, const temp_crafting_inventory &,
+            const std::vector<const requirement_data *> &, int batch, const read_only_visitable &,
             const std::function<bool( const item & )> &filter ) const;
         comp_selection<item_comp>
         select_item_component( const std::vector<item_comp> &components,

@@ -235,6 +235,11 @@ class spell_type
         spell_shape spell_area = spell_shape::line;
         // extra information about spell effect. allows for combinations for effects
         std::string effect_str;
+        // Modern explosion-light recipe for this spell's blast visual. Empty (the
+        // default) keeps the legacy expanding-sprite animation, so existing spells
+        // are unchanged. Set to an explosion_light id to render the modern light /
+        // shockwave overlay for the spell's area instead.
+        explosion_light_str_id explosion_light;
         // list of additional "spell effects"
         std::vector<fake_spell> additional_spells;
 
@@ -420,6 +425,14 @@ class spell_type
         std::optional<int> get_max_book_level() const;
         // the base difficulty of the spell, unmodified by character specific spell adjustments
         int get_difficulty( const Creature &caster ) const;
+        void set_platform_energy_source(
+            std::optional<magic_energy_type> source,
+            std::optional<vitamin_id> vitamin = std::nullopt,
+            std::optional<nc_color> color = std::nullopt );
+        void set_platform_progression(
+            std::optional<jmath_func_id> get_level,
+            std::optional<jmath_func_id> exp_for_level,
+            std::optional<int> maximum_book_level );
     private:
         // default values
         static const skill_id skill_default;

@@ -2,6 +2,7 @@
 
 #include "debug.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 
 class JsonObject;
 
@@ -9,6 +10,11 @@ namespace
 {
 generic_factory<profession_group> profession_group_factory( "profession_group" );
 } // namespace
+
+generic_factory<profession_group> &cata::lua_platform::detail::profession_group_registry()
+{
+    return profession_group_factory;
+}
 
 template<>
 const profession_group &string_id<profession_group>::obj() const

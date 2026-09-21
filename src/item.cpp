@@ -2913,6 +2913,11 @@ bool item::count_by_charges() const
     return type->count_by_charges();
 }
 
+bool item::is_stackable() const
+{
+    return type->stackable_;
+}
+
 void item::compress_charges_or_liquid( int &compcount )
 {
     if( count_by_charges() || made_of( phase_id::LIQUID ) ) {

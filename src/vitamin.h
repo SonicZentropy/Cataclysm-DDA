@@ -16,6 +16,13 @@
 
 class JsonObject;
 template <typename T> struct enum_traits;
+template <typename T> class generic_factory;
+
+namespace cata::lua_platform
+{
+class content_transaction;
+class items_content_transaction;
+} // namespace cata::lua_platform
 
 enum class vitamin_type : int {
     VITAMIN,
@@ -32,11 +39,18 @@ struct enum_traits<vitamin_type> {
 
 class vitamin
 {
-    public:
-        vitamin() : id_( vitamin_id( "null" ) ), rate_( 1_hours ) {}
+        friend class generic_factory<vitamin>;
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::items_content_transaction;
 
-        const vitamin_id &id() const {
-            return id_;
+    public:
+        vitamin_id id;
+        bool was_loaded = false;
+
+        vitamin() : id( vitamin_id( "null" ) ), rate_( 1_hours ) {}
+
+        const vitamin_id &get_id() const {
+            return id;
         }
 
         const vitamin_type &type() const {
@@ -44,7 +58,7 @@ class vitamin
         }
 
         bool is_null() const {
-            return id_ == vitamin_id( "null" );
+            return id == vitamin_id( "null" );
         }
 
         std::string name() const {
@@ -117,7 +131,6 @@ class vitamin
         std::pair<std::string, std::string> mass_str_from_units( int units ) const;
 
     private:
-        vitamin_id id_;
         vitamin_type type_ = vitamin_type::num_vitamin_types;
         translation name_;
         std::optional<vitamin_units::mass> weight_per_unit;

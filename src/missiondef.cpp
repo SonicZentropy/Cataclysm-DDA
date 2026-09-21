@@ -8,6 +8,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "item.h"
+#include "lua_platform_content.h"
 #include "rng.h"
 
 static const std::map<std::string, std::function<void( mission * )>> mission_function_map = {{
@@ -88,6 +89,11 @@ std::string enum_to_string<mission_goal>( mission_goal data )
 } // namespace io
 
 static generic_factory<mission_type> mission_type_factory( "mission_type" );
+
+generic_factory<mission_type> &cata::lua_platform::detail::mission_type_registry()
+{
+    return mission_type_factory;
+}
 
 /** @relates string_id */
 template<>

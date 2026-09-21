@@ -961,6 +961,13 @@ void cataimgui::window::hide_if_hidden() const
     }
 }
 
+void cataimgui::window::set_redraw_underlay( const bool value )
+{
+    if( p_impl ) {
+        p_impl->window_adaptor->redraw_uis_below = value;
+    }
+}
+
 bool cataimgui::window::is_bounds_changed()
 {
     return p_impl->is_resized;
@@ -1191,6 +1198,23 @@ void cataimgui::PushMonoFont()
     ImGui::PushFont( font, font->LegacySize );
 }
 
+void cataimgui::PushGuiFontScaled( const float scale )
+{
+    const float safe_scale = std::max( 0.1F, scale );
+    if( safe_scale > 1.0F && ImGui::GetIO().Fonts->Fonts.Size > 2 ) {
+        ImFont *font = ImGui::GetIO().Fonts->Fonts[2];
+        ImGui::PushFont( font, font->LegacySize * safe_scale / 1.5F );
+    } else {
+        ImFont *font = ImGui::GetIO().Fonts->Fonts[0];
+        ImGui::PushFont( font, font->LegacySize * safe_scale );
+    }
+}
+
+void cataimgui::PopGuiFontScaled()
+{
+    ImGui::PopFont();
+}
+
 void cataimgui::PushGuiFont1_5x()
 {
     if( ImGui::GetIO().Fonts->Fonts.Size > 2 ) {
@@ -1205,6 +1229,13 @@ void cataimgui::PushGuiFont1_5x()
 void cataimgui::PopGuiFont1_5x()
 {
     ImGui::PopFont();
+}
+
+static thread_local int interaction_suppression_depth = 0;
+
+bool cataimgui::interaction_suppressed()
+{
+    return interaction_suppression_depth > 0;
 }
 
 

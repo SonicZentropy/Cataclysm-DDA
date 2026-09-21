@@ -14,6 +14,8 @@
 #include "coordinates.h"
 #include "debug.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
+#include "lua_platform_loader.h"
 #include "mapgen.h"
 #include "output.h"
 #include "string_formatter.h"
@@ -87,6 +89,27 @@ generic_factory<oter_type_t> terrain_types( "overmap terrain type" );
 generic_factory<oter_t> terrains( "overmap terrain" );
 
 } // namespace
+
+generic_factory<oter_type_t> &cata::lua_platform::detail::overmap_terrain_type_registry()
+{
+    return terrain_types;
+}
+
+generic_factory<oter_t> &cata::lua_platform::detail::overmap_terrain_registry()
+{
+    return terrains;
+}
+
+generic_factory<overmap_land_use_code> &
+cata::lua_platform::detail::overmap_land_use_code_registry()
+{
+    return land_use_codes;
+}
+
+generic_factory<oter_vision> &cata::lua_platform::detail::overmap_vision_registry()
+{
+    return oter_vision_factory;
+}
 
 template<>
 const overmap_land_use_code &overmap_land_use_code_id::obj() const

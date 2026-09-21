@@ -30,4 +30,34 @@ std::map<recipe_id, translation> get_recipes_by_id( const std::string &id, const
 std::string get_building_of_recipe( const std::string &recipe );
 } // namespace recipe_group
 
+namespace cata::lua_platform::detail
+{
+
+struct recipe_group_terrain_definition {
+    std::string overmap_terrain;
+    std::string match_type = "TYPE";
+    std::map<std::string, std::set<std::string>> parameters;
+};
+
+struct recipe_group_recipe_definition {
+    std::string id;
+    translation description;
+    std::vector<recipe_group_terrain_definition> overmap_terrains;
+};
+
+struct recipe_group_native_definition {
+    std::string id;
+    std::string building_type = "NONE";
+    std::vector<std::pair<std::string, mod_id>> sources;
+    std::vector<recipe_group_recipe_definition> recipes;
+};
+
+bool recipe_group_exists( std::string_view id );
+std::optional<recipe_group_native_definition> recipe_group_get( std::string_view id );
+void recipe_group_set( const recipe_group_native_definition &definition );
+void recipe_group_erase( std::string_view id );
+std::vector<recipe_group_native_definition> recipe_group_snapshot();
+
+} // namespace cata::lua_platform::detail
+
 #endif // CATA_SRC_RECIPE_GROUPS_H

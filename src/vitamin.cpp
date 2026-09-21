@@ -6,17 +6,29 @@
 #include "debug.h"
 #include "enum_conversions.h"
 #include "flexbuffer_json.h"
+#include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "options.h"
 #include "units.h"
 #include "units_utility.h"
 
 static std::map<vitamin_id, vitamin> vitamins_all;
 
+namespace
+{
+generic_factory<vitamin> vitamin_factory( "vitamin" );
+} // namespace
+
+generic_factory<vitamin> &cata::lua_platform::detail::vitamin_registry()
+{
+    return vitamin_factory;
+}
+
 /** @relates string_id */
 template<>
 bool string_id<vitamin>::is_valid() const
 {
-    return vitamins_all.count( *this );
+    return vitamins_all.count( *this ) > 0 || vitamin_factory.is_valid( *this );
 }
 
 /** @relates string_id */
@@ -24,12 +36,15 @@ template<>
 const vitamin &string_id<vitamin>::obj() const
 {
     const auto found = vitamins_all.find( *this );
-    if( found == vitamins_all.end() ) {
-        debugmsg( "Tried to get invalid vitamin: %s", c_str() );
-        static const vitamin null_vitamin{};
-        return null_vitamin;
+    if( found != vitamins_all.end() ) {
+        return found->second;
     }
-    return found->second;
+    if( vitamin_factory.is_valid( *this ) ) {
+        return vitamin_factory.obj( *this );
+    }
+    debugmsg( "Tried to get invalid vitamin: %s", c_str() );
+    static const vitamin null_vitamin{};
+    return null_vitamin;
 }
 
 int vitamin::severity( int qty ) const
@@ -53,7 +68,7 @@ void vitamin::load_vitamin( const JsonObject &jo )
 {
     vitamin vit;
 
-    vit.id_ = vitamin_id( jo.get_string( "id" ) );
+    vit.id = vitamin_id( jo.get_string( "id" ) );
     jo.read( "name", vit.name_ );
     vit.deficiency_ = efftype_id::NULL_ID();
     jo.read( "deficiency", vit.deficiency_ );
@@ -89,10 +104,10 @@ void vitamin::load_vitamin( const JsonObject &jo )
         vit.flags_.insert( e );
     }
 
-    if( vitamins_all.find( vit.id_ ) != vitamins_all.end() ) {
+    if( vitamins_all.find( vit.id ) != vitamins_all.end() ) {
         jo.throw_error_at( "id", "parsed vitamin overwrites existing definition" );
     } else {
-        vitamins_all[ vit.id_ ] = vit;
+        vitamins_all[ vit.id ] = vit;
     }
 }
 
@@ -105,11 +120,11 @@ void vitamin::check_consistency()
 {
     for( const auto &v : vitamins_all ) {
         if( !( v.second.deficiency_.is_null() || v.second.deficiency_.is_valid() ) ) {
-            debugmsg( "vitamin %s has unknown deficiency %s", v.second.id_.c_str(),
+            debugmsg( "vitamin %s has unknown deficiency %s", v.second.id.c_str(),
                       v.second.deficiency_.c_str() );
         }
         if( !( v.second.excess_.is_null() || v.second.excess_.is_valid() ) ) {
-            debugmsg( "vitamin %s has unknown excess %s", v.second.id_.c_str(), v.second.excess_.c_str() );
+            debugmsg( "vitamin %s has unknown excess %s", v.second.id.c_str(), v.second.excess_.c_str() );
         }
     }
 }
@@ -137,7 +152,7 @@ int vitamin::units_from_mass( vitamin_units::mass val ) const
 {
     if( !weight_per_unit.has_value() ) {
         debugmsg( "Tried to convert vitamin in mass to units, but %s doesn't support mass for vitamins",
-                  id_.str() );
+                  id.str() );
         return 1;
     }
     return val / *weight_per_unit;

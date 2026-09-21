@@ -18,6 +18,12 @@ class JsonObject;
 template<typename T>
 class generic_factory;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+class character_content_transaction;
+}
+
 enum class steed_type : int {
     NONE,
     ANIMAL,
@@ -36,6 +42,8 @@ class move_mode
 {
 
         friend class generic_factory<move_mode>;
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::character_content_transaction;
         friend struct mod_tracker;
 
         bool was_loaded = false;

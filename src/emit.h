@@ -11,6 +11,12 @@
 class JsonObject;
 struct const_dialogue;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+class creatures_content_transaction;
+} // namespace cata::lua_platform
+
 class emit
 {
     public:
@@ -62,11 +68,22 @@ class emit
         static void reset();
 
     private:
+        struct native_profile {
+            field_type_str_id field;
+            int intensity = 1;
+            int quantity = 1;
+            int chance = 100;
+        };
+
         emit_id id_;
         str_or_var field_;
         dbl_or_var intensity_;
         dbl_or_var qty_;
         dbl_or_var chance_;
+        std::optional<native_profile> native_profile_;
+
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::creatures_content_transaction;
 };
 
 #endif // CATA_SRC_EMIT_H

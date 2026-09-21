@@ -33,6 +33,11 @@ class recipe;
 class temp_crafting_inventory;
 template <typename E> struct enum_traits;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+class items_content_transaction;
+} // namespace cata::lua_platform
 enum scaling_stat : int;
 
 enum class recipe_filter_flags : int {
@@ -183,6 +188,8 @@ class recipe
 {
         friend class recipe_dictionary;
         friend struct mod_tracker;
+        friend class cata::lua_platform::content_transaction;
+        friend class cata::lua_platform::items_content_transaction;
 
     private:
         itype_id result_ = itype_id::NULL_ID();
@@ -298,6 +305,8 @@ class recipe
         /// @param decorated whether the result includes decoration (favorite mark, etc).
         std::string result_name( bool decorated = false ) const;
         std::vector<effect_on_condition_id> result_eocs;
+        std::string lua_platform_mod;
+        std::string lua_platform_result_handler;
         std::pair<int, time_duration> morale_modifier;
         skill_id skill_used;
         std::map<skill_id, int> required_skills;

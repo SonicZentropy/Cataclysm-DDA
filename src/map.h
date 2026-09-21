@@ -58,6 +58,10 @@ namespace catacurses
 {
 class window;
 } // namespace catacurses
+namespace cata::lua_platform
+{
+class script_mapgen_context;
+} // namespace cata::lua_platform
 class Character;
 class Creature;
 class basecamp;
@@ -423,6 +427,7 @@ struct tile_render_info {
  */
 class map
 {
+        friend class cata::lua_platform::script_mapgen_context;
         friend class teleport;
         friend class editmap_ui;
         friend std::list<item> map_cursor::remove_items_with( const std::function<bool( const item & )> &,

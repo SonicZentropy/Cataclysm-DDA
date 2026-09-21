@@ -17,6 +17,7 @@
 #include "generic_factory.h"
 #include "item.h"
 #include "json.h"
+#include "lua_platform_content.h"
 #include "monster.h"
 #include "mtype.h"
 #include "subbodypart.h"
@@ -36,6 +37,11 @@ generic_factory<damage_type> damage_type_factory( "damage type" );
 generic_factory<damage_info_order> damage_info_order_factory( "damage info order" );
 
 } // namespace
+
+generic_factory<damage_type> &cata::lua_platform::detail::damage_type_registry()
+{
+    return damage_type_factory;
+}
 
 /** @relates string_id */
 template<>

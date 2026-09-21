@@ -469,6 +469,8 @@ game::game() :
     next_npc_id( 1 ),
     next_mission_id( 1 ),
     next_item_uid( 1 ),
+    next_monster_uid( 1 ),
+    next_vehicle_uid( 1 ),
     remoteveh_cache_time( calendar::before_time_starts ),
     last_mouse_edge_scroll( std::chrono::steady_clock::now() ),
     dimension_prefix( dimension_world_default )
@@ -706,6 +708,8 @@ void game::setup()
     next_npc_id = character_id( 1 );
     next_mission_id = 1;
     next_item_uid = 1;
+    next_monster_uid = 1;
+    next_vehicle_uid = 1;
     uquit = QUIT_NO;   // We haven't quit the game
     bVMonsterLookFire = true;
 
@@ -3692,6 +3696,56 @@ character_id game::assign_npc_id()
 int64_t game::assign_item_uid()
 {
     return next_item_uid++;
+}
+
+int64_t game::assign_monster_uid()
+{
+    if( next_monster_uid <= 0 ) {
+        next_monster_uid = 1;
+    }
+    if( next_monster_uid == std::numeric_limits<int64_t>::max() ) {
+        return 0;
+    }
+    return next_monster_uid++;
+}
+
+void game::observe_monster_uid( const int64_t uid )
+{
+    if( uid <= 0 ) {
+        return;
+    }
+
+    constexpr int64_t max_uid = std::numeric_limits<int64_t>::max();
+    if( uid == max_uid ) {
+        next_monster_uid = max_uid;
+    } else {
+        next_monster_uid = std::max( next_monster_uid, uid + 1 );
+    }
+}
+
+int64_t game::assign_vehicle_uid()
+{
+    if( next_vehicle_uid <= 0 ) {
+        next_vehicle_uid = 1;
+    }
+    if( next_vehicle_uid == std::numeric_limits<int64_t>::max() ) {
+        return 0;
+    }
+    return next_vehicle_uid++;
+}
+
+void game::observe_vehicle_uid( const int64_t uid )
+{
+    if( uid <= 0 ) {
+        return;
+    }
+
+    constexpr int64_t max_uid = std::numeric_limits<int64_t>::max();
+    if( uid == max_uid ) {
+        next_vehicle_uid = max_uid;
+    } else {
+        next_vehicle_uid = std::max( next_vehicle_uid, uid + 1 );
+    }
 }
 
 Creature *game::is_hostile_nearby()

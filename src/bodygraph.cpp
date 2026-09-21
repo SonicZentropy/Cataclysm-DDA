@@ -20,6 +20,7 @@
 #include "flexbuffer_json.h"
 #include "generic_factory.h"
 #include "input_context.h"
+#include "lua_platform_content.h"
 #include "memory_fast.h"
 #include "output.h"
 #include "point.h"
@@ -45,6 +46,11 @@ namespace
 generic_factory<bodygraph> bodygraph_factory( "bodygraph" );
 
 } // namespace
+
+generic_factory<bodygraph> &cata::lua_platform::detail::bodygraph_registry()
+{
+    return bodygraph_factory;
+}
 
 /** @relates string_id */
 template<>

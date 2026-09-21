@@ -49,6 +49,16 @@ struct mutable_overmap_placement_rule_remainder;
 template <typename E> struct enum_traits;
 template <typename T> class generic_factory;
 
+namespace cata::lua_platform
+{
+class content_transaction;
+class world_content_transaction;
+namespace detail
+{
+std::vector<std::pair<std::string, std::string>> overmap_special_migration_snapshot();
+}
+}
+
 using join_map = std::unordered_map<cube_direction, mutable_overmap_terrain_join>;
 using overmap_land_use_code_id = string_id<overmap_land_use_code>;
 class overmap;
@@ -399,6 +409,7 @@ class oter_vision
     private:
         friend class generic_factory<oter_vision>;
         friend struct mod_tracker;
+        friend class cata::lua_platform::content_transaction;
         oter_vision_id id;
         std::vector<std::pair<oter_vision_id, mod_id>> src;
         bool was_loaded = false;
@@ -407,6 +418,7 @@ class oter_vision
 };
 
 struct oter_type_t {
+        friend class cata::lua_platform::world_content_transaction;
     public:
         static const oter_type_t null_type;
 
@@ -771,6 +783,7 @@ struct special_placement_result;
 
 class overmap_special
 {
+        friend class cata::lua_platform::world_content_transaction;
     public:
         overmap_special() = default;
         overmap_special( const overmap_special_id &, const overmap_special_terrain & );
@@ -856,6 +869,9 @@ class overmap_special
 
 struct overmap_special_migration {
     public:
+        friend class cata::lua_platform::content_transaction;
+        friend std::vector<std::pair<std::string, std::string>>
+                cata::lua_platform::detail::overmap_special_migration_snapshot();
         static void load_migrations( const JsonObject &jo, const std::string &src );
         static void finalize_all();
         static void reset();

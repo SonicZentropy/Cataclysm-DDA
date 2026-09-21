@@ -2,11 +2,17 @@
 
 #include "debug.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 
 namespace
 {
 generic_factory<disease_type> disease_factory( "disease_type" );
 } // namespace
+
+generic_factory<disease_type> &cata::lua_platform::detail::disease_type_registry()
+{
+    return disease_factory;
+}
 
 template<>
 const disease_type &string_id<disease_type>::obj() const

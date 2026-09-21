@@ -21,6 +21,15 @@ class VehicleGroup;
 class VehicleSpawn;
 class map;
 
+namespace cata::lua_platform
+{
+namespace detail
+{
+std::vector<std::pair<std::string, int>> vehicle_group_weighted_entries(
+        const vgroup_id &id );
+} // namespace detail
+} // namespace cata::lua_platform
+
 using vspawn_id = string_id<VehicleSpawn>;
 
 extern std::unordered_map<vgroup_id, VehicleGroup> vgroups;
@@ -48,6 +57,9 @@ class VehicleGroup
         static void reset();
 
     private:
+        friend std::vector<std::pair<std::string, int>>
+                cata::lua_platform::detail::vehicle_group_weighted_entries(
+                    const vgroup_id &id );
         weighted_int_list<vproto_id> vehicles;
 };
 
@@ -56,6 +68,8 @@ class VehicleGroup
  */
 struct VehicleFacings {
     VehicleFacings( const JsonObject &jo, std::string_view key );
+    explicit VehicleFacings( std::vector<units::angle> values )
+        : values( std::move( values ) ) {}
 
     units::angle pick() const {
         return random_entry( values );
@@ -135,6 +149,9 @@ class VehicleFunction_json : public VehicleFunction
 {
     public:
         explicit VehicleFunction_json( const JsonObject &jo );
+        VehicleFunction_json( const vgroup_id &vehicle, const jmapgen_int &number,
+                              int fuel, int status, std::string placement,
+                              std::optional<VehicleLocation> location );
         ~VehicleFunction_json() override = default;
 
         /**
@@ -184,6 +201,8 @@ class VehicleSpawn
 
         static void load( const JsonObject &jo );
         static void reset();
+        static bool has_builtin( const std::string &id );
+        static std::shared_ptr<VehicleFunction> make_builtin( const std::string &id );
 
     private:
         weighted_float_list<shared_ptr_fast<VehicleFunction>> types;

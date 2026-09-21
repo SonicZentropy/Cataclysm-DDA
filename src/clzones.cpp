@@ -32,6 +32,7 @@
 #include "itype.h"
 #include "json.h"
 #include "localized_comparator.h"
+#include "lua_platform_content.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "map_selector.h"
@@ -132,6 +133,11 @@ namespace
 {
 generic_factory<zone_type> zone_type_factory( "zone_type" );
 } // namespace
+
+generic_factory<zone_type> &cata::lua_platform::detail::zone_type_registry()
+{
+    return zone_type_factory;
+}
 
 template<>
 const zone_type &string_id<zone_type>::obj() const
@@ -753,6 +759,16 @@ bool zone_data::set_name()
         }
     }
     return false;
+}
+
+bool zone_data::set_name( const std::string &new_name )
+{
+    if( name == new_name ) {
+        return false;
+    }
+    zone_manager::get_manager().zone_edited( *this );
+    name = new_name;
+    return true;
 }
 
 bool zone_data::set_type()
@@ -1541,7 +1557,7 @@ const zone_data *zone_manager::get_bottom_zone(
 // which constructor of the key-value pair we use which depends on new_zone being an rvalue or lvalue and constness.
 // If you are passing new_zone from a non-const iterator, be prepared for a move! This
 // may break some iterators like map iterators if you are less specific!
-void zone_manager::create_vehicle_loot_zone( vehicle &vehicle, const point_rel_ms &mount_point,
+zone_data *zone_manager::create_vehicle_loot_zone( vehicle &vehicle, const point_rel_ms &mount_point,
         zone_data &new_zone, map *pmap )
 {
     //create a vehicle loot zone
@@ -1551,30 +1567,33 @@ void zone_manager::create_vehicle_loot_zone( vehicle &vehicle, const point_rel_m
     here.register_vehicle_zone( &vehicle, here.get_abs_sub().z() );
     added_vzones.push_back( &nz->second );
     cache_vzones( pmap );
+    return &nz->second;
 }
 
-void zone_manager::add( const std::string &name, const zone_type_id &type, const faction_id &fac,
-                        const bool invert, const bool enabled, const tripoint_abs_ms &start,
-                        const tripoint_abs_ms &end, const shared_ptr_fast<zone_options> &options,
-                        bool silent, map *pmap )
+zone_data *zone_manager::add( const std::string &name, const zone_type_id &type,
+                             const faction_id &fac,
+                             const bool invert, const bool enabled, const tripoint_abs_ms &start,
+                             const tripoint_abs_ms &end, const shared_ptr_fast<zone_options> &options,
+                             bool silent, map *pmap, bool allow_vehicle_binding )
 {
     map &here = pmap == nullptr ? get_map() : *pmap;
     zone_data new_zone = zone_data( name, type, fac, invert, enabled, start, end, options );
     // only non personal zones can be vehicle zones
-    optional_vpart_position const vp = here.veh_at( here.get_bub( start ) );
-    if( vp && vp->vehicle().get_owner() == fac && vp.cargo() ) {
-        // TODO:Allow for loot zones on vehicles to be larger than 1x1
-        if( start == end &&
-            ( silent || query_yn( _( "Bind this zone to the cargo part here?" ) ) ) ) {
-            // TODO: refactor zone options for proper validation code
-            if( !silent &&
-                ( type == zone_type_FARM_PLOT || type == zone_type_CONSTRUCTION_BLUEPRINT ) ) {
-                popup( _( "You cannot add that type of zone to a vehicle." ), PF_NONE );
-                return;
-            }
+    if( allow_vehicle_binding ) {
+        optional_vpart_position const vp = here.veh_at( here.get_bub( start ) );
+        if( vp && vp->vehicle().get_owner() == fac && vp.cargo() ) {
+            // TODO:Allow for loot zones on vehicles to be larger than 1x1
+            if( start == end &&
+                ( silent || query_yn( _( "Bind this zone to the cargo part here?" ) ) ) ) {
+                // TODO: refactor zone options for proper validation code
+                if( !silent &&
+                    ( type == zone_type_FARM_PLOT || type == zone_type_CONSTRUCTION_BLUEPRINT ) ) {
+                    popup( _( "You cannot add that type of zone to a vehicle." ), PF_NONE );
+                    return nullptr;
+                }
 
-            create_vehicle_loot_zone( vp->vehicle(), vp->mount_pos(), new_zone, pmap );
-            return;
+                return create_vehicle_loot_zone( vp->vehicle(), vp->mount_pos(), new_zone, pmap );
+            }
         }
     }
 
@@ -1582,11 +1601,13 @@ void zone_manager::add( const std::string &name, const zone_type_id &type, const
     zones.push_back( new_zone );
 
     cache_data();
+    return &zones.back();
 }
 
-void zone_manager::add( const std::string &name, const zone_type_id &type, const faction_id &fac,
-                        const bool invert, const bool enabled, const tripoint_rel_ms &start,
-                        const tripoint_rel_ms &end, const shared_ptr_fast<zone_options> &options )
+zone_data *zone_manager::add( const std::string &name, const zone_type_id &type,
+                             const faction_id &fac,
+                             const bool invert, const bool enabled, const tripoint_rel_ms &start,
+                             const tripoint_rel_ms &end, const shared_ptr_fast<zone_options> &options )
 {
     zone_data new_zone = zone_data( name, type, fac, invert, enabled, start, end, options );
 
@@ -1594,6 +1615,7 @@ void zone_manager::add( const std::string &name, const zone_type_id &type, const
     zones.push_back( new_zone );
     num_personal_zones++;
     cache_data();
+    return &zones.back();
 }
 
 bool zone_manager::remove( zone_data &zone )
@@ -1823,6 +1845,7 @@ void zone_data::serialize( JsonOut &json ) const
 
 void zone_data::deserialize( const JsonObject &data )
 {
+    lifetime_identity = std::make_shared<unsigned char>( 0 );
     data.allow_omitted_members();
     data.read( "name", name );
     // handle legacy zone types

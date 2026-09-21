@@ -2034,11 +2034,40 @@ bool sfx::has_exact_variant_sound( std::string_view id, std::string_view variant
 
 #else // if defined(SDL_SOUND)
 
+namespace
+{
+std::unordered_map<std::string, sfx::playlist_definition> disabled_playlists;
+}
+
+std::optional<sfx::playlist_definition> sfx::playlist_registry_get(
+    const std::string_view id )
+{
+    const auto found = disabled_playlists.find( std::string( id ) );
+    return found == disabled_playlists.end() ? std::nullopt :
+           std::optional<playlist_definition>( found->second );
+}
+
+void sfx::playlist_registry_set( const playlist_definition &value )
+{
+    disabled_playlists[value.id] = value;
+}
+
+void sfx::playlist_registry_erase( const std::string_view id )
+{
+    disabled_playlists.erase( std::string( id ) );
+}
+
 /** Dummy implementations for builds without sound */
 /*@{*/
+void sfx::play_sound_file( std::string_view, int, bool ) { }
 void sfx::load_sound_effects( const JsonObject & ) { }
 void sfx::load_sound_effect_preload( const JsonObject & ) { }
 void sfx::load_playlist( const JsonObject & ) { }
+void sfx::register_sound_effect( const sound_effect_key &, int,
+                                 const std::vector<std::string> & ) { }
+void sfx::register_sound_effect_preload( const sound_effect_key & ) { }
+void sfx::erase_sound_effect( const sound_effect_key & ) { }
+void sfx::erase_sound_effect_preload( const sound_effect_key & ) { }
 void sfx::play_variant_sound( std::string_view, std::string_view, int, units::angle, double,
                               double ) { }
 void sfx::play_variant_sound( std::string_view, std::string_view, int ) { }

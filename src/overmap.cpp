@@ -385,6 +385,50 @@ void overmap::ter_set( const tripoint_om_omt &p, const oter_id &id )
     current_oter = id;
 }
 
+bool overmap::platform_terrain_set_preflight( const tripoint_om_omt &p,
+        const oter_id &id, std::string &error )
+{
+    if( !inbounds( p ) ) {
+        error = "Platform terrain publication target is outside the loaded overmap";
+        return false;
+    }
+    if( !id.is_valid() ) {
+        error = "Platform terrain publication has an invalid terrain";
+        return false;
+    }
+
+    // ter_set() updates passability in-place.  A placeholder summary would
+    // require a copy allocation after the map transaction, which is not a
+    // no-fail terminal operation, so reject it before mapgen instead.
+    std::shared_ptr<map_data_summary> &summary =
+        layer[p.z() + OVERMAP_DEPTH].map_cache[p.xy()];
+    if( !summary ) {
+        error = "Platform terrain publication has no authoritative passability summary";
+        return false;
+    }
+    if( summary->placeholder ) {
+        error = "Platform terrain publication would allocate a passability summary";
+        return false;
+    }
+
+    const oter_id &current = layer[p.z() + OVERMAP_DEPTH].terrain[p.xy()];
+    if( !current.is_valid() ) {
+        error = "Platform terrain publication has no authoritative current terrain";
+        return false;
+    }
+    // ter_set() also mutates the predecessor history for these terrains.  The
+    // Platform transaction has no post-commit allocation or hidden history
+    // mutation, so reject that side-effecting class rather than pretending a
+    // scalar terrain restore is a complete rollback.
+    if( current->has_flag( oter_flags::requires_predecessor ) ||
+        id->has_flag( oter_flags::requires_predecessor ) ) {
+        error = "Platform terrain publication has an unsafe predecessor side effect";
+        return false;
+    }
+    error.clear();
+    return true;
+}
+
 const oter_id &overmap::ter( const tripoint_om_omt &p ) const
 {
     if( !inbounds( p ) ) {
@@ -1679,7 +1723,9 @@ void mongroup::wander( const overmap &om )
 
 horde_entity &overmap::spawn_monster( const tripoint_abs_ms &p, mtype_id id )
 {
-    return ( *hordes.spawn_entity( p, id ) )->second;
+    const horde_map::spawn_result spawned =
+        hordes.spawn_entity( p, id );
+    return ( *spawned.position )->second;
 }
 
 // Seeks through the submap looking for open areas.

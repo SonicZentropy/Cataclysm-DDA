@@ -12,6 +12,7 @@
 #include "display.h"
 #include "game_constants.h"
 #include "generic_factory.h"
+#include "lua_platform_content.h"
 #include "skill.h"
 #include "string_formatter.h"
 #include "translation.h"
@@ -69,6 +70,12 @@ namespace
 generic_factory<faction_mission> faction_mission_factory( "faction_mission" );
 
 } // namespace
+
+generic_factory<faction_mission> &
+cata::lua_platform::detail::faction_mission_registry()
+{
+    return faction_mission_factory;
+}
 
 /** @relates string_id */
 template<>

@@ -33,6 +33,11 @@ std::string fac_wealth_text( int val, int size );
 std::string fac_combat_ability_text( int val );
 
 class JsonObject;
+
+namespace cata::lua_platform
+{
+class world_content_transaction;
+} // namespace cata::lua_platform
 class JsonOut;
 class JsonValue;
 class item;
@@ -75,7 +80,7 @@ struct faction_price_rule: public icg_entry {
 
     faction_price_rule() = default;
     faction_price_rule( itype_id const &id, double m, double f )
-        : icg_entry{ id, {}, {}, {}, {} }, markup( m ), fixed_adj( f ) {};
+        : icg_entry{ id, {}, {}, {}, {}, {} }, markup( m ), fixed_adj( f ) {};
     explicit faction_price_rule( icg_entry const &rhs ) : icg_entry( rhs ) {}
 
     void deserialize( JsonObject const &jo );
@@ -111,6 +116,7 @@ struct faction_epilogue_data {
 
 class faction_template
 {
+        friend class cata::lua_platform::world_content_transaction;
     protected:
         faction_template();
         void load_relations( const JsonObject &jsobj );
