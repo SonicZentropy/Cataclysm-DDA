@@ -51,7 +51,7 @@ function tonic.tick(task)
     end
     local pulse = 4 - task.payload.remaining
     local adjusted = value(boyd.services.characters.adjust(task.actor, {
-        stamina = 100,
+        stamina = 1000,
         pain = -20,
         focus = 20,
     }))
