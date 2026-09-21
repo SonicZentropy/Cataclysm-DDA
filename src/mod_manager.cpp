@@ -3,12 +3,14 @@
 #include <algorithm>
 #include <filesystem>
 #include <functional>
+#include <iostream>
 #include <iterator>
 #include <memory>
 #include <ostream>
 #include <queue>
 #include <stdexcept>
 
+#include "cached_options.h"
 #include "cata_utility.h"
 #include "debug.h"
 #include "dependency_tree.h"
@@ -18,6 +20,7 @@
 #include "input_context.h"
 #include "json.h"
 #include "localized_comparator.h"
+#include "lua_platform_loader.h"
 #include "output.h"
 #include "path_info.h"
 #include "string_formatter.h"
@@ -27,6 +30,44 @@ static const mod_id MOD_INFORMATION_dev_default( "dev:default" );
 static const mod_id MOD_INFORMATION_user_default( "user:default" );
 
 static const std::string MOD_SEARCH_FILE( "modinfo.json" );
+
+static bool lua_execution_notice_shown = false;
+
+static bool path_is_within( const std::filesystem::path &path,
+                            const std::filesystem::path &directory )
+{
+    const std::filesystem::path normalized_path = path.lexically_normal();
+    const std::filesystem::path normalized_directory = directory.lexically_normal();
+    auto path_it = normalized_path.begin();
+    auto directory_it = normalized_directory.begin();
+    while( directory_it != normalized_directory.end() ) {
+        if( path_it == normalized_path.end() || *path_it != *directory_it ) {
+            return false;
+        }
+        ++path_it;
+        ++directory_it;
+    }
+    return true;
+}
+
+static void show_lua_execution_notice()
+{
+    const std::string message = _(
+                                    "Lua Mods are executable programs with access to your files and system.  "
+                                    "BOYD does not sandbox them or protect your system from their actions.\n\n"
+                                    "Reading the Mod list can already execute mod.lua metadata, before a Mod "
+                                    "is selected for a world.  Only install Mods you choose to trust.  "
+                                    "Native libraries can also crash the game.\n\n"
+                                    "Continuing will scan the installed Lua Mods.  This notice appears once "
+                                    "per game session." );
+#if !defined(HEADLESS)
+    if( !test_mode ) {
+        popup( message + "\n\n" + _( "Press any key to continue." ), PF_GET_KEY );
+        return;
+    }
+#endif
+    std::cerr << message << std::endl;
+}
 
 mod_id get_mod_base_id_from_src( mod_id src )
 {
@@ -229,6 +270,92 @@ void mod_manager::load_mods_from( const cata_path &path )
     for( cata_path &mod_file : get_files_from_path( MOD_SEARCH_FILE, path, true ) ) {
         load_mod_info( mod_file );
     }
+    for( const cata_path &root : get_directories( path, false ) ) {
+        if( file_exist( root / "main.lua" ) || file_exist( root / "mod.lua" ) ) {
+            load_lua_platform_mod( root );
+        }
+    }
+}
+
+void mod_manager::load_lua_platform_mod( const cata_path &root )
+{
+    namespace fs = std::filesystem;
+
+    if( !cata::lua_platform::is_enabled() ) {
+        return;
+    }
+
+    // Discovery executes trusted mod.lua metadata, so present the session
+    // execution-risk notice once before reading any definition.
+    if( !lua_execution_notice_shown ) {
+        show_lua_execution_notice();
+        lua_execution_notice_shown = true;
+    }
+
+    const std::string default_id = root.get_relative_path().filename().u8string();
+    cata::lua_platform::mod_definition definition;
+    std::string platform_error;
+
+    if( file_exist( root / "mod.lua" ) ) {
+        if( !cata::lua_platform::read_mod_definition( root.get_unrelative_path(), definition,
+                platform_error ) ) {
+            DebugLog( D_WARNING, D_MAIN ) << "Rejected Lua-first Mod at " << root
+                                          << ": " << platform_error;
+            return;
+        }
+    }
+
+    const std::string ident_string = definition.id_set ? definition.id : default_id;
+    if( ident_string.empty() || ident_string.size() > 256 ||
+        ident_string.find( '\0' ) != std::string::npos ||
+        ident_string.find( '#' ) != std::string::npos ) {
+        DebugLog( D_WARNING, D_MAIN ) << "Rejected Lua-first Mod at " << root
+                                      << ": invalid Mod id";
+        return;
+    }
+
+    const mod_id ident( ident_string );
+    if( mod_map.count( ident ) > 0 ) {
+        DebugLog( D_WARNING, D_MAIN ) << "Rejected Lua-first Mod at " << root
+                                      << ": id '" << ident_string << "' is already used";
+        return;
+    }
+
+    std::vector<mod_id> dependencies;
+    dependencies.reserve( definition.dependencies.size() );
+    for( const std::string &dependency_string : definition.dependencies ) {
+        if( dependency_string.empty() || dependency_string.size() > 256 ||
+            dependency_string.find( '#' ) != std::string::npos ||
+            dependency_string.find( '\0' ) != std::string::npos ) {
+            DebugLog( D_WARNING, D_MAIN ) << "Rejected Lua-first Mod at " << root
+                                          << ": invalid dependency id";
+            return;
+        }
+        dependencies.emplace_back( dependency_string );
+    }
+
+    const std::string entry_string = definition.entry_set ? definition.entry : "main.lua";
+    const fs::path relative_entry = fs::u8path( entry_string );
+    cata_path entry = root / relative_entry;
+
+    MOD_INFORMATION mod;
+    mod.ident = ident;
+    mod.name_ = no_translation( definition.name_set ? definition.name : ident_string );
+    const size_t default_category = get_mod_list_categories().size() - 1;
+    mod.category = std::make_pair( static_cast<int>( default_category ),
+                                   get_mod_list_categories()[default_category].second );
+    mod.version = definition.version_set ? definition.version : std::string();
+    mod.dependencies = std::move( dependencies );
+    mod.authors = std::set<std::string>( definition.authors.begin(), definition.authors.end() );
+    mod.description = definition.description_set ?
+                      no_translation( definition.description ) : translation();
+    mod.core = definition.core_set && definition.core;
+    mod.path = root;
+    mod.mod_root_path = root;
+    mod.lua_platform_entry = std::move( entry );
+    mod.lua_platform_version = cata::lua_platform::platform_version;
+    mod.lua_platform_error = std::move( platform_error );
+    mod_map.emplace( ident, std::move( mod ) );
 }
 
 void mod_manager::load_modfile( const JsonObject &jo, const cata_path &path )

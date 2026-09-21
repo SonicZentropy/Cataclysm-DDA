@@ -1,30 +1,30 @@
 local content = {}
 
-function content.register(ccb)
-    local quality = ccb.content.ToolQuality {
+function content.register(boyd)
+    local quality = boyd.content.ToolQuality {
         id = "lua_first_purification_tech",
         name = "Purification Tuning",
     }
     quality:usage(1, "Basic electrolyte filtering")
     quality:usage(2, "Advanced nanofiltration resonance")
-    ccb.content.add(quality)
+    boyd.content.add(quality)
 
-    local prof_cat = ccb.content.ProficiencyCategory {
+    local prof_cat = boyd.content.ProficiencyCategory {
         id = "prof_cat_lua_first",
         name = "Lua Platform Modding",
         description = "Crafting proficiencies relating to pure Lua engineering.",
     }
-    ccb.content.add(prof_cat)
+    boyd.content.add(prof_cat)
 
-    local prof = ccb.content.Proficiency {
+    local prof = boyd.content.Proficiency {
         id = "prof_lua_first_engineering",
         name = "Lua Modding Principles",
-        description = "Practical understanding of CCB Platform v1 content and runtime architectures.",
+        description = "Practical understanding of boyd Platform v1 content and runtime architectures.",
         category = "prof_cat_lua_first",
     }
-    ccb.content.add(prof)
+    boyd.content.add(prof)
 
-    local req = ccb.content.Requirement {
+    local req = boyd.content.Requirement {
         id = "req_lua_first_circuitry",
         name = "basic circuitry",
     }
@@ -35,9 +35,9 @@ function content.register(ccb)
         { id = "hammer", count = 1 },
         { id = "rock", count = 1 },
     }
-    ccb.content.add(req)
+    boyd.content.add(req)
 
-    local recipe_codex = ccb.content.Recipe {
+    local recipe_codex = boyd.content.Recipe {
         id = "lua_first_dev_codex",
         result = "lua_first_dev_codex",
         category = "CC_OTHER",
@@ -51,9 +51,9 @@ function content.register(ccb)
         { id = "paper", count = 5 },
         { id = "plastic_chunk", count = 1 },
     }
-    ccb.content.add(recipe_codex)
+    boyd.content.add(recipe_codex)
 
-    local recipe_omnitool = ccb.content.Recipe {
+    local recipe_omnitool = boyd.content.Recipe {
         id = "lua_first_omnitool",
         result = "lua_first_omnitool",
         category = "CC_WEAPON",
@@ -71,9 +71,9 @@ function content.register(ccb)
         { id = "hammer", count = 1 },
         { id = "rock", count = 1 },
     }
-    ccb.content.add(recipe_omnitool)
+    boyd.content.add(recipe_omnitool)
 
-    local recipe_tonic = ccb.content.Recipe {
+    local recipe_tonic = boyd.content.Recipe {
         id = "lua_first_nano_tonic",
         result = "lua_first_nano_tonic",
         category = "CC_CHEM",
@@ -91,9 +91,9 @@ function content.register(ccb)
         { id = "chemistry_set", count = 1 },
         { id = "pot", count = 1 },
     }
-    ccb.content.add(recipe_tonic)
+    boyd.content.add(recipe_tonic)
 
-    local recipe_uncraft = ccb.content.Recipe {
+    local recipe_uncraft = boyd.content.Recipe {
         id = "lua_first_omnitool_uncraft",
         result = "lua_first_omnitool",
         uncraft = true,
@@ -108,7 +108,7 @@ function content.register(ccb)
         { id = "steel_chunk", count = 1 },
         { id = "scrap", count = 2 },
     }
-    ccb.content.add(recipe_uncraft)
+    boyd.content.add(recipe_uncraft)
 end
 
 return content

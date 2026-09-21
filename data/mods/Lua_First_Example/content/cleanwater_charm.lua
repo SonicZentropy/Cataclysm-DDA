@@ -1,7 +1,7 @@
 local content = {}
 
-function content.register(ccb)
-    local charm = ccb.content.Item {
+function content.register(boyd)
+    local charm = boyd.content.Item {
         id = "lua_first_cleanwater_charm",
         name = "clean-water charm",
         description = "A tiny proof that bundled content can be authored as native Lua.",
@@ -12,9 +12,9 @@ function content.register(ccb)
     charm:price_cents(250)
     charm:material("steel", 1)
     charm:on_use("use_cleanwater_charm", "Listen to the charm")
-    ccb.content.add(charm)
+    boyd.content.add(charm)
 
-    local recipe = ccb.content.Recipe {
+    local recipe = boyd.content.Recipe {
         id = "lua_first_cleanwater_charm",
         result = "lua_first_cleanwater_charm",
         category = "CC_OTHER",
@@ -32,7 +32,7 @@ function content.register(ccb)
         { id = "hammer", count = 1 },
         { id = "rock", count = 1 },
     }
-    ccb.content.add(recipe)
+    boyd.content.add(recipe)
 end
 
 return content

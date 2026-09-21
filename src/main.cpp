@@ -49,6 +49,7 @@
 #include "get_version.h"
 #include "help.h"
 #include "input.h"
+#include "lua_platform_loader.h"
 #include "main_menu.h"
 #include "mapsharing.h"
 #include "memory_fast.h"
@@ -881,6 +882,7 @@ void run_game_loop( cli_opts &cli )
         shared_ptr_fast<ui_adaptor> ui = g->create_or_get_main_ui_adaptor();
         get_event_bus().send<event_type::game_begin>( getVersionString() );
         while( !g->do_turn() ) {}
+        cata::lua_platform::shutdown();
     }
 }
 

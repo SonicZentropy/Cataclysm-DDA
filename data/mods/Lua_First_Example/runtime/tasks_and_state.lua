@@ -1,10 +1,10 @@
-local ccb = require("ccb")
+local boyd = require("boyd")
 
 local tasks = {}
 
 function tasks.monster_attack_pulse(payload)
     if payload.target and payload.target:is_valid() then
-        ccb.services.message("The tutorial drone emits a calibrating acoustic pulse.")
+        boyd.services.message("The tutorial drone emits a calibrating acoustic pulse.")
         return true
     end
     return false
@@ -51,7 +51,7 @@ function tasks.magic_fail_chance(payload)
 end
 
 function tasks.magic_on_failure(payload)
-    ccb.services.message("A wave of destabilized cybermantic energy dissipates harmlessly.")
+    boyd.services.message("A wave of destabilized cybermantic energy dissipates harmlessly.")
 end
 
 function tasks.dynamic_mist_profile(payload)
@@ -63,33 +63,27 @@ function tasks.dynamic_mist_profile(payload)
     }
 end
 
-function tasks.tonic_tick(task)
-    local ticks = ccb.state.character.get("lua_first_tonic_ticks", 0) + 1
-    ccb.state.character.set("lua_first_tonic_ticks", ticks)
-    ccb.services.message("The nano-tonic circulates through your bloodstream (pulse " .. ticks .. ").")
-end
-
 function tasks.run_diagnostics()
     local log = {}
     table.insert(log, "=== Lua Platform v1 Self-Diagnostics ===")
     
-    table.insert(log, "1. ccb version: " .. tostring(ccb.platform_version))
+    table.insert(log, "1. boyd version: " .. tostring(boyd.platform_version))
     
-    local char_val = ccb.state.character.get("diag_test", 0)
-    ccb.state.character.set("diag_test", char_val + 1)
-    local char_val_new = ccb.state.character.get("diag_test", 0)
-    table.insert(log, "2. ccb.state.character: OK (stored: " .. char_val_new .. ")")
+    local char_val = boyd.state.character.get("diag_test", 0)
+    boyd.state.character.set("diag_test", char_val + 1)
+    local char_val_new = boyd.state.character.get("diag_test", 0)
+    table.insert(log, "2. boyd.state.character: OK (stored: " .. char_val_new .. ")")
     
-    local world_val = ccb.state.world.get("diag_test", 0)
-    ccb.state.world.set("diag_test", world_val + 1)
-    local world_val_new = ccb.state.world.get("diag_test", 0)
-    table.insert(log, "3. ccb.state.world: OK (stored: " .. world_val_new .. ")")
+    local world_val = boyd.state.world.get("diag_test", 0)
+    boyd.state.world.set("diag_test", world_val + 1)
+    local world_val_new = boyd.state.world.get("diag_test", 0)
+    table.insert(log, "3. boyd.state.world: OK (stored: " .. world_val_new .. ")")
     
-    local rnd = ccb.services.random.int(1, 100)
-    table.insert(log, "4. ccb.services.random.int: OK (" .. rnd .. ")")
+    local rnd = boyd.services.random.int(1, 100)
+    table.insert(log, "4. boyd.services.random.int: OK (" .. rnd .. ")")
     
-    local dim = ccb.services.gameplay.environment.dimension()
-    table.insert(log, "5. ccb.services.gameplay.dimension: " .. tostring(dim))
+    local dim = boyd.services.gameplay.environment.dimension()
+    table.insert(log, "5. boyd.services.gameplay.dimension: " .. tostring(dim))
     
     table.insert(log, "=== All diagnostics completed successfully ===")
     return table.concat(log, "\n")

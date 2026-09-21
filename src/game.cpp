@@ -142,6 +142,7 @@
 #include "line.h"
 #include "live_view.h"
 #include "loading_ui.h"
+#include "lua_platform_loader.h"
 #include "magic.h"
 #include "magic_enchantment.h"
 #include "main_menu.h"
@@ -492,6 +493,7 @@ game::game() :
 
 game::~game()
 {
+    cata::lua_platform::shutdown();
     // event_bus_ptr about to die; let debug_capture drop its sticky
     // subscribe flag and release the JSONL file. Without this, a later
     // `game` instance would never resubscribe.
@@ -683,6 +685,10 @@ void game::reenter_fullscreen()
 void game::setup()
 {
     new_game = true;
+    // A full world setup replaces every finalized registry.  Retire the
+    // previous world's Platform states while their world and native content
+    // are still valid, before load_core_data() unloads those registries.
+    cata::lua_platform::shutdown();
     {
         static_popup popup;
         popup.message( "%s", _( "Please wait while the world data loads…\nLoading core data" ) );
@@ -1066,6 +1072,9 @@ bool game::start_game()
         }
     }
 
+    if constexpr( cata::lua_platform::is_enabled() ) {
+        cata::lua_platform::on_world_ready( true );
+    }
     get_event_bus().send<event_type::game_start>( getVersionString() );
     get_event_bus().send<event_type::game_avatar_new>( /*is_new_game=*/true, /*is_debug=*/false,
             u.getID(), u.name, u.custom_profession );

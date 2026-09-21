@@ -44,6 +44,7 @@
 #include "input.h"
 #include "input_context.h"
 #include "item_wakeup.h"
+#include "lua_platform_loader.h"
 #include "magic_enchantment.h"
 #include "map.h"
 #include "map_iterator.h"
@@ -540,6 +541,9 @@ bool game::do_turn()
     } else {
         gamemode->per_turn();
         calendar::turn += 1_turns;
+    }
+    if constexpr( cata::lua_platform::is_enabled() ) {
+        cata::lua_platform::on_turn();
     }
     //used for dimension swapping
     if( swapping_dimensions ) {

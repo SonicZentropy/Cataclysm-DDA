@@ -2,12 +2,12 @@
 # 纯 Lua 内置示例 MOD 与开发者教程
 
 This bundled Mod is both an executable acceptance fixture and a comprehensive
-developer tutorial for the **CCB Lua Platform v1**. It contains 100% pure Lua code:
+developer tutorial for the **boyd Lua Platform v1**. It contains 100% pure Lua code:
 no JSON definitions, no EOC scripts, no legacy manifests, and no required `lua/`
 folder hierarchy.
 
 本 MOD 既是仓库的纯 Lua 验收测试用例，也是面向 Mod 开发者的**全系统实战教程**。
-完全基于 **CCB Lua Platform v1** 编写，零 JSON、零 EOC、零旧式 manifest 配置文件。
+完全基于 **boyd Lua Platform v1** 编写，零 JSON、零 EOC、零旧式 manifest 配置文件。
 
 ---
 
@@ -39,10 +39,10 @@ data/mods/Lua_First_Example/
 
 ### 1. Zero-Configuration & `mod.lua` (零配置发现与元数据)
 - A minimal mod only needs `main.lua` at the root.
-- Optional `mod.lua` returns a native `ccb.ModDefinition`:
+- Optional `mod.lua` returns a native `boyd.ModDefinition`:
   ```lua
-  local ccb = require("ccb")
-  return ccb.ModDefinition {
+  local boyd = require("boyd")
+  return boyd.ModDefinition {
       id = "my_mod",
       name = "My Mod",
       version = "1.0.0",
@@ -51,42 +51,54 @@ data/mods/Lua_First_Example/
   ```
 
 ### 2. Items, Tools & Consumables (原生物品与工具)
-- Staged via `ccb.content.Item { id, name, description, symbol }`.
+- Staged via `boyd.content.Item { id, name, description, symbol }`.
 - Configures mass, volume, price, materials, qualities (`CUT`, `PRY`, etc.), and durability flags (`DURABLE_MELEE`).
 - Binds named Lua callbacks via `:on_use(handler_id, label)`.
 
 ### 3. Recipes, Uncrafting & Requirements (配方、解体与熟练度)
-- Staged via `ccb.content.Recipe { id, result, skill, difficulty, duration_moves, autolearn }`.
-- Defines component choices (`:component_any`), tool requirements (`:tool_any`), and reusable requirement definitions (`ccb.content.Requirement`).
+- Staged via `boyd.content.Recipe { id, result, skill, difficulty, duration_moves, autolearn }`.
+- Defines component choices (`:component_any`), tool requirements (`:tool_any`), and reusable requirement definitions (`boyd.content.Requirement`).
 - Supports reversible disassembly with `uncraft = true`.
-- Custom tool qualities (`ccb.content.ToolQuality`) and proficiencies (`ccb.content.Proficiency`).
+- Custom tool qualities (`boyd.content.ToolQuality`) and proficiencies (`boyd.content.Proficiency`).
 
 ### 4. Monsters & Behavior Trees (怪物、攻击与行为树 AI)
-- Staged via `ccb.content.Monster { id, name, symbol, color, hp, speed, default_faction, harvest }`.
-- Custom species (`ccb.content.Species`) with fear/anger triggers.
-- Custom monster attacks (`ccb.content.MonsterAttack`) bound to named Lua policies.
-- Full utility-based AI Behavior Trees (`ccb.content.Behavior`) with conditional execution (`:when`) and dynamic utility scoring (`:score`).
+- Staged via `boyd.content.Monster { id, name, symbol, color, hp, speed, default_faction, harvest }`.
+- Custom species (`boyd.content.Species`) with fear/anger triggers.
+- Custom monster attacks (`boyd.content.MonsterAttack`) bound to named Lua policies.
+- Full utility-based AI Behavior Trees (`boyd.content.Behavior`) with conditional execution (`:when`) and dynamic utility scoring (`:score`).
 
 ### 5. Mutations, Traits & Modifiers (突变特质与角色修正器)
-- Staged via `ccb.content.MutationCategory` and `ccb.content.MutationType`.
-- Dynamic character modifiers (`ccb.content.CharacterModifier`) using named Lua evaluators (`:evaluate_with`).
+- Staged via `boyd.content.MutationCategory` and `boyd.content.MutationType`.
+- Dynamic character modifiers (`boyd.content.CharacterModifier`) using named Lua evaluators (`:evaluate_with`).
 
 ### 6. Magic & Spells (魔法系统与动态策略)
-- Staged via `ccb.content.MagicType { id, energy, ... }`.
+- Staged via `boyd.content.MagicType { id, energy, ... }`.
 - Policies for leveling curves (`:progression`), casting exp (`:casting_experience`), failure chance (`:failure_chance`), and failure backlash (`:on_failure`).
 
 ### 7. Emissions & Dynamic World (字段排放与动态环境)
-- Staged via `ccb.content.Emission { id, field, intensity, quantity, chance }`.
+- Staged via `boyd.content.Emission { id, field, intensity, quantity, chance }`.
 - Supports dynamic Lua profile calculation per emission event (`:profile`).
 
 ### 8. Interactive In-Game Codex UI (游戏内交互式开发手册与沙盒)
-- Activate the **Lua Modding Codex (`lua_first_dev_codex`)** in-game to open a native menu powered by `ccb.presentation.choose` and `notice`.
+- Activate the **Lua Modding Codex (`lua_first_dev_codex`)** in-game to open a native menu powered by `boyd.presentation.choose` and `notice`.
 - **Tutorial Chapters**: Read structured guides on all Lua subsystems directly in-game.
 - **Sandbox Toolbox**: Test item usage, trigger delayed tasks, and modify persistent variables.
-- **Live State Inspector**: Inspect `ccb.state.character` and `ccb.state.world` savefile values in real time.
+- **Live State Inspector**: Inspect `boyd.state.character` and `boyd.state.world` savefile values in real time.
 - **Self-Diagnostics**: Run integrated unit tests and assertion checks.
 
 ### 9. State Persistence, Tasks & Hooks (状态持久化、任务与钩子)
-- **Character & World State**: Durable storage via `ccb.state.character.get/set` and `ccb.state.world.get/set`, automatically saved into player/world sidecars.
-- **Delayed & Periodic Tasks**: Scheduled via `ccb.tasks.after(turns, handler_id, payload, version, owner)`. Survives save/reload cycles.
-- **Synchronous Hooks**: Subscribed via `ccb.runtime.hook(hook_name, handler_id)` for combat, crafting, and creature events.
+- **Character & World State**: Durable storage via `boyd.state.character.get/set` and `boyd.state.world.get/set`, automatically saved into player/world sidecars.
+- **Delayed & Periodic Tasks**: Scheduled via `boyd.tasks.after(turns, handler_id, payload, version, owner)`. Survives save/reload cycles.
+- **Synchronous Hooks**: Subscribed via `boyd.runtime.hook(hook_name, handler_id)` for combat, crafting, and creature events.
+
+### Nano-tonic gameplay loop / 药剂玩法闭环
+
+Activate `lua_first_nano_tonic` while carrying a `lua_first_cleanwater_cell`.
+One cell is consumed; a visible recovery effect starts three stamina pulses
+(+100 each, ten seconds apart). The injector has a sixty-second cooldown.
+The native effect event schedules the first pulse. Character state and tasks
+persist across saving and loading; loading does not schedule a second chain.
+The implementation is in `runtime/nano_tonic.lua`.
+
+携带净化电池后使用药剂装置：消耗一枚电池，每十秒恢复 100 耐力，共三次，
+冷却六十秒。原生效果事件启动首个任务，后续任务与冷却随角色保存。

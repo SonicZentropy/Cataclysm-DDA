@@ -1,7 +1,7 @@
 local content = {}
 
-function content.register(ccb)
-    local magic = ccb.content.MagicType {
+function content.register(boyd)
+    local magic = boyd.content.MagicType {
         id = "magic_lua_first_cybermancy",
         energy = "mana",
         energy_color = "c_light_blue",
@@ -13,7 +13,7 @@ function content.register(ccb)
     magic:casting_experience("lua_first_magic_cast_exp")
     magic:failure_chance("lua_first_magic_fail_chance")
     magic:on_failure("lua_first_magic_on_failure")
-    ccb.content.add(magic)
+    boyd.content.add(magic)
 end
 
 return content
