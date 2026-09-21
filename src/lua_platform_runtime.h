@@ -235,6 +235,9 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
 
 #endif
 
+/** Whether LUA_PLATFORM_DEBUG dispatch logging is enabled. */
+bool debug_dispatch_enabled();
+
 /** Return whether a Platform item definition owns a Lua use handler. */
 bool has_platform_item_use_handler( std::string_view item_id );
 

@@ -3084,6 +3084,14 @@ void options_manager::add_options_debug() {
         false
     );
 
+    add("LUA_PLATFORM_DEBUG", "debug",
+        to_translation("Log Lua platform hook and handler dispatches"),
+        to_translation("When enabled, every Lua-first Platform native hook, game event, and named "
+                       "handler invocation is written to debug.log.  Useful for checking whether a "
+                       "Lua Mod's hooks are firing."),
+        false
+    );
+
     add_empty_line();
 
     add_option_group("debug", Group("occlusion_opts", to_translation("Occlusion options"),

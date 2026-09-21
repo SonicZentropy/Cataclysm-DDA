@@ -232,6 +232,9 @@ native_hook_result dispatch_native_hook_result(
     if( is_pool_worker_thread() ) {
         return {};
     }
+    if( debug_dispatch_enabled() ) {
+        DebugLog( D_INFO, D_MAIN ) << "Lua-first native hook dispatched: " << std::string( name );
+    }
     try {
         return dispatch_runtime_hook( name, arguments, {} );
     } catch( const std::exception &exception ) {

@@ -11792,6 +11792,11 @@ bool validate_runtime( const std::shared_ptr<runtime> &value,
     return value->content.validate( *value, check_engine_state, error );
 }
 
+bool debug_dispatch_enabled()
+{
+    return has_option( "LUA_PLATFORM_DEBUG" ) && get_option<bool>( "LUA_PLATFORM_DEBUG" );
+}
+
 } // namespace cata::lua_platform
 
 #else
@@ -12130,6 +12135,11 @@ std::optional<emission_profile> invoke_emission_profile_handler(
     std::string_view, const tripoint_bub_ms &, const emission_profile & )
 {
     return std::nullopt;
+}
+
+bool debug_dispatch_enabled()
+{
+    return false;
 }
 
 bool has_platform_item_use_handler( std::string_view )

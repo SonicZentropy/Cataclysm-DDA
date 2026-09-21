@@ -328,6 +328,10 @@ static void dispatch_event_handler( runtime &owner, const std::string &name,
                                     << owner.mod_id << ":" << handler_id << "'";
         return;
     }
+    if( debug_dispatch_enabled() ) {
+        DebugLog( D_INFO, D_MAIN ) << "Lua-first event dispatched: " << owner.mod_id
+                                   << ':' << name << " -> " << handler_id;
+    }
     sol::protected_function callback = handler->second.callback;
     callback_scope scope( owner );
     const sol::protected_function_result result = callback( payload );
@@ -1753,6 +1757,10 @@ std::optional<int> invoke_platform_item_use_handler(
         if( handler_id.empty() ) {
             return std::nullopt;
         }
+        if( debug_dispatch_enabled() ) {
+            DebugLog( D_INFO, D_MAIN ) << "Lua-first item use handler: " << owner->mod_id
+                                       << ':' << handler_id << " for " << used_item.typeId().str();
+        }
         return invoke_use_handler(
                    owner->mod_id, handler_id, character, used_item, here,
                    position );
@@ -2618,6 +2626,10 @@ void invoke_monster_attack_result_handler(
                                     << mod_id << ':' << handler_id << "'";
         return;
     }
+    if( debug_dispatch_enabled() ) {
+        DebugLog( D_INFO, D_MAIN ) << "Lua-first monster attack handler: " << mod_id
+                                   << ':' << handler_id << " (" << monster_type_id << '/' << attack_id << ')';
+    }
     sol::table payload = owner->lua->create_table();
     payload["monster_type_id"] = std::string( monster_type_id );
     payload["attack_id"] = std::string( attack_id );
@@ -2910,6 +2922,10 @@ std::optional<bool> invoke_addiction_type_handler(
                                         << owner->mod_id << ':' << handler_id << "'";
             return false;
         }
+        if( debug_dispatch_enabled() ) {
+            DebugLog( D_INFO, D_MAIN ) << "Lua-first addiction handler: " << owner->mod_id
+                                       << ':' << handler_id << " (" << addiction_type_id << ')';
+        }
         sol::table payload = owner->lua->create_table();
         payload["addiction_type_id"] = std::string( addiction_type_id );
         payload["intensity"] = intensity;
@@ -2953,11 +2969,15 @@ std::optional<double> invoke_character_modifier_handler(
         const auto handler = owner->handlers.find( handler_id );
         if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
             DebugLog( D_ERROR, D_MAIN ) << "Lua-first character-modifier evaluator unavailable for '"
-                                        << owner->mod_id << ':' << handler_id << "'";
-            return 0.0;
-        }
-        sol::table payload = owner->lua->create_table();
-        payload["modifier_id"] = std::string( modifier_id );
+                                         << owner->mod_id << ':' << handler_id << "'";
+             return 0.0;
+         }
+         if( debug_dispatch_enabled() ) {
+             DebugLog( D_INFO, D_MAIN ) << "Lua-first character-modifier handler: " << owner->mod_id
+                                        << ':' << handler_id << " (" << modifier_id << ')';
+         }
+         sol::table payload = owner->lua->create_table();
+         payload["modifier_id"] = std::string( modifier_id );
         payload["skill_id"] = std::string( skill_id_value );
         payload["character"] = platform_creature_handle( *owner, character );
         sol::protected_function callback = handler->second.callback;
@@ -3287,6 +3307,10 @@ std::optional<double> invoke_magic_type_number_handler(
                                         << owner->mod_id << ':' << handler_id << "'";
             return std::nullopt;
         }
+        if( debug_dispatch_enabled() ) {
+            DebugLog( D_INFO, D_MAIN ) << "Lua-first magic-type handler: " << owner->mod_id
+                                       << ':' << handler_id << " (" << magic_type_id << '/' << phase << ')';
+        }
         sol::table payload = owner->lua->create_table();
         payload["magic_type_id"] = std::string( magic_type_id );
         payload["spell_id"] = std::string( spell_id );
@@ -3369,6 +3393,10 @@ void invoke_magic_type_failure_handler( const std::string_view magic_type_id,
                                         << owner->mod_id << ':' << handler_id << "'";
             return;
         }
+        if( debug_dispatch_enabled() ) {
+            DebugLog( D_INFO, D_MAIN ) << "Lua-first magic-type failure handler: " << owner->mod_id
+                                       << ':' << handler_id << " (" << magic_type_id << ')';
+        }
         sol::table payload = owner->lua->create_table();
         payload["magic_type_id"] = std::string( magic_type_id );
         payload["spell_id"] = std::string( spell_id );
@@ -3407,6 +3435,10 @@ std::optional<emission_profile> invoke_emission_profile_handler(
             DebugLog( D_ERROR, D_MAIN ) << "Lua-first emission profile unavailable for '"
                                         << owner->mod_id << ':' << handler_id << "'";
             return std::nullopt;
+        }
+        if( debug_dispatch_enabled() ) {
+            DebugLog( D_INFO, D_MAIN ) << "Lua-first emission profile handler: " << owner->mod_id
+                                       << ':' << handler_id << " (" << emission_id << ')';
         }
 
         sol::table payload = owner->lua->create_table();
