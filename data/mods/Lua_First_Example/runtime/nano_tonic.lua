@@ -49,7 +49,16 @@ function tonic.tick(task)
         state.set("tonic_active", false)
         return
     end
-    value(boyd.services.needs.modify(task.actor, { stamina = 100 }))
+    local pulse = 4 - task.payload.remaining
+    local adjusted = value(boyd.services.characters.adjust(task.actor, {
+        stamina = 100,
+        pain = -20,
+        focus = 20,
+    }))
+    local after = adjusted.after
+    boyd.services.message(string.format(
+        "Nano-recovery pulse %d of 3: stamina %d, focus %d, pain %d.",
+        pulse, after.stamina, after.focus, after.pain))
     state.set("lua_first_tonic_ticks", state.get("lua_first_tonic_ticks", 0) + 1)
     if task.payload.remaining > 1 then
         state.set("tonic_task", boyd.tasks.after(10, "lua_first_task_tonic_tick",
@@ -57,6 +66,7 @@ function tonic.tick(task)
     else
         value(boyd.services.effects.remove(task.actor, boyd.services.types.id("effect", effect_name)))
         state.set("tonic_active", false)
+        boyd.services.message("The nano-tonic recovery cycle is complete.")
     end
 end
 
