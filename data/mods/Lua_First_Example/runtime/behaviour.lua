@@ -8,6 +8,7 @@ local mod_ref = nil
 
 function behaviour.configure(mod)
     mod_ref = mod
+    tutorial_ui.configure(mod)
 end
 
 function behaviour.use_charm(context)

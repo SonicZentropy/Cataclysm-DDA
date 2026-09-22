@@ -2,6 +2,17 @@ local boyd = require("boyd")
 local tasks_mod = require("runtime.tasks_and_state")
 
 local ui = {}
+local mod_ref = nil
+
+function ui.configure(mod)
+    mod_ref = mod
+end
+
+local function sandbox_reminder(task)
+    if task and task.payload and task.payload.text then
+        boyd.presentation.notice(task.payload.text)
+    end
+end
 
 local function show_chapter_dialog(title, text)
     boyd.presentation.notice("[" .. title .. "]\n\n" .. text)
@@ -147,9 +158,9 @@ function ui.open_codex_menu(context)
                 if not sb_choice or sb_choice == "back" then
                     break
                 elseif sb_choice == "task_demo" then
-                    boyd.tasks.after(5, "lua_first_example_reminder", {
+                    mod_ref:after(5, "lua_first_sandbox_reminder", sandbox_reminder, {
                         text = "[Sandbox task reminder] The 5-turn delayed task fired on time!",
-                    }, 1, "world")
+                    }, { version = 1, scope = "world" })
                     boyd.presentation.notice("5-turn delayed task scheduled! Wait 5 turns in-game to see the effect.")
                 elseif sb_choice == "tonic_demo" then
                     boyd.presentation.notice("Carry a purification cell and use the tonic device: restores 100 stamina every ten seconds, three times, with a sixty-second cooldown. Remaining pulses resume after save/reload.")
