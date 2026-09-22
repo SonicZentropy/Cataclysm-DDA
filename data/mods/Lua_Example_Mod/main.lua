@@ -15,8 +15,8 @@ local combat = require("runtime.combat_and_hooks")
 -- boyd.mod stages content and registers callbacks for you.  No handler table,
 -- no string ids: callbacks are passed as plain Lua functions.
 local mod = boyd.mod {
-    id = "Lua_First_Example",
-    name = "Lua-first playable example",
+    id = "Lua_Example_Mod",
+    name = "Lua Example Mod",
 }
 
 behaviour.configure(mod)
