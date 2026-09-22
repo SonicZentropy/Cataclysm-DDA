@@ -1904,6 +1904,12 @@ void Character::on_dodge( Creature *source, float difficulty, float training_lev
             }
         }
     }
+    cata::lua_platform::dispatch_native_hook(
+    "on_creature_dodged", {
+        { "creature", static_cast<const Character *>( this ) },
+        { "source", static_cast<const Creature *>( source ) },
+        { "difficulty", static_cast<double>( difficulty ) }
+    } );
 }
 
 float Character::get_melee() const
@@ -3111,6 +3117,17 @@ void Character::reset_stats()
     /** @EFFECT_STR_MAX below 6 increases Dodge bonus by 1 */
     else if( get_str_base() <= 5 ) {
         mod_dodge_bonus( 1 );   // Bonus if we're small
+    }
+
+    if( cata::lua_platform::has_native_hook(
+            "on_character_reset_stats" ) ) {
+        cata::lua_platform::dispatch_native_hook(
+        "on_character_reset_stats", {
+            {
+                "character",
+                static_cast<const Character *>( this )
+            }
+        } );
     }
 }
 
@@ -6889,6 +6906,35 @@ void Character::process_one_effect( effect &it, bool is_new )
     }
 
     // Speed and stats are handled in recalc_speed_bonus and reset_stats respectively
+    if( is_new ) {
+        const std::string body_part =
+            it.get_bp() == bodypart_str_id::NULL_ID() ?
+            std::string() : it.get_bp().id().str();
+        const cata::lua_platform::native_callback_arguments payload = {
+            { "character", static_cast<const Character *>( this ) },
+            {
+                "effect", cata::lua_platform::native_callback_id {
+                    "effect", it.get_id().str()
+                }
+            },
+            {
+                "body_part", cata::lua_platform::native_callback_id {
+                    "body_part", body_part
+                }
+            },
+            { "intensity", std::int64_t { it.get_intensity() } }
+        };
+        if( it.has_flag( flag_EFFECT_LUA_ON_ADDED ) &&
+            cata::lua_platform::has_native_hook( "on_character_effect_added" ) ) {
+            cata::lua_platform::dispatch_native_hook(
+                "on_character_effect_added", payload );
+        }
+        if( it.has_flag( flag_EFFECT_LUA_ON_TICK ) &&
+            cata::lua_platform::has_native_hook( "on_character_effect" ) ) {
+            cata::lua_platform::dispatch_native_hook(
+                "on_character_effect", payload );
+        }
+    }
 }
 
 void Character::process_effects()
@@ -6944,11 +6990,46 @@ void Character::process_effects()
     dex_bonus_hardcoded = 0;
     int_bonus_hardcoded = 0;
     per_bonus_hardcoded = 0;
+    struct lua_effect_tick {
+        std::string effect;
+        std::string body_part;
+        int intensity;
+    };
+    const bool has_lua_effect_hook =
+        cata::lua_platform::has_native_hook( "on_character_effect" );
+    std::vector<lua_effect_tick> lua_effect_ticks;
     //Human only effects
     for( std::pair<const efftype_id, std::map<bodypart_id, effect>> &elem : *effects ) {
         for( std::pair<const bodypart_id, effect> &_effect_it : elem.second ) {
             process_one_effect( _effect_it.second, false );
+            if( has_lua_effect_hook &&
+                _effect_it.second.has_flag( flag_EFFECT_LUA_ON_TICK ) ) {
+                const bodypart_id body_part = _effect_it.second.get_bp();
+                lua_effect_ticks.push_back( {
+                    _effect_it.second.get_id().str(),
+                    body_part == bodypart_str_id::NULL_ID() ?
+                    std::string() : body_part.id().str(),
+                    _effect_it.second.get_intensity()
+                } );
+            }
         }
+    }
+    for( const lua_effect_tick &tick : lua_effect_ticks ) {
+        cata::lua_platform::dispatch_native_hook(
+        "on_character_effect", {
+            { "character", static_cast<const Character *>( this ) },
+            {
+                "effect", cata::lua_platform::native_callback_id {
+                    "effect", tick.effect
+                }
+            },
+            {
+                "body_part", cata::lua_platform::native_callback_id {
+                    "body_part", tick.body_part
+                }
+            },
+            { "intensity", std::int64_t { tick.intensity } }
+        } );
     }
 
     // Apply new effects from effect->effect chains

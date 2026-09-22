@@ -68,6 +68,7 @@
 #include "iuse.h"
 #include "iuse_actor.h"
 #include "line.h"
+#include "lua_platform_hooks.h"
 #include "lru_cache.h"
 #include "magic.h"
 #include "map.h"
@@ -3685,6 +3686,49 @@ void npc::move_to( const tripoint_bub_ms &pt, bool no_bashing, std::set<tripoint
     tripoint_bub_ms p = pt;
     map &here = get_map();
     const tripoint_bub_ms pos = pos_bub( here );
+
+    const bool has_npc_try_move =
+        cata::lua_platform::has_native_hook( "on_npc_try_move" );
+    const bool has_character_try_move =
+        cata::lua_platform::has_native_hook( "on_character_try_move" );
+    if( has_npc_try_move || has_character_try_move ) {
+        const monster *const mount =
+            is_mounted() ? mounted_creature.get() : nullptr;
+        cata::lua_platform::native_callback_arguments payload = {
+            { "npc", static_cast<const Character *>( this ) },
+            {
+                "from", cata::lua_platform::native_callback_point {
+                    "bub_ms", tripoint_rel_ms( pos.x(), pos.y(), pos.z() )
+                }
+            },
+            {
+                "to", cata::lua_platform::native_callback_point {
+                    "bub_ms", tripoint_rel_ms( p.x(), p.y(), p.z() )
+                }
+            },
+            { "movement_mode", current_movement_mode().str() },
+            { "via_ramp", false },
+            { "mounted", mount != nullptr },
+            { "mount", static_cast<const Creature *>( mount ) }
+        };
+        bool allowed = true;
+        if( has_npc_try_move ) {
+            const bool npc_allowed =
+                cata::lua_platform::dispatch_native_hook(
+                    "on_npc_try_move", payload );
+            allowed = npc_allowed && allowed;
+        }
+        if( has_character_try_move ) {
+            payload.front().name = "character";
+            const bool character_allowed =
+                cata::lua_platform::dispatch_native_hook(
+                    "on_character_try_move", payload );
+            allowed = character_allowed && allowed;
+        }
+        if( !allowed ) {
+            return;
+        }
+    }
 
     if( sees_dangerous_field( p )
         || ( nomove != nullptr && nomove->find( p ) != nomove->end() ) ) {

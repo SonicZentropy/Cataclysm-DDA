@@ -23,6 +23,7 @@
 #include "item.h"
 #include "item_group.h"
 #include "kill_tracker.h"
+#include "lua_platform_hooks.h"
 #include "map.h"
 #include "monster.h"
 #include "npc.h"
@@ -446,6 +447,15 @@ void mission::assign( avatar &u )
         }
         type->start( this );
         status = mission_status::in_progress;
+        cata::lua_platform::dispatch_native_hook(
+        "on_mission_start", {
+            {
+                "mission",
+                cata::lua_platform::native_callback_mission {
+                    uid, identity_generation_
+                }
+            }
+        } );
     }
 }
 
@@ -464,6 +474,16 @@ void mission::fail( avatar &player_character )
     deadline = calendar::turn;
 
     type->fail( this );
+    cata::lua_platform::dispatch_native_hook(
+    "on_mission_end", {
+        {
+            "mission",
+            cata::lua_platform::native_callback_mission {
+                uid, identity_generation_
+            }
+        },
+        { "success", false }
+    } );
 }
 
 void mission::set_target_to_mission_giver()
@@ -598,6 +618,16 @@ void mission::wrap_up( avatar &player_character )
     deadline = calendar::turn;
 
     type->end( this );
+    cata::lua_platform::dispatch_native_hook(
+    "on_mission_end", {
+        {
+            "mission",
+            cata::lua_platform::native_callback_mission {
+                uid, identity_generation_
+            }
+        },
+        { "success", true }
+    } );
 }
 
 bool mission::is_complete( const character_id &_npc_id ) const

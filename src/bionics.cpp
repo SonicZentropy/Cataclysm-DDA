@@ -54,6 +54,7 @@
 #include "itype.h"
 #include "json.h"
 #include "lua_platform_content.h"
+#include "lua_platform_hooks.h"
 #include "magic_enchantment.h"
 #include "map.h"
 #include "map_iterator.h"
@@ -843,6 +844,15 @@ bool Character::activate_bionic( bionic &bio, bool eff_only, bool *close_bionics
                          units::to_millijoule( bio.info().power_activate ) );
         eoc->activate_activation_only( d, "a bionic activation", "bionic being activated", "bionic" );
     }
+    cata::lua_platform::dispatch_native_hook( "on_bionic_activated", {
+        { "character", this },
+        { "bionic", cata::lua_platform::native_callback_id{ "bionic", bio.id.str() } },
+        { "bionic_uid", static_cast<std::int64_t>( bio.get_uid() ) },
+        {
+            "activation_cost_millijoules",
+            units::to_millijoule( bio.info().power_activate )
+        }
+    } );
 
     item tmp_item;
     avatar &player_character = get_avatar();
@@ -1293,6 +1303,15 @@ bool Character::deactivate_bionic( bionic &bio, bool eff_only )
         dialogue d( get_talker_for( *this ), nullptr );
         eoc->activate_activation_only( d, "a bionic deactivation", "bionic being activated", "bionic" );
     }
+    cata::lua_platform::dispatch_native_hook( "on_bionic_deactivated", {
+        { "character", this },
+        { "bionic", cata::lua_platform::native_callback_id{ "bionic", bio.id.str() } },
+        { "bionic_uid", static_cast<std::int64_t>( bio.get_uid() ) },
+        {
+            "deactivation_cost_millijoules",
+            units::to_millijoule( bio.info().power_deactivate )
+        }
+    } );
 
     if( bio.info().has_flag( json_flag_BIONIC_WEAPON ) ) {
         if( bio.get_uid() == get_weapon_bionic_uid() ) {
@@ -1690,6 +1709,15 @@ void Character::process_bionic( bionic &bio )
         dialogue d( get_talker_for( *this ), nullptr );
         eoc->activate_activation_only( d, "a bionic process", "bionic being activated", "bionic" );
     }
+    cata::lua_platform::dispatch_native_hook( "on_bionic_processed", {
+        { "character", this },
+        { "bionic", cata::lua_platform::native_callback_id{ "bionic", bio.id.str() } },
+        { "bionic_uid", static_cast<std::int64_t>( bio.get_uid() ) },
+        {
+            "over_time_energy_millijoules",
+            units::to_millijoule( bio.info().power_over_time )
+        }
+    } );
 
     // Bionic effects on every turn they are active go here.
     if( bio.id == bio_remote ) {

@@ -52,6 +52,7 @@
 #include "item_tname.h"
 #include "itype.h"
 #include "line.h"
+#include "lua_platform_hooks.h"
 #include "magic.h"
 #include "magic_enchantment.h"
 #include "magic_type.h"
@@ -1348,6 +1349,19 @@ int Character::fire_gun( map &here, const tripoint_bub_ms &target, int shots, it
     int practice_units = gun_skill == skill_launcher ? curshot : hits;
     practice( gun_skill, ( practice_units + 1 ) * 5 );
 
+    if( curshot > 0 ) {
+        cata::lua_platform::dispatch_native_hook(
+        "on_shoot", {
+            { "character", static_cast<const Character *>( this ) },
+            { "weapon", static_cast<const item *>( &gun ) },
+            {
+                "target", cata::lua_platform::native_callback_point {
+                    "bub_ms", tripoint_rel_ms( target.x(), target.y(), target.z() )
+                }
+            },
+            { "shots", std::int64_t { curshot } }
+        } );
+    }
 
     if( !gun.is_gun() ) {
         // If we lose our gun as a side effect of firing it, skip the rest of the function.
@@ -1777,6 +1791,22 @@ dealt_projectile_attack Character::throw_item( const tripoint_bub_ms &target, co
     // Reset last target pos
     last_target_pos = std::nullopt;
     recoil = MAX_RECOIL;
+
+    cata::lua_platform::dispatch_native_hook(
+    "on_throw", {
+        { "character", static_cast<const Character *>( this ) },
+        { "item", static_cast<const item *>( &to_throw ) },
+        {
+            "target", cata::lua_platform::native_callback_point {
+                "bub_ms", tripoint_rel_ms( target.x(), target.y(), target.z() )
+            }
+        },
+        {
+            "origin", cata::lua_platform::native_callback_point {
+                "bub_ms", tripoint_rel_ms( throw_from.x(), throw_from.y(), throw_from.z() )
+            }
+        }
+    } );
 
     return dealt_attack;
 }

@@ -27,6 +27,7 @@
 #include "game.h"
 #include "item.h"
 #include "itype.h"
+#include "lua_platform_hooks.h"
 #include "magic.h"
 #include "magic_enchantment.h"
 #include "map.h"
@@ -899,6 +900,10 @@ void Character::activate_cached_mutation( const trait_id &mut )
         // if the activation EOCs are not just setup for processing then turn the mutation off
         tdata.powered = mut->activated_is_setup;
     }
+    cata::lua_platform::dispatch_native_hook( "on_mutation_activated", {
+        { "character", static_cast<const Character *>( this ) },
+        { "mutation", cata::lua_platform::native_callback_id{ "mutation", mut.str() } }
+    } );
 
     if( mdata.transform ) {
         const cata::value_ptr<mut_transform> trans = mdata.transform;
@@ -1021,6 +1026,7 @@ void Character::activate_cached_mutation( const trait_id &mut )
 
 void Character::deactivate_mutation( const trait_id &mut )
 {
+    const bool was_powered = cached_mutations[mut].powered;
     cached_mutations[mut].powered = false;
     trait_flag_cache.clear();
 
@@ -1047,6 +1053,12 @@ void Character::deactivate_mutation( const trait_id &mut )
         add_msg_if_player( m_neutral, mdata.transform->msg_transform );
     }
 
+    if( was_powered ) {
+        cata::lua_platform::dispatch_native_hook( "on_mutation_deactivated", {
+            { "character", static_cast<const Character *>( this ) },
+            { "mutation", cata::lua_platform::native_callback_id{ "mutation", mut.str() } }
+        } );
+    }
 }
 
 trait_id Character::trait_by_invlet( const int ch ) const

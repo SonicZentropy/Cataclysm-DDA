@@ -50,6 +50,7 @@
 #include "itype.h"
 #include "iuse.h"
 #include "iuse_actor.h"
+#include "lua_platform_hooks.h"
 #include "magic.h"
 #include "map.h"
 #include "map_iterator.h"
@@ -3616,6 +3617,25 @@ void npc::on_load( map *here )
 
     reconcile_schedule_on_load();
     shop_restock();
+
+    // An unloaded NPC may retain its native address and stable id.  Register
+    // the new active lifetime before publishing any Platform load payload.
+    if( !getID().is_valid() || is_dead() ) {
+        return;
+    }
+
+    const cata::lua_platform::native_callback_arguments payload = {
+        { "creature", static_cast<const Creature *>( this ) },
+        { "npc", static_cast<const Character *>( this ) }
+    };
+    if( cata::lua_platform::has_native_hook( "on_creature_loaded" ) ) {
+        cata::lua_platform::dispatch_native_hook(
+            "on_creature_loaded", payload );
+    }
+    if( cata::lua_platform::has_native_hook( "on_npc_loaded" ) ) {
+        cata::lua_platform::dispatch_native_hook(
+            "on_npc_loaded", payload );
+    }
 }
 
 bool npc::query_yn( const std::string &msg ) const

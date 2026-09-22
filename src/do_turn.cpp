@@ -44,6 +44,7 @@
 #include "input.h"
 #include "input_context.h"
 #include "item_wakeup.h"
+#include "lua_platform_hooks.h"
 #include "lua_platform_loader.h"
 #include "magic_enchantment.h"
 #include "map.h"
@@ -285,6 +286,13 @@ void monmove()
     map &m = get_map();
     avatar &u = get_avatar();
 
+    const bool has_creature_do_turn =
+        cata::lua_platform::has_native_hook( "on_creature_do_turn" );
+    const bool has_monster_do_turn =
+        cata::lua_platform::has_native_hook( "on_monster_do_turn" );
+    const bool has_npc_do_turn =
+        cata::lua_platform::has_native_hook( "on_npc_do_turn" );
+
     for( monster &critter : g->all_monsters() ) {
         if( !m.inbounds( critter.pos_abs() ) ) {
             continue;
@@ -317,6 +325,18 @@ void monmove()
         }
 
         if( !critter.is_dead() ) {
+            if( has_creature_do_turn || has_monster_do_turn ) {
+                cata::lua_platform::native_callback_arguments payload = {
+                    { "creature", static_cast<const Creature *>( &critter ) }
+                };
+                if( has_creature_do_turn ) {
+                    cata::lua_platform::dispatch_native_hook( "on_creature_do_turn", payload );
+                }
+                if( has_monster_do_turn ) {
+                    payload.front().name = "monster";
+                    cata::lua_platform::dispatch_native_hook( "on_monster_do_turn", payload );
+                }
+            }
             critter.process_turn();
         }
 
@@ -378,6 +398,18 @@ void monmove()
             guy.check_mount_is_spooked();
         }
         m.creature_in_field( guy );
+        if( has_creature_do_turn || has_npc_do_turn ) {
+            cata::lua_platform::native_callback_arguments payload = {
+                { "creature", static_cast<const Creature *>( &guy ) }
+            };
+            if( has_creature_do_turn ) {
+                cata::lua_platform::dispatch_native_hook( "on_creature_do_turn", payload );
+            }
+            if( has_npc_do_turn ) {
+                payload.front().name = "npc";
+                cata::lua_platform::dispatch_native_hook( "on_npc_do_turn", payload );
+            }
+        }
         if( !guy.has_effect( effect_npc_suspend ) ) {
             guy.process_turn();
         }

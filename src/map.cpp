@@ -10166,8 +10166,7 @@ void map::spawn_monsters_submap( const tripoint_rel_sm &gp, bool ignore_sight, b
                 tmp.unique_name = i.name.value();
             }
             if( i.friendly ) {
-                tmp.friendly = -1;
-                tmp.add_effect( effect_pet, 1_turns, true );
+                tmp.make_pet();
             }
             if( !i.data.ammo.empty() ) {
                 for( std::pair<itype_id, jmapgen_int> ap : i.data.ammo ) {

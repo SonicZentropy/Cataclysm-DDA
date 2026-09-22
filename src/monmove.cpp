@@ -28,6 +28,7 @@
 #include "gates.h"
 #include "item.h"
 #include "line.h"
+#include "lua_platform_hooks.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "map_scale_constants.h"
@@ -2222,6 +2223,27 @@ bool monster::move_to( const tripoint_bub_ms &p, bool force,
 {
     map &here = get_map();
     const tripoint_bub_ms pos = pos_bub( here );
+
+    if( cata::lua_platform::has_native_hook( "on_monster_try_move" ) ) {
+        const cata::lua_platform::native_callback_arguments payload = {
+            { "monster", static_cast<const Creature *>( this ) },
+            {
+                "from", cata::lua_platform::native_callback_point {
+                    "bub_ms", tripoint_rel_ms( pos.x(), pos.y(), pos.z() )
+                }
+            },
+            {
+                "to", cata::lua_platform::native_callback_point {
+                    "bub_ms", tripoint_rel_ms( p.x(), p.y(), p.z() )
+                }
+            },
+            { "force", force }
+        };
+        if( !cata::lua_platform::dispatch_native_hook(
+                "on_monster_try_move", payload ) ) {
+            return false;
+        }
+    }
 
     const bool on_ground = !digging() && !flies();
 

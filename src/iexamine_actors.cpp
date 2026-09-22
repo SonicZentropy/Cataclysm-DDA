@@ -27,6 +27,7 @@
 #include "item.h"
 #include "item_location.h"
 #include "itype.h"
+#include "lua_platform_hooks.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "map_scale_constants.h"
@@ -415,6 +416,33 @@ void mortar_examine_actor::call( Character &you, const tripoint_bub_ms &examp ) 
     for( const effect_on_condition_id &eoc : eocs ) {
         eoc->activate( d );
     }
+    const std::string ammunition_id = loc->typeId().str();
+    const tripoint_abs_ms source_abs_ms = here.get_abs( examp );
+    cata::lua_platform::dispatch_native_hook( "on_mortar_fired", {
+        { "character", static_cast<const Character *>( &you ) },
+        {
+            "source", cata::lua_platform::native_callback_point {
+                "abs_ms", tripoint_rel_ms(
+                    source_abs_ms.x(), source_abs_ms.y(), source_abs_ms.z() )
+            }
+        },
+        {
+            "target", cata::lua_platform::native_callback_point {
+                "abs_ms", tripoint_rel_ms(
+                    target_abs_ms.x(), target_abs_ms.y(), target_abs_ms.z() )
+            }
+        },
+        {
+            "furniture", cata::lua_platform::native_callback_id {
+                "furniture", here.furn( examp ).id().str()
+            }
+        },
+        {
+            "ammunition", cata::lua_platform::native_callback_id {
+                "item", ammunition_id
+            }
+        }
+    } );
 }
 
 void mortar_examine_actor::load( const JsonObject &jo, const std::string &src )

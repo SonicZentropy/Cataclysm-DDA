@@ -38,6 +38,7 @@
 #include "item_location.h"
 #include "itype.h"
 #include "line.h"
+#include "lua_platform_hooks.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "map_scale_constants.h"
@@ -569,6 +570,21 @@ void explosion( const Creature *source, map *here, const tripoint_bub_ms &p,
 void _make_explosion( map *m, const Creature *source, const tripoint_bub_ms &p,
                       const explosion_data &ex )
 {
+    if( cata::lua_platform::has_native_hook( "on_explosion_start" ) ) {
+        const tripoint_abs_ms position = m->get_abs( p );
+        cata::lua_platform::dispatch_native_hook(
+        "on_explosion_start", {
+            {
+                "position",
+                cata::lua_platform::native_callback_point {
+                    "abs_ms", tripoint_rel_ms( position.x(), position.y(), position.z() )
+                }
+            },
+            { "power", static_cast<double>( ex.power ) },
+            { "source", source }
+        } );
+    }
+
     map &bubble_map = reality_bubble();
 
     if( bubble_map.inbounds( m->get_abs( p ) ) ) {

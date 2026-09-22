@@ -45,6 +45,7 @@
 #include "itype.h"
 #include "iuse.h"
 #include "json.h"
+#include "lua_platform_hooks.h"
 #include "map.h"
 #include "map_memory.h"
 #include "map_scale_constants.h"
@@ -187,6 +188,13 @@ void avatar::control_npc( npc &np, const bool debug )
 
     get_event_bus().send<event_type::game_avatar_new>( /*is_new_game=*/false, debug, getID(), name,
             custom_profession );
+
+    cata::lua_platform::dispatch_native_hook(
+    "on_control_npc", {
+        { "avatar", static_cast<const Character *>( this ) },
+        { "npc", static_cast<const Character *>( &np ) },
+        { "debug", debug }
+    } );
 }
 
 void avatar::control_npc_menu( const bool debug )
