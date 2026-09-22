@@ -22,7 +22,7 @@ function tonic.use(context)
         return 0
     end
     local consumed = boyd.services.inventory.consume(context.character,
-        boyd.services.types.id("item", "lua_first_cleanwater_cell"), 1)
+        boyd.services.types.id("item", "lua_first_example_cell"), 1)
     if not consumed.ok then
         context:message("The nano-tonic needs a purification capacitor cell.")
         return 0

@@ -50,9 +50,9 @@ function content.register(mod, behaviour, tonic)
     nano_tonic:on_use(tonic.use, "Inject nano-tonic")
 
     local cell = mod:item {
-        id = "lua_first_cleanwater_cell",
+        id = "lua_first_example_cell",
         name = "purification capacitor cell",
-        description = "A compact high-density power cell used by clean-water experimental devices.",
+        description = "A compact high-density power cell used by experimental Lua devices.",
         symbol = "=",
     }
     cell:mass_grams(80)

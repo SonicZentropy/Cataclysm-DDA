@@ -1,11 +1,11 @@
 local token_content = {}
 local MOD_ID = __BOYD_LUA_FIRST_MOD_ID__
-local TOKEN_ID = MOD_ID .. "_cleanwater_token"
+local TOKEN_ID = MOD_ID .. "_example_token"
 
 function token_content.register(boyd)
     local token = boyd.content.Item {
         id = TOKEN_ID,
-        name = "Lua clean-water token",
+        name = "Lua example token",
         description = "A native item defined entirely by Lua-first Platform code.",
         symbol = "*",
     }
@@ -13,7 +13,7 @@ function token_content.register(boyd)
     token:volume_ml(10)
     token:price_cents(500)
     token:material("steel", 1)
-    token:on_use("activate_cleanwater_token", "Activate Lua token")
+    token:on_use("activate_example_token", "Activate Lua token")
     boyd.content.add(token)
 
     local recipe = boyd.content.Recipe {

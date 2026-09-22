@@ -20,7 +20,7 @@ data/mods/Lua_Example_Mod/
 ├── README.md                       -- This file
 ├── LUA_MODDING_GUIDE.md            -- Full developer guide
 ├── content/                        -- Pure Lua content registrations
-│   ├── cleanwater_charm.lua        -- Charm item & recipe fixture
+│   ├── example_charm.lua        -- Charm item & recipe fixture
 │   ├── items_and_tools.lua         -- Developer codex, multitool & tonic
 │   ├── recipes_and_crafting.lua    -- Recipes, uncrafting & proficiencies
 │   ├── monsters_and_ai.lua         -- Monster, species, attacks & behavior trees
@@ -96,7 +96,7 @@ data/mods/Lua_Example_Mod/
 
 ### Nano-tonic gameplay loop
 
-Activate `lua_first_nano_tonic` while carrying a `lua_first_cleanwater_cell`.
+Activate `lua_first_nano_tonic` while carrying a `lua_first_example_cell`.
 One cell is consumed; a visible recovery effect starts three stamina pulses
 (ten seconds apart, restoring stamina and easing pain). The injector has a
 sixty-second cooldown. The use handler schedules the first pulse directly, and

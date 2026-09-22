@@ -14,8 +14,8 @@ function behaviour.configure(mod)
 end
 
 function behaviour.use_charm(context)
-    local uses = boyd.state.character.get("cleanwater_charm_uses", 0) + 1
-    boyd.state.character.set("cleanwater_charm_uses", uses)
+    local uses = boyd.state.character.get("example_charm_uses", 0) + 1
+    boyd.state.character.set("example_charm_uses", uses)
     context:message("The charm hums.  Lua use count: " .. uses .. ".")
     return 0
 end
@@ -24,10 +24,10 @@ function behaviour.world_ready(event)
     local dimension = boyd.services.gameplay.environment.dimension()
     assert(boyd.services.gameplay.strings.all_equal({ dimension, dimension }))
     assert(boyd.services.random.int(1, 1) == 1)
-    if not boyd.state.world.get("cleanwater_example_initialized", false) then
-        boyd.state.world.set("cleanwater_example_initialized", true)
+    if not boyd.state.world.get("example_initialized", false) then
+        boyd.state.world.set("example_initialized", true)
         mod_ref:after(10, "lua_first_example_reminder", behaviour.remind, {
-            text = "The clean-water charm remembers this world after loading.",
+            text = "The example charm remembers this world after loading.",
         }, { version = 1, scope = "world" })
     end
     if event.new_game then
@@ -37,8 +37,8 @@ function behaviour.world_ready(event)
 end
 
 function behaviour.remind(task)
-    local reminders = boyd.state.world.get("cleanwater_example_reminders", 0) + 1
-    boyd.state.world.set("cleanwater_example_reminders", reminders)
+    local reminders = boyd.state.world.get("example_reminders", 0) + 1
+    boyd.state.world.set("example_reminders", reminders)
     if task and task.payload and task.payload.text then
         boyd.services.message(task.payload.text)
     end

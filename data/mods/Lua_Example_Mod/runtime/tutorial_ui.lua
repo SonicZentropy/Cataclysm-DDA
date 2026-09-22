@@ -176,19 +176,19 @@ function ui.open_codex_menu(context)
                 end
             end
         elseif choice == "inspector" then
-            local charm_uses = boyd.state.character.get("cleanwater_charm_uses", 0)
+            local charm_uses = boyd.state.character.get("example_charm_uses", 0)
             local crafts = boyd.state.character.get("lua_first_crafts_total", 0)
             local melees = boyd.state.character.get("lua_first_melee_encounters", 0)
             local tonic_ticks = boyd.state.character.get("lua_first_tonic_ticks", 0)
             local tonic_active = boyd.state.character.get("tonic_active", false)
             local tonic_task = boyd.state.character.get("tonic_task", 0)
             local custom_counter = boyd.state.character.get("dev_sandbox_counter", 0)
-            local world_init = boyd.state.world.get("cleanwater_example_initialized", false)
-            local world_reminders = boyd.state.world.get("cleanwater_example_reminders", 0)
+            local world_init = boyd.state.world.get("example_initialized", false)
+            local world_reminders = boyd.state.world.get("example_reminders", 0)
             local dim = boyd.services.gameplay.environment.dimension()
 
             local info = "[Character State]\n" ..
-                "• Clean-water charm uses (cleanwater_charm_uses): " .. tostring(charm_uses) .. "\n" ..
+                "• Example charm uses (example_charm_uses): " .. tostring(charm_uses) .. "\n" ..
                 "• Crafting events total (lua_first_crafts_total): " .. tostring(crafts) .. "\n" ..
                 "• Melee encounters total (lua_first_melee_encounters): " .. tostring(melees) .. "\n" ..
                 "• Nano-recovery pulses (lua_first_tonic_ticks): " .. tostring(tonic_ticks) .. "\n" ..

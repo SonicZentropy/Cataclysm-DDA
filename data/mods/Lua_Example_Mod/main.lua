@@ -1,6 +1,6 @@
 local boyd = require("boyd")
 
-local content_charm = require("content.cleanwater_charm")
+local content_charm = require("content.example_charm")
 local content_items = require("content.items_and_tools")
 local content_crafting = require("content.recipes_and_crafting")
 local content_monsters = require("content.monsters_and_ai")

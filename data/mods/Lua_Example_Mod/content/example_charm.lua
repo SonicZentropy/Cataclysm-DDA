@@ -2,8 +2,8 @@ local content = {}
 
 function content.register(mod, behaviour)
     local charm = mod:item {
-        id = "lua_first_cleanwater_charm",
-        name = "clean-water charm",
+        id = "lua_first_example_charm",
+        name = "example charm",
         description = "A tiny proof that bundled content can be authored as native Lua.",
         symbol = "*",
     }
@@ -14,8 +14,8 @@ function content.register(mod, behaviour)
     charm:on_use(behaviour.use_charm, "Listen to the charm")
 
     local recipe = mod:recipe {
-        id = "lua_first_cleanwater_charm",
-        result = "lua_first_cleanwater_charm",
+        id = "lua_first_example_charm",
+        result = "lua_first_example_charm",
         category = "CC_OTHER",
         subcategory = "CSC_OTHER_OTHER",
         skill = "fabrication",

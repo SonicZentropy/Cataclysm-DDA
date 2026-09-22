@@ -232,7 +232,7 @@ fields.
 ```lua
 local charm = mod:item {
     id = "my_mod_charm",
-    name = "clean-water charm",
+    name = "example charm",
     description = "A tiny proof that content can be authored in Lua.",
     symbol = "*",
 }
