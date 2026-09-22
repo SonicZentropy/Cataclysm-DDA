@@ -10,26 +10,37 @@ local probe = {}
 local enabled = false
 local counts = {}
 
-local HOOKS = {
+-- Observe hooks: the return value is ignored by the engine.
+local OBSERVE_HOOKS = {
     -- Turn and control
     "on_creature_do_turn", "on_monster_do_turn", "on_npc_do_turn", "on_control_npc",
     -- Effects
-    "on_character_effect_added", "on_character_effect",
-    "on_monster_effect_added", "on_monster_effect", "on_character_reset_stats",
+    "on_character_effect", "on_character_effect_added", "on_character_effect_removed",
+    "on_mon_effect", "on_mon_effect_added", "on_mon_effect_removed",
+    "on_character_reset_stats",
     -- Mutations and bionics
     "on_mutation_processed", "on_mutation_activated", "on_mutation_deactivated",
     "on_bionic_activated", "on_bionic_deactivated", "on_bionic_processed",
     -- Missions, weather, explosions
     "on_mission_start", "on_mission_end",
     "on_weather_changed", "on_weather_updated", "on_explosion_start",
-    -- Movement and combat
-    "on_player_try_move", "on_character_try_move", "on_npc_try_move", "on_monster_try_move",
+    -- Combat and crafting
     "on_creature_blocked", "on_creature_dodged", "on_creature_performed_technique",
     "on_craft_result", "on_creature_melee_attacked", "on_shoot", "on_throw", "on_mortar_fired",
     -- Spawn, load, death and taming
     "on_creature_spawn", "on_monster_spawn", "on_npc_spawn",
     "on_creature_loaded", "on_monster_loaded", "on_npc_loaded",
     "on_monster_tame", "on_character_death", "on_mon_death",
+    -- Lifecycle and world
+    "on_game_started", "on_game_load", "on_game_save",
+    "on_mapgen_postprocess", "on_npc_interaction", "on_monster_examine_menu_entry",
+    -- Dialogue
+    "on_dialogue_end",
+}
+
+-- Intercept hooks that accept a boolean allow/deny result.  The probe allows.
+local INTERCEPT_HOOKS = {
+    "on_player_try_move", "on_character_try_move", "on_npc_try_move", "on_monster_try_move",
 }
 
 local function record(name)
@@ -39,13 +50,18 @@ local function record(name)
     end
 end
 
-function probe.configure(mod)
-    for _, name in ipairs(HOOKS) do
+local function subscribe(mod, names)
+    for _, name in ipairs(names) do
         mod:hook(name, function()
             record(name)
             return true
         end)
     end
+end
+
+function probe.configure(mod)
+    subscribe(mod, OBSERVE_HOOKS)
+    subscribe(mod, INTERCEPT_HOOKS)
 end
 
 function probe.toggle()

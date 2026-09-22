@@ -584,7 +584,7 @@ hooks keep native behaviour. Read the counters from the codex **Live State
 Inspector**, and toggle per-firing notices from the **Sandbox → Toggle hook
 probe verbose mode** entry.
 
-Observe hooks (47):
+Observe hooks (46):
 
 `on_bionic_activated, on_bionic_deactivated, on_bionic_processed,
 on_character_death, on_character_effect, on_character_effect_added,
@@ -600,7 +600,7 @@ on_mutation_activated, on_mutation_deactivated, on_mutation_processed,
 on_npc_do_turn, on_npc_interaction, on_npc_loaded, on_npc_spawn, on_shoot,
 on_throw, on_weather_changed, on_weather_updated`
 
-Intercept hooks (16): `on_avatar_fatal, on_character_display_skill_action,
+Intercept hooks (15): `on_avatar_fatal, on_character_display_skill_action,
 on_character_display_skill_info, on_character_try_move, on_dialogue_option,
 on_dialogue_start, on_elevator_try_use, on_make_mapgen_factory_list,
 on_monster_get_examine_menu_entries, on_monster_try_move, on_npc_fatal,
