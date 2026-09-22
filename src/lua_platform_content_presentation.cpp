@@ -258,12 +258,10 @@ struct end_screen_definition_handle {
         return *this;
     }
 
-    end_screen_definition_handle &condition( const std::string &handler_id ) {
+    end_screen_definition_handle &condition( const sol::object &handler ) {
         require_building_handle( token, *definition, "end screen" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "end-screen condition handler cannot be empty" );
-        }
-        definition->condition_handler = handler_id;
+        definition->condition_handler =
+            resolve_callback_reference( handler, "EndScreenDefinition:condition" );
         return *this;
     }
 
@@ -287,21 +285,17 @@ struct activity_type_definition_handle {
         return *this;
     }
 
-    activity_type_definition_handle &on_turn( const std::string &handler_id ) {
+    activity_type_definition_handle &on_turn( const sol::object &handler ) {
         require_building_handle( token, *definition, "activity type" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "activity-type turn handler cannot be empty" );
-        }
-        definition->do_turn_handler = handler_id;
+        definition->do_turn_handler =
+            resolve_callback_reference( handler, "ActivityTypeDefinition:on_turn" );
         return *this;
     }
 
-    activity_type_definition_handle &on_finish( const std::string &handler_id ) {
+    activity_type_definition_handle &on_finish( const sol::object &handler ) {
         require_building_handle( token, *definition, "activity type" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "activity-type completion handler cannot be empty" );
-        }
-        definition->completion_handler = handler_id;
+        definition->completion_handler =
+            resolve_callback_reference( handler, "ActivityTypeDefinition:on_finish" );
         return *this;
     }
 

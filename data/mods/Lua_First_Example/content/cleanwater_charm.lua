@@ -1,7 +1,7 @@
 local content = {}
 
-function content.register(boyd)
-    local charm = boyd.content.Item {
+function content.register(mod, behaviour)
+    local charm = mod:item {
         id = "lua_first_cleanwater_charm",
         name = "clean-water charm",
         description = "A tiny proof that bundled content can be authored as native Lua.",
@@ -11,10 +11,9 @@ function content.register(boyd)
     charm:volume_ml(10)
     charm:price_cents(250)
     charm:material("steel", 1)
-    charm:on_use("use_cleanwater_charm", "Listen to the charm")
-    boyd.content.add(charm)
+    charm:on_use(behaviour.use_charm, "Listen to the charm")
 
-    local recipe = boyd.content.Recipe {
+    local recipe = mod:recipe {
         id = "lua_first_cleanwater_charm",
         result = "lua_first_cleanwater_charm",
         category = "CC_OTHER",
@@ -32,7 +31,6 @@ function content.register(boyd)
         { id = "hammer", count = 1 },
         { id = "rock", count = 1 },
     }
-    boyd.content.add(recipe)
 end
 
 return content

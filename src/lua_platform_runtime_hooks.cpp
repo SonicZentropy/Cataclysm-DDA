@@ -1468,14 +1468,16 @@ void install_runtime_callback_api(
             std::move( registration ) );
     } );
     runtime_api.set_function( "on", [weak]( const std::string & event_name,
-    const std::string & handler_id ) {
+    const sol::object & handler ) {
         const std::shared_ptr<runtime> owner = weak.lock();
         if( !owner ) {
             throw std::runtime_error( "stale Platform runtime" );
         }
-        if( event_name.empty() || handler_id.empty() ) {
-            throw std::runtime_error( "event and handler ids cannot be empty" );
+        if( event_name.empty() ) {
+            throw std::runtime_error( "event name cannot be empty" );
         }
+        const std::string handler_id =
+            resolve_callback_reference( *owner, handler, "runtime.on" );
         const bool lifecycle = event_name == "world_ready" || event_name == "before_save" ||
                                event_name == "after_save" || event_name == "shutdown";
         if( !lifecycle && ( event_name.size() <= 5 || event_name.compare( 0, 5, "game:" ) != 0 ) ) {
@@ -1525,7 +1527,7 @@ void install_runtime_callback_api(
         }
     } );
     runtime_api.set_function( "hook", [weak]( const std::string & hook_name,
-    const std::string & handler_id ) {
+    const sol::object & handler ) {
         const std::shared_ptr<runtime> owner = weak.lock();
         if( !owner ) {
             throw std::runtime_error( "stale Platform runtime" );
@@ -1533,9 +1535,8 @@ void install_runtime_callback_api(
         if( hook_name.empty() || !cata::lua_platform::native_hook_contract_exists( hook_name ) ) {
             throw std::runtime_error( "unknown native hook '" + hook_name + "'" );
         }
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "native hook handler id cannot be empty" );
-        }
+        const std::string handler_id =
+            resolve_callback_reference( *owner, handler, "runtime.hook" );
         std::vector<std::string> &handlers = owner->hooks[hook_name];
         if( std::find( handlers.begin(), handlers.end(), handler_id ) != handlers.end() ) {
             throw std::runtime_error( "duplicate native hook subscription '" + hook_name +
@@ -1544,7 +1545,7 @@ void install_runtime_callback_api(
         handlers.push_back( handler_id );
     } );
     runtime_api.set_function( "dialogue_topic", [weak]( const std::string & topic_id,
-    const std::string & handler_id ) {
+    const sol::object & handler ) {
         const std::shared_ptr<runtime> owner = weak.lock();
         if( !owner ) {
             throw std::runtime_error( "stale Platform runtime" );
@@ -1553,9 +1554,8 @@ void install_runtime_callback_api(
             topic_id.find( '\0' ) != std::string::npos ) {
             throw std::runtime_error( "dialogue topic id must contain 1 to 256 non-NUL bytes" );
         }
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "dialogue topic handler id cannot be empty" );
-        }
+        const std::string handler_id =
+            resolve_callback_reference( *owner, handler, "runtime.dialogue_topic" );
         if( owner->declarative_dialogue_topics.count( topic_id ) != 0 ) {
             throw std::runtime_error(
                 "dialogue topic conflicts with boyd.dialogue.register_topic '" +
@@ -1573,6 +1573,92 @@ void install_runtime_callback_api(
 }
 
 } // namespace detail
+
+namespace
+{
+
+std::string register_callback( runtime &owner, const std::string &id,
+                               const sol::object &callback, const int version,
+                               const std::string_view context )
+{
+    if( id.empty() || id.find( '#' ) != std::string::npos ) {
+        throw std::runtime_error( std::string( context ) +
+                                  ": handler id must be non-empty and cannot contain '#'" );
+    }
+    if( callback.get_type() != sol::type::function ) {
+        throw std::runtime_error( std::string( context ) +
+                                  ": callback must be a Lua function" );
+    }
+    if( !owner.handlers.emplace( id, handler_definition{
+    version, callback.as<sol::protected_function>()
+    } ).second ) {
+        throw std::runtime_error( std::string( context ) +
+                                  ": duplicate handler id '" + id + "'" );
+    }
+    return id;
+}
+
+} // namespace
+
+namespace
+{
+thread_local runtime *g_current_entry_runtime = nullptr;
+} // namespace
+
+runtime *current_entry_runtime()
+{
+    return g_current_entry_runtime;
+}
+
+entry_runtime_scope::entry_runtime_scope( runtime &owner )
+    : previous_( g_current_entry_runtime )
+{
+    g_current_entry_runtime = &owner;
+}
+
+entry_runtime_scope::~entry_runtime_scope()
+{
+    g_current_entry_runtime = previous_;
+}
+
+std::string resolve_callback_reference( const sol::object &value,
+                                        const std::string_view context )
+{
+    runtime *owner = current_entry_runtime();
+    if( owner == nullptr ) {
+        throw std::runtime_error( std::string( context ) +
+                                  ": no active Platform entry runtime" );
+    }
+    return resolve_callback_reference( *owner, value, context );
+}
+
+std::string resolve_callback_reference( runtime &owner, const sol::object &value,
+                                        const std::string_view context )
+{
+    switch( value.get_type() ) {
+        case sol::type::string: {
+            const std::string id = value.as<std::string>();
+            if( id.empty() || id.find( '#' ) != std::string::npos ) {
+                throw std::runtime_error( std::string( context ) +
+                                          ": handler id must be non-empty and cannot contain '#'" );
+            }
+            return id;
+        }
+        case sol::type::function: {
+            const std::string id = owner.mod_id + ":auto:" +
+                                   std::to_string( owner.next_anonymous_handler_id++ );
+            register_callback( owner, id, value, 1, context );
+            if( debug_dispatch_enabled() ) {
+                DebugLog( D_INFO, D_MAIN ) << "Lua-first anonymous handler registered: "
+                                           << id << " (" << context << ')';
+            }
+            return id;
+        }
+        default:
+            throw std::runtime_error( std::string( context ) +
+                                      ": expected a Lua function or a handler id string" );
+    }
+}
 
 using detail::apply_platform_hook_table;
 using detail::callback_scope;

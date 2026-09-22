@@ -238,6 +238,43 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
 /** Whether LUA_PLATFORM_DEBUG dispatch logging is enabled. */
 bool debug_dispatch_enabled();
 
+#if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
+/**
+ * Resolve a callback reference supplied by a Mod.
+ *
+ * A Lua function is registered under a generated id for @p owner and that id
+ * is returned.  A string is treated as a legacy handler id and returned
+ * unchanged (validated).  Any other value throws with @p context in the text.
+ *
+ * Callbacks whose identity is persisted (tasks, character-recurring handlers,
+ * payload migrations) must instead be registered under an explicit name with
+ * boyd.runtime.handler so their id is stable across save/load.
+ */
+std::string resolve_callback_reference( runtime &owner, const sol::object &value,
+                                        std::string_view context );
+
+/** Runtime whose entry is currently executing, or null outside entry execution. */
+runtime *current_entry_runtime();
+
+/** Resolve a callback against the current entry runtime (see above). */
+std::string resolve_callback_reference( const sol::object &value,
+                                        std::string_view context );
+
+/** Makes @p owner the current entry runtime for its scope (single-threaded). */
+class entry_runtime_scope
+{
+    public:
+        explicit entry_runtime_scope( runtime &owner );
+        ~entry_runtime_scope();
+
+        entry_runtime_scope( const entry_runtime_scope & ) = delete;
+        entry_runtime_scope &operator=( const entry_runtime_scope & ) = delete;
+
+    private:
+        runtime *previous_;
+};
+#endif
+
 /** Return whether a Platform item definition owns a Lua use handler. */
 bool has_platform_item_use_handler( std::string_view item_id );
 

@@ -4,6 +4,11 @@ local tasks_mod = require("runtime.tasks_and_state")
 local combat_mod = require("runtime.combat_and_hooks")
 
 local behaviour = {}
+local mod_ref = nil
+
+function behaviour.configure(mod)
+    mod_ref = mod
+end
 
 function behaviour.use_charm(context)
     local uses = boyd.state.character.get("cleanwater_charm_uses", 0) + 1
@@ -18,9 +23,9 @@ function behaviour.world_ready(event)
     assert(boyd.services.random.int(1, 1) == 1)
     if not boyd.state.world.get("cleanwater_example_initialized", false) then
         boyd.state.world.set("cleanwater_example_initialized", true)
-        boyd.tasks.after(10, "lua_first_example_reminder", {
+        mod_ref:after(10, "lua_first_example_reminder", behaviour.remind, {
             text = "The clean-water charm remembers this world after loading.",
-        }, 1, "world")
+        }, { version = 1, scope = "world" })
     end
     if event.new_game then
         boyd.services.message(

@@ -1,38 +1,34 @@
 local content = {}
 
-function content.register(boyd)
-    local fac = boyd.content.MonsterFaction {
+function content.register(mod, behaviour)
+    local fac = mod:monster_faction {
         id = "fac_lua_first_drone",
     }
     fac:attitude("friendly", "fac_lua_first_drone")
     fac:attitude("friendly", "bot")
     fac:attitude("neutral", "human")
-    boyd.content.add(fac)
 
-    local species = boyd.content.Species {
+    local species = mod:species {
         id = "SPECIES_LUA_TUTORIAL",
     }
     species:flag("ELECTRONIC")
     species:anger("HURT")
     species:fear("FIRE")
-    boyd.content.add(species)
 
-    local attack = boyd.content.MonsterAttack {
+    local attack = mod:monster_attack {
         id = "atk_lua_first_purifying_pulse",
         cooldown = 4,
     }
-    attack:policy("lua_first_monster_attack_pulse")
-    boyd.content.add(attack)
+    attack:policy(behaviour.monster_attack_pulse)
 
-    local item_group = boyd.content.ItemGroup {
+    local item_group = mod:item_group {
         id = "ig_lua_first_drone_death_drops",
         kind = "collection",
     }
     item_group:item("scrap", 50)
     item_group:item("battery", 30)
-    boyd.content.add(item_group)
 
-    local harvest = boyd.content.Harvest {
+    local harvest = mod:harvest {
         id = "harvest_lua_first_synthetic_drone",
         message = "You carefully salvage the synthetic components.",
         leftovers = "ruined_chunks",
@@ -52,31 +48,27 @@ function content.register(boyd)
         base_maximum = 1,
         mass_ratio = 0.1,
     }
-    boyd.content.add(harvest)
 
-    local patrol = boyd.content.Behavior {
+    local patrol = mod:behavior {
         id = "lua_first_ai_goal_patrol",
         goal = "patrol",
     }
-    patrol:when("lua_first_ai_should_patrol", "nearby", false)
-    boyd.content.add(patrol)
+    patrol:when(behaviour.ai_should_patrol, "nearby", false)
 
-    local combat = boyd.content.Behavior {
+    local combat = mod:behavior {
         id = "lua_first_ai_goal_combat",
         goal = "combat",
     }
-    combat:score("lua_first_ai_combat_utility", "standard")
-    boyd.content.add(combat)
+    combat:score(behaviour.ai_combat_utility, "standard")
 
-    local root = boyd.content.Behavior {
+    local root = mod:behavior {
         id = "lua_first_ai_root",
         strategy = "utility",
     }
     root:child("lua_first_ai_goal_combat")
     root:child("lua_first_ai_goal_patrol")
-    boyd.content.add(root)
 
-    local drone = boyd.content.Monster {
+    local drone = mod:monster {
         id = "mon_lua_first_tutorial_drone",
         name = "tutorial training drone",
         description = "A hovering robotic sphere demonstrating custom Lua monster properties, dynamic attacks, harvest tables, and behavior tree AI.",
@@ -106,7 +98,6 @@ function content.register(boyd)
     drone:flag("NOHEAD")
     drone:attack("atk_lua_first_purifying_pulse", 4)
     drone:goal("lua_first_ai_root")
-    boyd.content.add(drone)
 end
 
 return content

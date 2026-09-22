@@ -1,30 +1,27 @@
 local content = {}
 
-function content.register(boyd)
-    local quality = boyd.content.ToolQuality {
+function content.register(mod)
+    local quality = mod:tool_quality {
         id = "lua_first_purification_tech",
         name = "Purification Tuning",
     }
     quality:usage(1, "Basic electrolyte filtering")
     quality:usage(2, "Advanced nanofiltration resonance")
-    boyd.content.add(quality)
 
-    local prof_cat = boyd.content.ProficiencyCategory {
+    mod:proficiency_category {
         id = "prof_cat_lua_first",
         name = "Lua Platform Modding",
         description = "Crafting proficiencies relating to pure Lua engineering.",
     }
-    boyd.content.add(prof_cat)
 
-    local prof = boyd.content.Proficiency {
+    mod:proficiency {
         id = "prof_lua_first_engineering",
         name = "Lua Modding Principles",
         description = "Practical understanding of boyd Platform v1 content and runtime architectures.",
         category = "prof_cat_lua_first",
     }
-    boyd.content.add(prof)
 
-    local req = boyd.content.Requirement {
+    local req = mod:requirement {
         id = "req_lua_first_circuitry",
         name = "basic circuitry",
     }
@@ -35,9 +32,8 @@ function content.register(boyd)
         { id = "hammer", count = 1 },
         { id = "rock", count = 1 },
     }
-    boyd.content.add(req)
 
-    local recipe_codex = boyd.content.Recipe {
+    local recipe_codex = mod:recipe {
         id = "lua_first_dev_codex",
         result = "lua_first_dev_codex",
         category = "CC_OTHER",
@@ -51,9 +47,8 @@ function content.register(boyd)
         { id = "paper", count = 5 },
         { id = "plastic_chunk", count = 1 },
     }
-    boyd.content.add(recipe_codex)
 
-    local recipe_omnitool = boyd.content.Recipe {
+    local recipe_omnitool = mod:recipe {
         id = "lua_first_omnitool",
         result = "lua_first_omnitool",
         category = "CC_WEAPON",
@@ -71,9 +66,8 @@ function content.register(boyd)
         { id = "hammer", count = 1 },
         { id = "rock", count = 1 },
     }
-    boyd.content.add(recipe_omnitool)
 
-    local recipe_tonic = boyd.content.Recipe {
+    local recipe_tonic = mod:recipe {
         id = "lua_first_nano_tonic",
         result = "lua_first_nano_tonic",
         category = "CC_CHEM",
@@ -91,9 +85,8 @@ function content.register(boyd)
         { id = "chemistry_set", count = 1 },
         { id = "pot", count = 1 },
     }
-    boyd.content.add(recipe_tonic)
 
-    local recipe_uncraft = boyd.content.Recipe {
+    local recipe_uncraft = mod:recipe {
         id = "lua_first_omnitool_uncraft",
         result = "lua_first_omnitool",
         uncraft = true,
@@ -108,7 +101,6 @@ function content.register(boyd)
         { id = "steel_chunk", count = 1 },
         { id = "scrap", count = 2 },
     }
-    boyd.content.add(recipe_uncraft)
 end
 
 return content

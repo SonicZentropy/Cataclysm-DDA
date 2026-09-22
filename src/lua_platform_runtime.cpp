@@ -1360,13 +1360,10 @@ struct scenario_definition_handle {
         return *this;
     }
 
-    scenario_definition_handle &on_start( const std::string &handler_id ) {
+    scenario_definition_handle &on_start( const sol::object &handler ) {
         require_building_handle( token, *definition, "scenario" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error(
-                "scenario start handler id cannot be empty" );
-        }
-        definition->start_handler = handler_id;
+        definition->start_handler =
+            resolve_callback_reference( handler, "ScenarioDefinition:on_start" );
         return *this;
     }
 
@@ -2164,9 +2161,10 @@ struct addiction_type_definition_handle {
     std::shared_ptr<addiction_type_definition_data> definition;
     std::shared_ptr<owner_token> token;
 
-    addiction_type_definition_handle &tick_policy( const std::string &handler_id ) {
+    addiction_type_definition_handle &tick_policy( const sol::object &handler ) {
         require_building_handle( token, *definition, "addiction type" );
-        definition->tick_handler = handler_id;
+        definition->tick_handler =
+            resolve_callback_reference( handler, "AddictionTypeDefinition:tick_policy" );
         return *this;
     }
 
@@ -2180,9 +2178,10 @@ struct character_modifier_definition_handle {
     std::shared_ptr<character_modifier_definition_data> definition;
     std::shared_ptr<owner_token> token;
 
-    character_modifier_definition_handle &evaluate_with( const std::string &handler_id ) {
+    character_modifier_definition_handle &evaluate_with( const sol::object &handler ) {
         require_building_handle( token, *definition, "character modifier" );
-        definition->evaluator_handler = handler_id;
+        definition->evaluator_handler =
+            resolve_callback_reference( handler, "CharacterModifierDefinition:evaluate_with" );
         return *this;
     }
 
@@ -2364,9 +2363,10 @@ struct weather_type_definition_handle {
         return *this;
     }
 
-    weather_type_definition_handle &condition( const std::string &handler_id ) {
+    weather_type_definition_handle &condition( const sol::object &handler ) {
         require_building_handle( token, *definition, "weather type" );
-        definition->condition_handler = handler_id;
+        definition->condition_handler =
+            resolve_callback_reference( handler, "WeatherTypeDefinition:condition" );
         return *this;
     }
 
@@ -2679,12 +2679,10 @@ struct trap_definition_handle {
         return *this;
     }
 
-    trap_definition_handle &on_trigger( const std::string &handler_id ) {
+    trap_definition_handle &on_trigger( const sol::object &handler ) {
         require_building_handle( token, *definition, "trap" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "trap trigger handler id cannot be empty" );
-        }
-        definition->trigger_handler = handler_id;
+        definition->trigger_handler =
+            resolve_callback_reference( handler, "TrapDefinition:on_trigger" );
         return *this;
     }
 
@@ -2766,12 +2764,10 @@ struct furniture_definition_handle {
     }
 
     furniture_definition_handle &on_examine(
-        const std::string &handler_id, const sol::optional<std::string> &name ) {
+        const sol::object &handler, const sol::optional<std::string> &name ) {
         require_building_handle( token, *definition, "furniture" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "furniture examine handler id cannot be empty" );
-        }
-        definition->examine_handler = handler_id;
+        definition->examine_handler =
+            resolve_callback_reference( handler, "FurnitureDefinition:on_examine" );
         definition->examine_name = name.value_or( std::string() );
         return *this;
     }
@@ -2796,12 +2792,10 @@ struct terrain_definition_handle {
     }
 
     terrain_definition_handle &on_examine(
-        const std::string &handler_id, const sol::optional<std::string> &name ) {
+        const sol::object &handler, const sol::optional<std::string> &name ) {
         require_building_handle( token, *definition, "terrain" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "terrain examine handler id cannot be empty" );
-        }
-        definition->examine_handler = handler_id;
+        definition->examine_handler =
+            resolve_callback_reference( handler, "TerrainDefinition:on_examine" );
         definition->examine_name = name.value_or( std::string() );
         return *this;
     }

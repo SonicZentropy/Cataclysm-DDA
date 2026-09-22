@@ -2,9 +2,15 @@ local boyd = require("boyd")
 local tonic = {}
 local state = boyd.state.character
 local effect_name = "lua_first_nano_recovery"
+local mod_ref = nil
+
 local function value(result)
     assert(result.ok, "Nano-tonic native operation failed")
     return result.value
+end
+
+function tonic.configure(mod)
+    mod_ref = mod
 end
 
 function tonic.use(context)
@@ -36,8 +42,8 @@ function tonic.gained_effect(event)
         return
     end
     state.set("tonic_events", state.get("tonic_events", 0) + 1)
-    state.set("tonic_task", boyd.tasks.after(10, "lua_first_task_tonic_tick",
-        { remaining = 3 }, 1, "character", actor))
+    state.set("tonic_task", mod_ref:after(10, "lua_first_task_tonic_tick", tonic.tick,
+        { remaining = 3 }, { version = 1, scope = "character", actor = actor }))
 end
 
 function tonic.tick(task)
@@ -51,7 +57,7 @@ function tonic.tick(task)
     end
     local pulse = 4 - task.payload.remaining
     local adjusted = value(boyd.services.characters.adjust(task.actor, {
-        stamina = 2500,
+        stamina = 1000,
         pain = -20,
         focus = 20,
     }))
@@ -61,8 +67,9 @@ function tonic.tick(task)
         pulse, after.stamina, after.focus, after.pain))
     state.set("lua_first_tonic_ticks", state.get("lua_first_tonic_ticks", 0) + 1)
     if task.payload.remaining > 1 then
-        state.set("tonic_task", boyd.tasks.after(10, "lua_first_task_tonic_tick",
-            { remaining = task.payload.remaining - 1 }, 1, "character", task.actor))
+        state.set("tonic_task", mod_ref:after(10, "lua_first_task_tonic_tick", tonic.tick,
+            { remaining = task.payload.remaining - 1 },
+            { version = 1, scope = "character", actor = task.actor }))
     else
         value(boyd.services.effects.remove(task.actor, boyd.services.types.id("effect", effect_name)))
         state.set("tonic_active", false)

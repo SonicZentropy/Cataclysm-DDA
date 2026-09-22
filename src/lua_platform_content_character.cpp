@@ -799,59 +799,48 @@ struct magic_type_definition_handle {
         return *this;
     }
 
-    magic_type_definition_handle &progression( const std::string &level_handler,
-            const std::string &experience_handler ) {
+    magic_type_definition_handle &progression( const sol::object &level_handler,
+            const sol::object &experience_handler ) {
         require_building_handle( token, *definition, "magic type" );
-        if( level_handler.empty() || experience_handler.empty() ) {
-            throw std::runtime_error( "magic-type progression needs two named handlers" );
-        }
-        definition->level_for_experience_handler = level_handler;
-        definition->experience_for_level_handler = experience_handler;
+        definition->level_for_experience_handler =
+            resolve_callback_reference( level_handler, "MagicTypeDefinition:progression" );
+        definition->experience_for_level_handler =
+            resolve_callback_reference( experience_handler, "MagicTypeDefinition:progression" );
         return *this;
     }
 
-    magic_type_definition_handle &casting_experience( const std::string &handler_id ) {
+    magic_type_definition_handle &casting_experience( const sol::object &handler ) {
         require_building_handle( token, *definition, "magic type" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "magic-type casting-experience handler cannot be empty" );
-        }
-        definition->casting_experience_handler = handler_id;
+        definition->casting_experience_handler =
+            resolve_callback_reference( handler, "MagicTypeDefinition:casting_experience" );
         return *this;
     }
 
-    magic_type_definition_handle &failure_chance( const std::string &handler_id ) {
+    magic_type_definition_handle &failure_chance( const sol::object &handler ) {
         require_building_handle( token, *definition, "magic type" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "magic-type failure-chance handler cannot be empty" );
-        }
-        definition->failure_chance_handler = handler_id;
+        definition->failure_chance_handler =
+            resolve_callback_reference( handler, "MagicTypeDefinition:failure_chance" );
         return *this;
     }
 
-    magic_type_definition_handle &failure_cost( const std::string &handler_id ) {
+    magic_type_definition_handle &failure_cost( const sol::object &handler ) {
         require_building_handle( token, *definition, "magic type" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "magic-type failure-cost handler cannot be empty" );
-        }
-        definition->failure_cost_handler = handler_id;
+        definition->failure_cost_handler =
+            resolve_callback_reference( handler, "MagicTypeDefinition:failure_cost" );
         return *this;
     }
 
-    magic_type_definition_handle &failure_experience( const std::string &handler_id ) {
+    magic_type_definition_handle &failure_experience( const sol::object &handler ) {
         require_building_handle( token, *definition, "magic type" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "magic-type failure-experience handler cannot be empty" );
-        }
-        definition->failure_experience_handler = handler_id;
+        definition->failure_experience_handler =
+            resolve_callback_reference( handler, "MagicTypeDefinition:failure_experience" );
         return *this;
     }
 
-    magic_type_definition_handle &on_failure( const std::string &handler_id ) {
+    magic_type_definition_handle &on_failure( const sol::object &handler ) {
         require_building_handle( token, *definition, "magic type" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "magic-type failure handler cannot be empty" );
-        }
-        definition->failure_handler = handler_id;
+        definition->failure_handler =
+            resolve_callback_reference( handler, "MagicTypeDefinition:on_failure" );
         return *this;
     }
 
@@ -996,12 +985,10 @@ struct profession_definition_handle {
         return *this;
     }
 
-    profession_definition_handle &on_start( const std::string &handler_id ) {
+    profession_definition_handle &on_start( const sol::object &handler ) {
         require_building_handle( token, *definition, "profession" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error(
-                "profession start handler id cannot be empty" );
-        }
+        const std::string handler_id =
+            resolve_callback_reference( handler, "ProfessionDefinition:on_start" );
         definition->start_handler = handler_id;
         return *this;
     }
@@ -1104,10 +1091,11 @@ struct widget_definition_handle {
         return *this;
     }
 
-    widget_definition_handle &custom_value( const std::string &handler ) {
+    widget_definition_handle &custom_value( const sol::object &handler ) {
         require_building_handle( token, *definition, "widget" );
         definition->variable = "custom";
-        definition->custom_handler = handler;
+        definition->custom_handler =
+            resolve_callback_reference( handler, "WidgetDefinition:custom_value" );
         return *this;
     }
 
@@ -1277,10 +1265,11 @@ struct enchantment_definition_handle {
         return *this;
     }
 
-    enchantment_definition_handle &active_when( const std::string &handler ) {
+    enchantment_definition_handle &active_when( const sol::object &handler ) {
         require_building_handle( token, *definition, "enchantment" );
         definition->condition = "DIALOG_CONDITION";
-        definition->condition_handler = handler;
+        definition->condition_handler =
+            resolve_callback_reference( handler, "EnchantmentDefinition:active_when" );
         return *this;
     }
 
@@ -1532,25 +1521,28 @@ struct spell_definition_handle {
         return *this;
     }
 
-    spell_definition_handle &lua_effect( const std::string &handler ) {
+    spell_definition_handle &lua_effect( const sol::object &handler ) {
         require_building_handle( token, *definition, "spell" );
         definition->effect = "lua";
-        definition->effect_handler = handler;
+        definition->effect_handler =
+            resolve_callback_reference( handler, "SpellDefinition:lua_effect" );
         return *this;
     }
 
-    spell_definition_handle &caster_when( const std::string &handler,
+    spell_definition_handle &caster_when( const sol::object &handler,
                                           const std::string &failure_message ) {
         require_building_handle( token, *definition, "spell" );
-        definition->caster_condition_handler = handler;
+        definition->caster_condition_handler =
+            resolve_callback_reference( handler, "SpellDefinition:caster_when" );
         definition->caster_condition_fail_message = failure_message;
         return *this;
     }
 
-    spell_definition_handle &target_when( const std::string &handler,
+    spell_definition_handle &target_when( const sol::object &handler,
                                           const std::string &failure_message ) {
         require_building_handle( token, *definition, "spell" );
-        definition->target_condition_handler = handler;
+        definition->target_condition_handler =
+            resolve_callback_reference( handler, "SpellDefinition:target_when" );
         definition->target_condition_fail_message = failure_message;
         return *this;
     }
@@ -1595,41 +1587,47 @@ struct mission_definition_handle {
         return *this;
     }
 
-    mission_definition_handle &dynamic_deadline( const std::string &handler ) {
+    mission_definition_handle &dynamic_deadline( const sol::object &handler ) {
         require_building_handle( token, *definition, "mission definition" );
-        definition->deadline_handler = handler;
+        definition->deadline_handler =
+            resolve_callback_reference( handler, "MissionDefinition:dynamic_deadline" );
         definition->deadline_max_turns.reset();
         return *this;
     }
 
-    mission_definition_handle &place_when( const std::string &handler ) {
+    mission_definition_handle &place_when( const sol::object &handler ) {
         require_building_handle( token, *definition, "mission definition" );
-        definition->place_handler = handler;
+        definition->place_handler =
+            resolve_callback_reference( handler, "MissionDefinition:place_when" );
         return *this;
     }
 
-    mission_definition_handle &start_with( const std::string &handler ) {
+    mission_definition_handle &start_with( const sol::object &handler ) {
         require_building_handle( token, *definition, "mission definition" );
-        definition->start_handler = handler;
+        definition->start_handler =
+            resolve_callback_reference( handler, "MissionDefinition:start_with" );
         return *this;
     }
 
-    mission_definition_handle &finish_with( const std::string &handler ) {
+    mission_definition_handle &finish_with( const sol::object &handler ) {
         require_building_handle( token, *definition, "mission definition" );
-        definition->end_handler = handler;
+        definition->end_handler =
+            resolve_callback_reference( handler, "MissionDefinition:finish_with" );
         return *this;
     }
 
-    mission_definition_handle &fail_with( const std::string &handler ) {
+    mission_definition_handle &fail_with( const sol::object &handler ) {
         require_building_handle( token, *definition, "mission definition" );
-        definition->fail_handler = handler;
+        definition->fail_handler =
+            resolve_callback_reference( handler, "MissionDefinition:fail_with" );
         return *this;
     }
 
-    mission_definition_handle &complete_when( const std::string &handler ) {
+    mission_definition_handle &complete_when( const sol::object &handler ) {
         require_building_handle( token, *definition, "mission definition" );
         definition->goal = "MGOAL_CONDITION";
-        definition->goal_condition_handler = handler;
+        definition->goal_condition_handler =
+            resolve_callback_reference( handler, "MissionDefinition:complete_when" );
         return *this;
     }
 
@@ -1761,11 +1759,10 @@ struct technique_definition_handle {
         return *this;
     }
 
-    technique_definition_handle &on_apply( const std::string &handler_id ) {
+    technique_definition_handle &on_apply( const sol::object &handler ) {
         require_building_handle( token, *definition, "technique" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "technique application handler id cannot be empty" );
-        }
+        const std::string handler_id =
+            resolve_callback_reference( handler, "TechniqueDefinition:on_apply" );
         definition->apply_handler = handler_id;
         return *this;
     }
@@ -2373,7 +2370,8 @@ void character_content_transaction::install_lua_api( sol::state &lua, sol::table
             handle.default_clause( *default_clause );
         }
         if( !definition->custom_handler.empty() ) {
-            handle.custom_value( definition->custom_handler );
+            handle.custom_value( sol::make_object( options.lua_state(),
+                                                   definition->custom_handler ) );
         }
         return handle;
     } );
@@ -2392,7 +2390,8 @@ void character_content_transaction::install_lua_api( sol::state &lua, sol::table
         definition->emitter = options.get_or( "emitter", std::string() );
         enchantment_definition_handle handle{ definition, pimpl_->token };
         if( !definition->condition_handler.empty() ) {
-            handle.active_when( definition->condition_handler );
+            handle.active_when( sol::make_object( options.lua_state(),
+                                                  definition->condition_handler ) );
         }
         const auto each_array_entry = [&options]( const char *key, const char *label,
         const auto & visitor ) {
@@ -2810,7 +2809,8 @@ void character_content_transaction::install_lua_api( sol::state &lua, sol::table
         }
         spell_definition_handle handle{ definition, pimpl_->token };
         if( !definition->effect_handler.empty() ) {
-            handle.lua_effect( definition->effect_handler );
+            handle.lua_effect( sol::make_object( options.lua_state(),
+                                                 definition->effect_handler ) );
         }
 
         const auto each_array_entry = [&options]( const char *key, const char *label,
@@ -2999,10 +2999,12 @@ void character_content_transaction::install_lua_api( sol::state &lua, sol::table
             }
         }
         if( !definition->place_handler.empty() ) {
-            handle.place_when( definition->place_handler );
+            handle.place_when( sol::make_object( options.lua_state(),
+                                                 definition->place_handler ) );
         }
         if( !definition->goal_condition_handler.empty() ) {
-            handle.complete_when( definition->goal_condition_handler );
+            handle.complete_when( sol::make_object( options.lua_state(),
+                                                    definition->goal_condition_handler ) );
         }
         return handle;
     } );

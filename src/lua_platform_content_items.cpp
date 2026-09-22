@@ -831,23 +831,20 @@ struct item_definition_handle {
         return *this;
     }
 
-    item_definition_handle &on_use( const std::string &handler,
+    item_definition_handle &on_use( const sol::object &handler,
                                     const sol::optional<std::string> &label ) {
         require_building_handle( token, *definition, "item" );
-        if( handler.empty() ) {
-            throw std::runtime_error( "item use handler id cannot be empty" );
-        }
-        definition->use_handler = handler;
-        definition->use_label = label.value_or( handler );
+        const std::string handler_id =
+            resolve_callback_reference( handler, "ItemDefinition:on_use" );
+        definition->use_handler = handler_id;
+        definition->use_label = label.value_or( handler_id );
         return *this;
     }
 
-    item_definition_handle &on_consume( const std::string &handler_id ) {
+    item_definition_handle &on_consume( const sol::object &handler ) {
         require_building_handle( token, *definition, "item" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "item consumption handler id cannot be empty" );
-        }
-        definition->consume_handler = handler_id;
+        definition->consume_handler =
+            resolve_callback_reference( handler, "ItemDefinition:on_consume" );
         return *this;
     }
 
@@ -1020,12 +1017,10 @@ struct recipe_definition_handle {
         return *this;
     }
 
-    recipe_definition_handle &on_complete( const std::string &handler_id ) {
+    recipe_definition_handle &on_complete( const sol::object &handler ) {
         require_building_handle( token, *definition, "recipe" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "recipe completion handler id cannot be empty" );
-        }
-        definition->result_handler = handler_id;
+        definition->result_handler =
+            resolve_callback_reference( handler, "RecipeDefinition:on_complete" );
         return *this;
     }
 
@@ -1583,21 +1578,17 @@ struct damage_type_definition_handle {
         return *this;
     }
 
-    damage_type_definition_handle &on_hit( const std::string &handler_id ) {
+    damage_type_definition_handle &on_hit( const sol::object &handler ) {
         require_building_handle( token, *definition, "damage type" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "damage on-hit handler id cannot be empty" );
-        }
-        definition->on_hit_handler = handler_id;
+        definition->on_hit_handler =
+            resolve_callback_reference( handler, "DamageTypeDefinition:on_hit" );
         return *this;
     }
 
-    damage_type_definition_handle &on_damage( const std::string &handler_id ) {
+    damage_type_definition_handle &on_damage( const sol::object &handler ) {
         require_building_handle( token, *definition, "damage type" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "damage on-damage handler id cannot be empty" );
-        }
-        definition->on_damage_handler = handler_id;
+        definition->on_damage_handler =
+            resolve_callback_reference( handler, "DamageTypeDefinition:on_damage" );
         return *this;
     }
 
@@ -1919,9 +1910,10 @@ struct ammo_effect_definition_handle {
         return *this;
     }
 
-    ammo_effect_definition_handle &impact_policy( const std::string &handler_id ) {
+    ammo_effect_definition_handle &impact_policy( const sol::object &handler ) {
         require_building_handle( token, *definition, "ammo effect" );
-        definition->impact_handler = handler_id;
+        definition->impact_handler =
+            resolve_callback_reference( handler, "AmmoEffectDefinition:impact_policy" );
         return *this;
     }
 

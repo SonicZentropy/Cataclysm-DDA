@@ -959,10 +959,11 @@ struct behavior_definition_handle {
             return *this;
         }
 
-        behavior_definition_handle &when( const std::string &handler,
+        behavior_definition_handle &when( const sol::object &handler,
                                           const sol::optional<std::string> &argument,
                                           const sol::optional<bool> &inverted ) {
-            return add_condition( handler, argument.value_or( std::string() ), false,
+            return add_condition( resolve_callback_reference( handler, "BehaviorDefinition:when" ),
+                                  argument.value_or( std::string() ), false,
                                   inverted.value_or( false ) );
         }
 
@@ -973,9 +974,10 @@ struct behavior_definition_handle {
                                   inverted.value_or( false ) );
         }
 
-        behavior_definition_handle &score( const std::string &handler,
+        behavior_definition_handle &score( const sol::object &handler,
                                            const sol::optional<std::string> &argument ) {
-            return set_score( handler, argument.value_or( std::string() ), false );
+            return set_score( resolve_callback_reference( handler, "BehaviorDefinition:score" ),
+                              argument.value_or( std::string() ), false );
         }
 
         behavior_definition_handle &score_native(
@@ -1093,12 +1095,10 @@ struct monster_attack_definition_handle {
     std::shared_ptr<monster_attack_definition_data> definition;
     std::shared_ptr<owner_token> token;
 
-    monster_attack_definition_handle &policy( const std::string &handler ) {
+    monster_attack_definition_handle &policy( const sol::object &handler ) {
         require_building_handle( token, *definition, "monster attack" );
-        if( handler.empty() ) {
-            throw std::runtime_error( "monster attack policy cannot be empty" );
-        }
-        definition->handler = handler;
+        definition->handler =
+            resolve_callback_reference( handler, "MonsterAttackDefinition:policy" );
         return *this;
     }
 
@@ -1770,12 +1770,10 @@ struct monster_definition_handle {
             return insert_id( definition->placate_triggers, id, "placate trigger" );
         }
 
-        monster_definition_handle &on_death( const std::string &handler_id ) {
+        monster_definition_handle &on_death( const sol::object &handler ) {
             require_building_handle( token, *definition, "monster" );
-            if( handler_id.empty() ) {
-                throw std::runtime_error( "monster death handler id cannot be empty" );
-            }
-            definition->death_handler = handler_id;
+            definition->death_handler =
+                resolve_callback_reference( handler, "MonsterDefinition:on_death" );
             return *this;
         }
 
@@ -1966,12 +1964,10 @@ struct emission_definition_handle {
     std::shared_ptr<emission_definition_data> definition;
     std::shared_ptr<owner_token> token;
 
-    emission_definition_handle &profile( const std::string &handler_id ) {
+    emission_definition_handle &profile( const sol::object &handler ) {
         require_building_handle( token, *definition, "emission" );
-        if( handler_id.empty() ) {
-            throw std::runtime_error( "emission profile handler id cannot be empty" );
-        }
-        definition->profile_handler = handler_id;
+        definition->profile_handler =
+            resolve_callback_reference( handler, "EmissionDefinition:profile" );
         return *this;
     }
 

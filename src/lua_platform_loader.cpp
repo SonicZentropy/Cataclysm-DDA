@@ -41,6 +41,7 @@ extern "C" {
 
 #include "lua_platform_runtime.h"
 #include "lua_platform_runtime_internal.h"
+#include "lua_platform_sdk.h"
 #include "lua_platform_sol.h"
 #include "cata_scope_helpers.h"
 #include "catacharset.h"
@@ -381,6 +382,24 @@ void initialize_state( sol::state &lua, const fs::path &requested_root,
     sol::table loaded = package["loaded"];
     loaded["boyd"] = boyd;
 
+    // Install the authoring sugar once per Mod state.  It only uses the public
+    // API, so a failure here is a platform bug and must abort state creation.
+    if( platform ) {
+        sol::load_result sdk = lua.load( std::string( boyd_sdk_source ), "boyd.sdk" );
+        if( !sdk.valid() ) {
+            const sol::error error = sdk;
+            throw std::runtime_error( std::string( "Lua-first Platform SDK failed to load: " ) +
+                                      error.what() );
+        }
+        sol::protected_function sdk_function = sdk;
+        const sol::protected_function_result sdk_result = sdk_function( boyd );
+        if( !sdk_result.valid() ) {
+            const sol::error error = sdk_result;
+            throw std::runtime_error( std::string( "Lua-first Platform SDK failed: " ) +
+                                      error.what() );
+        }
+    }
+
     // Keep Lua's normal loaders, cache and loader-data return semantics. Insert
     // the Mod-local searcher first, without restricting the remaining searchers.
     sol::table searchers = package["searchers"];
@@ -452,7 +471,10 @@ runtime_state load_source( const mod_source &source )
     result.platform = make_runtime( resolved.id, generation_counter + 1,
                                     *result.lua, resolved.root );
     initialize_state( *result.lua, resolved.root, result.platform );
-    execute_file( *result.lua, resolved.entry, "Lua-first Mod '" + resolved.id + "' entry" );
+    {
+        entry_runtime_scope entry_scope( *result.platform );
+        execute_file( *result.lua, resolved.entry, "Lua-first Mod '" + resolved.id + "' entry" );
+    }
     return result;
 }
 

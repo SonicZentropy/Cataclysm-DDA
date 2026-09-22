@@ -1,0 +1,151 @@
+#pragma once
+#ifndef CATA_SRC_LUA_PLATFORM_SDK_H
+#define CATA_SRC_LUA_PLATFORM_SDK_H
+
+#include <string_view>
+
+namespace cata::lua_platform
+{
+
+/**
+ * Embedded Lua authoring sugar installed into every Platform Mod state.
+ *
+ * The chunk is executed with the state-owned `boyd` table as its single
+ * argument and adds `boyd.mod`, a thin wrapper over the native API that
+ * removes boilerplate: content builders stage and add in one call, hooks and
+ * events take Lua functions directly, and persisted callbacks are registered
+ * under an explicit stable name.  It uses only the public API, so it can be
+ * replaced or extended without touching the runtime.
+ */
+inline constexpr std::string_view boyd_sdk_source = R"lua(
+-- The state-owned boyd table is supplied as the single chunk argument.
+local boyd = ...
+
+local registered_names = {}
+
+local function register_named( name, fn, version )
+    if type( name ) ~= "string" or name == "" then
+        error( "mod: persisted callbacks require a non-empty explicit name" )
+    end
+    if registered_names[ name ] then
+        return name
+    end
+    boyd.runtime.handler( name, fn, version or 1 )
+    registered_names[ name ] = true
+    return name
+end
+
+local builders = {
+    item = "Item", recipe = "Recipe", requirement = "Requirement",
+    tool_quality = "ToolQuality", proficiency = "Proficiency",
+    proficiency_category = "ProficiencyCategory", monster = "Monster",
+    species = "Species", monster_attack = "MonsterAttack",
+    monster_faction = "MonsterFaction", item_group = "ItemGroup",
+    harvest = "Harvest", behavior = "Behavior",
+    mutation_category = "MutationCategory", mutation_type = "MutationType",
+    character_modifier = "CharacterModifier", magic_type = "MagicType",
+    emission = "Emission", faction = "Faction", terrain = "Terrain",
+    furniture = "Furniture", trap = "Trap", damage_type = "DamageType",
+    ammo_effect = "AmmoEffect", end_screen = "EndScreen",
+    activity_type = "ActivityType", weather_type = "WeatherType",
+    widget = "Widget", spell = "Spell", technique = "Technique",
+    martial_art = "MartialArt", mission = "Mission", scenario = "Scenario",
+    profession = "Profession", addiction_type = "AddictionType",
+    field_type = "FieldType", effect_type = "EffectType",
+    overmap_terrain = "OvermapTerrain", overmap_special = "OvermapSpecial",
+    vehicle = "Vehicle", vehicle_part = "VehiclePart", zone_type = "ZoneType",
+    vitamin = "Vitamin", material = "Material", skill = "Skill",
+    start_location = "StartLocation", region_settings = "RegionSettings",
+    map_extra = "MapExtra", construction = "Construction", json_flag = "JsonFlag",
+    body_part = "BodyPart", anatomy = "Anatomy", weakpoint_set = "WeakpointSet",
+    morale_type = "MoraleType", disease_type = "DiseaseType", wound = "Wound",
+    connect_group = "ConnectGroup", npc_class = "NpcClass",
+    option_slider = "OptionSlider", snippet_category = "SnippetCategory",
+    sound_effect = "SoundEffect", playlist = "Playlist", score = "Score",
+    achievement = "Achievement", help_topic = "HelpTopic",
+    item_category = "ItemCategory", recipe_category = "RecipeCategory",
+    recipe_group = "RecipeGroup", ammunition_type = "AmmunitionType",
+    fault = "Fault", fault_fix = "FaultFix", fault_group = "FaultGroup",
+    harvest_drop_type = "HarvestDropType", item_action = "ItemAction",
+    monster_flag = "MonsterFlag", monster_group = "MonsterGroup",
+    movement_mode = "MovementMode", mutation = "Mutation",
+    plant_lifecycle = "PlantLifecycle", relic_procgen = "RelicProcgen",
+    scent_type = "ScentType", speed_description = "SpeedDescription",
+    sub_body_part = "SubBodyPart", terrain_transform = "TerrainTransform",
+    weapon_category = "WeaponCategory", city = "City", climbing_aid = "ClimbingAid",
+    dream = "Dream", event_statistic = "EventStatistic",
+    event_transformation = "EventTransformation", gate = "Gate",
+    math_function = "MathFunction", overlay_order = "OverlayOrder",
+    post_process_generator = "PostProcessGenerator",
+    profession_group = "ProfessionGroup", speech_pool = "SpeechPool",
+    trait_group = "TraitGroup", vehicle_group = "VehicleGroup",
+}
+
+function boyd.mod( definition )
+    local meta = definition or {}
+    local mod = {
+        id = meta.id,
+        name = meta.name,
+        version = meta.version,
+        dependencies = meta.dependencies or {},
+        state = boyd.state,
+        content = boyd.content,
+    }
+
+    function mod:add( value )
+        return boyd.content.add( value )
+    end
+
+    for snake, camel in pairs( builders ) do
+        mod[ snake ] = function( self, options )
+            local builder = boyd.content[ camel ]
+            if builder == nil then
+                error( "content builder '" .. camel .. "' is unavailable" )
+            end
+            return boyd.content.add( builder( options ) )
+        end
+    end
+
+    function mod:hook( hook_name, fn )
+        boyd.runtime.hook( hook_name, fn )
+    end
+
+    function mod:event( event_name, fn )
+        boyd.runtime.on( event_name, fn )
+    end
+
+    function mod:after( delay, name, fn, payload, options )
+        options = options or {}
+        register_named( name, fn, options.version )
+        return boyd.tasks.after( delay, name, payload, options.version,
+                                 options.scope, options.actor )
+    end
+
+    function mod:every( interval, name, fn, payload, options )
+        options = options or {}
+        register_named( name, fn, options.version )
+        return boyd.tasks.every( interval, name, payload, options.version,
+                                 options.scope, options.actor )
+    end
+
+    function mod:recurring( name, effect_fn, interval_fn )
+        register_named( name .. ":effect", effect_fn, 1 )
+        register_named( name .. ":interval", interval_fn, 1 )
+        boyd.runtime.character_recurring( name .. ":effect", name .. ":interval" )
+    end
+
+    function mod:migrate_task_payload( name, from_version, to_version, fn )
+        boyd.runtime.migrate_task_payload( name, from_version, to_version, fn )
+    end
+
+    function mod:message( text )
+        boyd.services.message( text )
+    end
+
+    return mod
+end
+)lua";
+
+} // namespace cata::lua_platform
+
+#endif // CATA_SRC_LUA_PLATFORM_SDK_H
