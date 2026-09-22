@@ -27,12 +27,13 @@ function tonic.use(context)
     end
     state.set("tonic_ready_at", now + 60)
     state.set("tonic_active", true)
-    state.set("tonic_task", 0)
     value(boyd.services.effects.add(context.character,
         boyd.services.types.id("effect", effect_name), boyd.services.time.duration(31, "turn")))
     -- Schedule the pulse chain directly from the use handler.  This keeps the
     -- chain independent of the effect-gained event, which is demonstrated
-    -- separately by tonic.gained_effect below.
+    -- separately by tonic.gained_effect below.  A leftover task from an
+    -- interrupted chain is harmless: tonic.tick ignores any task whose id no
+    -- longer matches the stored tonic_task.
     state.set("tonic_task", mod_ref:after(10, "lua_first_task_tonic_tick", tonic.tick,
         { remaining = 3 }, { version = 1, scope = "character", actor = context.character }))
     context:message("The nano-tonic starts three recovery pulses. One capacitor cell consumed.")
