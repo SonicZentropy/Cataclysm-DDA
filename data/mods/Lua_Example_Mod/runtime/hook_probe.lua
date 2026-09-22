@@ -50,18 +50,26 @@ local function record(name)
     end
 end
 
-local function subscribe(mod, names)
+local function subscribe(mod, names, return_allow)
     for _, name in ipairs(names) do
-        mod:hook(name, function()
-            record(name)
-            return true
-        end)
+        if return_allow then
+            -- Intercept hooks interpret the boolean result as allow/deny.
+            mod:hook(name, function()
+                record(name)
+                return true
+            end)
+        else
+            -- Observe hooks are signals: returning a value is an error.
+            mod:hook(name, function()
+                record(name)
+            end)
+        end
     end
 end
 
 function probe.configure(mod)
-    subscribe(mod, OBSERVE_HOOKS)
-    subscribe(mod, INTERCEPT_HOOKS)
+    subscribe(mod, OBSERVE_HOOKS, false)
+    subscribe(mod, INTERCEPT_HOOKS, true)
 end
 
 function probe.toggle()
