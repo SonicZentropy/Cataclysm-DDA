@@ -5,15 +5,20 @@ developer tutorial for the **boyd Lua Platform v1**. It contains 100% pure Lua c
 no JSON definitions, no EOC scripts, no legacy manifests, and no required `lua/`
 folder hierarchy.
 
+> **Full developer guide:** [LUA_MODDING_GUIDE.md](LUA_MODDING_GUIDE.md) — an
+> extensive reference for content authoring, callbacks, tasks, events, hooks,
+> state, services, dialogue, debugging and limits, with worked examples.
+
 ---
 
 ## Directory Structure
 
 ```text
-data/mods/Lua_First_Example/
+data/mods/Lua_Example_Mod/
 ├── mod.lua                         -- Mod metadata definition
 ├── main.lua                        -- Main entry point & wiring
-├── README.md                       -- Developer guide & documentation
+├── README.md                       -- This file
+├── LUA_MODDING_GUIDE.md            -- Full developer guide
 ├── content/                        -- Pure Lua content registrations
 │   ├── cleanwater_charm.lua        -- Charm item & recipe fixture
 │   ├── items_and_tools.lua         -- Developer codex, multitool & tonic
@@ -26,6 +31,7 @@ data/mods/Lua_First_Example/
     ├── behaviour.lua               -- Handler bridge & event routing
     ├── tutorial_ui.lua             -- In-game interactive codex UI & sandbox
     ├── tasks_and_state.lua         -- Delayed tasks, policies & diagnostics
+    ├── nano_tonic.lua              -- Tonic effect, tasks & state
     └── combat_and_hooks.lua        -- Native game hooks & telemetry
 ```
 
@@ -49,7 +55,7 @@ data/mods/Lua_First_Example/
 ### 2. Items, Tools & Consumables
 - Staged via `boyd.content.Item { id, name, description, symbol }`.
 - Configures mass, volume, price, materials, qualities (`CUT`, `PRY`, etc.), and durability flags (`DURABLE_MELEE`).
-- Binds named Lua callbacks via `:on_use(handler_id, label)`.
+- Binds Lua callbacks directly via `:on_use(fn, label)`.
 
 ### 3. Recipes, Uncrafting & Requirements
 - Staged via `boyd.content.Recipe { id, result, skill, difficulty, duration_moves, autolearn }`.
@@ -60,12 +66,12 @@ data/mods/Lua_First_Example/
 ### 4. Monsters & Behavior Trees
 - Staged via `boyd.content.Monster { id, name, symbol, color, hp, speed, default_faction, harvest }`.
 - Custom species (`boyd.content.Species`) with fear/anger triggers.
-- Custom monster attacks (`boyd.content.MonsterAttack`) bound to named Lua policies.
+- Custom monster attacks (`boyd.content.MonsterAttack`) bound to Lua policy functions.
 - Full utility-based AI Behavior Trees (`boyd.content.Behavior`) with conditional execution (`:when`) and dynamic utility scoring (`:score`).
 
 ### 5. Mutations, Traits & Modifiers
 - Staged via `boyd.content.MutationCategory` and `boyd.content.MutationType`.
-- Dynamic character modifiers (`boyd.content.CharacterModifier`) using named Lua evaluators (`:evaluate_with`).
+- Dynamic character modifiers (`boyd.content.CharacterModifier`) using Lua evaluator functions (`:evaluate_with`).
 
 ### 6. Magic & Spells
 - Staged via `boyd.content.MagicType { id, energy, ... }`.
@@ -84,14 +90,15 @@ data/mods/Lua_First_Example/
 
 ### 9. State Persistence, Tasks & Hooks
 - **Character & World State**: Durable storage via `boyd.state.character.get/set` and `boyd.state.world.get/set`, automatically saved into player/world sidecars.
-- **Delayed & Periodic Tasks**: Scheduled via `boyd.tasks.after(turns, handler_id, payload, version, owner)`. Survives save/reload cycles.
-- **Synchronous Hooks**: Subscribed via `boyd.runtime.hook(hook_name, handler_id)` for combat, crafting, and creature events.
+- **Delayed & Periodic Tasks**: Scheduled via `mod:after(turns, name, fn, payload, options)` / `mod:every(...)`. Survives save/reload cycles.
+- **Synchronous Hooks**: Subscribed via `mod:hook(hook_name, fn)` for combat, crafting, and creature events.
 
 ### Nano-tonic gameplay loop
 
 Activate `lua_first_nano_tonic` while carrying a `lua_first_cleanwater_cell`.
 One cell is consumed; a visible recovery effect starts three stamina pulses
-(+100 each, ten seconds apart). The injector has a sixty-second cooldown.
-The native effect event schedules the first pulse. Character state and tasks
-persist across saving and loading; loading does not schedule a second chain.
-The implementation is in `runtime/nano_tonic.lua`.
+(ten seconds apart, restoring stamina and easing pain). The injector has a
+sixty-second cooldown. The use handler schedules the first pulse directly, and
+the effect-gained event is demonstrated separately as a counter. Character state
+and tasks persist across saving and loading; loading resumes the remaining
+pulses. The implementation is in `runtime/nano_tonic.lua`.
