@@ -1,12 +1,11 @@
 # BOYD Lua-first Platform v1 / BOYD Lua-first 平台 v1
 
 Status: accepted architecture specification for the sole BOYD Lua Platform.
-Implementation status is recorded in `ai/lua-first-roadmap.yml`; runtime
-behaviour is proved by `src/lua_platform_*` and test source, not by this page.
+Runtime behaviour is proved by `src/lua_platform_*` and test source, not by
+this page.
 
-状态：BOYD 唯一 Lua Platform 的已接受架构规范。实现状态记录在
-`ai/lua-first-roadmap.yml`；运行时事实以 `src/lua_platform_*` 和测试源码为准，本文不
-把设计说明当作实现证明。
+状态：BOYD 唯一 Lua Platform 的已接受架构规范。运行时事实以
+`src/lua_platform_*` 和测试源码为准，本文不把设计说明当作实现证明。
 
 ## Purpose / 目标
 
@@ -152,9 +151,9 @@ restricted and unrestricted runtime tiers.
 API 调用弹权限窗口。此告知是待落实的集成要求，不代表现有启动器已实现。普通 Lua 错误应可
 定位与清理，但不承诺无限循环/原生调用可安全中断，也不承诺崩溃隔离或外部副作用回滚。
 
-Integration acceptance evidence is maintained in [PR #768](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/768), including the tested build configurations and native runtime results. The behavior below is the source contract; test source alone is not passing evidence. Interactive UI checks and native module packaging on each target platform require their own evidence.
+Integration acceptance evidence (tested build configuration and native runtime results) is maintained outside this document. The behavior below is the source contract; test source alone is not passing evidence. Interactive UI checks and native module packaging on each target platform require their own evidence.
 
-本批整合的编译配置、原生运行结果与验收边界统一记录在 [PR #768](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/768)。下文描述源码契约，测试源码存在本身不代表通过；交互界面与各目标平台原生模块打包仍需各自证据。
+整合的编译配置、原生运行结果与验收边界记录在本文之外。下文描述源码契约，测试源码存在本身不代表通过；交互界面与各目标平台原生模块打包仍需各自证据。
 
 Implementation checkpoint (2026-09-08): the loader source now opens the bundled
 standard libraries, retains normal package searchers and native loading, and
@@ -564,27 +563,23 @@ The source of current Platform references is deliberately small:
 - `data/lua/reference/boyd_platform_*.schema.json` — explicit schemas;
 - `tools/lua_api/generate_platform_native_inventory.py` and its checker;
 - `tools/lua_api/generate_platform_contract.py` and its checker;
-- `tools/lua_api/generate_platform_coverage.py` and its checker;
-- `tools/agent/generate_lua_first_replacement_ledger.py` — real JSON/EOC
-  disposition source;
-- `tools/migrate_lua_first.py` and `tests/lua_platform_test.cpp` — migration
-  and semantic evidence sources.
+- `tools/lua_api/generate_platform_coverage.py` and its checker.
 
-Generated references, ledger, documentation registry, and migration reports are
-outputs, never hand-edited evidence. Refresh them only when their declared
-inputs change. Validation cadence, current priorities, and completion reporting
-are defined once in [the EOC capability workflow](LUA_FIRST_EOC_WORKFLOW.md).
+JSON/EOC migration tooling, replacement ledgers, and the platform semantic test
+sources are not part of the BOYD port and are intentionally absent.
 
-Platform reference、账本、文档 registry 与迁移报告是生成输出，禁止手改；只在声明的输入
-变化时刷新。当前优先级、验证流程与完成度口径统一见 [EOC 能力流程](LUA_FIRST_EOC_WORKFLOW.md)。
+Generated references are outputs, never hand-edited evidence. Refresh them only
+when their declared inputs change. Validation cadence, current priorities, and
+completion reporting are defined once in
+[the EOC capability workflow](LUA_FIRST_EOC_WORKFLOW.md).
 
-PR 664's foundation scope and later capabilities retain their evidence in
-`ai/lua-first-roadmap.yml`. They are not recurring prerequisites for every
-change. Optional standard helpers, internationalization and author tools remain
+Platform reference 是生成输出，禁止手改；只在声明的输入变化时刷新。当前优先级、验证流程
+与完成度口径统一见 [EOC 能力流程](LUA_FIRST_EOC_WORKFLOW.md)。
+
+Optional standard helpers, internationalization and author tools remain
 separate needs. Proposed `boyd.std` helper names are not frozen public contracts;
 any future implementation uses the sole `require("boyd")` entrypoint.
 
-PR 664 的基础设施范围和后续能力证据保留在 roadmap，不作为每轮修改的重复前置条件。
 可选标准 helper、国际化与作者工具按需求独立推进；候选 `boyd.std` 名称不是冻结公开契约，
 未来实现仍使用唯一 `require("boyd")` 入口。
 
@@ -636,21 +631,20 @@ locale/catalog execution remains unverified.
 ## Templates, examples, and maintenance / 模板、样例与维护
 
 `data/lua/templates/minimal/` and `complete/` are authoring scaffolds. The
-bundled `data/mods/Lua_First_Example/` is a runnable root-`main.lua` example;
+bundled `data/mods/Lua_Example_Mod/` is a runnable root-`main.lua` example;
 it demonstrates a vertical slice, not whole-platform completion. Templates
 may suggest `content/`, `runtime/`, and local modules but must not turn those
 suggestions into loader requirements.
 
-Changes to discovery, lifecycle, native registrations, declarations, schema,
-migration behavior, or roadmap status update this specification and the
-affected BOYD-Docs ids. Source and tests remain authoritative; prose never
-promotes a planned capability into a shipped one.
+Changes to discovery, lifecycle, native registrations, declarations, or schema
+update this specification and the affected documentation. Source and tests
+remain authoritative; prose never promotes a planned capability into a shipped
+one.
 
 `data/lua/templates/minimal/`、`complete/` 是创作脚手架，内置
-`data/mods/Lua_First_Example/` 是根目录 `main.lua` 的可运行纵向样例，不代表整个平台完成。
-模板只能建议目录结构，不能把建议变成加载器要求。发现、生命周期、原生注册、声明、
-schema、迁移行为或 roadmap 状态变化时同步更新本文和对应 BOYD-Docs id；源码与测试始终
-优先于说明文案。
+`data/mods/Lua_Example_Mod/` 是根目录 `main.lua` 的可运行纵向样例，不代表整个平台完成。
+模板只能建议目录结构，不能把建议变成加载器要求。发现、生命周期、原生注册、声明或
+schema 变化时同步更新本文和对应文档；源码与测试始终优先于说明文案。
 
 ### Explicit empty scalar values / 显式空值
 

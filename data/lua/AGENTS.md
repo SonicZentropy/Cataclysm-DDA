@@ -2,8 +2,7 @@
 
 This subtree contains the sole BOYD Lua Platform runtime, examples, inventories,
 and LuaLS declarations.  `LUA_FIRST_PLATFORM.md` is the architecture
-specification for pure-Lua core and Mod authoring; implementation status is
-tracked in `ai/lua-first-roadmap.yml`.
+specification for pure-Lua core and Mod authoring.
 
 - `types/boyd_platform_v1.d.lua`, native Platform registrations, and generated
   Platform inventories are authoritative for the current Lua runtime contract.
@@ -29,20 +28,11 @@ tracked in `ai/lua-first-roadmap.yml`.
   in the scaffold staging directory before atomic installation.
   The scaffolder may add optional `.luarc.json` and a frozen `.boyd-sdk/` for
   editor use; neither is a runtime manifest, and `--no-editor` omits them.
-- `ai/lua-first-replacement-ledger.yml` is generated. Change its generator,
-  never the ledger by hand. A bounded or primitive disposition is not
-  completeness; only the final semantic gate may produce a verified status.
-- `primitive_available_unverified` means only that composable native domain
-  building blocks exist; it is not selector-level parity and must not be
-  described as a completed migration.
-- `bounded_implemented_unverified` means one or more explicitly named legacy
-  shapes have source, declarations, tests, migration output, and documentation;
-  it never claims that every legal shape of that selector has parity.
-- `tools/migrate_lua_first.py` may emit native Lua skeletons and explicit TODO
-  reports.  It must never generate a JSON loader, EOC runner, or raw legacy
-  object as a hidden compatibility path.
 - Platform Mods must not require a `lua/` subdirectory or author-maintained
   JSON manifest.  Templates may recommend structure but may not require it.
+- JSON/EOC migration tooling, replacement ledgers, and platform semantic test
+  sources are not part of this port; do not reintroduce them as hidden
+  compatibility paths.
 
 Follow `LUA_FIRST_EOC_WORKFLOW.md` for validation selection and cadence.
 The single Lua contract gate includes live repository checks and tool regressions:
@@ -51,5 +41,5 @@ The single Lua contract gate includes live repository checks and tool regression
 python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
 ```
 
-BOYD-Docs 只能解释这些契约；与本目录声明或注册冲突时，应更新并标记文档，
+文档只能解释这些契约；与本目录声明或注册冲突时，应更新并标记文档，
 不得以文档覆盖契约。

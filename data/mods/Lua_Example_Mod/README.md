@@ -92,6 +92,7 @@ data/mods/Lua_Example_Mod/
 - **Character & World State**: Durable storage via `boyd.state.character.get/set` and `boyd.state.world.get/set`, automatically saved into player/world sidecars.
 - **Delayed & Periodic Tasks**: Scheduled via `mod:after(turns, name, fn, payload, options)` / `mod:every(...)`. Survives save/reload cycles.
 - **Synchronous Hooks**: Subscribed via `mod:hook(hook_name, fn)` for combat, crafting, and creature events.
+- **Permanent Hook Probe**: `runtime/hook_probe.lua` subscribes to every wired native hook. Open the codex **Live State Inspector** to see per-hook firing counts, or toggle verbose mode in the **Sandbox** to emit a notice for each firing.
 
 ### Nano-tonic gameplay loop
 

@@ -1896,7 +1896,7 @@ def build_native_inventory(
     inventory = {
         "schema_version": 2,
         "source": {
-            "project": "Cataclysm-Cleanwater-Bomb",
+            "project": "Cataclysm-BOYD",
             "id_registry": "src/lua_platform_bindings_values.cpp",
             "json_registry": "src/init.cpp",
             "event_registry": "src/event.h",

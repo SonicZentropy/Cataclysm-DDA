@@ -1,8 +1,8 @@
 # Optional native-module acceptance probe
 
 This fixture is source only. It is not a bundled gameplay Mod, a shared-library
-binary, or part of the normal Python tool test run. Integration acceptance results
-and tested configurations are recorded in [PR #768](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/768).
+binary, or part of the normal Python tool test run. Integration acceptance
+results and tested configurations are maintained outside this document.
 
 Use it to check the actual game executable's
 exported Lua C ABI, rather than testing against the system `lua` executable.
@@ -42,15 +42,7 @@ automatic local prefix is omitted for such roots; explicit `package.loadlib`
 paths and the original external searchers remain available. A path-resolution
 regression uses a placeholder library, which is not native loading evidence.
 
-A dedicated hidden Catch2 case exercises this fixture through the real Platform
-loader in the native test executable. Compile the shared object as above and
-copy this directory's `main.lua` beside it, then run:
-
-```sh
-BOYD_NATIVE_PROBE_DIR=/tmp/boyd-native-probe ./tests/cata_test \
-  lua_platform_native_module_uses_host_lua_abi --rng-seed 20260908
-```
-
-This explicit test requires the prepared directory; it does not silently skip a
-missing probe. The ordinary Platform suite does not require a compiled external
-module. The fixture links against the host Lua ABI, never a second Lua runtime.
+The BOYD port does not include the Platform Catch2 suite, so this fixture is
+exercised manually against the real game executable: prepare the directory as
+above and load the probe Mod in a disposable world. The fixture links against
+the host Lua ABI, never a second Lua runtime.

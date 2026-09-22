@@ -35,10 +35,8 @@ content-id namespace, so independently generated Mods do not share the
 template's example item id.  If final installation fails, a pre-existing empty
 target directory is restored instead of being left removed.
 
-For existing JSON/EOC content, start with
-`python3 tools/migrate_lua_first.py INPUT --output TARGET`.  Its output is a
-reviewable skeleton: every unsupported semantic field remains an explicit
-TODO in `MIGRATION_REPORT.md`, never a hidden legacy runner.
+This port does not include JSON/EOC migration tooling; author Platform content
+directly with the `boyd` builders and keep any legacy JSON/EOC as data.
 
 
 The scaffolder normally also creates optional `.luarc.json` and `.boyd-sdk/`

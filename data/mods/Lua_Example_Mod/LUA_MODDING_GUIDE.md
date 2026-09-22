@@ -578,6 +578,12 @@ Hooks let you observe or intercept engine actions. Subscribe with
 `mod:hook(name, fn)`. Intercept hooks can return a result table (for example
 `{ allow = false }`).
 
+This example ships a permanent probe (`runtime/hook_probe.lua`) that subscribes
+to every wired native hook, counts firings, and returns `true` so interceptable
+hooks keep native behaviour. Read the counters from the codex **Live State
+Inspector**, and toggle per-firing notices from the **Sandbox → Toggle hook
+probe verbose mode** entry.
+
 Observe hooks (47):
 
 `on_bionic_activated, on_bionic_deactivated, on_bionic_processed,

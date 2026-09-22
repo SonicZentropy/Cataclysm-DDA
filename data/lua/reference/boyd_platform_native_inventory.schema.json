@@ -26,7 +26,7 @@
         "export_registry"
       ],
       "properties": {
-        "project": { "const": "Cataclysm-Cleanwater-Bomb" },
+        "project": { "const": "Cataclysm-BOYD" },
         "id_registry": { "const": "src/lua_platform_bindings_values.cpp" },
         "json_registry": { "const": "src/init.cpp" },
         "event_registry": { "const": "src/event.h" },

@@ -21,12 +21,9 @@ hidden compatibility calls; the transitional EOC path stays private.
 静态 JSON 可以保留；Lua 是唯一可执行作者语言。不得新增公开 JSON loader、EOC runner、
 旧键树或隐藏兼容调用。过渡期的旧 EOC 执行路径仍是私有兼容基础设施。
 
-`ai/lua-first-roadmap.yml` retains milestone evidence; it is not a checklist to
-repeat on every change. PR 664's foundation gate is historical scope. Optional
-helpers, internationalization, and author tooling enter a batch when an actual
-workflow needs them; they are not prerequisites for every Lua change.
+Optional helpers, internationalization, and author tooling enter a batch when an
+actual workflow needs them; they are not prerequisites for every Lua change.
 
-roadmap 保留历史里程碑证据，不作为每次修改的待办清单。PR 664 的基础设施总验收属于历史范围。
 可选 helper、国际化与作者工具按实际需求进入批次，不再成为每轮 Lua 开发的前置目标。
 
 The accepted trust/library/resource policy is defined in
@@ -52,15 +49,14 @@ Do not create another progress tracker or update generated counts after each edi
 
 ## Validation / 验证流程
 
-`ai/test-matrix.yml` lists available checks. Select them for the changed inputs;
-it does not require every listed command for every Lua task.
+Select the checks that match the changed inputs; not every listed command is
+required for every Lua task.
 
 | Change / 修改 | Batch acceptance / 批次验收 |
 | --- | --- |
 | Lua contract or its Python tools / Lua 契约及其 Python 工具 | Run the single contract suite below; it includes live repository checks and negative cases / 运行下方统一套件，包含真实仓库校验与反例 |
-| Native Lua behaviour / 原生 Lua 行为 | Build once and run one matching Catch2 process; include lifecycle, saves and handles when affected / 一次构建、一个匹配的 Catch2 进程，按影响覆盖生命周期、存档和句柄 |
+| Native Lua behaviour / 原生 Lua 行为 | Build once and exercise the affected behaviour in-game; include lifecycle, saves and handles when affected / 一次构建，在游戏内验证受影响行为，按影响覆盖生命周期、存档和句柄 |
 | Disabled-build integration / 禁用构建集成 | Add the disabled-build route when build inputs or disabled paths change / 构建输入或禁用路径变化时增加禁用构建验收 |
-| Migration or real content / 迁移器或真实内容 | Check changed migration shapes and load affected content / 检查受影响的迁移形状并加载对应内容 |
 | Workflow or prose only / 仅流程或说明 | Check affected metadata, links and workflow syntax / 检查相关元数据、链接与工作流语法 |
 
 ```sh
@@ -76,23 +72,18 @@ do not run all five again before or after the suite.
 
 During implementation, write tests with the code. Use focused Python tests or
 syntax checks when useful; defer C++ builds, broad suites and generated refreshes
-to batch acceptance. A broad `[lua][platform]` run already includes
-`[playable_mvp]`; do not run that subset again on the same binary and inputs.
+to batch acceptance. Reuse a passing build while its inputs are unchanged.
 Tool-only or documentation-only changes do not need a game build.
 
 开发时测试随代码编写，按需执行聚焦 Python 测试或语法检查；C++ 构建、宽测试与生成刷新留到
-批次验收。`[lua][platform]` 已包含 `[playable_mvp]`，相同程序和输入不重复运行子集。
-只改工具或文档无需编译游戏。
+批次验收；输入不变时复用已通过的构建。只改工具或文档无需编译游戏。
 
 Refresh generated outputs only when their declared inputs change, in dependency
-order (native inventory, public contract, synchronization coverage). Ledger,
-registry and migration reports follow the inputs of their generators listed in
-`ai/generated-files.yml`.
+order (native inventory, public contract, synchronization coverage).
 Full corpus audits belong to corpus migration, parity claims, or EOC removal,
 not every domain fix. Never hand-edit generated files.
 
-只在声明的输入变化时刷新生成输出，按原生清单、公开契约、同步覆盖的依赖顺序执行。
-ledger、registry 与迁移报告按 `ai/generated-files.yml` 指定生成器的输入决定是否刷新。全量语料
+只在声明的输入变化时刷新生成输出，按原生清单、公开契约、同步覆盖的依赖顺序执行。全量语料
 审计用于语料迁移、完整替代声明或删除 EOC，不是每个领域修复的固定步骤。禁止手改生成文件。
 
 Reuse passing evidence while its inputs and build configuration remain unchanged.

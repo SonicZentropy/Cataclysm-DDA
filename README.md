@@ -16,6 +16,16 @@ We also have the following build guides:
 * Building on Windows with `vcpkg` at [COMPILING-VS-VCPKG.md](doc/c++/COMPILING-VS-VCPKG.md)
 * Building with `cmake` at [COMPILING-CMAKE.md](doc/c++/COMPILING-CMAKE.md)  (*unofficial guide*)
 
+## Lua modding
+
+This fork embeds the Lua-first Platform v1 (`require("boyd")`):
+
+* [data/lua/README.md](data/lua/README.md) - platform tools and author workflow.
+* [data/lua/LUA_FIRST_PLATFORM.md](data/lua/LUA_FIRST_PLATFORM.md) - architecture and public contract.
+* [data/mods/Lua_Example_Mod/](data/mods/Lua_Example_Mod) - runnable example with `LUA_MODDING_GUIDE.md`.
+* [tools/create_lua_mod.py](tools/create_lua_mod.py) - scaffold a new Lua Mod.
+* [tools/lua_api/](tools/lua_api) - contract checkers and generators.
+
 ## Frequently Asked Questions
 
 #### Is there a tutorial?
