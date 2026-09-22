@@ -175,6 +175,8 @@ function ui.open_codex_menu(context)
             local crafts = boyd.state.character.get("lua_first_crafts_total", 0)
             local melees = boyd.state.character.get("lua_first_melee_encounters", 0)
             local tonic_ticks = boyd.state.character.get("lua_first_tonic_ticks", 0)
+            local tonic_active = boyd.state.character.get("tonic_active", false)
+            local tonic_task = boyd.state.character.get("tonic_task", 0)
             local custom_counter = boyd.state.character.get("dev_sandbox_counter", 0)
             local world_init = boyd.state.world.get("cleanwater_example_initialized", false)
             local world_reminders = boyd.state.world.get("cleanwater_example_reminders", 0)
@@ -185,6 +187,8 @@ function ui.open_codex_menu(context)
                 "• Crafting events total (lua_first_crafts_total): " .. tostring(crafts) .. "\n" ..
                 "• Melee encounters total (lua_first_melee_encounters): " .. tostring(melees) .. "\n" ..
                 "• Nano-recovery pulses (lua_first_tonic_ticks): " .. tostring(tonic_ticks) .. "\n" ..
+                "• Nano-tonic active (tonic_active): " .. tostring(tonic_active) .. "\n" ..
+                "• Nano-tonic pending task (tonic_task): " .. tostring(tonic_task) .. "\n" ..
                 "• Sandbox debug counter (dev_sandbox_counter): " .. tostring(custom_counter) .. "\n\n" ..
                 "[World State]\n" ..
                 "• World-ready initialized (initialized): " .. tostring(world_init) .. "\n" ..

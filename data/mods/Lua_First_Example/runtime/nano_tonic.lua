@@ -27,23 +27,23 @@ function tonic.use(context)
     end
     state.set("tonic_ready_at", now + 60)
     state.set("tonic_active", true)
+    state.set("tonic_task", 0)
     value(boyd.services.effects.add(context.character,
         boyd.services.types.id("effect", effect_name), boyd.services.time.duration(31, "turn")))
+    -- Schedule the pulse chain directly from the use handler.  This keeps the
+    -- chain independent of the effect-gained event, which is demonstrated
+    -- separately by tonic.gained_effect below.
+    state.set("tonic_task", mod_ref:after(10, "lua_first_task_tonic_tick", tonic.tick,
+        { remaining = 3 }, { version = 1, scope = "character", actor = context.character }))
     context:message("The nano-tonic starts three recovery pulses. One capacitor cell consumed.")
     return 0
 end
 
+-- Demonstrates the native game event bus: counts recovery-effect gains.
 function tonic.gained_effect(event)
-    if event.data.effect ~= effect_name or not state.get("tonic_active", false) then
-        return
+    if event.data.effect == effect_name then
+        state.set("tonic_events", state.get("tonic_events", 0) + 1)
     end
-    local actor = event.actors.character
-    if actor == nil or state.get("tonic_task", 0) ~= 0 then
-        return
-    end
-    state.set("tonic_events", state.get("tonic_events", 0) + 1)
-    state.set("tonic_task", mod_ref:after(10, "lua_first_task_tonic_tick", tonic.tick,
-        { remaining = 3 }, { version = 1, scope = "character", actor = actor }))
 end
 
 function tonic.tick(task)
@@ -57,7 +57,7 @@ function tonic.tick(task)
     end
     local pulse = 4 - task.payload.remaining
     local adjusted = value(boyd.services.characters.adjust(task.actor, {
-        stamina = 1000,
+        stamina = 10000,
         pain = -20,
         focus = 20,
     }))
