@@ -50,6 +50,9 @@
 #include "itype.h"
 #include "iuse.h"
 #include "iuse_actor.h"
+#if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
+    #include "lua_platform_handle.h"
+#endif
 #include "lua_platform_hooks.h"
 #include "lua_platform_runtime.h"
 #include "magic.h"
@@ -3309,6 +3312,11 @@ void npc::die( map *here, Creature *nkiller )
         }
     }
     dead = true;
+    overmap_buffer.foreach_loaded_camp( [this]( basecamp & camp ) {
+        camp.platform_retire_tasks_for_worker( *this );
+    } );
+    overmap_buffer.platform_unregister_npc( *this );
+    cata::lua_platform::retire_npc_handle_identity( *this );
     Character::die( here, nkiller );
 
     if( !quiet_death ) {
@@ -3485,6 +3493,15 @@ void npc::add_new_mission( class mission *miss )
 
 void npc::on_unload()
 {
+    // The overmap keeps the same shared NPC object while it is outside the
+    // active map.  Retire the actor-bound handle lifetime and release only
+    // the ephemeral live reservation; the durable Platform task record must
+    // survive until this stable NPC id is reconciled after load.
+    overmap_buffer.foreach_loaded_camp( [this]( basecamp & camp ) {
+        camp.platform_release_worker_reservation( *this );
+    } );
+    overmap_buffer.platform_unregister_npc( *this );
+    cata::lua_platform::retire_npc_handle_identity( *this );
 }
 
 void npc::update_bodytemp_and_wetness()
@@ -3634,6 +3651,9 @@ void npc::on_load( map *here )
     if( !getID().is_valid() || is_dead() ) {
         return;
     }
+    cata::lua_platform::register_npc_handle_identity( *this );
+    overmap_buffer.platform_register_npc( *this );
+    overmap_buffer.reconcile_platform_camp_tasks();
 
     const cata::lua_platform::native_callback_arguments payload = {
         { "creature", static_cast<const Creature *>( this ) },

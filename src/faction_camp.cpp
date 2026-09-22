@@ -58,6 +58,7 @@
 #include "kill_tracker.h"
 #include "list.h"
 #include "localized_comparator.h"
+#include "lua_platform_handle.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "map_scale_constants.h"
@@ -1982,8 +1983,18 @@ void basecamp::start_upgrade( const mission_id &miss_id )
     }
 }
 
-void basecamp::remove_camp( bool remove_from_overmap ) const
+void basecamp::remove_camp( bool remove_from_overmap )
 {
+    std::string removal_error;
+    if( !platform_can_remove( removal_error ) ) {
+        return;
+    }
+    if( !platform_retire_tasks_for_camp() ) {
+        return;
+    }
+#if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
+    cata::lua_platform::retire_camp_handle_identity( *this );
+#endif
     std::set<tripoint_abs_omt> &known_camps = get_player_character().camps;
     known_camps.erase( omt_pos );
 

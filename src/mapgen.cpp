@@ -61,6 +61,8 @@
 #include "level_cache.h"
 #include "line.h"
 #include "localized_comparator.h"
+#include "lua_platform_hooks.h"
+#include "lua_platform_mapgen_dispatch.h"
 #include "magic_ter_furn_transform.h"
 #include "map.h"
 #include "map_extras.h"
@@ -1029,6 +1031,10 @@ void map::generate( const tripoint_abs_omt &p, const time_point &when, bool save
                     }
                 }
             }
+            if( any_missing || !save_results ) {
+                cata::lua_platform::dispatch_mapgen_postprocess( dat );
+                set_queued_points();
+            }
         }
     }
 
@@ -1251,6 +1257,12 @@ class mapgen_factory
             result.insert("lab_1side");
             result.insert("lab_4side");
             result.insert("lab_finale_1level");
+            const std::vector<std::string> candidates(
+                result.begin(), result.end() );
+            const std::vector<std::string> script_usages =
+                cata::lua_platform::collect_native_mapgen_factory_usages(
+                    candidates );
+            result.insert( script_usages.begin(), script_usages.end() );
             return result;
         }
 
@@ -7473,7 +7485,8 @@ void map::draw_map( mapgendata &dat )
     const oter_id &terrain_type = dat.terrain_type();
     const std::string function_key = terrain_type->get_mapgen_id();
 
-    if( !run_mapgen_func( function_key, dat ) ) {
+    if( !run_mapgen_func( function_key, dat ) &&
+        !cata::lua_platform::dispatch_mapgen_generate( dat ) ) {
         if( is_ot_match( "lab", terrain_type, ot_match_type::contains ) ) {
             draw_lab( dat );
         } else {

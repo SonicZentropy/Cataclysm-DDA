@@ -31,6 +31,7 @@
 #include "horde_entity.h"
 #include "line.h"
 #include "lua_platform_content.h"
+#include "lua_platform_handle.h"
 #include "lua_platform_runtime.h"
 #include "map.h"
 #include "map_extras.h"
@@ -540,8 +541,34 @@ bool overmap::mongroup_check( const mongroup &candidate ) const
 
 void overmap::insert_npc( const shared_ptr_fast<npc> &who )
 {
+    const auto iter = std::find_if( npcs.begin(),
+    npcs.end(), [&who]( const shared_ptr_fast<npc> &n ) {
+        return n->getID() == who->getID();
+    } );
+    if( iter != npcs.end() ) {
+        if( iter->get() == who.get() ) {
+            return;
+        }
+
+        // A different object with the same stable id is an explicit
+        // replacement, not an ordinary overmap relocation.  Retire the old
+        // task records before publishing the replacement instance.
+        const shared_ptr_fast<npc> replaced = *iter;
+        overmap_buffer.foreach_loaded_camp( [&replaced]( basecamp & camp ) {
+            camp.platform_retire_tasks_for_worker( *replaced );
+        } );
+        overmap_buffer.platform_unregister_npc( replaced );
+        cata::lua_platform::retire_npc_handle_identity( *replaced );
+        *iter = who;
+        overmap_buffer.platform_register_npc( who );
+        g->set_npcs_dirty();
+        overmap_buffer.reconcile_platform_camp_tasks();
+        return;
+    }
     npcs.push_back( who );
+    overmap_buffer.platform_register_npc( who );
     g->set_npcs_dirty();
+    overmap_buffer.reconcile_platform_camp_tasks();
 }
 
 shared_ptr_fast<npc> overmap::erase_npc( const character_id &id )
@@ -555,6 +582,7 @@ shared_ptr_fast<npc> overmap::erase_npc( const character_id &id )
     }
     auto ptr = *iter;
     npcs.erase( iter );
+    overmap_buffer.platform_unregister_npc( ptr );
     g->set_npcs_dirty();
     return ptr;
 }
@@ -4349,12 +4377,24 @@ shared_ptr_fast<npc> overmap::find_npc_by_unique_id( const std::string &id ) con
 
 void overmap::add_camp( const point_abs_omt &p, const basecamp &camp )
 {
-    //TODO: After 0.I stable this should debugmsg on failed emplace
-    //auto it = camps.emplace( p, camp );
-    //if( !it.second ) {
-    //  debugmsg( "Tried to add a basecamp %s at %s when basecamp %s is already present", camp.camp_name(), p.to_string(), it.first->second.camp_name() );
-    //}
-    camps.emplace( p, camp );
+    const auto inserted = camps.emplace( p, camp );
+    if( inserted.second ) {
+        cata::lua_platform::register_camp_handle_identity( inserted.first->second );
+        return;
+    }
+    if( inserted.first->second.platform_id() == camp.platform_id() ) {
+        return;
+    }
+    std::string removal_error;
+    if( !inserted.first->second.platform_can_remove( removal_error ) ) {
+        return;
+    }
+    if( !inserted.first->second.platform_retire_tasks_for_camp() ) {
+        return;
+    }
+    cata::lua_platform::retire_camp_handle_identity( inserted.first->second );
+    inserted.first->second = camp;
+    cata::lua_platform::register_camp_handle_identity( inserted.first->second );
 }
 
 std::optional<basecamp *> overmap::find_camp( const point_abs_omt &p )
@@ -4370,6 +4410,14 @@ void overmap::remove_camp( const point_abs_omt &p )
 {
     const auto it = camps.find( p );
     if( it != camps.end() ) {
+        std::string removal_error;
+        if( !it->second.platform_can_remove( removal_error ) ) {
+            return;
+        }
+        if( !it->second.platform_retire_tasks_for_camp() ) {
+            return;
+        }
+        cata::lua_platform::retire_camp_handle_identity( it->second );
         camps.erase( it );
     }
 }

@@ -39,6 +39,18 @@ class npc;
 class overmap_special;
 class vehicle;
 struct pp_resolved_generator;
+
+enum class platform_npc_lookup_status {
+    found,
+    authoritative_not_found,
+    unknown,
+    ambiguous
+};
+
+struct platform_npc_lookup_result {
+    platform_npc_lookup_status status = platform_npc_lookup_status::unknown;
+    shared_ptr_fast<npc> value;
+};
 enum class cube_direction : int;
 enum class oter_travel_cost_type : int;
 namespace om_direction
@@ -336,6 +348,14 @@ class overmapbuffer
         void add_camp( const basecamp &camp );
 
         std::optional<basecamp *> find_camp( const point_abs_omt &p );
+        void foreach_loaded_camp( const std::function<void( basecamp & )> &callback );
+        /**
+         * Rebind durable Platform camp tasks to currently loaded actors.
+         * Missing actors remain awaiting reconciliation.  An explicit
+         * authoritative absence fact can be recorded only by a caller that
+         * has completed a world-wide NPC index.
+         */
+        void reconcile_platform_camp_tasks();
         // Remove all basecamps in the inbound overmap
         void clear_camps( const point_abs_omt &p );
         /**
@@ -373,6 +393,18 @@ class overmapbuffer
          * Searches all loaded overmaps.
          */
         shared_ptr_fast<npc> find_npc( character_id id );
+        /** Stable-ID lookup without scanning the loaded overmap collection. */
+        platform_npc_lookup_result lookup_platform_npc( character_id id ) const;
+        /**
+         * Record an authoritative absence supplied by a complete world NPC
+         * index.  Ordinary unload/erase must never call this method.
+         */
+        bool confirm_platform_npc_absence( character_id id );
+        /** Maintain the bounded loaded-NPC identity index used by Platform. */
+        void platform_register_npc( const shared_ptr_fast<npc> &who );
+        void platform_register_npc( const npc &who );
+        void platform_unregister_npc( const shared_ptr_fast<npc> &who );
+        void platform_unregister_npc( const npc &who );
         /**
          * Clear and fill a vector with NPCs who are your followers.
          * Optionally only include is_following() or exclude is_hallucination()
@@ -677,6 +709,14 @@ class overmapbuffer
         bool is_findable_location( const tripoint_abs_omt &location, const omt_find_params &params );
 
         std::unordered_map< point_abs_om, std::unique_ptr< overmap > > overmaps;
+
+        // This index is maintained at NPC insert/erase boundaries.  Its
+        // absence is not proof that an NPC does not exist elsewhere in the
+        // world, so lookup returns unknown unless an authoritative caller has
+        // explicitly recorded absence.
+        std::unordered_map<int, std::vector<shared_ptr_fast<npc>>> platform_npc_index_;
+        std::unordered_set<int> platform_authoritative_missing_npcs_;
+
         /**
          * Set of overmap coordinates of overmaps that are known
          * to not exist on disk. See @ref get_existing for usage.
