@@ -1,5 +1,6 @@
 local boyd = require("boyd")
 local tasks_mod = require("runtime.tasks_and_state")
+local probe = require("runtime.hook_probe")
 
 local ui = {}
 local mod_ref = nil
@@ -154,6 +155,7 @@ function ui.open_codex_menu(context)
                     { id = "task_demo", label = "⏳ Schedule a 5-turn delayed task", description = "Use boyd.tasks.after to set a world-level reminder task" },
                     { id = "tonic_demo", label = "💊 Tonic gameplay notes", description = "Battery consumption, stamina pulses, and cooldown rules" },
                     { id = "inc_state", label = "📈 Manually increment the character persistent counter", description = "Increments boyd.state.character['dev_sandbox_counter']" },
+                    { id = "hook_probe_toggle", label = "🎣 Toggle hook probe verbose mode", description = "Emit a notice for every native hook firing, or view the counters in the Live State Inspector" },
                     { id = "back", label = "⬅️ Back to main menu", description = "Return to the developer codex main menu" },
                 })
                 if not sb_choice or sb_choice == "back" then
@@ -169,6 +171,8 @@ function ui.open_codex_menu(context)
                     local cur = boyd.state.character.get("dev_sandbox_counter", 0) + 1
                     boyd.state.character.set("dev_sandbox_counter", cur)
                     boyd.presentation.notice("Character persistent counter updated to: " .. cur)
+                elseif sb_choice == "hook_probe_toggle" then
+                    probe.toggle()
                 end
             end
         elseif choice == "inspector" then
@@ -194,7 +198,8 @@ function ui.open_codex_menu(context)
                 "[World State]\n" ..
                 "• World-ready initialized (initialized): " .. tostring(world_init) .. "\n" ..
                 "• World reminders fired (reminders): " .. tostring(world_reminders) .. "\n" ..
-                "• Current dimension (dimension): " .. tostring(dim)
+                "• Current dimension (dimension): " .. tostring(dim) .. "\n\n" ..
+                probe.report_lines()
 
             boyd.presentation.notice(info)
         elseif choice == "diagnostics" then

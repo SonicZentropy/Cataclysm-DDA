@@ -11,6 +11,7 @@ local content_env = require("content.environment_and_emissions")
 local behaviour = require("runtime.behaviour")
 local tonic = require("runtime.nano_tonic")
 local combat = require("runtime.combat_and_hooks")
+local probe = require("runtime.hook_probe")
 
 -- boyd.mod stages content and registers callbacks for you.  No handler table,
 -- no string ids: callbacks are passed as plain Lua functions.
@@ -37,3 +38,7 @@ mod:event("world_ready", behaviour.world_ready)
 mod:event("game:character_gains_effect", tonic.gained_effect)
 mod:hook("on_craft_result", combat.on_craft_result)
 mod:hook("on_creature_melee_attacked", combat.on_melee_attacked)
+
+-- Permanent probe: subscribe to every native hook so an in-game session can
+-- confirm the engine dispatches them (see the codex Live State Inspector).
+probe.configure(mod)
