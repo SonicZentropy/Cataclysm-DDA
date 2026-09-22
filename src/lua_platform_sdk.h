@@ -114,6 +114,13 @@ function boyd.mod( definition )
         end
     end
 
+    -- Register a named callback without scheduling anything.  Persisted
+    -- callbacks (task/recurring/migration handlers) must be registered this way
+    -- while the entry runs, so saved tasks still resolve after a load.
+    function mod:handler( name, fn, version )
+        return register_named( name, fn, version )
+    end
+
     function mod:hook( hook_name, fn )
         boyd.runtime.hook( hook_name, fn )
     end

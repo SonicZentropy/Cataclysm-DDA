@@ -4,14 +4,15 @@ local tasks_mod = require("runtime.tasks_and_state")
 local ui = {}
 local mod_ref = nil
 
-function ui.configure(mod)
-    mod_ref = mod
-end
-
 local function sandbox_reminder(task)
     if task and task.payload and task.payload.text then
         boyd.presentation.notice(task.payload.text)
     end
+end
+
+function ui.configure(mod)
+    mod_ref = mod
+    mod:handler("lua_first_sandbox_reminder", sandbox_reminder, 1)
 end
 
 local function show_chapter_dialog(title, text)

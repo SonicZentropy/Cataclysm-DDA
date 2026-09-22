@@ -11,6 +11,8 @@ end
 
 function tonic.configure(mod)
     mod_ref = mod
+    -- Persisted task handlers must be registered at load, not only on first use.
+    mod:handler("lua_first_task_tonic_tick", tonic.tick, 1)
 end
 
 function tonic.use(context)

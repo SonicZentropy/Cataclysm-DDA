@@ -8,6 +8,8 @@ local mod_ref = nil
 
 function behaviour.configure(mod)
     mod_ref = mod
+    -- Register persisted task handlers at load so saved tasks still resolve.
+    mod:handler("lua_first_example_reminder", behaviour.remind, 1)
     tutorial_ui.configure(mod)
 end
 
