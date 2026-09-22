@@ -92,8 +92,11 @@ function boyd.mod( definition )
         content = boyd.content,
     }
 
+    -- boyd.content.add stages a definition and returns nothing, so capture the
+    -- builder handle first and hand it back for chaining.
     function mod:add( value )
-        return boyd.content.add( value )
+        boyd.content.add( value )
+        return value
     end
 
     for snake, camel in pairs( builders ) do
@@ -102,7 +105,9 @@ function boyd.mod( definition )
             if builder == nil then
                 error( "content builder '" .. camel .. "' is unavailable" )
             end
-            return boyd.content.add( builder( options ) )
+            local handle = builder( options )
+            boyd.content.add( handle )
+            return handle
         end
     end
 
