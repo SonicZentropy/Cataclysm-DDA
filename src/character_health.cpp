@@ -50,6 +50,7 @@
 #include "item_location.h"
 #include "itype.h"
 #include "line.h"
+#include "lua_platform_hooks.h"
 #include "magic_enchantment.h"
 #include "map.h"
 #include "map_iterator.h"
@@ -490,6 +491,12 @@ void Character::die( map *, Creature *nkiller )
         inv->add_item( item( itype_beartrap, calendar::turn_zero ) );
     }
     mission::on_creature_death( *this );
+
+    cata::lua_platform::dispatch_native_hook(
+    "on_character_death", {
+        { "character", static_cast<const Character *>( this ) },
+        { "killer", static_cast<const Creature *>( nkiller ) }
+    } );
 }
 
 void Character::prevent_death()

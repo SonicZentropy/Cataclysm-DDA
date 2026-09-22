@@ -50,6 +50,7 @@
 #include "itype.h"
 #include "iuse.h"
 #include "lua_platform_hooks.h"
+#include "lua_platform_runtime.h"
 #include "magic.h"
 #include "magic_enchantment.h"
 #include "map.h"
@@ -3242,6 +3243,10 @@ void monster::die( map *here, Creature *nkiller )
         }
     }
 
+    cata::lua_platform::invoke_monster_death_handler(
+        type->id.str(), type->mdeath_effect.lua_platform_mod,
+        type->mdeath_effect.lua_platform_handler, *this, killer, pos_abs() );
+
     // scale overkill damage by enchantments
     if( nkiller && ( nkiller->is_npc() || nkiller->is_avatar() ) ) {
         int current_hp = get_hp();
@@ -3360,6 +3365,15 @@ void monster::die( map *here, Creature *nkiller )
             }
         }
     }
+
+    cata::lua_platform::dispatch_native_hook(
+    "on_mon_death", {
+        { "monster", static_cast<const Creature *>( this ) },
+        {
+            "killer",
+            static_cast<const Creature *>( get_killer() )
+        }
+    } );
 }
 
 units::energy monster::use_mech_power( units::energy amt )

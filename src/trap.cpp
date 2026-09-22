@@ -16,6 +16,7 @@
 #include "generic_factory.h"
 #include "item.h"
 #include "lua_platform_content.h"
+#include "lua_platform_runtime.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "messages.h"
@@ -344,12 +345,21 @@ void trap::trigger( const tripoint_bub_ms &pos, Creature *creature, item *item )
         return;
     }
     const bool is_real_creature = creature != nullptr && !creature->is_hallucination();
-    if( is_real_creature || item != nullptr ) {
-        bool triggered = act( pos, creature, item );
-        if( triggered && is_real_creature ) {
-            if( Character *ch = creature->as_character() ) {
-                get_event_bus().send<event_type::character_triggers_trap>( ch->getID(), id );
-            }
+    if( creature != nullptr && !is_real_creature ) {
+        return;
+    }
+    const std::optional<bool> continue_native =
+        cata::lua_platform::invoke_trap_trigger_handler(
+            id.str(), lua_platform_mod, lua_platform_trigger_handler,
+            get_map().get_abs( pos ), creature, item );
+    const bool triggered = continue_native && !*continue_native ?
+                           true : act( pos, creature, item );
+    if( !triggered ) {
+        return;
+    }
+    if( is_real_creature ) {
+        if( Character *ch = creature->as_character() ) {
+            get_event_bus().send<event_type::character_triggers_trap>( ch->getID(), id );
         }
     }
 }

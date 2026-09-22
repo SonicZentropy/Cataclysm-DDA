@@ -34,6 +34,7 @@
 #include "item_pocket.h"
 #include "itype.h"
 #include "iuse.h"
+#include "lua_platform_runtime.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "map_scale_constants.h"
@@ -2432,9 +2433,14 @@ void vehicle::build_interact_menu( veh_menu &menu, map *here, const tripoint_bub
     for( const vpart_reference &vp : this->get_avail_parts( "EOC_ACTIVATION" ) ) {
         vehicle_part &part = vp.part();
         menu.add( string_format( _( "Activate  %s" ), vp.part().name() ) )
-        .on_submit( [&part] {
-            dialogue newDialog( get_talker_for( get_player_character() ), nullptr );
-            part.info().activatable_eoc.value()->activate( newDialog );
+        .on_submit( [this, &part] {
+            if( part.info().activatable_eoc )
+            {
+                dialogue newDialog( get_talker_for( get_player_character() ), nullptr );
+                part.info().activatable_eoc.value()->activate( newDialog );
+            }
+            cata::lua_platform::invoke_vehicle_part_activation_handler(
+                part.info().id.str(), *this, part, get_player_character() );
         } );
     }
 

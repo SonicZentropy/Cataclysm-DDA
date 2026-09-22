@@ -18,6 +18,7 @@
 #include "item.h"
 #include "json.h"
 #include "lua_platform_content.h"
+#include "lua_platform_runtime.h"
 #include "monster.h"
 #include "mtype.h"
 #include "subbodypart.h"
@@ -422,6 +423,7 @@ void damage_type::onhit_effects( Creature *source, Creature *target ) const
         eoc->activate_activation_only( d, "a damage type effect", "damage type effect being activated",
                                        "damage type" );
     }
+    cata::lua_platform::invoke_damage_type_handler( id.str(), "on_hit", source, target );
 }
 
 void damage_instance::ondamage_effects( Creature *source, Creature *target,
@@ -464,6 +466,8 @@ void damage_type::ondamage_effects( Creature *source, Creature *target, bodypart
         eoc->activate_activation_only( d, "a damage type effect", "damage type effect being activated",
                                        "damage type" );
     }
+    cata::lua_platform::invoke_damage_type_handler(
+        id.str(), "on_damage", source, target, bp.str(), total_damage, damage_taken );
 }
 
 //This returns the damage from this damage_instance. The damage done to the target will be reduced by their armor.

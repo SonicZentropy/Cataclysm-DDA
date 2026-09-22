@@ -204,6 +204,10 @@ class scenario
         const std::vector<effect_on_condition_id> &eoc() const;
         const std::vector<std::pair<mongroup_id, float>> &surround_groups() const;
 
+        bool has_platform_start_handler() const noexcept;
+        const std::string &platform_start_mod() const noexcept;
+        const std::string &platform_start_handler() const noexcept;
+
         std::vector<std::pair<string_id<scenario>, mod_id>> src;
 };
 

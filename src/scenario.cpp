@@ -796,4 +796,18 @@ const std::vector<std::pair<mongroup_id, float>> &scenario::surround_groups() co
 {
     return _surround_groups;
 }
+bool scenario::has_platform_start_handler() const noexcept
+{
+    return !lua_platform_mod.empty() && !lua_platform_start_handler.empty();
+}
+
+const std::string &scenario::platform_start_mod() const noexcept
+{
+    return lua_platform_mod;
+}
+
+const std::string &scenario::platform_start_handler() const noexcept
+{
+    return lua_platform_start_handler;
+}
 // vim:ts=4:sw=4:et:tw=0:fdm=marker:
