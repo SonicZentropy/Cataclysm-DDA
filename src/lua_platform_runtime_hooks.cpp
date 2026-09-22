@@ -1527,7 +1527,7 @@ void install_runtime_callback_api(
         }
     } );
     runtime_api.set_function( "hook", [weak]( const std::string & hook_name,
-    const sol::object & handler ) {
+    const sol::object & handler, sol::variadic_args options ) {
         const std::shared_ptr<runtime> owner = weak.lock();
         if( !owner ) {
             throw std::runtime_error( "stale Platform runtime" );
@@ -1535,14 +1535,55 @@ void install_runtime_callback_api(
         if( hook_name.empty() || !cata::lua_platform::native_hook_contract_exists( hook_name ) ) {
             throw std::runtime_error( "unknown native hook '" + hook_name + "'" );
         }
+        const auto read_priority = []( const sol::object & source, int &value ) {
+            if( source.get_type() == sol::type::number ) {
+                value = source.as<int>();
+                return true;
+            }
+            if( source.get_type() == sol::type::table ) {
+                const sol::object entry = source.as<sol::table>()["priority"];
+                if( entry.valid() && entry.get_type() == sol::type::number ) {
+                    value = entry.as<int>();
+                    return true;
+                }
+            }
+            return false;
+        };
+        sol::object callback = handler;
+        int priority = 0;
+        // Accept Cataclysm-BN's descriptor form { priority = N, fn = fn }.
+        if( handler.get_type() == sol::type::table ) {
+            const sol::table descriptor = handler.as<sol::table>();
+            sol::object fn = descriptor["fn"];
+            if( !fn.valid() || fn.get_type() == sol::type::nil ) {
+                fn = descriptor["handler"];
+            }
+            if( fn.valid() && fn.get_type() != sol::type::nil ) {
+                callback = fn;
+                read_priority( handler, priority );
+            }
+        }
+        if( options.size() > 0 ) {
+            read_priority( options[0], priority );
+        }
         const std::string handler_id =
-            resolve_callback_reference( *owner, handler, "runtime.hook" );
-        std::vector<std::string> &handlers = owner->hooks[hook_name];
-        if( std::find( handlers.begin(), handlers.end(), handler_id ) != handlers.end() ) {
+            resolve_callback_reference( *owner, callback, "runtime.hook" );
+        std::vector<hook_subscription> &handlers = owner->hooks[hook_name];
+        const auto duplicate = std::find_if( handlers.begin(), handlers.end(),
+        [&handler_id]( const hook_subscription & entry ) {
+            return entry.handler_id == handler_id;
+        } );
+        if( duplicate != handlers.end() ) {
             throw std::runtime_error( "duplicate native hook subscription '" + hook_name +
                                       "' for handler '" + handler_id + "'" );
         }
-        handlers.push_back( handler_id );
+        const hook_subscription subscription{ handler_id, priority };
+        // Higher priority runs first; equal priorities keep registration order.
+        const auto position = std::find_if( handlers.begin(), handlers.end(),
+        [priority]( const hook_subscription & entry ) {
+            return entry.priority < priority;
+        } );
+        handlers.insert( position, subscription );
     } );
     runtime_api.set_function( "dialogue_topic", [weak]( const std::string & topic_id,
     const sol::object & handler ) {
@@ -1703,9 +1744,10 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
         if( subscription == owner->hooks.end() ) {
             continue;
         }
-        const std::vector<std::string> handler_ids = subscription->second;
+        const std::vector<hook_subscription> hook_subscriptions = subscription->second;
         sol::object previous = sol::make_object( *owner->lua, sol::lua_nil );
-        for( const std::string &handler_id : handler_ids ) {
+        for( const hook_subscription &hook_entry : hook_subscriptions ) {
+            const std::string &handler_id = hook_entry.handler_id;
             const auto handler = owner->handlers.find( handler_id );
             if( handler == owner->handlers.end() ) {
                 continue;

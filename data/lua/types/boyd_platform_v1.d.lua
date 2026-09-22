@@ -6092,8 +6092,12 @@ function BoydPlatformRuntime.character_recurring(effect_handler, interval_handle
 function BoydPlatformRuntime.on(event_name, handler_id) end
 
 ---@param hook_name string Native synchronous hook name from the checked hook catalog.
----@param handler_id string Named Platform handler.
-function BoydPlatformRuntime.hook(hook_name, handler_id) end
+---@param handler_id string|fun(payload: table):any Named Platform handler or a Lua function.
+---@param options? integer|BoydHookPriorityOptions Optional priority; higher priority runs first.
+function BoydPlatformRuntime.hook(hook_name, handler_id, options) end
+
+---@class BoydHookPriorityOptions
+---@field priority? integer Higher values run first; equal priorities keep registration order.
 
 ---Render a low-level Lua-owned topic inside the native NPC dialogue window.
 ---The named handler receives BoydPlatformDialogueRenderHook for both phases.
@@ -8253,6 +8257,7 @@ function BoydHordesApi.update_legacy_group(token, options) end
 function BoydHordesApi.remove_legacy_group(token) end
 
 ---@class BoydPlatformServices
+---@field log BoydPlatformLogApi Mod-authored diagnostics written to the native debug log.
 ---@field lore BoydPlatformLoreApi
 ---@field native_events BoydPlatformNativeEventsApi
 ---@field snippets BoydPlatformSnippetsApi
@@ -10882,6 +10887,21 @@ function BoydPlatformServices.activity_snapshot(character, limit) end
 ---@return BoydResult result `value` is a detached bounded creature list.
 function BoydPlatformServices.nearby_creatures_snapshot(character, radius, limit) end
 
+---Mod-authored diagnostics.  Lines are written to the native `debug.log` with
+---the owning Mod id and are not shown to the player.  Mirrors Cataclysm-BN's
+---`gdebug.log_*`.
+---@class BoydPlatformLogApi
+local BoydPlatformLogApi = {}
+
+---@param text string Message text; must not contain NUL.
+function BoydPlatformLogApi.info(text) end
+
+---@param text string Message text; must not contain NUL.
+function BoydPlatformLogApi.warn(text) end
+
+---@param text string Message text; must not contain NUL.
+function BoydPlatformLogApi.error(text) end
+
 ---@class BoydPlatformV1
 ---@field platform_version 1
 ---@field ModDefinition fun(options: ModDefinitionOptions): ModDefinition
@@ -10947,3 +10967,76 @@ local BoydMonstersApi = {}
 ---@param friendly boolean True sets permanent friendliness (-1); false sets 0.
 ---@return BoydResult result
 function BoydMonstersApi.set_friendly(monster, friendly) end
+
+-- ---------------------------------------------------------------------------
+-- Cataclysm-BN compatibility globals.
+--
+-- Installed by default in every Mod state so BN `catalua` mods port with
+-- minimal edits.  These are thin adapters over the public `boyd` API; see the
+-- "Porting from Cataclysm-BN" section of LUA_MODDING_GUIDE.md for fidelity.
+-- ---------------------------------------------------------------------------
+
+---@class BoydCompatGame
+---@field current_mod string Id of the Mod that owns this Lua state.
+---@field mod_storage table<string, table> Proxy over boyd.state.world for the owning Mod.
+---@field mod_runtime table<string, table> In-memory, per-state scratch tables.
+---@field active_mods table Result of boyd.services.mods.active() at state setup.
+---@field cata_internal table Reserved.
+---@field add_hook fun(hook_name: string, handler: any): nil boyd.runtime.hook with optional priority.
+---@field iuse_functions table Not wired; assignment logs a warning.
+---@field bionic_functions table Not wired; assignment logs a warning.
+---@field mutation_functions table Not wired; assignment logs a warning.
+---@field monster_ai_functions table Not wired; assignment logs a warning.
+---@field npc_ai_functions table Not wired; assignment logs a warning.
+---@field monster_functions table Not wired; assignment logs a warning.
+---@field mapgen_functions table Not wired; assignment logs a warning.
+---@type BoydCompatGame
+game = nil
+
+---@class BoydCompatGapi
+---@field get_avatar fun(): GameHandle
+---@field get_creature_at fun(position: TripointCoord): GameHandle
+---@field get_monster_at fun(position: TripointCoord): GameHandle?
+---@field bub_to_abs fun(position: TripointCoord): TripointCoord
+---@field abs_to_bub fun(position: TripointCoord): TripointCoord
+---@field add_msg fun(text: string, message_type?: string): nil
+---@field get_messages fun(limit?: integer): table
+---@field current_turn fun(): integer
+---@field rng table Callable: rng(min,max); also rng.int/real/chance/one_in.
+---@field create_item fun(position: TripointCoord, item_id: string, quantity?: integer): any
+---@field place_player_overmap_at fun(target: any, options?: table): any
+---@field place_player_local_at fun(target: any, options?: table): any
+---@field add_on_every_x_hook fun(interval: integer, callback: function): integer
+---@type BoydCompatGapi
+gapi = nil
+
+---@class BoydCompatGdebug
+---@field log_info fun(text: string): nil
+---@field log_warn fun(text: string): nil
+---@field log_error fun(text: string): nil
+---@field debugmsg fun(text: string): nil
+---@field clear_lua_log fun(): nil Unsupported stub; logs a warning.
+---@field set_log_capacity fun(capacity: integer): nil Unsupported stub; logs a warning.
+---@field reload_lua_code fun(): nil Unsupported stub; logs a warning.
+---@field save_game fun(): nil Unsupported stub; logs a warning.
+---@type BoydCompatGdebug
+gdebug = nil
+
+---@class BoydCompatCoords
+---@field point fun(origin: string, scale: string, x: integer, y: integer): PointCoord
+---@field tripoint fun(origin: string, scale: string, x: integer, y: integer, z: integer): TripointCoord
+---@field project_to fun(value: any, scale: string): any
+---@field project_remain fun(value: any, scale: string): any
+---@field project_combine fun(coarse: any, remainder: any): any
+---@field kinds fun(): table
+---@type BoydCompatCoords
+coords = nil
+
+---@type table<string, any>
+DamageType = nil
+---@type table<string, any>
+BodyPart = nil
+---@type table<string, any>
+MsgType = nil
+---@type table<string, any>
+MonsterAttitude = nil

@@ -11670,11 +11670,11 @@ bool validate_runtime( const std::shared_ptr<runtime> &value,
             static_cast<void>( migration );
         }
     }
-    for( const auto &[hook_name, handler_ids] : value->hooks ) {
-        for( const std::string &handler_id : handler_ids ) {
-            if( value->handlers.count( handler_id ) == 0 ) {
+    for( const auto &[hook_name, hook_subscriptions] : value->hooks ) {
+        for( const hook_subscription &entry : hook_subscriptions ) {
+            if( value->handlers.count( entry.handler_id ) == 0 ) {
                 error = "Lua-first Mod '" + value->mod_id + "' native hook '" +
-                        hook_name + "' references missing handler '" + handler_id + "'";
+                        hook_name + "' references missing handler '" + entry.handler_id + "'";
                 return false;
             }
         }

@@ -36,6 +36,7 @@ authoring surface.
 15. [Limits and gotchas](#15-limits-and-gotchas)
 16. [Cookbook](#16-cookbook)
 17. [Appendix: function name index](#17-appendix-function-name-index)
+18. [Porting from Cataclysm-BN](#18-porting-from-cataclysm-bn)
 
 ---
 
@@ -623,6 +624,10 @@ end)
 
 Notes:
 
+- Optional priority: `mod:hook(name, fn, { priority = N })` (or a bare number as
+  the third argument).  Higher priority runs first; equal priorities keep
+  registration order.  Cataclysm-BN's descriptor form
+  `game.add_hook(name, { priority = N, fn = fn })` is also accepted.
 - Hooks run only on the main thread; worker-thread calls are ignored.
 - Callback recursion is limited (depth 16); deeper calls are logged and skipped.
 - Hook payloads carry generation-checked handles, never raw pointers.
@@ -1088,9 +1093,59 @@ variables, vehicles, vitamins, weather, world, wounds, zones`
 - crafting/recipes: `get, list, knows, learn, forget, for_recipe, by_skill,
   by_flag, has_flag, limits, all`
 
-> The authoritative, machine-readable contract (LuaLS declarations and generated
-> inventories) is part of the platform's `data/lua/` tree once ported. Until
-> then, this guide and the bundled example are the reference.
+## 18. Porting from Cataclysm-BN
+
+BOYD installs a compatibility shim in every Lua state that maps Cataclysm-BN's
+`catalua` globals onto the `boyd` API, so a BN mod usually runs with few edits.
+The shim is default-on and only uses the public API. Prefer the native `boyd`
+API in new code; use the shims as a bridge while porting.
+
+### Global shims
+
+| BN global | boyd target | Fidelity |
+| --- | --- | --- |
+| `gapi.get_avatar` / `get_creature_at` / `get_monster_at` | `boyd.services.characters.avatar` / `boyd.services.creatures.at` | full |
+| `gapi.bub_to_abs` / `abs_to_bub` | `boyd.services.world.to_absolute` / `to_bubble` | full |
+| `gapi.add_msg` / `get_messages` | `boyd.services.messages.add` / `recent` | full |
+| `gapi.rng` | `boyd.services.random.*` (also callable) | full |
+| `gapi.current_turn` | `boyd.services.turn()` | full |
+| `gapi.create_item` | `boyd.services.world.spawn_item` / `boyd.services.inventory.give` | partial (needs an abs-ms position) |
+| `gapi.get_map` | `boyd.services.map` / `boyd.services.world` | **partial** (no `Map` object) |
+| `gapi.add_on_every_x_hook` | `boyd.tasks.every` with an auto-named handler | partial (persisted task, not a hook) |
+| `gapi.place_player_overmap_at` / `place_player_local_at` | `boyd.services.relocation.travel_to_omt` / `move` | full (needs a token) |
+| `gapi.register_action_menu_entry`, `get_lua_log` | — | none |
+| `gdebug.log_info` / `log_warn` / `log_error` / `debugmsg` | `boyd.services.log.info` / `warn` / `error` | full |
+| `gdebug.reload_lua_code` / `save_game` / `clear_lua_log` / `set_log_capacity` | — | warning stub |
+| `coords.*` and `Point<Kind>.new` / `Tripoint<Kind>.new` | `boyd.services.coords.*` | full |
+| `game.add_hook(name, fn\|{priority,fn})` | `boyd.runtime.hook` (see priorities above) | full |
+| `game.current_mod` / `active_mods` | set per state / `boyd.services.mods.active()` | full |
+| `game.mod_storage[mod]` | proxy over `boyd.state.world` (owning Mod only) | partial |
+| `game.mod_runtime[mod]` | in-memory per-state table | full |
+| `game.iuse_functions` / `bionic_functions` / `mutation_functions` / `*_ai_functions` / `monster_functions` / `mapgen_functions` | — | **not wired**; assignment logs a warning. Use the declarative builders (`boyd.content.Item:on_use`, `boyd.content.Behavior`, …) and hooks instead. |
+| `DamageType` / `BodyPart` / `MsgType` / `MonsterAttitude` | `boyd.services.enums.value(kind, name)` | full |
+
+### Module resolution
+
+`require("lib.<name>")` and `require("bn.lib.<name>")` resolve to
+`<data>/lua/lib/<name>.lua` (or `<name>/init.lua`), matching BN's shared
+library layout. A Mod may shadow a shared name with its own `lib/<name>.lua`.
+
+### Entry stages
+
+`preload.lua` and `finalize.lua` are optional and, when present, run before and
+after the entry (`main.lua`) in the same state and content transaction. This
+lets a BN mod keep its three-file layout.
+
+### No 1:1 equivalent
+
+BN's JSON-embedded Lua, generic Lua condition registry, Lua AI/activation
+callbacks, item-group post-processors, horde behaviours, action-menu registry,
+per-mod storage indexers, and global class usertypes (`Map`, `Inventory`,
+`UiList`, `RGBColor`, unit classes) have no direct BOYD equivalent. Rework them
+onto declarative builders, services, and hooks.
+
+> The authoritative, machine-readable contract is the `data/lua/` tree
+> (`types/boyd_platform_v1.d.lua` plus the generated `reference/*.json`).
 
 ---
 

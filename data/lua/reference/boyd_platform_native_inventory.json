@@ -673,7 +673,7 @@
         "namespace": "boyd",
         "source": {
           "path": "src/lua_platform_loader.cpp",
-          "line": 348
+          "line": 392
         },
         "direct_roots": []
       },
@@ -683,7 +683,7 @@
         "namespace": "boyd",
         "source": {
           "path": "src/lua_platform_loader.cpp",
-          "line": 237
+          "line": 281
         },
         "direct_roots": [
           "ModDefinition"
@@ -1137,7 +1137,7 @@
         "callee": "platform_v1.install_mod_definition",
         "source": {
           "path": "src/lua_platform_loader.cpp",
-          "line": 363
+          "line": 407
         },
         "surfaces": [
           "platform_v1"
@@ -1148,7 +1148,7 @@
         "callee": "platform_v1.install_runtime_api",
         "source": {
           "path": "src/lua_platform_loader.cpp",
-          "line": 365
+          "line": 409
         },
         "surfaces": [
           "platform_v1"
@@ -13692,7 +13692,7 @@
       "registration_name": "_ModDefinitionNative",
       "registration": {
         "path": "src/lua_platform_loader.cpp",
-        "line": 239,
+        "line": 283,
         "installer": "platform_v1.install_mod_definition",
         "namespace": "boyd"
       },
@@ -13727,7 +13727,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 281
+                "line": 325
               }
             ]
           },
@@ -13742,7 +13742,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 297
+                "line": 341
               }
             ]
           },
@@ -13757,7 +13757,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 305
+                "line": 349
               }
             ]
           },
@@ -13772,7 +13772,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 273
+                "line": 317
               }
             ]
           },
@@ -13787,7 +13787,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 289
+                "line": 333
               }
             ]
           },
@@ -13802,7 +13802,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 265
+                "line": 309
               }
             ]
           },
@@ -13817,7 +13817,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 241
+                "line": 285
               }
             ]
           },
@@ -13832,7 +13832,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 249
+                "line": 293
               }
             ]
           },
@@ -13949,7 +13949,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 257
+                "line": 301
               }
             ]
           }

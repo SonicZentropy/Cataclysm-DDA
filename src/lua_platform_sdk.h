@@ -121,8 +121,9 @@ function boyd.mod( definition )
         return register_named( name, fn, version )
     end
 
-    function mod:hook( hook_name, fn )
-        boyd.runtime.hook( hook_name, fn )
+    -- options may be a number or { priority = N }; higher priority runs first.
+    function mod:hook( hook_name, fn, options )
+        boyd.runtime.hook( hook_name, fn, options )
     end
 
     function mod:event( event_name, fn )

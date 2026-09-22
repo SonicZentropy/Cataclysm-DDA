@@ -36,6 +36,9 @@ content_env.register(mod, behaviour)
 -- Lifecycle events and native hooks take functions directly.
 mod:event("world_ready", behaviour.world_ready)
 mod:event("game:character_gains_effect", tonic.gained_effect)
+-- Higher priority runs first; the default (0) hook observes the counter set
+-- by the priority hook.
+mod:hook("on_craft_result", combat.on_craft_result_priority, { priority = 10 })
 mod:hook("on_craft_result", combat.on_craft_result)
 mod:hook("on_creature_melee_attacked", combat.on_melee_attacked)
 

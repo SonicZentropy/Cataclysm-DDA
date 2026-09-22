@@ -1813,8 +1813,8 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
     services["tileset"] = std::move( tileset );
 
     // Platform installs the domain-shaped services directly into its one
-    // authoring contract. No legacy global table or compatibility namespace is
-    // created.
+    // authoring contract. The only global bridge is the separate, default-on
+    // Cataclysm-BN compatibility shim installed by the loader.
     const auto runtime_generation = [weak]() {
         const std::shared_ptr<runtime> owner = weak.lock();
         return owner ? owner->handle_runtime() :
@@ -3564,6 +3564,34 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
         require_write, has_callback );
     cata::lua_platform::install_variable_api( services, runtime_generation, world_generation,
             require_read, require_write, has_callback );
+
+    // Mod-authored diagnostics.  These mirror Cataclysm-BN's `gdebug.log_*`
+    // and write to the native debug log with the owning Mod id.  Unlike the
+    // in-game message log they are not shown to the player.
+    sol::table platform_log = lua.create_table();
+    const auto log_line = [weak]( const std::string_view level, const DebugLevel severity,
+    const std::string & text ) {
+        const std::shared_ptr<runtime> owner = weak.lock();
+        if( !owner ) {
+            throw std::runtime_error( "stale Platform runtime" );
+        }
+        if( text.find( '\0' ) != std::string::npos ) {
+            throw std::runtime_error( "log text must not contain NUL" );
+        }
+        DebugLog( severity, D_MAIN ) << "Lua-first [" << owner->mod_id << "] "
+                                     << level << ": " << text;
+    };
+    platform_log.set_function( "info", [log_line]( const std::string & text ) {
+        log_line( "info", D_INFO, text );
+    } );
+    platform_log.set_function( "warn", [log_line]( const std::string & text ) {
+        log_line( "warn", D_WARNING, text );
+    } );
+    platform_log.set_function( "error", [log_line]( const std::string & text ) {
+        log_line( "error", D_ERROR, text );
+    } );
+    services["log"] = std::move( platform_log );
+
     boyd["services"] = std::move( services );
 }
 

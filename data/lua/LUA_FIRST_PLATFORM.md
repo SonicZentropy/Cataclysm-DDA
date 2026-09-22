@@ -41,11 +41,16 @@ local boyd = require("boyd")
 The loader installs that table in `package.loaded["boyd"]` and provides a
 Mod-local module resolver. Under the accepted trusted-code policy, ordinary
 Lua/package and native module loading also remain available; these are module
-mechanisms, not alternative game-authoring APIs. It does not create a global
-`game` table, a second
-authoring entry, or a compatibility namespace. The Platform may own one Lua
-state per loaded Mod for isolation; those states are all instances of this
-same Platform runtime and share no alternate public contract.
+mechanisms, not alternative game-authoring APIs. The public authoring surface is
+the single `boyd` root. The Platform may own one Lua state per loaded Mod for
+isolation; those states are all instances of this same Platform runtime and
+share no alternate public contract.
+
+For Cataclysm-BN compatibility only, the loader also installs a default-on
+bridge of BN's `catalua` globals (`game`, `gapi`, `gdebug`, `coords`, and the
+common enum tables).  These are thin adapters over the same public `boyd` API,
+provided to ease porting.  They are not a second contract or a second authoring
+entry, and new code should use `boyd` directly.
 
 The authoritative public declaration is
 `data/lua/types/boyd_platform_v1.d.lua`. The public root contains the following

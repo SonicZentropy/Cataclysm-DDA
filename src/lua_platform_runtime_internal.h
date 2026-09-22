@@ -41,6 +41,14 @@ struct handler_definition {
     sol::protected_function callback;
 };
 
+// One native-hook subscription.  Higher priority runs first; equal priorities
+// keep registration order.  Priority is per subscription, not per handler,
+// because one handler can subscribe to several hooks at different priorities.
+struct hook_subscription {
+    std::string handler_id;
+    int priority = 0;
+};
+
 struct task_payload_migration {
     int target_version = 1;
     sol::protected_function callback;
@@ -178,7 +186,7 @@ class runtime : public std::enable_shared_from_this<runtime>
         std::unordered_map<std::string, std::map<int, task_payload_migration>>
                 task_migrations;
         std::unordered_map<std::string, std::vector<std::string>> subscriptions;
-        std::unordered_map<std::string, std::vector<std::string>> hooks;
+        std::unordered_map<std::string, std::vector<hook_subscription>> hooks;
         std::vector<character_recurring_registration> character_recurring_handlers;
         std::set<std::string> reported_character_recurring_failures;
         std::map<std::string, std::string> dialogue_topics;

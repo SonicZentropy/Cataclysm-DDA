@@ -39,6 +39,7 @@ extern "C" {
     #pragma GCC diagnostic pop
 #endif
 
+#include "lua_platform_bn_compat.h"
 #include "lua_platform_runtime.h"
 #include "lua_platform_runtime_internal.h"
 #include "lua_platform_sdk.h"
@@ -48,6 +49,7 @@ extern "C" {
 #include "generic_factory.h"
 #include "item_factory.h"
 #include "itype.h"
+#include "path_info.h"
 #include <functional>
 
 namespace cata::lua_platform
@@ -107,6 +109,48 @@ std::optional<fs::path> resolve_local_module( const fs::path &root,
     const std::array<fs::path, 2> candidates = {
         root / fs::u8path( relative + ".lua" ),
         root / relative_path / fs::u8path( "init.lua" )
+    };
+    for( const fs::path &candidate : candidates ) {
+        std::error_code filesystem_error;
+        const fs::path canonical_candidate = fs::canonical( candidate, filesystem_error );
+        if( !filesystem_error &&
+            fs::is_regular_file( canonical_candidate, filesystem_error ) && !filesystem_error ) {
+            return canonical_candidate;
+        }
+    }
+    return std::nullopt;
+}
+
+// Shared authoring modules (Cataclysm-BN compatibility): `lib.*` and
+// `bn.lib.*` resolve under <datadir>/lua/lib.  Mods may still shadow a name
+// with a Mod-local module, because the shared lookup is only a fallback.
+std::optional<fs::path> resolve_shared_module( const std::string & module_name )
+{
+    static constexpr std::string_view bn_lib_prefix = "bn.lib.";
+    static constexpr std::string_view lib_prefix = "lib.";
+    std::string rest;
+    if( module_name.compare( 0, bn_lib_prefix.size(), bn_lib_prefix ) == 0 ) {
+        rest = module_name.substr( bn_lib_prefix.size() );
+    } else if( module_name.compare( 0, lib_prefix.size(), lib_prefix ) == 0 ) {
+        rest = module_name.substr( lib_prefix.size() );
+    } else {
+        return std::nullopt;
+    }
+    if( rest.empty() || rest.find( '\0' ) != std::string::npos ) {
+        return std::nullopt;
+    }
+    std::string relative = rest;
+    std::replace( relative.begin(), relative.end(), '.',
+                  static_cast<char>( fs::path::preferred_separator ) );
+    const fs::path relative_path = fs::u8path( relative );
+    if( relative_path.is_absolute() || relative_path.has_root_name() ) {
+        return std::nullopt;
+    }
+    const fs::path base = fs::u8path( PATH_INFO::datadir() ) / fs::u8path( "lua" ) /
+                          fs::u8path( "lib" );
+    const std::array<fs::path, 2> candidates = {
+        base / fs::u8path( relative + ".lua" ),
+        base / relative_path / fs::u8path( "init.lua" )
     };
     for( const fs::path &candidate : candidates ) {
         std::error_code filesystem_error;
@@ -400,6 +444,29 @@ void initialize_state( sol::state &lua, const fs::path &requested_root,
         }
     }
 
+    // Cataclysm-BN compatibility globals (game/gapi/gdebug/coords/enums),
+    // default-on.  The shim only uses the public API, so a failure here is a
+    // platform bug and must abort state creation.
+    if( platform ) {
+        sol::load_result compat = lua.load( std::string( boyd_bn_compat_source ),
+                                            "boyd.bn_compat" );
+        if( !compat.valid() ) {
+            const sol::error error = compat;
+            throw std::runtime_error(
+                std::string( "Lua-first BN compatibility shim failed to load: " ) +
+                error.what() );
+        }
+        sol::protected_function compat_function = compat;
+        const sol::protected_function_result compat_result =
+            compat_function( boyd, platform->mod_id );
+        if( !compat_result.valid() ) {
+            const sol::error error = compat_result;
+            throw std::runtime_error(
+                std::string( "Lua-first BN compatibility shim failed: " ) +
+                error.what() );
+        }
+    }
+
     // Keep Lua's normal loaders, cache and loader-data return semantics. Insert
     // the Mod-local searcher first, without restricting the remaining searchers.
     sol::table searchers = package["searchers"];
@@ -408,7 +475,10 @@ void initialize_state( sol::state &lua, const fs::path &requested_root,
     }
     searchers.set_function( 1, [&lua, root]( const std::string & module_name ) {
         sol::variadic_results result;
-        const std::optional<fs::path> path = resolve_local_module( root, module_name );
+        std::optional<fs::path> path = resolve_local_module( root, module_name );
+        if( !path ) {
+            path = resolve_shared_module( module_name );
+        }
         if( !path ) {
             // Match the standard Lua searcher diagnostic prefix.
             // NOLINTNEXTLINE(cata-text-style)
@@ -473,7 +543,21 @@ runtime_state load_source( const mod_source &source )
     initialize_state( *result.lua, resolved.root, result.platform );
     {
         entry_runtime_scope entry_scope( *result.platform );
+        // Cataclysm-BN compatibility: an optional preload.lua runs before the
+        // entry and an optional finalize.lua after it, in the same state and
+        // content transaction.  main.lua (or the mod.lua entry override) stays
+        // the required entry point.
+        const auto run_optional_stage = [&]( const char *file_name, const char *stage ) {
+            std::error_code stage_error;
+            const fs::path stage_path = resolved.root / fs::u8path( file_name );
+            if( fs::is_regular_file( stage_path, stage_error ) && !stage_error ) {
+                execute_file( *result.lua, stage_path,
+                              "Lua-first Mod '" + resolved.id + "' " + stage );
+            }
+        };
+        run_optional_stage( "preload.lua", "preload" );
         execute_file( *result.lua, resolved.entry, "Lua-first Mod '" + resolved.id + "' entry" );
+        run_optional_stage( "finalize.lua", "finalize" );
         // The SDK stages mod:<builder>() handles during the entry and adds them
         // once the entry has finished configuring them.  The state-owned boyd
         // table is reachable through package.loaded, never as a global.

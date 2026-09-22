@@ -17,10 +17,12 @@ specification for pure-Lua core and Mod authoring.
   implemented in source but still require native and startup acceptance; do not
   describe the accepted policy as shipped merely because source exists.
 - Never hand-edit generated reference inventories; run their named generator.
-- Do not add a second Lua runtime, `game.*` surface, capability sandbox,
-  authored manifest, JSON loader, EOC runner, or EOC-key-shaped API. Useful
-  native operations belong under the Platform contract; compatibility-only
-  operations are deleted.
+- Do not add a second Lua runtime, capability sandbox, authored manifest, JSON
+  loader, EOC runner, or EOC-key-shaped API. Useful native operations belong
+  under the Platform contract; compatibility-only operations are deleted. The
+  one allowed global bridge is the default-on Cataclysm-BN compatibility shim
+  (`game`/`gapi`/`gdebug`/`coords`/enum tables), which only adapts the public
+  `boyd` API to ease porting.
 - Keep examples runnable and synchronized with declarations.
 - `templates/minimal/` and `templates/complete/` contain no runtime JSON/EOC and are
   copied by `tools/create_lua_mod.py`; never make their suggested directories
