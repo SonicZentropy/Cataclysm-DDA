@@ -475,15 +475,24 @@ runtime_state load_source( const mod_source &source )
         entry_runtime_scope entry_scope( *result.platform );
         execute_file( *result.lua, resolved.entry, "Lua-first Mod '" + resolved.id + "' entry" );
         // The SDK stages mod:<builder>() handles during the entry and adds them
-        // once the entry has finished configuring them.
-        sol::table boyd_table = ( *result.lua )["boyd"];
-        sol::object flush = boyd_table["__sdk_flush"];
-        if( flush.is<sol::function>() ) {
-            const sol::protected_function_result flush_result = flush.as<sol::function>()();
-            if( !flush_result.valid() ) {
-                const sol::error error = flush_result;
-                throw std::runtime_error( std::string( "Lua-first Platform SDK flush failed: " ) +
-                                          error.what() );
+        // once the entry has finished configuring them.  The state-owned boyd
+        // table is reachable through package.loaded, never as a global.
+        sol::table package_table = ( *result.lua )["package"];
+        sol::object loaded_object = package_table["loaded"];
+        if( loaded_object.is<sol::table>() ) {
+            sol::object boyd_object = loaded_object.as<sol::table>()["boyd"];
+            if( boyd_object.is<sol::table>() ) {
+                sol::object flush = boyd_object.as<sol::table>()["__sdk_flush"];
+                if( flush.is<sol::function>() ) {
+                    const sol::protected_function_result flush_result =
+                        flush.as<sol::function>()();
+                    if( !flush_result.valid() ) {
+                        const sol::error error = flush_result;
+                        throw std::runtime_error(
+                            std::string( "Lua-first Platform SDK flush failed: " ) +
+                            error.what() );
+                    }
+                }
             }
         }
     }
