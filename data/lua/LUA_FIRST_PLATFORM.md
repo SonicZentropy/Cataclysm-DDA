@@ -1,24 +1,17 @@
-# BOYD Lua-first Platform v1 / BOYD Lua-first 平台 v1
+# BOYD Lua-first Platform v1
 
 Status: accepted architecture specification for the sole BOYD Lua Platform.
 Runtime behaviour is proved by `src/lua_platform_*` and test source, not by
 this page.
 
-状态：BOYD 唯一 Lua Platform 的已接受架构规范。运行时事实以
-`src/lua_platform_*` 和测试源码为准，本文不把设计说明当作实现证明。
-
-## Purpose / 目标
+## Purpose
 
 Platform Lua is the native authoring model for BOYD core content and Mods. It
 lets authors compose ordinary Lua functions, modules, native domain objects,
 generation-safe handles, named tasks, and persistent state. Public operations
 are shaped around game domains instead of parser keys.
 
-Platform Lua 是 BOYD 核心内容和 Mod 的原生创作模型。作者使用普通 Lua 函数、模块、原生
-领域对象、代际安全句柄、命名任务和持久化状态组合行为；公开操作围绕游戏领域设计，
-不暴露旧解析器的键名结构。
-
-## Authoring boundary / 创作边界
+## Authoring boundary
 
 For author-facing content, Lua is the only executable content language. All
 new behaviour, policies, conditions, effects, and workflows enter through the
@@ -36,17 +29,7 @@ them. The EOC runner is removable only after an inventory and reference audit
 proves that EOC references have reached zero; retaining the parser for passive
 or engine-owned JSON is not a failure of the Lua-first direction.
 
-面向作者的内容只有 Lua 一种可执行语言。新的行为、策略、条件、效果和 workflow 都必须
-进入 Platform 契约；EOC 不是第二套行为系统。每个 Mod 一个独立 Lua state 用于区分 owner 和普通全局变量，
-不代表进程隔离或崩溃隔离，也不是第二个 runtime 或第二套公开 API。
-
-只要 JSON 是静态、被动且可由 Schema 校验，就可以长期保留。这样的 JSON 与 Lua builder
-进入同一个类型化 C++ 内容模型；边界在于内容是否携带可执行行为，而不在于文件扩展名。
-现有 C++ JSON parser 和 EOC runner 在仍被本体或旧 Mod 使用时作为私有兼容基础设施保留，
-Platform 新接口不得依赖它们。只有语料和引用审计证明 EOC 引用归零后，才可以删除 EOC
-runner；保留被动或引擎内部 JSON parser 不违背 Lua-first 方向。
-
-## One runtime and one public entry / 唯一运行时与入口
+## One runtime and one public entry
 
 Platform v1 is the only supported Lua runtime, loader, state model, and public
 authoring contract. A Mod receives one package-local `boyd` table from:
@@ -64,13 +47,6 @@ authoring entry, or a compatibility namespace. The Platform may own one Lua
 state per loaded Mod for isolation; those states are all instances of this
 same Platform runtime and share no alternate public contract.
 
-Platform v1 是唯一受支持的 Lua 运行时、加载器、状态模型和作者契约。Mod 通过
-`require("boyd")` 获得包内 `boyd` 表。加载器只注册 `package.loaded["boyd"]` 并提供根目录内
-模块解析；按已采纳的可信代码契约，也允许普通 Lua/package 与原生模块加载。这些是模块
-加载机制，不是另一套游戏创作 API。不创建全局 `game` 表、第二个作者入口或兼容命名空间。为隔离 Mod，Platform
-可以为每个已加载 Mod 持有一个 Lua state；这些 state 都属于同一个 Platform 运行时，
-不存在另一套公开契约。
-
 The authoritative public declaration is
 `data/lua/types/boyd_platform_v1.d.lua`. The public root contains the following
 stable groups:
@@ -84,12 +60,7 @@ stable groups:
 - `boyd.state`, `boyd.tasks`, and `boyd.presentation` — bounded persistent and
   author-facing runtime support.
 
-公开 LuaLS 声明是 `data/lua/types/boyd_platform_v1.d.lua`。公共根表稳定地分为
-`boyd.content`（事务化原生定义）、`boyd.runtime`（命名 handler、生命周期 hook、同步回调和
-持久任务）、`boyd.dialogue`（类型化对话与扩展）、`boyd.services`（代际安全的世界、角色、物品、地图、天气、任务等领域服务），
-以及 `boyd.state`、`boyd.tasks`、`boyd.presentation` 等运行时支持。
-
-## Mod discovery / Mod 发现
+## Mod discovery
 
 A minimal Mod has one root-level `main.lua`:
 
@@ -105,12 +76,7 @@ templates may recommend them but the loader never requires them. A Platform
 Mod does not require a `lua/` directory, `manifest.json`, `modinfo.json`, or
 JSON/EOC author files.
 
-最小 Mod 只需要根目录的 `main.lua`。可选的根目录 `mod.lua` 可以返回
-`boyd.ModDefinition { ... }`，用于显式元数据和依赖；目录名和 `main.lua` 是默认值。
-`content/`、`runtime/`、`lib/`、`tests/` 只是作者的组织选择，模板可以推荐但加载器不
-强制。Platform Mod 不需要 `lua/`、`manifest.json`、`modinfo.json` 或 JSON/EOC 作者文件。
-
-## Trust, libraries, and resource policy / 信任、库与资源契约
+## Trust, libraries, and resource policy
 
 Accepted on 2026-09-06: Platform Mods are trusted executable code chosen by the
 player, regardless of author or source. BOYD does not promise to protect the
@@ -141,19 +107,7 @@ restricted and unrestricted runtime tiers.
   do not promise safe interruption of arbitrary loops/native calls, crash
   containment, or rollback of external filesystem/process side effects.
 
-2026-09-06 已采纳：所有来源的 Mod 均按玩家选择运行的可信代码处理；BOYD 不承诺保护玩家系统，
-不划分两套受限/无限制运行时。开放完整 Lua 标准库、文件/系统/调试能力、外部 Lua 模块和
-平台支持的原生动态库；`require("boyd")` 仍是稳定游戏接口，本地模块优先不是安全边界。
-原生扩展作者负责系统、架构、Lua ABI 与依赖适配，引擎内部 C++ ABI 不因此成为稳定公开契约。
-每 Mod 独立 state 只用于命名与 owner 隔离，不能隔离崩溃。默认不设全局执行指令或内存配额；
-可提供自愿启用的诊断限制。`boyd` 的分页、有界数据格式、参数、句柄和生命周期校验继续保留。
-首次执行下载的 Mod 代码前应明确告知风险，包含会执行代码的 `mod.lua` 发现阶段，不对每次
-API 调用弹权限窗口。此告知是待落实的集成要求，不代表现有启动器已实现。普通 Lua 错误应可
-定位与清理，但不承诺无限循环/原生调用可安全中断，也不承诺崩溃隔离或外部副作用回滚。
-
 Integration acceptance evidence (tested build configuration and native runtime results) is maintained outside this document. The behavior below is the source contract; test source alone is not passing evidence. Interactive UI checks and native module packaging on each target platform require their own evidence.
-
-整合的编译配置、原生运行结果与验收边界记录在本文之外。下文描述源码契约，测试源码存在本身不代表通过；交互界面与各目标平台原生模块打包仍需各自证据。
 
 Implementation checkpoint (2026-09-08): the loader source now opens the bundled
 standard libraries, retains normal package searchers and native loading, and
@@ -166,24 +120,13 @@ Native loading still depends on the host Lua build and module ABI. The Mod manag
 Lua metadata (stderr for headless hosts); its startup UI ordering still requires
 interactive acceptance. Direct loader embedders must provide their own notice.
 
-实现断点（2026-09-08）：加载器源码已开放 bundled 标准库，保留普通 package 查找器与原生
-加载入口，并优先查找 Mod 本地模块。原生库搜索路径增加 Mod 根目录的 `?.so`（Windows
-为 `?.dll`），同时保留原有路径；根目录含 `;` 或 `?` 时可使用明确的 `package.loadlib`
-路径，避免 cpath 语法歧义。`require("boyd")` 仍固定返回所属 state 的 Platform 根表。原生模块仍取决于宿主 Lua
-构建与 ABI。Mod 管理器已在元数据发现前加入每会话风险告知（无界面宿主输出到 stderr），
-启动 UI 顺序仍待交互验收；直接调用加载器的宿主应自行提供告知。
-
 Ordinary Lua 5.4 `require` returns the module and loader data on its first load.
 If `mod.lua` forwards a module that returns a `boyd.ModDefinition`, use
 `return (require("metadata"))` or assign its first return to a local variable;
 metadata still requires exactly one typed return value. This does not change
 `require("boyd")`, which always returns the reserved Platform root alone.
 
-普通 Lua 5.4 的 `require` 首次加载会返回模块及加载来源两个值。`mod.lua` 若转发返回
-`boyd.ModDefinition` 的模块，应写 `return (require("metadata"))`，或先用局部变量接收第一个
-结果再返回；元数据仍要求恰好一个类型化返回值。`require("boyd")` 只返回固定的 Platform 根表。
-
-## Loading and lifecycle / 加载与生命周期
+## Loading and lifecycle
 
 The Platform lifecycle is a single transaction around the native engine:
 
@@ -203,12 +146,6 @@ used after owner retirement, runtime replacement, world replacement, or an
 invalidated transaction. Raw C++ pointers, lifetime owners, and internal
 generation counters are never part of the Lua contract.
 
-Platform 生命周期围绕原生引擎形成一条事务链：发现入口、解析依赖、创建候选 state、在
-`boyd.content` 中暂存定义、校验引用并 finalize、成功后原子提交或逆序回滚、进入
-world-ready 后提供服务，最后在退出或世界替换时使旧句柄失效。句柄访问同时校验
-owner 身份、runtime 代次和 world 代次；C++ 裸指针、owner 和内部代次计数器不属于 Lua
-契约。
-
 Runtime code may be swapped only when the static content fingerprint is
 unchanged. A changed content fingerprint requires a full data reload. Runtime
 replacement preserves only the state explicitly defined by Platform lifecycle
@@ -222,11 +159,6 @@ loader failures. Reload is rejected while an active Mod still has an executing
 Lua call stack. A successful swap does not imply callbacks succeeded; inspect
 the message log. Interactive UI acceptance remains separate from native backend
 tests. Restart the game when static definitions change.
-
-调试菜单的“游戏 → 重新加载 Lua Mod 脚本”入口调用已有脚本替换后端，也可通过调试
-动作搜索找到。活动 Mod 仍在执行 Lua 或静态定义发生变化时会拒绝替换并显示原因；
-成功替换注册表不代表回调无错误，
-应查看消息日志。修改静态定义后重启游戏；菜单交互验收仍独立于后端原生回归。
 
 The **Debug menu → Console → Lua** tab executes an explicitly submitted
 text chunk in a selected, already loaded Mod's state. Use `require("boyd")` as
@@ -243,21 +175,10 @@ inspect it. These are display limits, not script quotas.
 Recursive execution in the same state and execution during a script reload are
 rejected. Interactive console acceptance remains separate from native backend tests.
 
-“调试菜单 → 控制台 → Lua”页在选定的已加载 Mod 状态中执行手动提交的文本代码。
-继续使用 `require("boyd")`，用 `return` 显示结果；执行安排在 ImGui 绘制帧之外，
-不创建第二套运行时，也不自动执行保存的输入。修改立即生效，后续报错不会回滚。
-手动调用进入所选 owner 的回调上下文，服务继续检查 world-ready、句柄代次和领域规则。
-最多展示 16 个返回值，每个字符串最多读取 1024 字节，转义控制字节、替换无效 UTF-8；
-返回表最多展示 20 个原始字段，顺序不作保证；嵌套表和其他对象仅显示类型，
-不调用 `__pairs` 或 `__tostring`。要进一步查看，显式返回嵌套字段即可。
-这只是显示限制，不是脚本配额。
-同一状态递归执行以及重载过程中的执行会被拒绝。控制台交互验收仍独立于后端原生回归。
-
 Item fingerprints include patch-field presence: omitting a field inherits its
 source value, while explicitly supplying a default value overwrites it.
-物品指纹包含补丁字段是否显式提供：省略字段继承来源值，显式默认值则覆盖来源值。
 
-## Native content model / 原生内容模型
+## Native content model
 
 `boyd.content` is a pure-Lua native typed builder and registrar surface, not a
 JSON key mirror or raw JSON pass-through. Domain-specific typed option tables
@@ -282,11 +203,6 @@ Candidate rollback restores the previous entry boundary. `edit_item_group`
 instead clones a definition staged earlier by the same Mod; it is not a way
 to extend a native group or another Mod's group.
 
-`boyd.content.extend_item_group(definition)` 将新建的 `ItemGroup` 作为纯条目补丁，
-追加到同类的既有物品组中，保留原生内容和更早 Mod 的条目，不改变弹药/弹匣默认概率。
-追加内容参与指纹计算，候选事务回滚时恢复原有条目边界。`edit_item_group` 只克隆本 Mod
-此前暂存的定义，不能代替这种跨 Mod 或原生物品组的扩展。
-
 Complex registrar work is still an implementation milestone. Until a domain's
 source, declaration, migration shape, test source, and documentation are
 closed, its ledger disposition remains unverified or bounded. Unsupported
@@ -296,16 +212,7 @@ share the typed C++ storage and finalization pipeline with passive JSON, but
 that implementation reuse never changes the Lua authoring contract into a JSON
 loader.
 
-`boyd.content` 是纯 Lua 原生类型化 builder/registrar，而不是 JSON key 镜像或 raw JSON
-透传。只要相应 builder 声明并校验，领域化的类型化 option table 就可以作为输入；它们
-不是交给旧 loader 的通用旧对象。定义具有稳定 id、有界标量、类型化引用和明确事务 owner；
-按领域需要支持 add、replace/extend、owned delete、确定性引用顺序、finalize 和逆序 undo。
-复杂 registrar 仍是实现里程碑；在源码、声明、迁移形状、测试源码和文档闭合前，账本只能
-标记未验证或 bounded。未支持的继承、动态引用、隐式默认值和副作用必须转为分类明确的
-TODO。实现可以与被动 JSON 共用类型化 C++ 存储和 finalize 管线，但不能因此把 Lua 契约
-变成 JSON loader，也不能直接接受 `JsonObject` 或 raw JSON pass-through。
-
-## Domain services / 领域服务
+## Domain services
 
 The current Platform surface is organized by native responsibility rather than
 legacy selector names. Important service families include:
@@ -342,10 +249,6 @@ Character-specific intrinsic overrides. This migration covers literal ids and
 proven actors; unsupported shapes remain TODOs. These bounded implementations
 are not claims of full EOC semantic acceptance.
 
-`remove_type` 按突变的 `types` 成员批量移除，不按突变类别筛选，也不会恢复前置突变。
-可净化条件必须读取指定角色的动态状态，不能以定义的静态标记代替。
-当前只自动转换目标明确的受支持参数；其余输入保留明确 TODO，不计为全面语义验收通过。
-
 The migrator does not automatically lower legacy `add_trait`, `lose_trait`,
 `activate_trait` or `deactivate_trait` effects (either actor) to `grant`, `remove`
 or `set_active`. Adding a legacy trait clears other mutations sharing its types;
@@ -356,10 +259,6 @@ an already-satisfied state. These inputs produce a located `semantic_choice`
 TODO, including in false branches. Authors choose the intended ordinary Lua
 composition; the public services retain their existing domain contracts. Their
 ledger entries are primitive availability, not automatic migration equivalence.
-
-旧特质增删与激活/停用不能直接等同于当前 Lua 操作。迁移器对这八个玩家/NPC 效果明确
-报告 `semantic_choice`，而不是静默改变冲突清理、基础特质、事件或重复调用行为。
-这表示已有可用领域接口，但旧行为的替代组合仍需明确设计，不能算迁移等价通过。
 
 Mapgen callbacks may stage bounded static NPC and global zone requests with
 `ScriptMapgenContext:queue_npc` and `queue_zone` (128 of each per callback).
@@ -396,12 +295,7 @@ revalidate the price before payment and explicitly handle inventory delivery.
 This is not a reservation of existing Items; existing-stock transfers continue
 to use the exact-Item `quote/get/commit` API.
 
-领域服务按原生职责组织，而不是按旧 selector 命名，覆盖身份与 snapshot、角色/生物/NPC/
-物品/载具/任务/区域、背包与 crafting、地图与天气、时间与派系、对话、活动、hook、持久
-任务和 presentation。每个服务都应说明读写阶段、边界、返回 envelope、生命周期保护和
-失败行为；回调接收类型化 payload 与句柄，不接收任意引擎对象。
-
-## Persistence, tasks, and failure semantics / 持久化、任务与失败语义
+## Persistence, tasks, and failure semantics
 
 - Persist explicit serializable state and stable entity identities, not live
   handles, functions, C++ pointers, or arbitrary Lua globals. Exact scopes,
@@ -416,21 +310,11 @@ to use the exact-Item `quote/get/commit` API.
   Multi-step world operations are atomic only where the API explicitly promises
   it. Files, processes and native extension side effects remain author-owned.
 
-持久化只保存明确可序列化的数据与稳定身份，不保存活句柄、函数、指针或任意全局变量；作用域、
-类型与边界以 LuaLS/源码为准。持久任务绑定命名 handler 与版本化 payload，重载后重新解析
-句柄，缺失实体/handler 与 payload 迁移遵循各自失败或重试约定。结果、快照和游标按具体签名
-使用；快照不是可写引擎对象，失效 token 不可复用。内容注册回滚不等于任意世界操作有事务，
-只有接口明确声明的操作才保证原子性；外部文件、进程和原生扩展副作用不在回滚承诺内。
-
 The serializer enforces the existing encoded-size limits while
 staging JSON, rather than first constructing an arbitrarily larger buffer. The
 state codec retains its 1 MiB limit and runtime scope files retain 16 MiB. Failed
 serialization does not begin writing to the destination. Value/key limits and
 file formats are unchanged.
-
-序列化在暂存 JSON 时就执行现有编码大小限制，避免先完整生成过大的缓冲区再拒绝。
-状态 codec 仍为 1 MiB，运行时作用域文件仍为 16 MiB；序列化失败前不会开始写入目标。
-键、值额度与文件格式不变。
 
 Lua save output also overrides the generic JSON writer's fixed decimal
 precision on these private staging streams. Finite state and payload doubles use
@@ -438,26 +322,16 @@ round-trip precision, preserving small fractions and large magnitudes without
 changing other game JSON writers. Old files remain readable, but precision lost
 in earlier saves cannot be recovered.
 
-Lua 存档输出同时覆盖通用 JSON 写入器的固定小数精度，只作用于其私有临时流。
-有限状态数值与任务 payload 的 double 使用往返精度，保留小数和大数量级，不改变其他
-游戏 JSON 写入器。旧文件仍可读取，但此前保存时已经损失的精度无法恢复。
 Task query results (`tasks.get`, `tasks.next`, and `tasks.list`) are detached
 snapshots. The lifetime fix copies selected native records before allocating
 Lua result tables, so cancellation during a Lua allocation cannot invalidate the
 records being returned. Native regression source models cancellation at that
 boundary.
 
-任务查询 `tasks.get`、`tasks.next`、`tasks.list` 返回独立快照。生命周期修复在
-分配 Lua 返回表前复制选中的原生记录，避免 Lua 分配期间取消任务导致正在返回的记录
-失效。回归测试源码模拟该边界上的取消操作。
-
 The same task-lifetime fix keeps the existing migration mutation guard active
 while constructing metadata, invoking the callback, decoding its result and
 committing the candidate. It restores the previous flag on success or failure;
 this does not introduce a sandbox or roll back unrelated callback side effects.
-
-同一任务生命周期修复把已有迁移保护覆盖到元数据构造、回调、返回值解码与候选提交全程，
-成功或失败都会恢复此前的标记；这不引入沙盒，也不回滚无关的回调副作用。
 
 Task-counter persistence stores each Mod's `last_task_id` in both
 state scopes, including records with no pending tasks. Loading takes the maximum
@@ -466,20 +340,11 @@ remains exhausted. Absent-Mod records retain the counter when resaved. Older
 version-1 records without this optional field still load using their pending task
 IDs; IDs already discarded before that legacy save cannot be reconstructed.
 
-任务计数器持久化在两个存档作用域的 Mod 记录中保存 `last_task_id`，任务列表为空时
-也保留。加载时合并所加载作用域的最大计数，耗尽的有符号 ID 空间不会因重进而重置；
-暂未加载的 Mod 记录再次保存时也保留计数。旧版 v1 记录缺少该可选字段时，仍按尚存任务
-推导计数；旧存档写入前已丢弃的任务 ID 无法追溯恢复。
-
 The due-task cancellation fix keeps selected tasks visible to queries and
 cancellable until their individual dispatch starts. A preceding callback can
 cancel a later task due in the same processing pass. Selection still snapshots
 the pass and uses due-turn/ID ordering: newly scheduled tasks wait for a later
 processing pass.
-
-同轮到期任务取消修复让尚未开始派发的任务继续可查、可取消：前一个回调可以取消
-同一处理轮中后续到期任务。该轮候选仍为快照，按到期回合与 ID 排序；回调新建的任务
-留到下一次处理。
 
 The read-only `boyd.state.world.keys(after_key?, limit?)` and character-scope
 equivalent expose copied keys for the owning Mod after `world_ready`. Pages use
@@ -489,12 +354,7 @@ another page exists. Values remain behind `get`; modifying the returned table
 does not mutate state. Each call takes a fresh snapshot, so restart pagination
 if keys change between calls.
 
-只读接口 `boyd.state.world.keys(after_key?, limit?)` 及角色作用域版本在 world-ready
-后枚举当前 Mod 的键，返回复制的键名，不包含值。按字节字典序排列，字符串游标表示严格
-晚于该键；默认每页 20 项，可选 1–200。结果含总数、匹配数、返回数，仅有下一页时提供
-`next_after`。修改返回表不修改状态；每次调用重新获取快照，分页期间键变化时应重新开始。
-
-## Behaviour instead of EOC / 用 Lua 行为表达能力
+## Behaviour instead of EOC
 
 Lua expresses conditions, effects, branching, loops, composition, and policy
 with ordinary code over Platform services. A native service can expose a
@@ -515,17 +375,7 @@ not call them. When the last EOC reference is gone, the runner can be deleted;
 that deletion is a separate retirement gate and does not require deleting all
 passive, schema-validated JSON.
 
-Lua 使用 Platform 服务表达条件、效果、分支、循环和策略。原生服务可以提供有界 snapshot
-查询或类型化变更，但不能重建 EOC 键树、JSON loader 或不透明 runner。EOC 能力工作遵循
-`data/lua/LUA_FIRST_EOC_WORKFLOW.md`，按完整领域能力批次推进，而不是承诺迁移整个语料。
-bounded 只表示明确的真实形状可用，不表示 selector、领域或语料已完成；primitive 只表示
-原生积木存在；只有最终语义门禁可以提升为 verified。
-
-过渡期间，现有 C++ JSON parser 和 EOC runner 作为本体及旧 Mod 定义的私有兼容路径保留，
-Platform 定义不会调用它们。最后一个 EOC 引用消失后才进入 runner 删除门禁；这不要求删除
-所有静态、可由 Schema 校验的 JSON。
-
-## Migration TODO taxonomy / 迁移 TODO 分类
+## Migration TODO taxonomy
 
 Every migration TODO carries one primary category and a source location:
 
@@ -545,16 +395,7 @@ evidence of bounded coverage. Platform closure is judged by the source,
 declaration, tests, documentation, and safety boundary of each capability
 batch; no milestone requires TODOs to reach zero.
 
-每个迁移 TODO 都带一个主分类和源位置：`auto_fix` 表示所需 Platform API 已存在，但迁移器
-尚未生成正确的 Lua 形状，应修复迁移器/输出而不是增加核心能力；`manual_rewrite` 是作者或维护者必须用普通 Lua 重写的工作流；`platform_gap` 表示所需
-的类型化 native service、registrar 或生命周期边界尚不存在，只有这一类会驱动 Platform 核心
-开发；`semantic_choice` 表示旧形状存在多个有意的原生解释，必须由人选择行为。
-
-TODO 是边界记录，不是完成记录或进度分数。更少的 TODO 可能意味着有损重写，更多的 TODO 反而可能是
-诚实的有界覆盖。Platform 是否闭合要看每个能力批次的源码、声明、测试、文档和安全边界，
-任何里程碑都不要求 TODO 归零。
-
-## Tools and evidence / 工具与证据
+## Tools and evidence
 
 The source of current Platform references is deliberately small:
 
@@ -573,17 +414,11 @@ when their declared inputs change. Validation cadence, current priorities, and
 completion reporting are defined once in
 [the EOC capability workflow](LUA_FIRST_EOC_WORKFLOW.md).
 
-Platform reference 是生成输出，禁止手改；只在声明的输入变化时刷新。当前优先级、验证流程
-与完成度口径统一见 [EOC 能力流程](LUA_FIRST_EOC_WORKFLOW.md)。
-
 Optional standard helpers, internationalization and author tools remain
 separate needs. Proposed `boyd.std` helper names are not frozen public contracts;
 any future implementation uses the sole `require("boyd")` entrypoint.
 
-可选标准 helper、国际化与作者工具按需求独立推进；候选 `boyd.std` 名称不是冻结公开契约，
-未来实现仍使用唯一 `require("boyd")` 入口。
-
-### Runtime text internationalization / 运行时文本国际化（草稿实现）
+### Runtime text internationalization
 
 The independent draft exposes `boyd.services.translate(text, context?)` and
 `boyd.services.translate_plural(singular, plural, count, context?)` after
@@ -603,18 +438,6 @@ plural. Source forms must be nonempty and all inputs must exclude NUL. Inherited
 fields retain the parent's translation object; explicit strings replace it.
 Context, plural form and literal/translated status enter the static fingerprint.
 
-独立草稿提供上述运行时文本接口，复用原生翻译目录、上下文与复数规则。这里只完成实现、
-声明、提取工具与测试源码；原生编译、真实语言目录及切换验收尚未执行。不能据此宣称
-完整国际化已经完成，也不将它加入核心 Platform 或 EOC 全量验收的前置条件。
-
-物品名称与说明还可接收 `boyd.content.text(text, context?)` 或
-`boyd.content.plural_text(singular, plural, context?)` 构造的不可变 `LocalizedText`。
-它保留源文本供原生层延迟翻译；普通字符串仍不翻译，说明字段不接受复数值。
-仅标记单数的名称以相同源文本作为复数回退；需要不同复数时使用 `plural_text`。
-源文本不能为空，所有输入均不允许 NUL。继承字段保留父定义的翻译对象，显式字符串替换它；
-上下文、复数和是否翻译均计入静态指纹。除下述 Skill／SkillDisplay 外的其他内容 builder、
-Mod 元数据及目录热重载仍待推进。
-
 The same `content.text` marker now also covers Skill names/descriptions,
 SkillDisplay labels, and theory/practice level descriptions. All of these fields
 are singular-only and reject `content.plural_text`. Plain strings remain literal;
@@ -623,12 +446,7 @@ Translation context participates in static fingerprints. Native source tests cov
 fallback display, invalid plural input, atomic method failure and rollback;
 locale/catalog execution remains unverified.
 
-同一个 `content.text` 也可用于 Skill 名称、说明、SkillDisplay 分类名称以及理论／实践
-等级说明。这些字段只接收单数文本，拒绝 `content.plural_text`；普通字符串仍保持字面值，
-省略实践说明时仍不改动独立的实践映射。翻译上下文参与静态指纹。原生测试源码覆盖源文本
-显示、拒绝复数、方法失败时不部分改写以及回滚；语言／目录运行验收仍未执行。
-
-## Templates, examples, and maintenance / 模板、样例与维护
+## Templates, examples, and maintenance
 
 `data/lua/templates/minimal/` and `complete/` are authoring scaffolds. The
 bundled `data/mods/Lua_Example_Mod/` is a runnable root-`main.lua` example;
@@ -641,12 +459,7 @@ update this specification and the affected documentation. Source and tests
 remain authoritative; prose never promotes a planned capability into a shipped
 one.
 
-`data/lua/templates/minimal/`、`complete/` 是创作脚手架，内置
-`data/mods/Lua_Example_Mod/` 是根目录 `main.lua` 的可运行纵向样例，不代表整个平台完成。
-模板只能建议目录结构，不能把建议变成加载器要求。发现、生命周期、原生注册、声明或
-schema 变化时同步更新本文和对应文档；源码与测试始终优先于说明文案。
-
-### Explicit empty scalar values / 显式空值
+### Explicit empty scalar values
 
 `boyd.services.types.null` is an immutable `NullValue`: it retains a key in a
 Lua context, scalar callback/task payload, or persistent state. `nil` retains
@@ -659,10 +472,6 @@ Typed save entries encode it as `type="null", value=null`; existing scalar
 entries keep their encoding. Context-to-native math conversion retains it as
 an empty native value. Native regression execution for this addition is pending
 batch acceptance; it does not promote EOC selectors to verified by itself.
-
-显式空值可跨上下文、标量任务载荷和存档保留“键存在”的信息。`nil` 仍用于删除，
-默认值只在键不存在时生效；不能用 Lua 的真假判断代替存在性判断。本项新增原生
-回归须在批次末实际运行，通过前不提升相关 EOC 完成标记。
 
 ### Variable reads with two participants
 

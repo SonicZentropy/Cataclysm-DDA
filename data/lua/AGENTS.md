@@ -41,5 +41,3 @@ The single Lua contract gate includes live repository checks and tool regression
 python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
 ```
 
-文档只能解释这些契约；与本目录声明或注册冲突时，应更新并标记文档，
-不得以文档覆盖契约。
