@@ -217,7 +217,8 @@ class mod_ui
         dependency_tree &mm_tree;
 
         void try_add( const mod_id &mod_to_add,
-                      std::vector<mod_id> &active_list );
+                      std::vector<mod_id> &active_list,
+                      bool confirm_trusted_lua = false );
         void try_rem( size_t selection, std::vector<mod_id> &active_list );
         void try_shift( char direction, size_t &selection, std::vector<mod_id> &active_list );
 

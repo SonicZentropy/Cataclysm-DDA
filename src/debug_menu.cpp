@@ -84,6 +84,8 @@
 #include "json.h"
 #include "list.h"
 #include "localized_comparator.h"
+#include "lua_platform_hooks.h"
+#include "lua_platform_loader.h"
 #include "magic.h"
 #include "map.h"
 #include "map_extras.h"
@@ -308,6 +310,7 @@ std::string enum_to_string<debug_menu::debug_menu_index>( debug_menu::debug_menu
         case debug_menu::debug_menu_index::VEHICLE_EFFECTS: return "VEHICLE_EFFECTS";
         case debug_menu::debug_menu_index::WISHPROFICIENCY: return "WISHPROFICIENCY";
         case debug_menu::debug_menu_index::RELOAD_GPU_SHADERS: return "RELOAD_GPU_SHADERS";
+        case debug_menu::debug_menu_index::RELOAD_LUA_SCRIPTS: return "RELOAD_LUA_SCRIPTS";
         case debug_menu::debug_menu_index::RESTORE_STAMINA: return "RESTORE_STAMINA";
         // *INDENT-ON*
         case debug_menu::debug_menu_index::last:
@@ -1029,6 +1032,10 @@ static int game_uilist()
         { uilist_entry( debug_menu_index::ACTIVATE_EOC, true, 'E', _( "Activate EOC" ) ) },
         { uilist_entry( debug_menu_index::QUIT_NOSAVE, true, 'Q', _( "Quit to main menu" ) )  },
         { uilist_entry( debug_menu_index::QUICKLOAD, true, 'q', _( "Quickload" ) )  },
+        {
+            uilist_entry( debug_menu_index::RELOAD_LUA_SCRIPTS,
+                          cata::lua_platform::is_enabled(), 'l', _( "Reload Lua Mod scripts" ) )
+        },
     };
 
     return uilist( _( "Game…" ), uilist_initializer );
@@ -3622,6 +3629,8 @@ static void import_folower()
         temp->spawn_at_precise( get_avatar().pos_abs() + point( -4, -4 ) );
         overmap_buffer.insert_npc( temp );
         g->load_npcs();
+        cata::lua_platform::dispatch_native_npc_spawn(
+            *temp, "debug_import" );
     } catch( const std::exception &err ) {
         debugmsg( _( "Failed to read NPC: %s" ), err.what() );
     }
@@ -3781,6 +3790,7 @@ static void spawn_npc()
                             faction_id( new_fac_id ), faction_no_faction );
     temp->set_fac( new_solo_fac ? new_solo_fac->id : faction_no_faction );
     g->load_npcs();
+    cata::lua_platform::dispatch_native_npc_spawn( *temp, "debug" );
 }
 
 static void spawn_npc_follower()
@@ -3798,6 +3808,8 @@ static void spawn_npc_follower()
     temp->add_new_mission( mission::reserve_random( ORIGIN_ANY_NPC, temp->pos_abs_omt(),
                            temp->getID() ) );
     g->load_npcs();
+    cata::lua_platform::dispatch_native_npc_spawn(
+        *temp, "debug_follower" );
 }
 
 static void spawn_named_npc()
@@ -3837,6 +3849,8 @@ static void spawn_named_npc()
         temp->form_opinion( player_character );
 
         g->load_npcs();
+        cata::lua_platform::dispatch_native_npc_spawn(
+            *temp, "debug_template" );
     }
 
 }
@@ -4907,6 +4921,34 @@ const std::vector<debug_action_entry> &all_actions()
                 cata_shader::request_reprobe();
                 add_msg( _( "GPU shaders will reload on next frame." ) );
 #endif
+            }
+        },
+        {
+            debug_menu_index::RELOAD_LUA_SCRIPTS, translate_marker( "Reload Lua Mod scripts" ),
+            "reload lua mod scripts platform", "Game", []()
+            {
+                if( !cata::lua_platform::is_enabled() ) {
+                    popup( _( "This build does not include Lua Platform support." ) );
+                    return;
+                }
+                const std::vector<std::string> mods = cata::lua_platform::loaded_mod_ids();
+                if( mods.empty() ) {
+                    popup( _( "No Lua Mods are active in this world." ) );
+                    return;
+                }
+                std::string error;
+                if( !cata::lua_platform::reload_active_mods( error ) ) {
+                    if( error.find( "requires_full_data_reload:" ) == 0 ) {
+                        popup( _( "Lua static content changed.  Restart the game to reload its definitions.  "
+                                  "The previous script registrations remain active.\n\n%s" ), error );
+                    } else {
+                        popup( _( "Lua script reload failed.  The previous script registrations remain "
+                                  "active.\n\n%s" ), error );
+                    }
+                    return;
+                }
+                add_msg( m_info, _( "Replaced Lua script registrations for %zu Mods.  "
+                                    "Check the message log for callback errors." ), mods.size() );
             }
         },
     };
