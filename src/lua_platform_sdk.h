@@ -22,6 +22,7 @@ inline constexpr std::string_view boyd_sdk_source = R"lua(
 local boyd = ...
 
 local registered_names = {}
+local pending = {}
 
 local function register_named( name, fn, version )
     if type( name ) ~= "string" or name == "" then
@@ -92,8 +93,10 @@ function boyd.mod( definition )
         content = boyd.content,
     }
 
-    -- boyd.content.add stages a definition and returns nothing, so capture the
-    -- builder handle first and hand it back for chaining.
+    -- boyd.content.add seals a definition, so a builder handle must be fully
+    -- configured before it is added.  mod:<builder>() stages the handle in a
+    -- per-entry pending list and returns it for chaining; the platform flushes
+    -- the list after the entry finishes (see boyd.__sdk_flush).
     function mod:add( value )
         boyd.content.add( value )
         return value
@@ -106,7 +109,7 @@ function boyd.mod( definition )
                 error( "content builder '" .. camel .. "' is unavailable" )
             end
             local handle = builder( options )
-            boyd.content.add( handle )
+            pending[#pending + 1] = handle
             return handle
         end
     end
@@ -148,6 +151,16 @@ function boyd.mod( definition )
     end
 
     return mod
+end
+
+-- Called by the loader once the Mod entry finishes: every handle staged by a
+-- mod:<builder>() call is added exactly once, after it was fully configured.
+function boyd.__sdk_flush()
+    local handles = pending
+    pending = {}
+    for _, handle in ipairs( handles ) do
+        boyd.content.add( handle )
+    end
 end
 )lua";
 
