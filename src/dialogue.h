@@ -298,11 +298,11 @@ struct dialogue: public const_dialogue {
 
         talk_topic opt_imgui( dialogue_imgui_impl &d_img, const talk_topic &topic, input_context &ctxt );
         dialogue() = default;
-        ~dialogue() = default;
+        ~dialogue() noexcept;
         dialogue( const dialogue &d );
-        dialogue( dialogue && ) = default;
+        dialogue( dialogue &&d ) noexcept;
         dialogue &operator=( const dialogue & );
-        dialogue &operator=( dialogue && ) = default;
+        dialogue &operator=( dialogue &&d ) noexcept;
         dialogue( std::unique_ptr<talker> alpha_in, std::unique_ptr<talker> beta_in,
                   const std::unordered_map<std::string, std::function<bool( const_dialogue const & )>> &cond = {},
                   global_variables::impl_t const &ctx = {} );

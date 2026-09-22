@@ -5,12 +5,14 @@
 #include <imgui/imgui_internal.h>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <unordered_set>
 #include <vector>
 
 #include "cata_imgui.h"
 #include "debug.h"
 #include "dialogue.h"
+#include "lua_platform_hooks.h"
 #include "imgui/imgui.h"
 #include "input_context.h"
 #include "output.h"
@@ -263,11 +265,37 @@ void dialogue_imgui::draw_dialogue_imgui( bool is_computer, bool is_not_conversa
     // Make sure our conversation partner's portrait is ready!
     conversation->actor( true )->ensure_portrait_valid();
 
+    cata::lua_platform::begin_dialogue_session( *conversation );
+    const cata::lua_platform::native_hook_result start_hook =
+        cata::lua_platform::dispatch_native_dialogue_hook(
+            "on_dialogue_start", *conversation->actor( false ),
+            *conversation->actor( true ), conversation->topic_stack.back().id,
+            std::nullopt, conversation->by_radio,
+            conversation->reason.empty() ? std::nullopt :
+            std::optional<std::string_view>( conversation->reason ) );
+    if( start_hook.result &&
+        *start_hook.result != conversation->topic_stack.back().id ) {
+        conversation->add_topic( *start_hook.result );
+    }
+
+    std::string last_topic = conversation->topic_stack.back().id;
     while( !conversation->done ) {
         ui_manager::redraw_invalidated();
 
         conversation->actor( true )->update_missions( conversation->missions_assigned );
-        const talk_topic next = conversation->opt_imgui( p_impl, conversation->topic_stack.back(), ctxt );
+        last_topic = conversation->topic_stack.back().id;
+        talk_topic next = conversation->opt_imgui( p_impl, conversation->topic_stack.back(), ctxt );
+        const cata::lua_platform::native_hook_result option_hook =
+            cata::lua_platform::dispatch_native_dialogue_hook(
+                "on_dialogue_option", *conversation->actor( false ),
+                *conversation->actor( true ), last_topic, next.id,
+                conversation->by_radio,
+                conversation->reason.empty() ? std::nullopt :
+                std::optional<std::string_view>( conversation->reason ) );
+        if( option_hook.result &&
+            *option_hook.result != next.id ) {
+            next = talk_topic( *option_hook.result );
+        }
         if( next.id == "TALK_NONE" ) {
             int cat = topic_category( conversation->topic_stack.back() );
             do {
@@ -282,6 +310,14 @@ void dialogue_imgui::draw_dialogue_imgui( bool is_computer, bool is_not_conversa
             conversation->add_topic( next );
         }
     }
+    cata::lua_platform::dispatch_native_dialogue_hook(
+        "on_dialogue_end", *conversation->actor( false ),
+        *conversation->actor( true ), last_topic, std::nullopt,
+        conversation->by_radio,
+        conversation->reason.empty() ? std::nullopt :
+        std::optional<std::string_view>( conversation->reason ) );
+    cata::lua_platform::clear_dialogue_response_callbacks();
+    cata::lua_platform::end_dialogue_session( *conversation );
 }
 
 void dialogue_imgui_impl::draw_dialogue_sidebar() const

@@ -1746,6 +1746,11 @@ std::string dialogue::dynamic_line( const talk_topic &the_topic )
 
     // For compatibility
     const std::string &topic = the_topic.id;
+    if( std::optional<std::string> lua_line =
+            cata::lua_platform::dialogue_dynamic_line( *this, the_topic ) ) {
+        return *lua_line;
+    }
+
     const auto iter = json_talk_topics.find( topic );
     if( iter != json_talk_topics.end() ) {
         std::string line = iter->second.get_dynamic_line( *this );
@@ -1888,6 +1893,7 @@ std::string dialogue::dynamic_line( const talk_topic &the_topic )
 
 void dialogue::apply_speaker_effects( const talk_topic &the_topic )
 {
+    cata::lua_platform::apply_lua_dialogue_speaker_effects( *this, the_topic );
     const std::string &topic = the_topic.id;
     const auto iter = json_talk_topics.find( topic );
     if( iter == json_talk_topics.end() ) {
@@ -2024,14 +2030,21 @@ void dialogue::gen_responses( const talk_topic &the_topic )
     responses.clear();
     response_condition_exists.clear();
     response_condition_eval.clear();
+    cata::lua_platform::clear_dialogue_response_callbacks();
+
+    if( cata::lua_platform::gen_lua_dialogue_responses( *this, the_topic ) ) {
+        return;
+    }
 
     const auto iter = json_talk_topics.find( the_topic.id );
     if( iter != json_talk_topics.end() ) {
         json_talk_topic &jtt = iter->second;
         if( jtt.gen_responses( *this ) ) {
+            cata::lua_platform::extend_lua_dialogue_responses( *this, the_topic );
             return;
         }
     }
+    cata::lua_platform::extend_lua_dialogue_responses( *this, the_topic );
 
     Character &player_character = get_player_character();
     if( the_topic.id == "TALK_MISSION_LIST" ) {
@@ -2781,6 +2794,38 @@ dialogue::dialogue( const dialogue &d ) : const_dialogue( d )
     if( has_beta ) {
         beta = d.actor( true )->clone();
     }
+}
+
+dialogue::~dialogue() noexcept
+{
+    cata::lua_platform::end_dialogue_session( *this );
+}
+
+dialogue::dialogue( dialogue &&d ) noexcept
+{
+    *this = std::move( d );
+}
+
+dialogue &dialogue::operator=( dialogue &&d ) noexcept
+{
+    if( this == &d ) {
+        return *this;
+    }
+
+    cata::lua_platform::end_dialogue_session( *this );
+    cata::lua_platform::end_dialogue_session( d );
+    const_dialogue::operator=( std::move( static_cast<const_dialogue &>( d ) ) );
+    done = d.done;
+    topic_stack = std::move( d.topic_stack );
+    responses = std::move( d.responses );
+    response_condition_exists = std::move( d.response_condition_exists );
+    response_condition_eval = std::move( d.response_condition_eval );
+    debug_conditionals = d.debug_conditionals;
+    debug_effects = d.debug_effects;
+    debug_ignore_conditionals = d.debug_ignore_conditionals;
+    alpha = std::move( d.alpha );
+    beta = std::move( d.beta );
+    return *this;
 }
 
 const_dialogue::const_dialogue( std::unique_ptr<const_talker> alpha_in,
