@@ -133,24 +133,29 @@ bool valid_kind( const std::string_view kind )
     return std::find( kinds.begin(), kinds.end(), kind ) != kinds.end();
 }
 
-std::string lowercase_ascii( std::string value )
+bool ascii_icontains( const std::string &haystack, const std::string &needle )
 {
-    std::transform( value.begin(), value.end(), value.begin(),
-    []( const unsigned char ch ) {
-        return static_cast<char>( std::tolower( ch ) );
-    } );
-    return value;
+    if( needle.empty() ) {
+        return true;
+    }
+    if( needle.size() > haystack.size() ) {
+        return false;
+    }
+    const auto same_ascii_case_insensitive = []( const char lhs, const char rhs ) {
+        return std::tolower( static_cast<unsigned char>( lhs ) ) ==
+               std::tolower( static_cast<unsigned char>( rhs ) );
+    };
+    return std::search( haystack.begin(), haystack.end(),
+                        needle.begin(), needle.end(),
+                        same_ascii_case_insensitive ) != haystack.end();
 }
 
 bool contains_query( const std::string &id, const std::string &name,
                      const std::string &query )
 {
-    if( query.empty() ) {
-        return true;
-    }
-    const std::string lowered_query = lowercase_ascii( query );
-    return lowercase_ascii( id ).find( lowered_query ) != std::string::npos ||
-           lowercase_ascii( name ).find( lowered_query ) != std::string::npos;
+    // Allocation-free: the registry list filter runs per definition over
+    // thousands of entries, so lowercased per-entry copies were pure waste.
+    return ascii_icontains( id, query ) || ascii_icontains( name, query );
 }
 
 struct registry_metadata {
