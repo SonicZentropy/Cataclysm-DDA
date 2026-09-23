@@ -5570,8 +5570,8 @@ function BoydPlatformContent.ForestBiomeComponent(options) end
 ---@return CityDefinition
 function BoydPlatformContent.City(options) end
 
----@param options BoydLuaValue
----@return any
+---@param options OvermapSpecialDefinitionOptions
+---@return OvermapSpecialDefinition
 function BoydPlatformContent.CityBuilding(options) end
 
 ---@param options FactionMissionDefinitionOptions
