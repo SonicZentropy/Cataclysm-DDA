@@ -39,6 +39,10 @@
 #include "cata_path.h"
 #if defined(TILES)
 #include "cata_shader.h"
+#include "sdl_utils.h"
+#include "sdltiles.h"
+#include "shader_tint_self_test.h"
+#include "tile_tint.h"
 #endif
 #include "cata_utility.h"
 #include "catacharset.h"
@@ -77,7 +81,6 @@
 #include "input_context.h"
 #include "input_enums.h"
 #include "input_popup.h"
-#include "inventory.h"
 #include "item.h"
 #include "item_location.h"
 #include "itype.h"
@@ -312,6 +315,7 @@ std::string enum_to_string<debug_menu::debug_menu_index>( debug_menu::debug_menu
         case debug_menu::debug_menu_index::RELOAD_GPU_SHADERS: return "RELOAD_GPU_SHADERS";
         case debug_menu::debug_menu_index::RELOAD_LUA_SCRIPTS: return "RELOAD_LUA_SCRIPTS";
         case debug_menu::debug_menu_index::RESTORE_STAMINA: return "RESTORE_STAMINA";
+        case debug_menu::debug_menu_index::SHADER_TINT_SELF_TEST: return "SHADER_TINT_SELF_TEST";
         // *INDENT-ON*
         case debug_menu::debug_menu_index::last:
             break;
@@ -319,6 +323,7 @@ std::string enum_to_string<debug_menu::debug_menu_index>( debug_menu::debug_menu
     debugmsg( "unknown debug_menu::debug_menu_index %d", static_cast<int>( v ) );
     return "";
 }
+
 } // namespace io
 
 namespace
@@ -1015,6 +1020,7 @@ static int info_uilist()
         { uilist_entry( debug_menu_index::IMGUI_DEMO, true, 'u', _( "Open ImGui demo screen" ) ) },
 #if defined(TILES)
         { uilist_entry( debug_menu_index::RELOAD_GPU_SHADERS, true, 'P', _( "Reload GPU shaders" ) ) },
+        { uilist_entry( debug_menu_index::SHADER_TINT_SELF_TEST, true, 'x', _( "Run shader tint self-test" ) ) },
 #endif
     };
 
@@ -1092,22 +1098,22 @@ static int spawning_uilist()
 static int map_uilist()
 {
     const std::vector<uilist_entry> uilist_initializer = {
-            {uilist_entry(debug_menu_index::OM_EDITOR, true, 'O', _("Overmap editor"))},
-            {uilist_entry(debug_menu_index::MAP_EDITOR, true, 'M', _("Map editor"))},
-            {uilist_entry(debug_menu_index::CHANGE_TIME, true, 't', _("Change time"))},
-            {uilist_entry(debug_menu_index::MAP_EXTRA, true, 'm', _("Spawn map extra"))},
-            {uilist_entry(debug_menu_index::KILL_AREA, true, 'a', _("Kill in Area"))},
-            {uilist_entry(debug_menu_index::KILL_MONS, true, 'K', _("Kill all monsters"))},
-            {uilist_entry(debug_menu_index::KILL_NPCS, true, 'i', _("Kill NPCs"))},
-            {uilist_entry(debug_menu_index::CHANGE_WEATHER, true, 'w', _("Change weather"))},
-            {uilist_entry(debug_menu_index::WIND_DIRECTION, true, 'd', _("Change wind direction"))},
-            {uilist_entry(debug_menu_index::WIND_SPEED, true, 's', _("Change wind speed"))},
-            {uilist_entry(debug_menu_index::GEN_SOUND, true, 'S', _("Generate sound"))},
-            {uilist_entry(debug_menu_index::FORCE_TEMP, true, 'T', _("Force temperature"))},
+        {uilist_entry(debug_menu_index::OM_EDITOR, true, 'O', _("Overmap editor"))},
+        {uilist_entry(debug_menu_index::MAP_EDITOR, true, 'M', _("Map editor"))},
+        {uilist_entry(debug_menu_index::CHANGE_TIME, true, 't', _("Change time"))},
+        {uilist_entry(debug_menu_index::MAP_EXTRA, true, 'm', _("Spawn map extra"))},
+        {uilist_entry(debug_menu_index::KILL_AREA, true, 'a', _("Kill in Area"))},
+        {uilist_entry(debug_menu_index::KILL_MONS, true, 'K', _("Kill all monsters"))},
+        {uilist_entry(debug_menu_index::KILL_NPCS, true, 'i', _("Kill NPCs"))},
+        {uilist_entry(debug_menu_index::CHANGE_WEATHER, true, 'w', _("Change weather"))},
+        {uilist_entry(debug_menu_index::WIND_DIRECTION, true, 'd', _("Change wind direction"))},
+        {uilist_entry(debug_menu_index::WIND_SPEED, true, 's', _("Change wind speed"))},
+        {uilist_entry(debug_menu_index::GEN_SOUND, true, 'S', _("Generate sound"))},
+        {uilist_entry(debug_menu_index::FORCE_TEMP, true, 'T', _("Force temperature"))},
         { uilist_entry( debug_menu_index::NESTED_MAPGEN, true, 'n', _( "Spawn nested mapgen" ) ) },
         { uilist_entry( debug_menu_index::PRINT_REGION_LAYOUT, true, 'r', _( "Print region layout" ) ) },
-            {uilist_entry(debug_menu_index::PALETTE_VIEWER, true, 'P', _("Palette viewer"))},
-            {uilist_entry(debug_menu_index::PRINT_OVERMAPS, true, 'v', _("Print overmaps"))}
+        {uilist_entry(debug_menu_index::PALETTE_VIEWER, true, 'P', _("Palette viewer"))},
+        {uilist_entry(debug_menu_index::PRINT_OVERMAPS, true, 'v', _("Print overmaps"))}
     };
 
     return uilist( _( "Map…" ), uilist_initializer );
@@ -1157,11 +1163,11 @@ static std::optional<debug_menu_index> debug_menu_uilist()
     };
 
     const std::vector<uilist_entry> debug_menu = {
-            {uilist_entry(D_MAP, true, 'm', _("Map…"))},
-            {uilist_entry(D_PLAYER, true, 'a', _("Player…"))},
-            {uilist_entry(D_TELEPORT, true, 't', _("Teleport…"))},
-            {uilist_entry(D_SPAWNING, true, 's', _("Spawning…"))},
-            {uilist_entry(D_GAME, true, 'g', _("Game…"))},
+        {uilist_entry(D_PLAYER, true, 'a', _("Player…"))},
+        {uilist_entry(D_SPAWNING, true, 's', _("Spawning…"))},
+        {uilist_entry(D_GAME, true, 'g', _("Game…"))},
+        {uilist_entry(D_MAP, true, 'm', _("Map…"))},
+        {uilist_entry(D_TELEPORT, true, 't', _("Teleport…"))},
         { uilist_entry( D_CONSOLE,     true, 'C', _( "Console…" ) ) },
         { uilist_entry( D_INFO,        true, 'i', _( "Info…" ) ) },
         { uilist_entry( D_MONSTER,     true, 'c', _( "Monster…" ) ) },
@@ -2523,7 +2529,6 @@ static void character_edit_menu()
             }
             you.worn.on_takeoff( you );
             you.clear_worn();
-            you.inv->clear();
             you.remove_weapon();
             break;
         case D_DROP_ITEMS:
@@ -3197,6 +3202,118 @@ static void draw_benchmark( const int max_difference )
     add_msg( m_info, _( "Drew %d times in %.3f seconds.  (%.3f fps average)" ), draw_counter,
              difference / 1000.0, 1000.0 * draw_counter / static_cast<double>( difference ) );
 }
+
+#if defined(TILES)
+// draws the self-test cases through tint.frag into an offscreen target, reads it
+// back once, and logs one line per check plus a summary
+static void run_shader_tint_self_test()
+{
+    namespace st = shader_tint_self_test;
+    cata_shader::variant_pass *vp = get_shared_variant_pass();
+    if( renderer_should_abort_frame() || !vp ||
+        vp->ensure_probed() != cata_shader::probe_state::available ) {
+        add_msg( m_bad, _( "Shader tint self-test: the shader path is unavailable." ) );
+        return;
+    }
+    const SDL_Renderer_Ptr &renderer = get_sdl_renderer();
+    const SDL_Surface_Ptr surface = create_surface_32( st::source_width, st::source_height );
+    if( !surface ) {
+        add_msg( m_bad, _( "Shader tint self-test did not run.  Details are in debug.log." ) );
+        DebugLog( D_INFO, DC_ALL ) << "shader tint self-test: not run: no source surface";
+        return;
+    }
+    for( int y = 0; y < st::source_height; ++y ) {
+        for( int x = 0; x < st::source_width; ++x ) {
+            const int index = y * st::source_width + x;
+            const st::rgba &c = st::source_texels()[static_cast<size_t>( index )];
+            const SDL_Rect texel = { x, y, 1, 1 };
+            FillRect( surface, &texel, MapRGBA( surface, c.r, c.g, c.b, c.a ) );
+        }
+    }
+    const SDL_Texture_Ptr source = CreateTextureFromSurface( renderer, surface );
+    const SDL_Texture_Ptr target = CreateTexture( renderer, SDL_PIXELFORMAT_RGBA32,
+                                   SDL_TEXTUREACCESS_TARGET, st::target_size, st::target_size );
+    if( !source || !target ) {
+        add_msg( m_bad, _( "Shader tint self-test did not run.  Details are in debug.log." ) );
+        DebugLog( D_INFO, DC_ALL ) << "shader tint self-test: not run: no source or target texture";
+        return;
+    }
+    // expectation assumes nearest sampling and a straight-alpha blend
+    SetTextureScaleQuality( source, "nearest" );
+    SetTextureBlendMode( source, SDL_BLENDMODE_BLEND );
+
+    std::vector<uint8_t> bytes( static_cast<size_t>( st::target_size * st::target_size * 4 ) );
+    std::string failure;
+    {
+        scoped_render_target scope( renderer, target.get(), vp );
+        if( !scope.is_valid() ) {
+            add_msg( m_bad, _( "Shader tint self-test did not run.  Details are in debug.log." ) );
+            DebugLog( D_INFO, DC_ALL ) << "shader tint self-test: not run: target bind refused";
+            return;
+        }
+        const st::rgba clear = st::clear_color();
+        SetRenderDrawColor( renderer, clear.r, clear.g, clear.b, clear.a );
+        RenderClear( renderer );
+        for( const st::draw_case &c : st::draw_cases() ) {
+            const cata_shader::variant_pass::begin_result br =
+                vp->try_begin( cata_shader::variant_kind::NORMAL, true );
+            if( br != cata_shader::variant_pass::begin_result::bound ) {
+                if( br == cata_shader::variant_pass::begin_result::abort_frame ) {
+                    display_buffer_scope_signal_recovery_required();
+                }
+                failure = "tint.frag did not bind";
+                break;
+            }
+            SetTextureColorMod( source, c.mod.r, c.mod.g, c.mod.b );
+            SetTextureAlphaMod( source, c.mod.a );
+            const SDL_Rect dst = { c.dst.x, c.dst.y, st::source_width, st::source_height };
+            const double angle = c.xform == st::transform::rotate_90 ? 90.0 : 0.0;
+            const CataFlipMode flip = c.xform == st::transform::flip_horizontal
+                                      ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE;
+            RenderCopyEx( renderer, source.get(), nullptr, &dst, angle, nullptr, flip );
+        }
+        const SDL_Rect whole = { 0, 0, st::target_size, st::target_size };
+        if( failure.empty() && !RenderReadPixels( renderer, &whole, SDL_PIXELFORMAT_RGBA32,
+                bytes.data(), st::target_size * 4 ) ) {
+            failure = "readback failed";
+        }
+        if( !scope.restore() && failure.empty() ) {
+            failure = "display target restore failed";
+        }
+    }
+    if( !failure.empty() ) {
+        add_msg( m_bad, _( "Shader tint self-test did not run.  Details are in debug.log." ) );
+        DebugLog( D_INFO, DC_ALL ) << "shader tint self-test: not run: " << failure;
+        return;
+    }
+
+    std::vector<st::rgba> pixels( static_cast<size_t>( st::target_size * st::target_size ) );
+    for( size_t i = 0; i < pixels.size(); ++i ) {
+        pixels[i] = { bytes[i * 4], bytes[i * 4 + 1], bytes[i * 4 + 2], bytes[i * 4 + 3] };
+    }
+    const std::array<std::optional<st::mismatch>, st::check_count> results =
+        st::compare_readback( pixels );
+    size_t passed = 0;
+    for( size_t i = 0; i < results.size(); ++i ) {
+        const std::string check = i == st::background_index ? std::string( "background" ) :
+                                  std::string( "case " ) + st::draw_cases()[i].name;
+        if( !results[i] ) {
+            ++passed;
+            DebugLog( D_INFO, DC_ALL ) << "shader tint self-test: " << check << " PASS";
+            continue;
+        }
+        const st::mismatch &m = *results[i];
+        DebugLog( D_INFO, DC_ALL ) << "shader tint self-test: " << check << " FAIL at "
+                                   << m.px.to_string() << " expected " << st::rgb_string( m.expected )
+                                   << " actual " << st::rgb_string( m.actual );
+    }
+    DebugLog( D_INFO, DC_ALL ) << "shader tint self-test: " << passed << "/" << results.size()
+                               << " checks passed, gpu_backend=" << GetGPUBackendName( renderer );
+    add_msg( passed == results.size() ? m_good : m_bad,
+             _( "Shader tint self-test: %1$d of %2$d checks passed.  Details are in debug.log." ),
+             static_cast<int>( passed ), static_cast<int>( results.size() ) );
+}
+#endif
 
 static void debug_menu_game_state()
 {
@@ -4950,6 +5067,15 @@ const std::vector<debug_action_entry> &all_actions()
                 add_msg( m_info, _( "Replaced Lua script registrations for %zu Mods.  "
                                     "Check the message log for callback errors." ), mods.size() );
             }
+        },
+        {
+            debug_menu_index::SHADER_TINT_SELF_TEST, translate_marker( "Shader tint self-test" ), "shader tint self test gpu", "Game", []()
+            {
+#if defined(TILES)
+                run_shader_tint_self_test();
+#endif
+            },
+            translate_marker( "Draw tinted sprites offscreen and compare them with the expected pixels" )
         },
     };
     // NOLINTEND(cata-no-static-translation)

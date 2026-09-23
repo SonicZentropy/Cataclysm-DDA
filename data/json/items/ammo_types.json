@@ -121,94 +121,100 @@
 		"default": "shot_00"
 	},
 	{
-		"type": "ammunition_type",
-		"id": "410shot",
-		"name": ".410",
-		"default": "410shot_000"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "blunderbuss",
-		"name": "blunderbuss",
-		"default": "blun_shot"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "22",
-		"name": ".22 LR",
-		"default": "22_lr"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "powder_blank",
-		"name": "powder blank",
-		"default": "22_blank"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "9mm",
-		"name": "9x19mm",
-		"default": "9mm"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "357sig",
-		"name": ".357 SIG",
-		"default": "357sig_jhp"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "357mag",
-		"name": ".357 Magnum",
-		"default": "357mag_jhp"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "9x18",
-		"name": "9x18mm Makarov",
-		"default": "9x18mm"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "380",
-		"name": ".380 ACP",
-		"default": "380_JHP"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "38",
-		"name": ".38 Special",
-		"default": "38_special"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "38super",
-		"name": ".38 Super",
-		"default": "38super_fmj"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "40",
-		"name": ".40 S&W",
-		"default": "40sw"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "10mm",
-		"name": "10mm Auto",
-		"default": "10mm_fmj"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "44",
-		"name": ".44 Magnum",
-		"default": "44magnum"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "45",
-		"name": ".45 ACP",
-		"default": "45_acp"
+    "type": "ammunition_type",
+    "id": "20shot",
+    "name": "20 gauge",
+    "default": "20shot_buck"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "410shot",
+    "name": ".410",
+    "default": "410shot_000"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "blunderbuss",
+    "name": "blunderbuss",
+    "default": "blun_shot"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "22",
+    "name": ".22 LR",
+    "default": "22_lr"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "powder_blank",
+    "name": "powder blank",
+    "default": "22_blank"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "9mm",
+    "name": "9x19mm",
+    "default": "9mm"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "357sig",
+    "name": ".357 SIG",
+    "default": "357sig_jhp"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "357mag",
+    "name": ".357 Magnum",
+    "default": "357mag_jhp"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "9x18",
+    "name": "9x18mm Makarov",
+    "default": "9x18mm"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "380",
+    "name": ".380 ACP",
+    "default": "380_JHP"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "38",
+    "name": ".38 Special",
+    "default": "38_special"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "38super",
+    "name": ".38 Super",
+    "default": "38super_fmj"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "40",
+    "name": ".40 S&W",
+    "default": "40sw"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "10mm",
+    "name": "10mm Auto",
+    "default": "10mm_fmj"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "44",
+    "name": ".44 Magnum",
+    "default": "44magnum"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "45",
+    "name": ".45 ACP",
+    "default": "45_jhp"
 	},
 	{
 		"type": "ammunition_type",
@@ -747,24 +753,6 @@
 		"id": "paper",
 		"name": "paper",
 		"default": "paper"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "components",
-		"name": "components",
-		"default": "shrapnel"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "nuts_bolts",
-		"name": "nuts_bolts",
-		"default": "nuts_bolts"
-	},
-	{
-		"type": "ammunition_type",
-		"id": "thrown",
-		"name": "thrown",
-		"default": "rock"
 	},
 	{
 		"type": "ammunition_type",

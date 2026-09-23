@@ -119,6 +119,7 @@ enum class debug_menu_index : int {
     RELOAD_GPU_SHADERS,
     RELOAD_LUA_SCRIPTS,
     RESTORE_STAMINA,
+    SHADER_TINT_SELF_TEST,
     last
 };
 
