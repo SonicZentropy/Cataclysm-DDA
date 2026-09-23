@@ -270,10 +270,36 @@ void mod_manager::load_mods_from( const cata_path &path )
     for( cata_path &mod_file : get_files_from_path( MOD_SEARCH_FILE, path, true ) ) {
         load_mod_info( mod_file );
     }
-    for( const cata_path &root : get_directories( path, false ) ) {
+    // Lua-first Mods, like JSON Mods, may be nested in a pack directory.
+    // Scan recursively, but once a directory is identified as a Mod root skip
+    // its descendants so a Mod's own modules are not mistaken for Mods.
+    std::vector<cata_path> candidates;
+    for( const cata_path &root : get_directories( path, true ) ) {
         if( file_exist( root / "main.lua" ) || file_exist( root / "mod.lua" ) ) {
-            load_lua_platform_mod( root );
+            candidates.push_back( root );
         }
+    }
+    // An ancestor path is always a strict prefix (and therefore shorter) than
+    // its descendants, so a length sort visits ancestors first.
+    std::sort( candidates.begin(), candidates.end(),
+    []( const cata_path & lhs, const cata_path & rhs ) {
+        return lhs.get_unrelative_path().lexically_normal().native().size() <
+               rhs.get_unrelative_path().lexically_normal().native().size();
+    } );
+    std::vector<std::filesystem::path> loaded_roots;
+    for( const cata_path &root : candidates ) {
+        const std::filesystem::path normalized =
+            root.get_unrelative_path().lexically_normal();
+        const bool nested = std::any_of(
+        loaded_roots.begin(), loaded_roots.end(),
+        [&normalized]( const std::filesystem::path & parent ) {
+            return path_is_within( normalized, parent );
+        } );
+        if( nested ) {
+            continue;
+        }
+        load_lua_platform_mod( root );
+        loaded_roots.push_back( normalized );
     }
 }
 
