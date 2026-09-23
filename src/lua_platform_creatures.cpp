@@ -570,31 +570,37 @@ sol::table nearby_creatures(
             creatures.push_back( player );
         }
     }
+    // Rank once instead of recomputing rl_dist inside the sort comparator.
+    struct ranked_creature {
+        Creature *creature;
+        int distance;
+    };
+    std::vector<ranked_creature> ranked;
+    ranked.reserve( creatures.size() );
+    for( Creature *entry : creatures ) {
+        ranked.push_back( { entry, rl_dist( origin, entry->pos_abs() ) } );
+    }
     std::sort(
-        creatures.begin(), creatures.end(),
-    [&]( const Creature * lhs, const Creature * rhs ) {
-        const int lhs_distance =
-            rl_dist( origin, lhs->pos_abs() );
-        const int rhs_distance =
-            rl_dist( origin, rhs->pos_abs() );
-        if( lhs_distance != rhs_distance ) {
-            return lhs_distance < rhs_distance;
+        ranked.begin(), ranked.end(),
+    []( const ranked_creature & lhs, const ranked_creature & rhs ) {
+        if( lhs.distance != rhs.distance ) {
+            return lhs.distance < rhs.distance;
         }
         // Stable internal kind ordering, independent of display language.
         // NOLINTNEXTLINE(cata-use-localized-sorting)
-        return creature_kind( *lhs ) < creature_kind( *rhs );
+        return creature_kind( *lhs.creature ) < creature_kind( *rhs.creature );
     } );
 
     const std::size_t offset = std::min(
-                                   creatures.size(),
+                                   ranked.size(),
                                    static_cast<std::size_t>( options.offset ) );
     const std::size_t returned = std::min(
-                                     creatures.size() - offset,
+                                     ranked.size() - offset,
                                      static_cast<std::size_t>( options.limit ) );
     sol::table items = state.create_table(
                            static_cast<int>( returned ), 0 );
     for( std::size_t index = 0; index < returned; ++index ) {
-        Creature &creature = *creatures[offset + index];
+        Creature &creature = *ranked[offset + index].creature;
         sol::table entry = state.create_table();
         entry["handle"] = make_creature_handle(
                               creature, runtime_generation, world_generation );

@@ -1394,6 +1394,11 @@ int item_relation_limit(
 
 std::string bounded_item_text( const std::string &text )
 {
+    // UTF-8 display width never exceeds byte length, so a short byte string
+    // cannot exceed the width bound; skip the full width scan in that case.
+    if( text.size() <= static_cast<std::size_t>( maximum_item_text_width ) ) {
+        return text;
+    }
     if( utf8_width( text ) <= maximum_item_text_width ) {
         return text;
     }
