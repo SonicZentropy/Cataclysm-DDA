@@ -1578,8 +1578,13 @@ void runtime_process_character_recurring( Character &character )
         }
         for( const runtime::character_recurring_registration &registration :
              owner->character_recurring_handlers ) {
-            const std::string failure_key = registration.due_variable + ':' +
-                                            std::to_string( character.getID().get_value() );
+            // Built only on the failure/success paths below: constructing it up
+            // front allocated a string for every registration, every character,
+            // every turn, even when the recurrence was not due.
+            const auto failure_key = [&registration, &character]() {
+                return registration.due_variable + ':' +
+                       std::to_string( character.getID().get_value() );
+            };
             std::optional<std::int64_t> due;
             if( const diag_value *stored = character.maybe_get_value(
                                                registration.due_variable ) ) {
@@ -1648,7 +1653,7 @@ void runtime_process_character_recurring( Character &character )
             }
             if( !interval_turns ) {
                 if( owner->reported_character_recurring_failures.insert(
-                        failure_key ).second ) {
+                        failure_key() ).second ) {
                     DebugLog( D_ERROR, D_MAIN )
                             << "Lua-first character recurrence '" << owner->mod_id
                             << ':' << registration.interval_handler
@@ -1664,7 +1669,7 @@ void runtime_process_character_recurring( Character &character )
                         now + maximum_character_recurrence_turns ) );
                 continue;
             }
-            owner->reported_character_recurring_failures.erase( failure_key );
+            owner->reported_character_recurring_failures.erase( failure_key() );
             if( now > std::numeric_limits<std::int64_t>::max() -
                 *interval_turns ) {
                 character.set_value(
