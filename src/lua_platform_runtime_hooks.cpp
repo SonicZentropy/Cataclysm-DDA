@@ -1752,6 +1752,15 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
             const std::string &handler_id = hook_entry.handler_id;
             const auto handler = owner->handlers.find( handler_id );
             if( handler == owner->handlers.end() ) {
+                // A string-form subscription can name a handler that was never
+                // registered, for example after a rename or typo.  Report it
+                // once instead of silently never firing.
+                if( owner->reported_missing_handlers.insert( handler_id ).second ) {
+                    DebugLog( D_ERROR, D_MAIN )
+                            << "Lua-first native hook '" << name
+                            << "' references missing handler '"
+                            << owner->mod_id << ':' << handler_id << "'";
+                }
                 continue;
             }
             if( owner->callback_depth >= 16 ) {

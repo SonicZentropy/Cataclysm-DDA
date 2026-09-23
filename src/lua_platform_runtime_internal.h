@@ -192,6 +192,9 @@ class runtime : public std::enable_shared_from_this<runtime>
         std::map<std::string, std::vector<hook_subscription>, std::less<>> hooks;
         std::vector<character_recurring_registration> character_recurring_handlers;
         std::set<std::string> reported_character_recurring_failures;
+        // Subscription ids that named a handler which was never registered.
+        // Reported once so a typo does not silently disable a hook.
+        std::set<std::string> reported_missing_handlers;
         std::map<std::string, std::string> dialogue_topics;
         std::map<std::string, declarative_dialogue_topic> declarative_dialogue_topics;
         std::vector<declarative_dialogue_extension> declarative_dialogue_extensions;
