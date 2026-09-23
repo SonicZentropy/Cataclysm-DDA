@@ -1692,6 +1692,12 @@ void runtime_process_tasks()
             continue;
         }
         std::set<std::uint64_t> retired_task_ids;
+        // Snapshot due task ids in the same pass that retires invalid tasks, so
+        // the task list is walked once per turn instead of twice.  The task
+        // itself is moved out of the live list at dispatch, so a due task is not
+        // deep-copied (payload and participants) every turn while still staying
+        // cancellable until just before its own dispatch.
+        std::vector<std::pair<std::int64_t, std::uint64_t>> due;
         for( persistent_task &task : owner->tasks ) {
             if( task.owner_mod_id.empty() ) {
                 task.owner_mod_id = owner->mod_id;
@@ -1722,16 +1728,20 @@ void runtime_process_tasks()
                 retired_task_ids.insert( task.id );
                 continue;
             }
-            if( handler->second.payload_version == task.payload_version ) {
-                continue;
+            if( handler->second.payload_version != task.payload_version ) {
+                std::string migration_error;
+                if( !migrate_task_payload( *owner, task, migration_error ) ) {
+                    DebugLog( D_WARNING, D_MAIN ) << "Discarding Lua-first task " << task.id
+                                                  << " with unmigrated payload for '"
+                                                  << owner->mod_id << ':' << task.handler_id
+                                                  << "': " << migration_error;
+                    retired_task_ids.insert( task.id );
+                    continue;
+                }
             }
-            std::string migration_error;
-            if( !migrate_task_payload( *owner, task, migration_error ) ) {
-                DebugLog( D_WARNING, D_MAIN ) << "Discarding Lua-first task " << task.id
-                                              << " with unmigrated payload for '"
-                                              << owner->mod_id << ':' << task.handler_id
-                                              << "': " << migration_error;
-                retired_task_ids.insert( task.id );
+            if( task.due_turn <= now &&
+                handler->second.payload_version == task.payload_version ) {
+                due.emplace_back( task.due_turn, task.id );
             }
         }
         if( !retired_task_ids.empty() ) {
@@ -1744,18 +1754,6 @@ void runtime_process_tasks()
                            "Lua Mod '%s' discarded %zu persistent task.  See debug.log for details.",
                            "Lua Mod '%s' discarded %zu persistent tasks.  See debug.log for details.",
                            retired_task_ids.size() ), owner->mod_id, retired_task_ids.size() );
-        }
-        // Snapshot due task ids only; each task itself is moved out of the live
-        // list at dispatch, so a due task is not deep-copied (payload and
-        // participants) every turn while still staying cancellable until just
-        // before its own dispatch.
-        std::vector<std::pair<std::int64_t, std::uint64_t>> due;
-        for( const persistent_task &task : owner->tasks ) {
-            const auto handler = owner->handlers.find( task.handler_id );
-            if( task.due_turn <= now && handler != owner->handlers.end() &&
-                handler->second.payload_version == task.payload_version ) {
-                due.emplace_back( task.due_turn, task.id );
-            }
         }
         std::sort( due.begin(), due.end() );
         for( const std::pair<std::int64_t, std::uint64_t> &due_entry : due ) {
