@@ -41,6 +41,7 @@ extern "C" {
 
 #include "lua_platform_bn_compat.h"
 #include "lua_platform_hooks.h"
+#include "lua_platform_registry.h"
 #include "lua_platform_runtime.h"
 #include "lua_platform_runtime_internal.h"
 #include "lua_platform_sdk.h"
@@ -640,6 +641,9 @@ bool prepare_mods( const std::vector<mod_source> &sources, std::string &error )
     // Entries re-register their native hooks; drop the previous generation so
     // the worker-thread dispatch gate reflects only the candidate.
     reset_native_hook_subscriptions();
+    // Rebuild the shared definition index against the content the entries will
+    // observe instead of reusing a possibly stale snapshot.
+    reset_script_registry_catalog();
     std::vector<runtime_state> candidate;
     candidate.reserve( sources.size() );
     try {
@@ -759,6 +763,8 @@ void commit_prepared_mods()
     }
     set_active_runtimes( active );
     ++generation_counter;
+    // Content just changed; the shared registry index must reflect it.
+    reset_script_registry_catalog();
     prepared_states.clear();
     candidate_is_prepared = false;
     candidate_content_is_applied = false;
@@ -789,6 +795,7 @@ void shutdown()
     clear_active_runtimes();
     active_states.clear();
     reset_native_hook_subscriptions();
+    reset_script_registry_catalog();
 }
 
 std::vector<std::string> loaded_mod_ids()

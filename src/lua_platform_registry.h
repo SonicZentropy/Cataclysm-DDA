@@ -17,6 +17,11 @@ void install_registry_api(
     std::function<void()> require_read,
     std::function<void()> require_typed_read );
 
+// Drop the process-wide definition index so the next registry query rebuilds it
+// against the newly committed content.  Call on content commit, hot reload, and
+// shutdown.  Enabled builds only; the disabled build has no registry API.
+void reset_script_registry_catalog();
+
 } // namespace cata::lua_platform
 
 #endif // CATA_SRC_LUA_PLATFORM_REGISTRY_H

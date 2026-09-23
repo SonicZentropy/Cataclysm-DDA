@@ -1767,7 +1767,7 @@ sol::protected_function_result invoke_platform_dialogue_handler(
         { "topic", topic.id },
         { "phase", std::string( phase ) }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( owner );
     return callback( payload );
 }

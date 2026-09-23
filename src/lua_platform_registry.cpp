@@ -489,6 +489,13 @@ class script_registry_catalog
             return revision_;
         }
 
+        // Drop cached indexes in place so every live state that captured this
+        // catalog rebuilds against the new content on its next query.
+        void reset() {
+            indexes_.clear();
+            ++revision_;
+        }
+
     private:
         void refresh_language() {
             const int language_revision = ::detail::get_current_language_version();
@@ -504,6 +511,17 @@ class script_registry_catalog
         int revision_ = 0;
         std::unordered_map<std::string, std::vector<registry_metadata>> indexes_;
 };
+
+// One catalog per process instead of one per Mod state: the index is a pure
+// snapshot of the global definition registries, so duplicating it for every
+// runtime only multiplied load-time work and memory.  Its cache is invalidated
+// in place whenever content changes (see reset_script_registry_catalog).
+std::shared_ptr<script_registry_catalog> &shared_script_registry_catalog_storage()
+{
+    static std::shared_ptr<script_registry_catalog> catalog =
+        std::make_shared<script_registry_catalog>();
+    return catalog;
+}
 
 sol::object definition_snapshot( sol::state_view lua, const std::string &kind,
                                  const std::string &id )
@@ -628,12 +646,19 @@ list_options read_list_options( const sol::optional<sol::table> &options )
 
 } // namespace
 
+void reset_script_registry_catalog()
+{
+    // Invalidate in place: every state captured the same catalog instance, so
+    // replacing the pointer would leave live states on the stale snapshot.
+    shared_script_registry_catalog_storage()->reset();
+}
+
 void install_registry_api(
     sol::state &lua, sol::table &services,
     std::function<void()> require_read,
     std::function<void()> require_typed_read )
 {
-    auto catalog = std::make_shared<script_registry_catalog>();
+    auto catalog = shared_script_registry_catalog_storage();
     sol::table registry = lua.create_table();
     registry.set_function( "kinds", [require_read]( sol::this_state lua_state ) {
         require_read();

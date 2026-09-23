@@ -81,19 +81,46 @@ namespace
 
 struct item_identity_registry {
     std::unordered_map<const item *, std::weak_ptr<item_handle_identity_state>> states;
+    std::size_t prune_watermark = 0;
 };
 
 struct vehicle_identity_registry {
     std::unordered_map<const vehicle *, std::weak_ptr<vehicle_handle_identity_state>> states;
+    std::size_t prune_watermark = 0;
 };
 
 struct npc_identity_registry {
     std::unordered_map<std::int64_t, std::weak_ptr<npc_handle_identity_state>> states;
+    std::size_t prune_watermark = 0;
 };
 
 struct camp_identity_registry {
     std::unordered_map<std::uint64_t, std::weak_ptr<camp_handle_identity_state>> states;
+    std::size_t prune_watermark = 0;
 };
+
+constexpr std::size_t identity_registry_prune_interval = 1024;
+
+// Drop entries whose object is gone.  These registries are keyed by address (or
+// stable id) and are never erased on retire, so without an occasional sweep they
+// grow for the whole session.  Only expired weak_ptrs are removed, so a live
+// object's identity is never discarded; the watermark keeps the sweep amortized
+// O(1) instead of O(n) per insert.
+template<typename Registry>
+void prune_expired_identities( Registry &registry, std::size_t &watermark )
+{
+    if( registry.states.size() < watermark ) {
+        return;
+    }
+    for( auto it = registry.states.begin(); it != registry.states.end(); ) {
+        if( it->second.expired() ) {
+            it = registry.states.erase( it );
+        } else {
+            ++it;
+        }
+    }
+    watermark = registry.states.size() + identity_registry_prune_interval;
+}
 
 item_identity_registry &item_identities()
 {
@@ -103,8 +130,9 @@ item_identity_registry &item_identities()
 
 std::shared_ptr<item_handle_identity_state> item_identity_for( item &value )
 {
-    std::weak_ptr<item_handle_identity_state> &stored =
-        item_identities().states[&value];
+    item_identity_registry &registry = item_identities();
+    prune_expired_identities( registry, registry.prune_watermark );
+    std::weak_ptr<item_handle_identity_state> &stored = registry.states[&value];
     if( std::shared_ptr<item_handle_identity_state> identity = stored.lock() ) {
         if( identity->reference.get() == &value ) {
             return identity;
@@ -139,8 +167,10 @@ std::shared_ptr<camp_handle_identity_state> camp_identity_for(
     basecamp &value, const bool activate )
 {
     const std::uint64_t stable_id = value.platform_id();
+    camp_identity_registry &registry = camp_identities();
+    prune_expired_identities( registry, registry.prune_watermark );
     std::weak_ptr<camp_handle_identity_state> &stored =
-        camp_identities().states[stable_id];
+        registry.states[stable_id];
     if( std::shared_ptr<camp_handle_identity_state> identity = stored.lock() ) {
         if( identity->reference.get() == &value ) {
             if( activate && !identity->active ) {
@@ -183,8 +213,10 @@ std::shared_ptr<npc_handle_identity_state> npc_identity_for(
     npc &value, const bool activate )
 {
     const std::int64_t stable_id = value.getID().get_value();
+    npc_identity_registry &registry = npc_identities();
+    prune_expired_identities( registry, registry.prune_watermark );
     std::weak_ptr<npc_handle_identity_state> &stored =
-        npc_identities().states[stable_id];
+        registry.states[stable_id];
     if( std::shared_ptr<npc_handle_identity_state> identity = stored.lock() ) {
         if( identity->reference.get() == &value ) {
             if( activate && !identity->active ) {
@@ -246,8 +278,9 @@ game_handle_error stale_camp_identity_error()
 
 std::shared_ptr<vehicle_handle_identity_state> vehicle_identity_for( vehicle &value )
 {
-    std::weak_ptr<vehicle_handle_identity_state> &stored =
-        vehicle_identities().states[&value];
+    vehicle_identity_registry &registry = vehicle_identities();
+    prune_expired_identities( registry, registry.prune_watermark );
+    std::weak_ptr<vehicle_handle_identity_state> &stored = registry.states[&value];
     if( std::shared_ptr<vehicle_handle_identity_state> identity = stored.lock() ) {
         if( identity->reference.get() == &value ) {
             return identity;

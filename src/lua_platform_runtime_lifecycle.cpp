@@ -2014,7 +2014,7 @@ void runtime_process_tasks()
             if( debug_dispatch_enabled() ) {
                 debug_dispatch_count( "task_dispatched", owner->mod_id + ':' + task.handler_id );
             }
-            sol::protected_function callback = handler->second.callback;
+            const sol::protected_function &callback = handler->second.callback;
             callback_scope scope( *owner );
             const sol::protected_function_result result = callback( payload );
             if( !result.valid() ) {

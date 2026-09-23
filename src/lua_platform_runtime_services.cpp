@@ -587,7 +587,7 @@ std::optional<int> invoke_use_handler( std::string_view mod_id,
     context->handle_runtime = owner->handle_runtime();
     context->world_generation = detail::runtime_world_generation_storage();
     use_context_lease context_lease( *context );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( context );
     if( !result.valid() ) {
@@ -645,7 +645,7 @@ std::optional<bool> invoke_computer_access_handler(
     context->handle_runtime = owner->handle_runtime();
     context->world_generation = detail::runtime_world_generation_storage();
     computer_access_context_lease lease( *context );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( context );
     if( !result.valid() ) {
@@ -4512,7 +4512,7 @@ bool dispatch_platform_mapgen_phase( mapgendata &data, const bool primary )
                               data, true, seed, owner->mod_id );
                 sol::table payload = owner->lua->create_table();
                 payload["context"] = context;
-                sol::protected_function callback = handler->second.callback;
+                const sol::protected_function &callback = handler->second.callback;
                 callback_scope scope( *owner );
                 platform_mapgen_callback_write_scope mapgen_write_scope;
                 const sol::protected_function_result result = callback( payload );

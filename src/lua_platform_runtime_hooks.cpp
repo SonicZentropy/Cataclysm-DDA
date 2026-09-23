@@ -331,7 +331,7 @@ static void dispatch_event_handler( runtime &owner, const std::string &name,
     if( debug_dispatch_enabled() ) {
         debug_dispatch_count( "event", owner.mod_id + ':' + std::string( name ) );
     }
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -600,7 +600,7 @@ std::optional<bool> invoke_widget_condition_handler(
         { "clause", std::string( clause_id ) },
         { "bodypart", std::string( bodypart ) }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -634,7 +634,7 @@ std::optional<widget_custom_handler_result> invoke_widget_custom_handler(
         { "avatar", static_cast<const Character *>( &subject ) },
         { "widget", std::string( widget_id_value ) }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -723,7 +723,7 @@ std::optional<bool> invoke_enchantment_condition_handler(
     }
     sol::table payload = enchantment_handler_payload(
                              *owner, dialogue, enchantment, scope, target, std::string_view() );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope callback_guard( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -757,7 +757,7 @@ std::optional<double> invoke_enchantment_number_handler(
     }
     sol::table payload = enchantment_handler_payload(
                              *owner, dialogue, enchantment, scope, target, part );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope callback_guard( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -808,7 +808,7 @@ std::optional<bool> invoke_spell_condition_handler(
         },
         { "phase", std::string( phase ) }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope callback_guard( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -852,7 +852,7 @@ std::optional<double> invoke_spell_stat_handler(
         },
         { "stat", std::string( stat ) }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope callback_guard( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -903,7 +903,7 @@ void invoke_spell_effect_handler(
         },
         { "level", static_cast<std::int64_t>( cast_spell.get_level() ) }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope callback_guard( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -939,7 +939,7 @@ std::optional<bool> invoke_mission_condition_handler(
         },
         { "phase", std::string( phase ) }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope callback_guard( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -982,7 +982,7 @@ std::optional<std::int64_t> invoke_mission_deadline_handler(
         },
         { "phase", std::string( "deadline" ) }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope callback_guard( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -1027,7 +1027,7 @@ std::optional<bool> invoke_mission_place_handler(
                 "abs_omt", tripoint_rel_ms( position.x(), position.y(), position.z() ) }
         }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope callback_guard( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -1070,7 +1070,7 @@ void invoke_mission_phase_handler(
         },
         { "phase", std::string( phase ) }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope callback_guard( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -1104,7 +1104,7 @@ std::optional<bool> invoke_mutation_condition_handler(
                 "mutation", std::string( mutation_id ) }
         }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope callback_guard( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -1778,7 +1778,7 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
             payload["results"] = shared;
             payload["prev"] = previous;
 
-            sol::protected_function callback = handler->second.callback;
+            const sol::protected_function &callback = handler->second.callback;
             callback_scope scope( *owner );
             const sol::protected_function_result result = callback( payload );
             if( !result.valid() ) {
@@ -1923,7 +1923,7 @@ std::optional<bool> invoke_shop_condition_handler(
         { "selector_kind", std::string( selector_kind ) },
         { "selector_id", std::string( selector_id ) }
     } );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -1978,7 +1978,7 @@ void invoke_overmap_terrain_handler(
         };
         add_position( "old_position", old_position );
         add_position( "new_position", new_position );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -2046,7 +2046,7 @@ std::optional<bool> invoke_overmap_special_condition_handler(
         sol::table payload = overmap_special_handler_payload(
                                  *owner, special_id, "condition", position, rotation,
                                  city_name, city_size, city_population );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -2092,7 +2092,7 @@ void invoke_overmap_special_placement_handler(
         sol::table payload = overmap_special_handler_payload(
                                  *owner, special_id, "placement", position, rotation,
                                  city_name, city_size, city_population );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -2144,7 +2144,7 @@ void invoke_vehicle_part_activation_handler(
         mount["z"] = 0;
         payload["mount"] = std::move( mount );
 
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -2188,7 +2188,7 @@ void invoke_character_start_handler(
     } else {
         payload["scenario_id"] = sol::lua_nil;
     }
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2219,7 +2219,7 @@ void invoke_recipe_completion_handler(
     payload["recipe_id"] = std::string( recipe_id );
     payload["character"] = platform_creature_handle( *owner, character );
     payload["batch"] = batch;
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2267,7 +2267,7 @@ std::optional<bool> invoke_trap_trigger_handler(
     } else {
         payload["item_id"] = sol::lua_nil;
     }
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2347,7 +2347,7 @@ void invoke_plant_lifecycle_handlers(
                 numbers[key] = value;
             }
             payload["numbers"] = std::move( numbers );
-            sol::protected_function callback = handler->second.callback;
+            const sol::protected_function &callback = handler->second.callback;
             callback_scope scope( *owner );
             const sol::protected_function_result result = callback( payload );
             if( !result.valid() ) {
@@ -2388,7 +2388,7 @@ void invoke_martial_art_handler( const std::string_view martial_art_id,
         payload["martial_art_id"] = std::string( martial_art_id );
         payload["phase"] = std::string( phase );
         payload["character"] = platform_creature_handle( *owner, character );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -2435,7 +2435,7 @@ void invoke_technique_application_handler(
     } else {
         payload["weapon_id"] = std::string( weapon_id );
     }
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2469,7 +2469,7 @@ void invoke_item_consumption_handler(
     consumed_item, {
         "platform_item_consumption", consumed_item.uid().get_value(), 0, 0, 0, {}
     }, owner->handle_runtime(), detail::runtime_world_generation_storage() );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2534,7 +2534,7 @@ void invoke_weakpoint_effect_handler(
     payload["accuracy"] = attack.accuracy;
     payload["is_critical"] = attack.is_crit;
     payload["weakpoint_skill"] = attack.wp_skill;
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2571,7 +2571,7 @@ std::optional<bool> invoke_behavior_condition_handler(
         payload["subject"] = platform_creature_handle( *owner, *subject );
     }
 
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2623,7 +2623,7 @@ std::optional<bool> invoke_shopkeeper_whitelist_handler(
     shopkeeper_value["faction_id"] = shopkeeper.get_fac_id().str();
     payload["shopkeeper"] = std::move( shopkeeper_value );
 
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2668,7 +2668,7 @@ std::optional<double> invoke_behavior_score_handler(
         payload["subject"] = platform_creature_handle( *owner, *subject );
     }
 
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2719,7 +2719,7 @@ std::optional<bool> invoke_monster_attack_handler(
                         sol::make_object( *owner->lua,
                                           platform_creature_handle( *owner, *target ) );
 
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2768,7 +2768,7 @@ void invoke_monster_attack_result_handler(
                         sol::make_object( *owner->lua,
                                           platform_creature_handle( *owner, *target ) );
     payload["total_damage"] = total_damage;
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2809,7 +2809,7 @@ void invoke_monster_death_handler(
     point["y"] = position.y();
     point["z"] = position.z();
     payload["position"] = std::move( point );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2850,7 +2850,7 @@ std::optional<bool> invoke_npc_death_handler(
     point["y"] = position.y();
     point["z"] = position.z();
     payload["position"] = std::move( point );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2903,7 +2903,7 @@ void invoke_examine_handler(
     point["y"] = absolute.y();
     point["z"] = absolute.z();
     payload["position"] = std::move( point );
-    sol::protected_function callback = handler->second.callback;
+    const sol::protected_function &callback = handler->second.callback;
     callback_scope scope( *owner );
     const sol::protected_function_result result = callback( payload );
     if( !result.valid() ) {
@@ -2959,7 +2959,7 @@ void invoke_damage_type_handler( const std::string_view damage_id,
                             sol::make_object( *owner->lua,
                                               platform_creature_handle( *owner, *target ) ) :
                             sol::make_object( *owner->lua, sol::lua_nil );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -3018,7 +3018,7 @@ void invoke_ammo_effect_handler( const std::string_view ammo_effect_id,
         point["y"] = position.y();
         point["z"] = position.z();
         payload["position"] = std::move( point );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -3059,7 +3059,7 @@ std::optional<bool> invoke_addiction_type_handler(
         payload["intensity"] = intensity;
         payload["sated_turns"] = sated_turns;
         payload["character"] = platform_creature_handle( *owner, character );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -3108,7 +3108,7 @@ std::optional<double> invoke_character_modifier_handler(
          payload["modifier_id"] = std::string( modifier_id );
         payload["skill_id"] = std::string( skill_id_value );
         payload["character"] = platform_creature_handle( *owner, character );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -3172,7 +3172,7 @@ std::optional<bool> invoke_weather_type_handler(
         location["y"] = sample.location.y();
         location["z"] = sample.location.z();
         payload["location"] = std::move( location );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -3216,7 +3216,7 @@ std::optional<bool> invoke_end_screen_handler(
         sol::table payload = owner->lua->create_table();
         payload["end_screen_id"] = std::string( end_screen_id_value );
         payload["character"] = platform_creature_handle( *owner, character );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -3272,7 +3272,7 @@ bool invoke_activity_type_handler(
         payload["position"] = activity.position;
         payload["name"] = activity.name;
 
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -3393,7 +3393,7 @@ bool invoke_snippet_examine_handler( const std::string_view snippet_id_value,
         payload["category_id"] = category_id;
         payload["item_type_id"] = std::string( item_type_id );
         payload["character"] = platform_creature_handle( *owner, character );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -3452,7 +3452,7 @@ std::optional<double> invoke_magic_type_number_handler(
                             sol::make_object( *owner->lua,
                                               platform_creature_handle( *owner, *caster ) ) :
                             sol::make_object( *owner->lua, sol::lua_nil );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -3528,7 +3528,7 @@ void invoke_magic_type_failure_handler( const std::string_view magic_type_id,
         payload["magic_type_id"] = std::string( magic_type_id );
         payload["spell_id"] = std::string( spell_id );
         payload["caster"] = platform_creature_handle( *owner, caster );
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
@@ -3583,7 +3583,7 @@ std::optional<emission_profile> invoke_emission_profile_handler(
         fallback_value["chance"] = fallback.chance;
         payload["fallback"] = std::move( fallback_value );
 
-        sol::protected_function callback = handler->second.callback;
+        const sol::protected_function &callback = handler->second.callback;
         callback_scope scope( *owner );
         const sol::protected_function_result result = callback( payload );
         if( !result.valid() ) {
