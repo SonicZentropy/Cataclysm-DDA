@@ -96,6 +96,25 @@ struct map_tile_token_owner {
 namespace
 {
 
+// The world services dereference the global game pointer through get_map() and
+// get_avatar().  Fail with a clear error instead of crashing when a callback
+// runs outside an active game (for example around world teardown).
+map &require_world_map()
+{
+    if( g == nullptr ) {
+        throw std::runtime_error( "services.world requires an active game" );
+    }
+    return get_map();
+}
+
+avatar &require_world_avatar()
+{
+    if( g == nullptr ) {
+        throw std::runtime_error( "services.world requires an active game" );
+    }
+    return get_avatar();
+}
+
 constexpr int default_tile_item_limit = 32;
 constexpr int maximum_tile_item_limit = 128;
 constexpr int default_tile_field_limit = 32;
@@ -351,7 +370,7 @@ script_tripoint_coord world_to_absolute(
             "services.world.to_absolute requires a reality-bubble Tripoint" );
     }
 
-    map &here = get_map();
+    map &here = require_world_map();
     if( position.native_scale() == coords::scale::map_square ) {
         const tripoint_abs_ms absolute = here.get_abs(
                                              tripoint_bub_ms(
@@ -383,7 +402,7 @@ script_tripoint_coord world_to_bubble(
             "services.world.to_bubble requires an absolute Tripoint" );
     }
 
-    map &here = get_map();
+    map &here = require_world_map();
     if( position.native_scale() == coords::scale::map_square ) {
         const tripoint_bub_ms local = here.get_bub(
                                           tripoint_abs_ms(
@@ -447,7 +466,7 @@ bool world_has_line_of_sight(
             std::string( api_name ) + " range must be within 0.." +
             std::to_string( MAX_VIEW_DISTANCE ) );
     }
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_bub_ms first_local =
         require_loaded_position( here, first, std::string( api_name ) );
     const tripoint_bub_ms second_local =
@@ -477,7 +496,7 @@ bool world_tile_has_flag(
             std::string( api_name ) +
             " flag must contain 1 to 256 non-control bytes" );
     }
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_bub_ms local = require_loaded_position(
                                       here, position,
                                       std::string( api_name ) );
@@ -491,7 +510,7 @@ int world_light_level(
 {
     constexpr std::string_view api_name =
         "services.world.light_level";
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_bub_ms local = require_loaded_position(
                                       here, position,
                                       std::string( api_name ) );
@@ -510,7 +529,7 @@ int world_field_strength(
             std::string( api_name ) +
             " requires a valid GameId<field>" );
     }
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_bub_ms local = require_loaded_position(
                                       here, position,
                                       std::string( api_name ) );
@@ -1566,7 +1585,7 @@ sol::table find_world_location(
     const location_search_options options =
         read_location_search_options( requested_options );
 
-    map &active_map = get_map();
+    map &active_map = require_world_map();
     map *selected_map = &active_map;
     std::unique_ptr<map> distant_map;
     const bool distant = !active_map.inbounds( origin );
@@ -1784,9 +1803,9 @@ sol::table snapshot_tile(
 
 sol::table world_bounds( sol::this_state lua )
 {
-    map &here = get_map();
+    map &here = require_world_map();
     const int size = here.getmapsize() * SEEX;
-    const int z = get_avatar().pos_bub().z();
+    const int z = require_world_avatar().pos_bub().z();
     const tripoint_abs_ms minimum =
         here.get_abs( tripoint_bub_ms( 0, 0, z ) );
     const tripoint_abs_ms maximum =
@@ -1818,7 +1837,7 @@ sol::table world_region(
     const game_handle_runtime &runtime_generation,
     const std::size_t world_generation )
 {
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_bub_ms local_center =
         require_loaded_position(
             here, center, "services.world.region" );
@@ -1943,7 +1962,7 @@ sol::table world_items_nearby(
 {
     constexpr std::string_view api_name =
         "services.world.items_nearby";
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_bub_ms center =
         require_loaded_position(
             here, origin, std::string( api_name ) );
@@ -2067,7 +2086,7 @@ sol::table world_vehicles(
 {
     const vehicle_options options =
         read_vehicle_options( requested_options );
-    map &here = get_map();
+    map &here = require_world_map();
     VehicleList entries = here.get_vehicles();
     entries.erase(
         std::remove_if(
@@ -2143,7 +2162,7 @@ sol::table transform_line(
     require_id_kind(
         requested_transform, "terrain_furniture_transform",
         std::string( api_name ) );
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_bub_ms first = require_loaded_position(
                                       here, first_position,
                                       std::string( api_name ) );
@@ -2217,7 +2236,7 @@ sol::table emit_field_at(
             std::string( api_name ) +
             " chance must be finite and within 0..1000" );
     }
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_bub_ms local =
         require_loaded_position(
             here, position, std::string( api_name ) );
@@ -2251,7 +2270,7 @@ sol::table spawn_item(
             std::string( api_name ) +
             " quantity is outside its limit" );
     }
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_bub_ms local =
         require_loaded_position(
             here, position, std::string( api_name ) );
@@ -2381,7 +2400,7 @@ sol::table place_world_spawn_items(
     const tripoint_abs_ms absolute = require_absolute_ms(
                                          position,
                                          "services.world item spawning" );
-    map &here = get_map();
+    map &here = require_world_map();
     const bool loaded = here.inbounds( absolute );
     sol::state_view state( lua );
     sol::table items = state.create_table(
@@ -2538,7 +2557,7 @@ sol::table remove_item(
         return make_game_error_result(
                    state, *resolved.error );
     }
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_bub_ms local =
         require_loaded_position(
             here, position, std::string( api_name ) );
@@ -2868,7 +2887,7 @@ sol::table schedule_world_location_copy(
     const time_point when = calendar::turn + delay + 1_seconds;
     schedule_omt_snapshots(
         destination, std::move( snapshots ), when, key );
-    get_avatar().translocators.copy_translocator(
+    require_world_avatar().translocators.copy_translocator(
         source, destination );
     reality_bubble().invalidate_map_cache(
         destination.z() );
@@ -2991,7 +3010,7 @@ std::optional<resolved_map_tile> resolve_map_tile_token(
         return std::nullopt;
     }
 
-    map &here = get_map();
+    map &here = require_world_map();
     const tripoint_abs_ms absolute = token.native_position();
     if( absolute == tripoint_abs_ms::invalid ) {
         error = game_handle_error{
@@ -3680,6 +3699,10 @@ void install_world_api(
         "dimension",
     [require_read]() {
         require_read();
+        if( g == nullptr ) {
+            throw std::runtime_error(
+                "services.world.dimension requires an active game" );
+        }
         return g->get_dimension_prefix().str();
     } );
     world.set_function(

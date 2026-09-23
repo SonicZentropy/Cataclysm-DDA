@@ -65,6 +65,7 @@
 #include "item_wakeup.h"
 #include "json.h"
 #include "line.h"
+#include "lua_platform_loader.h"
 #include "map.h"
 #include "mapdata.h"
 #include "material.h"
@@ -160,6 +161,7 @@ const std::vector<tab_descriptor> &tab_registry()
         r.push_back( { "creatures", [] { return std::make_unique<tab_creatures_view>(); }, {} } );
         r.push_back( { "items",     [] { return std::make_unique<tab_items_view>(); },     {} } );
         r.push_back( { "tiles",     [] { return std::make_unique<tab_tiles_view>(); },     {} } );
+    r.push_back( { "lua",       [] { return std::make_unique<tab_lua_view>(); },       {} } );
         return r;
     }();
     return reg;
@@ -830,6 +832,29 @@ void debug_console::execute()
             continue;
         }
 
+        if( lua_pending ) {
+            lua_pending = false;
+            pending_lua_ok = true;
+            // execute_console runs arbitrary Lua that may call add_msg/popup;
+            // hide the console behind any blocking UI it opens.
+            suspend_draw_ = true;
+            on_out_of_scope restore_draw{ [this]()
+            {
+                suspend_draw_ = false;
+            } };
+            std::string output;
+            std::string error;
+            if( cata::lua_platform::execute_console( pending_lua_mod,
+                    pending_lua_source, output, error ) ) {
+                pending_lua_result = std::move( output );
+            } else {
+                pending_lua_result = error.empty() ? "execution failed" : error;
+                pending_lua_ok = false;
+            }
+            pending_lua_result_ready = true;
+            continue;
+        }
+
         switch( stepper_->tick( ctxt ) ) {
             case step_controller::outcome::quit:
                 return;
@@ -915,6 +940,25 @@ std::optional<debug_console::eval_result_view> debug_console::consume_eval_resul
     eval_result_view rv{ std::move( pending_eval_result ), pending_eval_ok };
     pending_eval_result.clear();
     pending_eval_result_ready = false;
+    return rv;
+}
+
+void debug_console::request_lua_execute( const std::string &mod_id,
+        const std::string &source )
+{
+    pending_lua_mod = mod_id;
+    pending_lua_source = source;
+    lua_pending = true;
+}
+
+std::optional<debug_console::lua_result_view> debug_console::consume_lua_result()
+{
+    if( !pending_lua_result_ready ) {
+        return std::nullopt;
+    }
+    lua_result_view rv{ std::move( pending_lua_result ), pending_lua_ok };
+    pending_lua_result.clear();
+    pending_lua_result_ready = false;
     return rv;
 }
 
@@ -5261,6 +5305,82 @@ void tab_data_view::draw_faction_browser()
     }
 }
 
+
+const char *tab_lua_view::label() const
+{
+    return "Lua";
+}
+
+void tab_lua_view::load_state( const JsonObject &nested )
+{
+    nested.read( "selected_mod", selected_mod );
+    nested.read( "source", source );
+}
+
+void tab_lua_view::save_state( JsonOut &jo ) const
+{
+    jo.member( "selected_mod", selected_mod );
+    jo.member( "source", source );
+}
+
+void tab_lua_view::draw_body( debug_console &host )
+{
+    if( std::optional<debug_console::lua_result_view> rv =
+            host.consume_lua_result() ) {
+        result = std::move( rv->result );
+        result_ok = rv->ok;
+    }
+
+    ImGui::SeparatorText( "Lua console" );
+    if( !cata::lua_platform::is_enabled() ) {
+        ImGui::TextColored( ImVec4( 1.0f, 0.5f, 0.5f, 1.0f ),
+                            "Lua-first Platform is not enabled in this build." );
+        return;
+    }
+
+    const std::vector<std::string> mods = cata::lua_platform::loaded_mod_ids();
+    if( mods.empty() ) {
+        ImGui::TextUnformatted( "No active Lua-first Mod." );
+        return;
+    }
+    if( selected_mod.empty() ||
+        std::find( mods.begin(), mods.end(), selected_mod ) == mods.end() ) {
+        selected_mod = mods.front();
+    }
+
+    ImGui::SetNextItemWidth( 260.0f );
+    if( ImGui::BeginCombo( "##lua_mod", selected_mod.c_str() ) ) {
+        for( const std::string &mod : mods ) {
+            const bool selected = mod == selected_mod;
+            if( ImGui::Selectable( mod.c_str(), selected ) ) {
+                selected_mod = mod;
+            }
+            if( selected ) {
+                ImGui::SetItemDefaultFocus();
+            }
+        }
+        ImGui::EndCombo();
+    }
+
+    ImGui::SetNextItemWidth( -1.0f );
+    ImGui::InputTextMultiline( "##lua_source", &source,
+                               ImVec2( -1.0f, 180.0f ) );
+
+    const bool run = ImGui::Button( "Run##lua_run" );
+    if( ImGui::IsItemHovered() ) {
+        ImGui::SetTooltip( "%s",
+                           "Execute the chunk in the selected Mod state (not sandboxed)" );
+    }
+    if( run && !source.empty() ) {
+        host.request_lua_execute( selected_mod, source );
+    }
+
+    if( !result.empty() ) {
+        const ImVec4 col = result_ok ? ImVec4( 0.6f, 0.9f, 0.6f, 1.0f )
+                           : ImVec4( 1.0f, 0.5f, 0.5f, 1.0f );
+        ImGui::TextColored( col, "%s", result.c_str() );
+    }
+}
 
 const char *tab_trace_view::label() const
 {

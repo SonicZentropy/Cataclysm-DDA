@@ -250,6 +250,21 @@ class tab_items_view : public console_tab_view
         std::optional<std::string> reverted_from_source;
 };
 
+class tab_lua_view : public console_tab_view
+{
+    public:
+        const char *label() const override;
+        void draw_body( debug_console &host ) override;
+        void load_state( const JsonObject &nested ) override;
+        void save_state( JsonOut &jo ) const override;
+
+    private:
+        std::string selected_mod;
+        std::string source;
+        std::string result;
+        bool result_ok = true;
+};
+
 class tab_trace_view : public console_tab_view
 {
     public:
@@ -430,6 +445,17 @@ class debug_console : public cataimgui::window
         };
         std::optional<eval_result_view> consume_eval_result();
 
+        // Lua console handoff. request_lua_execute() snapshots the chunk and
+        // target Mod; outer execute() runs it between frames so Lua output or
+        // a blocking popup does not corrupt the ImGui frame.
+        void request_lua_execute( const std::string &mod_id,
+                                  const std::string &source );
+        struct lua_result_view {
+            std::string result;
+            bool ok = true;
+        };
+        std::optional<lua_result_view> consume_lua_result();
+
         // Trace tab reads; EOC tab clears when the user pins a per-EOC
         // monitor (raw feed becomes redundant).
         void set_eoc_trace_visible( bool v );
@@ -487,6 +513,14 @@ class debug_console : public cataimgui::window
         std::string pending_eval_result;
         bool pending_eval_ok = true;
         bool pending_eval_result_ready = false;
+
+        // Lua console transit buffers (see request_lua_execute).
+        bool lua_pending = false;
+        std::string pending_lua_mod;
+        std::string pending_lua_source;
+        std::string pending_lua_result;
+        bool pending_lua_ok = true;
+        bool pending_lua_result_ready = false;
 
         // Owns the step / play / fast-forward state machine plus the footer
         // controls that drive it. Hidden behind pimpl so the host header does

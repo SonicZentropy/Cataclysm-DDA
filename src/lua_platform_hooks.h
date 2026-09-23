@@ -263,6 +263,19 @@ struct script_hook_spec {
 
 const std::vector<script_hook_spec> &script_hook_specs();
 const script_hook_spec *find_script_hook_spec( std::string_view name );
+
+/**
+ * Worker-thread support.
+ *
+ * Lua execution is main-thread-only.  Observe hooks carry a pointer-free
+ * payload (see native_callback_value's static_assert), so they can be queued
+ * from a worker thread and replayed on the main thread without dangling
+ * references.  Intercept hooks need a synchronous answer and cannot be
+ * deferred, so they conservatively allow and are reported once.
+ */
+void note_native_hook_subscribed( std::string_view name );
+void reset_native_hook_subscriptions();
+void pump_deferred_native_hooks();
 bool script_hook_supports_result( const script_hook_spec &spec,
                                   std::string_view field );
 std::string_view script_hook_mode_name( script_hook_mode mode );

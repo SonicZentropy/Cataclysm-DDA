@@ -227,6 +227,27 @@ bool game::check_mod_data( const std::vector<mod_id> &opts )
             std::cerr << "Error loading data: " << err.what() << std::endl;
         }
 
+        // Validate Lua-first Platform entries in isolated candidate states so a
+        // broken Mod is reported by --check-mods instead of only at world load.
+        if( mod.lua_platform_version != 0 ) {
+            try {
+                std::vector<mod_id> lua_order =
+                    tree.get_dependencies_of_X_as_strings( mod.ident );
+                lua_order.push_back( mod.ident );
+                std::string lua_error;
+                if( !cata::lua_platform::validate_mods(
+                        lua_platform_sources( lua_order ), lua_error ) ) {
+                    std::cerr << "Lua-first Mod validation failed for "
+                              << mod.name() << ": " << lua_error << std::endl;
+                    return false;
+                }
+            } catch( const std::exception &err ) {
+                std::cerr << "Lua-first Mod validation error for "
+                          << mod.name() << ": " << err.what() << std::endl;
+                return false;
+            }
+        }
+
         std::string world_name = world_generator->active_world->world_name;
         world_generator->delete_world( world_name, true );
 

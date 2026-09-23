@@ -1769,6 +1769,16 @@ sol::table possible_items_from_group(
         std::sort( ids.begin(), ids.end() );
         ids.erase( std::unique( ids.begin(), ids.end() ), ids.end() );
     }
+    // A recursive item group can expand to tens of thousands of entries.  Cap
+    // the emitted userdata exactly like every other item enumeration and report
+    // the untruncated count so callers can page instead.
+    const std::size_t total = ids.size();
+    constexpr std::size_t limit =
+        static_cast<std::size_t>( maximum_item_page_size );
+    const bool truncated = total > limit;
+    if( truncated ) {
+        ids.resize( limit );
+    }
 
     sol::state_view state( lua );
     sol::table items = state.create_table(
@@ -1779,7 +1789,8 @@ sol::table possible_items_from_group(
     sol::table value = state.create_table();
     value["group"] = requested_group;
     value["items"] = std::move( items );
-    value["total"] = ids.size();
+    value["total"] = total;
+    value["truncated"] = truncated;
     return value;
 }
 

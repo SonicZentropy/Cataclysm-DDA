@@ -62,6 +62,7 @@
 #include "line.h"
 #include "localized_comparator.h"
 #include "lua_platform_hooks.h"
+#include "lua_platform_loader.h"
 #include "lua_platform_mapgen_dispatch.h"
 #include "magic_ter_furn_transform.h"
 #include "map.h"
@@ -7485,8 +7486,17 @@ void map::draw_map( mapgendata &dat )
     const oter_id &terrain_type = dat.terrain_type();
     const std::string function_key = terrain_type->get_mapgen_id();
 
-    if( !run_mapgen_func( function_key, dat ) &&
-        !cata::lua_platform::dispatch_mapgen_generate( dat ) ) {
+    // A Lua-first Mod that registers a primary mapgen for this concrete OMT
+    // owns the generate phase and takes precedence over the native function.
+    // Otherwise the native generator runs first and Lua stays a fallback.
+    const bool lua_primary =
+        cata::lua_platform::has_primary_mapgen_for( terrain_type.id().str() );
+    const bool generated = lua_primary ?
+                           cata::lua_platform::dispatch_mapgen_generate( dat ) ||
+                           run_mapgen_func( function_key, dat ) :
+                           run_mapgen_func( function_key, dat ) ||
+                           cata::lua_platform::dispatch_mapgen_generate( dat );
+    if( !generated ) {
         if( is_ot_match( "lab", terrain_type, ot_match_type::contains ) ) {
             draw_lab( dat );
         } else {

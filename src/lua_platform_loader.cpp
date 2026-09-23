@@ -40,6 +40,7 @@ extern "C" {
 #endif
 
 #include "lua_platform_bn_compat.h"
+#include "lua_platform_hooks.h"
 #include "lua_platform_runtime.h"
 #include "lua_platform_runtime_internal.h"
 #include "lua_platform_sdk.h"
@@ -567,9 +568,12 @@ runtime_state load_source( const mod_source &source )
             sol::object boyd_object = loaded_object.as<sol::table>()["boyd"];
             if( boyd_object.is<sol::table>() ) {
                 sol::object flush = boyd_object.as<sol::table>()["__sdk_flush"];
-                if( flush.is<sol::function>() ) {
+                if( flush.get_type() == sol::type::function ) {
+                    // Must stay a protected call: sol::function is an unsafe
+                    // lua_call in Release builds, which would lose the Lua
+                    // traceback and unwind the stack through the panic handler.
                     const sol::protected_function_result flush_result =
-                        flush.as<sol::function>()();
+                        flush.as<sol::protected_function>()();
                     if( !flush_result.valid() ) {
                         const sol::error error = flush_result;
                         throw std::runtime_error(
@@ -633,6 +637,9 @@ bool read_mod_definition( const fs::path &root, mod_definition &result, std::str
 bool prepare_mods( const std::vector<mod_source> &sources, std::string &error )
 {
     discard_prepared_mods();
+    // Entries re-register their native hooks; drop the previous generation so
+    // the worker-thread dispatch gate reflects only the candidate.
+    reset_native_hook_subscriptions();
     std::vector<runtime_state> candidate;
     candidate.reserve( sources.size() );
     try {
@@ -781,6 +788,7 @@ void shutdown()
     discard_prepared_mods();
     clear_active_runtimes();
     active_states.clear();
+    reset_native_hook_subscriptions();
 }
 
 std::vector<std::string> loaded_mod_ids()
@@ -1029,6 +1037,9 @@ void after_save( bool success, std::string_view error )
 void on_turn()
 {
     runtime_process_tasks();
+    // Replay observe hooks queued by worker threads before the debug summary so
+    // their dispatch counts are included in this turn's report.
+    pump_deferred_native_hooks();
     // Emit one aggregated dispatch summary per turn instead of one log line per
     // firing, so LUA_PLATFORM_DEBUG stays useful without per-call I/O.
     debug_dispatch_flush();

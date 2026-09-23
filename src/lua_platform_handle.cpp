@@ -24,6 +24,24 @@
 namespace cata::lua_platform
 {
 
+namespace
+{
+// Non-zero only while a death/fatal hook is dispatching, so the liveness check
+// can admit the dying creature the hook was handed.  Thread-local because each
+// Lua runtime and its callbacks stay on the thread that owns the dispatch.
+thread_local int death_handle_depth = 0;
+} // namespace
+
+death_handle_scope::death_handle_scope() noexcept
+{
+    ++death_handle_depth;
+}
+
+death_handle_scope::~death_handle_scope() noexcept
+{
+    --death_handle_depth;
+}
+
 struct item_handle_identity_state {
     // Zero is reserved for handles that do not carry a generation-safe Item
     // identity.  A newly registered live Item therefore starts at generation
@@ -573,7 +591,7 @@ std::optional<game_handle_error> game_handle::validation_error(
             if( !creature_ || creature_.get() == nullptr ) {
                 return destroyed_error( kind_ );
             }
-            if( creature_.get()->is_dead_state() ) {
+            if( death_handle_depth == 0 && creature_.get()->is_dead_state() ) {
                 return dead_error( kind_ );
             }
             if( avatar_stable_id_ ) {

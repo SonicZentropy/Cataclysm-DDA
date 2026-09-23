@@ -1322,21 +1322,22 @@ static void dispatch_platform_event( const cata::event &event, const item *event
             continue;
         }
         const std::vector<std::string> handler_ids = subscription->second;
+        // Build the payload once per runtime and share it across that runtime's
+        // handlers; the conversion is pure, so per-handler rebuilds were waste.
+        sol::object event_payload;
+        try {
+            event_payload = sol::make_object(
+                                *owner->lua, event_to_lua( *owner, event, characters,
+                                        event_item, alpha_actor,
+                                        beta_actor ) );
+        } catch( const std::exception &exception ) {
+            DebugLog( D_ERROR, D_MAIN ) << "Lua-first event payload for '"
+                                        << owner->mod_id << ':' << event_name
+                                        << "' failed: " << exception.what();
+            continue;
+        }
         for( const std::string &handler_id : handler_ids ) {
-            try {
-                pending.push_back( {
-                    owner,
-                    handler_id,
-                    sol::make_object(
-                        *owner->lua, event_to_lua( *owner, event, characters,
-                                                   event_item, alpha_actor,
-                                                   beta_actor ) )
-                } );
-            } catch( const std::exception &exception ) {
-                DebugLog( D_ERROR, D_MAIN ) << "Lua-first event payload for '"
-                                            << owner->mod_id << ':' << event_name << ':'
-                                            << handler_id << "' failed: " << exception.what();
-            }
+            pending.push_back( { owner, handler_id, event_payload } );
         }
     }
     for( const pending_callback &callback : pending ) {
@@ -1582,6 +1583,9 @@ void install_runtime_callback_api(
             return entry.priority < priority;
         } );
         handlers.insert( position, subscription );
+        // Publish the subscription to the thread-safe worker-dispatch gate so a
+        // worker thread can queue observe hooks without touching runtime state.
+        cata::lua_platform::note_native_hook_subscribed( hook_name );
     } );
     runtime_api.set_function( "dialogue_topic", [weak]( const std::string & topic_id,
     const sol::object & handler ) {

@@ -10,15 +10,21 @@
 #include <safe_reference.h>
 #include <algorithm>
 #include <chrono>
+#include <deque>
 #include <exception>
+#include <mutex>
+#include <optional>
 #include <ostream>
 #include <stdexcept>
+#include <unordered_set>
+#include <utility>
 
 #include "character.h"
 #include "debug.h"
 #include "item.h"
 #include "item_location.h"
 #include "lua_platform_dialogue.h"
+#include "lua_platform_handle.h"
 #include "lua_platform_runtime.h"
 #include "talker.h"
 #include "thread_pool.h"
@@ -226,12 +232,108 @@ bool native_hook_contract_exists( const std::string_view name )
     return find_script_hook_spec( name ) != nullptr;
 }
 
+namespace
+{
+
+// Shared by registration (main thread) and worker-thread dispatch.  Reads are
+// rare enough that one mutex is preferable to a lock-free structure here.
+std::mutex offthread_mutex;
+std::unordered_set<std::string> subscribed_hook_names;
+std::unordered_set<std::string> warned_offthread_intercepts;
+std::deque<std::pair<std::string, native_callback_arguments>> deferred_hooks;
+constexpr std::size_t maximum_deferred_hooks = 1024;
+
+bool native_hook_is_observe( const std::string_view name )
+{
+    const script_hook_spec *spec = find_script_hook_spec( name );
+    return spec != nullptr && spec->mode == script_hook_mode::observe;
+}
+
+bool native_hook_has_subscriber( const std::string_view name )
+{
+    std::lock_guard<std::mutex> lock( offthread_mutex );
+    return subscribed_hook_names.count( std::string( name ) ) != 0;
+}
+
+void defer_native_hook( const std::string_view name,
+                        const native_callback_arguments &arguments )
+{
+    std::lock_guard<std::mutex> lock( offthread_mutex );
+    if( deferred_hooks.size() >= maximum_deferred_hooks ) {
+        return;
+    }
+    deferred_hooks.emplace_back( std::string( name ), arguments );
+}
+
+void warn_offthread_intercept( const std::string_view name )
+{
+    std::lock_guard<std::mutex> lock( offthread_mutex );
+    if( !warned_offthread_intercepts.emplace( name ).second ) {
+        return;
+    }
+    DebugLog( D_WARNING, D_MAIN )
+            << "Lua-first intercept hook '" << name
+            << "' fired on a worker thread and was skipped (main-thread only)";
+}
+
+} // namespace
+
+void note_native_hook_subscribed( const std::string_view name )
+{
+    std::lock_guard<std::mutex> lock( offthread_mutex );
+    subscribed_hook_names.emplace( name );
+}
+
+void reset_native_hook_subscriptions()
+{
+    std::lock_guard<std::mutex> lock( offthread_mutex );
+    subscribed_hook_names.clear();
+    warned_offthread_intercepts.clear();
+    deferred_hooks.clear();
+}
+
+void pump_deferred_native_hooks()
+{
+    std::deque<std::pair<std::string, native_callback_arguments>> pending;
+    {
+        std::lock_guard<std::mutex> lock( offthread_mutex );
+        pending.swap( deferred_hooks );
+    }
+    for( const auto &entry : pending ) {
+        try {
+            static_cast<void>(
+                dispatch_runtime_hook( entry.first, entry.second, {} ) );
+        } catch( const std::exception &exception ) {
+            DebugLog( D_ERROR, D_MAIN )
+                    << "Lua-first deferred native hook '" << entry.first
+                    << "' failed: " << exception.what();
+        }
+    }
+}
+
 native_hook_result dispatch_native_hook_result(
     const std::string_view name,
     const native_callback_arguments &arguments )
 {
     if( is_pool_worker_thread() ) {
+        // Observe hooks are pointer-free and safe to replay later; intercept
+        // hooks need an immediate answer and cannot be deferred.
+        if( native_hook_has_subscriber( name ) ) {
+            if( native_hook_is_observe( name ) ) {
+                defer_native_hook( name, arguments );
+            } else {
+                warn_offthread_intercept( name );
+            }
+        }
         return {};
+    }
+    // Death and fatal hooks run after the creature has already entered its dead
+    // state, so admit the dying handle for the duration of the dispatch.
+    const bool death_context = name.find( "_death" ) != std::string_view::npos ||
+                               name.find( "_fatal" ) != std::string_view::npos;
+    std::optional<death_handle_scope> death_scope;
+    if( death_context ) {
+        death_scope.emplace();
     }
     const bool debug = debug_dispatch_enabled();
     const std::chrono::steady_clock::time_point start =
@@ -299,13 +401,26 @@ bool dispatch_npc_fatal( Character &character, const Creature *killer )
 
 bool has_native_hook( const std::string_view name )
 {
-    return !is_pool_worker_thread() && has_runtime_hook( name );
+    if( is_pool_worker_thread() ) {
+        if( !native_hook_has_subscriber( name ) ) {
+            return false;
+        }
+        if( !native_hook_is_observe( name ) ) {
+            warn_offthread_intercept( name );
+            return false;
+        }
+        // Report observe hooks as present so the caller builds the payload and
+        // dispatch_native_hook_result() queues it for main-thread replay.
+        return true;
+    }
+    return has_runtime_hook( name );
 }
 
 std::vector<std::string> collect_native_mapgen_factory_usages(
     const std::vector<std::string> &candidates )
 {
     if( is_pool_worker_thread() ) {
+        warn_offthread_intercept( "on_make_mapgen_factory_list" );
         return {};
     }
     return dispatch_native_hook_result(

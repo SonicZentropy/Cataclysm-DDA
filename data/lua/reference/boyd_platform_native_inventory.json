@@ -673,7 +673,7 @@
         "namespace": "boyd",
         "source": {
           "path": "src/lua_platform_loader.cpp",
-          "line": 392
+          "line": 393
         },
         "direct_roots": []
       },
@@ -683,7 +683,7 @@
         "namespace": "boyd",
         "source": {
           "path": "src/lua_platform_loader.cpp",
-          "line": 281
+          "line": 282
         },
         "direct_roots": [
           "ModDefinition"
@@ -708,7 +708,7 @@
         "namespace": "boyd",
         "source": {
           "path": "src/lua_platform_runtime_hooks.cpp",
-          "line": 1385
+          "line": 1386
         },
         "direct_roots": []
       },
@@ -1014,7 +1014,7 @@
         "namespace": "global",
         "source": {
           "path": "src/lua_platform_handle.cpp",
-          "line": 1092
+          "line": 1110
         },
         "direct_roots": [
           "GameHandle"
@@ -1099,7 +1099,7 @@
         "namespace": "global",
         "source": {
           "path": "src/lua_platform_world.cpp",
-          "line": 3568
+          "line": 3587
         },
         "direct_roots": [
           "MapTileToken"
@@ -1137,7 +1137,7 @@
         "callee": "platform_v1.install_mod_definition",
         "source": {
           "path": "src/lua_platform_loader.cpp",
-          "line": 407
+          "line": 408
         },
         "surfaces": [
           "platform_v1"
@@ -1148,7 +1148,7 @@
         "callee": "platform_v1.install_runtime_api",
         "source": {
           "path": "src/lua_platform_loader.cpp",
-          "line": 409
+          "line": 410
         },
         "surfaces": [
           "platform_v1"
@@ -9292,7 +9292,7 @@
       "registration_name": "GameHandle",
       "registration": {
         "path": "src/lua_platform_handle.cpp",
-        "line": 1098,
+        "line": 1116,
         "installer": "shared.install_game_handle_api",
         "namespace": "global"
       },
@@ -9336,7 +9336,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_handle.cpp",
-                "line": 1102
+                "line": 1120
               }
             ]
           },
@@ -9353,7 +9353,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_handle.cpp",
-                "line": 1106
+                "line": 1124
               }
             ]
           },
@@ -9370,7 +9370,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_handle.cpp",
-                "line": 1100
+                "line": 1118
               }
             ]
           },
@@ -9387,7 +9387,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_handle.cpp",
-                "line": 1103
+                "line": 1121
               }
             ]
           },
@@ -9526,7 +9526,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_handle.cpp",
-                "line": 1111
+                "line": 1129
               }
             ]
           },
@@ -9543,7 +9543,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_handle.cpp",
-                "line": 1101
+                "line": 1119
               }
             ]
           }
@@ -12358,7 +12358,7 @@
       "registration_name": "MapTileToken",
       "registration": {
         "path": "src/lua_platform_world.cpp",
-        "line": 3576,
+        "line": 3595,
         "installer": "shared.install_map_api",
         "namespace": "global"
       },
@@ -12396,7 +12396,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_world.cpp",
-                "line": 3602
+                "line": 3621
               }
             ]
           },
@@ -12413,7 +12413,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_world.cpp",
-                "line": 3600
+                "line": 3619
               }
             ]
           },
@@ -12428,7 +12428,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_world.cpp",
-                "line": 3591
+                "line": 3610
               }
             ]
           },
@@ -12445,7 +12445,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_world.cpp",
-                "line": 3589
+                "line": 3608
               }
             ]
           },
@@ -12460,7 +12460,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_world.cpp",
-                "line": 3578
+                "line": 3597
               }
             ]
           },
@@ -12477,7 +12477,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_world.cpp",
-                "line": 3585
+                "line": 3604
               }
             ]
           },
@@ -12494,7 +12494,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_world.cpp",
-                "line": 3587
+                "line": 3606
               }
             ]
           }
@@ -13692,7 +13692,7 @@
       "registration_name": "_ModDefinitionNative",
       "registration": {
         "path": "src/lua_platform_loader.cpp",
-        "line": 283,
+        "line": 284,
         "installer": "platform_v1.install_mod_definition",
         "namespace": "boyd"
       },
@@ -13727,7 +13727,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 325
+                "line": 326
               }
             ]
           },
@@ -13742,7 +13742,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 341
+                "line": 342
               }
             ]
           },
@@ -13757,7 +13757,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 349
+                "line": 350
               }
             ]
           },
@@ -13772,7 +13772,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 317
+                "line": 318
               }
             ]
           },
@@ -13787,7 +13787,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 333
+                "line": 334
               }
             ]
           },
@@ -13802,7 +13802,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 309
+                "line": 310
               }
             ]
           },
@@ -13817,7 +13817,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 285
+                "line": 286
               }
             ]
           },
@@ -13832,7 +13832,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 293
+                "line": 294
               }
             ]
           },
@@ -13949,7 +13949,7 @@
             "evidence": [
               {
                 "path": "src/lua_platform_loader.cpp",
-                "line": 301
+                "line": 302
               }
             ]
           }

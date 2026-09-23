@@ -269,6 +269,23 @@ void retire_camp_handle_identity( const basecamp &value );
 /** Retire all handles for a vehicle replacement or destruction boundary. */
 void retire_vehicle_handle_identity( vehicle &value );
 
+/**
+ * Permit dead creatures to resolve while a death/fatal native hook runs.
+ *
+ * Death and fatal hooks fire after the creature has entered its dead state, so
+ * the ordinary liveness check would reject the very handle the hook was handed.
+ * The guard is thread-local and strictly scoped to the dispatch; no handle
+ * survives a callback as a usable reference to a dead creature.
+ */
+class death_handle_scope
+{
+    public:
+        death_handle_scope() noexcept;
+        ~death_handle_scope() noexcept;
+        death_handle_scope( const death_handle_scope & ) = delete;
+        death_handle_scope &operator=( const death_handle_scope & ) = delete;
+};
+
 std::string_view game_handle_kind_name( game_handle_kind kind );
 
 // Standard Lua API result envelopes.  Native pointers are never accepted here:

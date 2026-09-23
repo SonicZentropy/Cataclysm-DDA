@@ -299,9 +299,11 @@ void mod_manager::load_lua_platform_mod( const cata_path &root )
     if( file_exist( root / "mod.lua" ) ) {
         if( !cata::lua_platform::read_mod_definition( root.get_unrelative_path(), definition,
                 platform_error ) ) {
+            // Keep the Mod discoverable so the mod list and activation path can
+            // report why it is unavailable.  Returning here used to drop it
+            // silently because lua_platform_error was never stored.
             DebugLog( D_WARNING, D_MAIN ) << "Rejected Lua-first Mod at " << root
                                           << ": " << platform_error;
-            return;
         }
     }
 
