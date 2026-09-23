@@ -4,9 +4,19 @@ assert(boyd.platform_version == 1,
 local behaviour = require("runtime.behaviour")
 local token_content = require("content.token")
 
-boyd.runtime.handler("activate_example_token", behaviour.activate, 1)
-boyd.runtime.handler("world_ready", behaviour.world_ready, 1)
-boyd.runtime.handler("remind", behaviour.remind, 1)
-boyd.runtime.on("world_ready", "world_ready")
+-- boyd.mod stages content and registers callbacks, so no handler table and no
+-- string ids are needed for hooks or events.
+local mod = boyd.mod {
+    id = __BOYD_LUA_FIRST_MOD_ID__,
+    name = "Complete Lua example",
+}
 
-token_content.register(boyd)
+-- Content builders stage their definitions and add them once the entry ends.
+token_content.register(mod)
+
+-- Lifecycle events take plain functions.
+mod:event("world_ready", behaviour.world_ready)
+
+-- Persisted callbacks need a stable name; mod:handler registers one.
+mod:handler("activate_example_token", behaviour.activate, 1)
+mod:handler("remind", behaviour.remind, 1)

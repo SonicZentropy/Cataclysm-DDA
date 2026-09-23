@@ -27,7 +27,7 @@ ordinary Lua functions and modules; do not recreate EOC key tables.
 The `runtime/` directory is only a suggested organization.  The loader does
 not require it, and the scaffold command never overwrites generated files.
 Likewise, `content/token.lua` is an ordinary root-local module with a
-`register(boyd)` function, not a special loader convention.  Add sibling
+`register(mod)` function, not a special loader convention.  Add sibling
 modules, compose them from `main.lua`, or replace this layout entirely; only
 the root entry point is conventional.  During scaffolding, the target
 directory name becomes the zero-configuration Mod id and is inserted as the

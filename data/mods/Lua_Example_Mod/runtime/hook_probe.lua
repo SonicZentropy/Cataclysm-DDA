@@ -1,9 +1,11 @@
 local boyd = require("boyd")
 
--- Permanent hook probe.  Every Platform v1 native hook is subscribed once so an
--- in-game session proves that the engine dispatches it.  Counters are silent by
--- default; enable verbose mode from the codex to also emit a notice per firing.
--- The probe always returns true so interceptable hooks keep native behaviour.
+-- Permanent hook probe.  Every observe hook and every boolean-returning
+-- intercept hook is subscribed once so an in-game session proves that the
+-- engine dispatches it.  Intercept hooks whose result is not a plain
+-- allow/deny boolean are not subscribed here.  Counters are silent by default;
+-- enable verbose mode from the codex to also emit a notice per firing.  The
+-- probe always returns true so interceptable hooks keep native behaviour.
 
 local probe = {}
 

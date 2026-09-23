@@ -36,6 +36,22 @@ local function register_named( name, fn, version )
     return name
 end
 
+-- Derive a stable handler name from a function's source location so a persisted
+-- callback survives save/load and hot reload without a hand-written id.  The
+-- name is deterministic as long as the function does not move in its file.
+local function auto_name( fn )
+    local info = debug.getinfo( fn, "Sl" )
+    if info == nil then
+        return nil
+    end
+    local source = info.short_src or info.source or "?"
+    source = source:gsub( "^@", "" ):gsub( "[^%w_%-%.]", "_" )
+    if #source > 96 then
+        source = source:sub( #source - 95 )
+    end
+    return "auto:" .. source .. ":" .. tostring( info.linedefined or 0 )
+end
+
 local builders = {
     item = "Item", recipe = "Recipe", requirement = "Requirement",
     tool_quality = "ToolQuality", proficiency = "Proficiency",
@@ -130,7 +146,23 @@ function boyd.mod( definition )
         boyd.runtime.on( event_name, fn )
     end
 
+    -- Both forms are accepted:
+    --   mod:after( delay, name, fn, payload, options )
+    --   mod:after( delay, fn, payload, options )        -- name derived
     function mod:after( delay, name, fn, payload, options )
+        if type( name ) == "function" then
+            local scheduled_fn = name
+            local scheduled_payload = fn
+            local scheduled_options = payload
+            name = auto_name( scheduled_fn )
+            if name == nil then
+                error( "mod:after requires an explicit name when the callback " ..
+                       "source location cannot be determined" )
+            end
+            fn = scheduled_fn
+            payload = scheduled_payload
+            options = scheduled_options
+        end
         options = options or {}
         register_named( name, fn, options.version )
         return boyd.tasks.after( delay, name, payload, options.version,
@@ -138,6 +170,19 @@ function boyd.mod( definition )
     end
 
     function mod:every( interval, name, fn, payload, options )
+        if type( name ) == "function" then
+            local scheduled_fn = name
+            local scheduled_payload = fn
+            local scheduled_options = payload
+            name = auto_name( scheduled_fn )
+            if name == nil then
+                error( "mod:every requires an explicit name when the callback " ..
+                       "source location cannot be determined" )
+            end
+            fn = scheduled_fn
+            payload = scheduled_payload
+            options = scheduled_options
+        end
         options = options or {}
         register_named( name, fn, options.version )
         return boyd.tasks.every( interval, name, payload, options.version,

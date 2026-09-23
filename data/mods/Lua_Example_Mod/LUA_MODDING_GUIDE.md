@@ -580,8 +580,10 @@ Hooks let you observe or intercept engine actions. Subscribe with
 `{ allow = false }`).
 
 This example ships a permanent probe (`runtime/hook_probe.lua`) that subscribes
-to every wired native hook, counts firings, and returns `true` so interceptable
-hooks keep native behaviour. It subscribes only when
+to every observe hook plus the boolean-returning intercept hooks, counts
+firings, and returns `true` so interceptable hooks keep native behaviour.
+Intercept hooks whose result is not a plain allow/deny boolean are not
+subscribed by the probe. It subscribes only when
 `LUA_PLATFORM_HOOK_PROBE` is enabled (Options → Debug). Read the counters from
 the codex **Live State Inspector**, and toggle per-firing notices from the
 **Sandbox → Toggle hook probe verbose mode** entry.
@@ -750,7 +752,7 @@ The appendix lists the function names implemented for each domain. Highlights:
 - `boyd.services.npcs` / `npc_services` / `followers` — NPC classes, followers,
   dialogue, services, orders, missions.
 - `boyd.services.vehicles` — parts, fuels, spawn/destroy, controls, repair.
-- `boyd.services.magic` / `spells` — spells, mana, leveling, casting.
+- `boyd.services.spells` — spells, mana, leveling, casting.
 - `boyd.services.mutations` — grant/remove/replace, activation, purifiability.
 - `boyd.services.camps` — camp core, tasks, resources, workers.
 - `boyd.services.factions` / `hordes` / `zones` / `weather` / `trade` —
@@ -1076,7 +1078,7 @@ variables, vehicles, vitamins, weather, world, wounds, zones`
 - vehicles: `get, parts, fuels, spawn, destroy, stop, set_part_enabled,
   set_cruise_velocity, open_part_service, quote_full_repair, start_full_repair,
   rename, set_owner, value, prototype_value`
-- magic: `learn, forget, knows, list, get, gain_experience, gain_levels,
+- spells: `learn, forget, knows, list, get, gain_experience, gain_levels,
   set_level, set_experience, mana, modify_mana, queue_cast, school_level,
   definition, definitions`
 - mutations: `grant, remove, remove_category, remove_type, replace, has, list,

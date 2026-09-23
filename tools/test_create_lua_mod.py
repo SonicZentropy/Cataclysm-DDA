@@ -31,8 +31,9 @@ class CreateLuaModTest(unittest.TestCase):
                 for path in files
                 if path.suffix == ".lua"
             )
-            self.assertIn("boyd.content.Item", source)
-            self.assertIn("boyd.content.Recipe", source)
+            self.assertIn("boyd.mod", source)
+            self.assertIn("mod:item", source)
+            self.assertIn("mod:recipe", source)
             self.assertNotIn("run_eoc", source)
             self.assertIn(
                 'local MOD_ID = "complete"',

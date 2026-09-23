@@ -2,8 +2,9 @@ local token_content = {}
 local MOD_ID = __BOYD_LUA_FIRST_MOD_ID__
 local TOKEN_ID = MOD_ID .. "_example_token"
 
-function token_content.register(boyd)
-    local token = boyd.content.Item {
+function token_content.register(mod)
+    -- mod:item / mod:recipe stage the definition and add it once the entry ends.
+    local token = mod:item {
         id = TOKEN_ID,
         name = "Lua example token",
         description = "A native item defined entirely by Lua-first Platform code.",
@@ -14,9 +15,8 @@ function token_content.register(boyd)
     token:price_cents(500)
     token:material("steel", 1)
     token:on_use("activate_example_token", "Activate Lua token")
-    boyd.content.add(token)
 
-    local recipe = boyd.content.Recipe {
+    local recipe = mod:recipe {
         id = TOKEN_ID,
         result = TOKEN_ID,
         category = "CC_OTHER",
@@ -27,7 +27,6 @@ function token_content.register(boyd)
         autolearn = true,
     }
     recipe:component("scrap", 1)
-    boyd.content.add(recipe)
 end
 
 return token_content
