@@ -68,6 +68,18 @@ end, "Contemplate the rock")
 
 That is a complete, discoverable, loadable mod: an item with a use action.
 
+You can scaffold the same structure, with metadata, instead of writing it by
+hand:
+
+```sh
+python3 tools/create_lua_mod.py /path/My_Mod --template minimal \
+    --name "My Mod" --version "1.0.0" --author "you"
+```
+
+The scaffolder emits `main.lua`, a root `mod.lua` metadata module, and optional
+LuaLS editor files. On Windows without a `python3` shim, use `python` or `py -3`;
+pass `--no-metadata` to omit `mod.lua`.
+
 ### How loading works
 
 1. The engine scans mod directories for `main.lua` (or `mod.lua`).
