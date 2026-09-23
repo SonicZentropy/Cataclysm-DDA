@@ -16,6 +16,7 @@
 #include <optional>
 #include <ostream>
 #include <stdexcept>
+#include <unordered_map>
 #include <unordered_set>
 #include <utility>
 
@@ -877,15 +878,31 @@ const std::vector<script_hook_spec> &script_hook_specs()
     return specs;
 }
 
+// Hook dispatch resolves the spec repeatedly (once per result field check and
+// once per boolean interpretation), so replace the linear scan over every spec
+// with a one-time index.  Keys are the specs' static string literals.
+const std::unordered_map<std::string_view, const script_hook_spec *> &
+script_hook_index()
+{
+    static const std::unordered_map<std::string_view, const script_hook_spec *>
+    index = []() {
+        const std::vector<script_hook_spec> &specs = script_hook_specs();
+        std::unordered_map<std::string_view, const script_hook_spec *> result;
+        result.reserve( specs.size() );
+        for( const script_hook_spec &spec : specs ) {
+            result.emplace( spec.name, &spec );
+        }
+        return result;
+    }();
+    return index;
+}
+
 const script_hook_spec *find_script_hook_spec( const std::string_view name )
 {
-    const std::vector<script_hook_spec> &specs = script_hook_specs();
-    const auto found = std::find_if(
-                           specs.begin(), specs.end(),
-    [name]( const script_hook_spec & spec ) {
-        return spec.name == name;
-    } );
-    return found == specs.end() ? nullptr : &*found;
+    const std::unordered_map<std::string_view, const script_hook_spec *> &index =
+        script_hook_index();
+    const auto found = index.find( name );
+    return found == index.end() ? nullptr : found->second;
 }
 
 bool script_hook_supports_result(
