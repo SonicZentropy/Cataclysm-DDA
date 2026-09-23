@@ -592,22 +592,24 @@ void game::load_world_modfiles()
     if( !cata::lua_platform::prepare_mods( lua_platform_sources( mods ), platform_error ) ) {
         throw std::runtime_error( "Error loading Lua-first Platform Mods: " + platform_error );
     }
-    if( !cata::lua_platform::apply_prepared_content( platform_error ) ) {
-        cata::lua_platform::discard_prepared_mods();
-        throw std::runtime_error( "Error applying Lua-first native content: " + platform_error );
-    }
+    // Any failure after a candidate is prepared must drop it, including an
+    // exception from content application or global finalization, so partially
+    // applied native content cannot leak.
     try {
+        if( !cata::lua_platform::apply_prepared_content( platform_error ) ) {
+            throw std::runtime_error( "Error applying Lua-first native content: " +
+                                      platform_error );
+        }
         DynamicDataLoader::get_instance().finalize_loaded_data();
+        if( !cata::lua_platform::validate_finalized_prepared_content( platform_error ) ) {
+            throw std::runtime_error( "Error finalizing Lua-first native content: " +
+                                      platform_error );
+        }
+        cata::lua_platform::commit_prepared_mods();
     } catch( ... ) {
         cata::lua_platform::discard_prepared_mods();
         throw;
     }
-    if( !cata::lua_platform::validate_finalized_prepared_content( platform_error ) ) {
-        cata::lua_platform::discard_prepared_mods();
-        throw std::runtime_error( "Error finalizing Lua-first native content: " +
-                                  platform_error );
-    }
-    cata::lua_platform::commit_prepared_mods();
     if constexpr( cata::lua_platform::is_enabled() ) {
         const std::vector<std::string> active = cata::lua_platform::loaded_mod_ids();
         DebugLog( D_INFO, D_MAIN ) << "Lua-first Platform active Mods: " << active.size();
