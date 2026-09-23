@@ -1599,6 +1599,22 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
 
 
     sol::table services = lua.create_table();
+    // Heavier domain tables are built on first access instead of for every Mod
+    // state.  Only installers that register no usertypes and set no direct
+    // services functions are deferred, and every value type a deferred domain
+    // can return is registered eagerly by the foundational installers, so a
+    // deferred domain never resolves an unregistered metatable.
+    auto lazy_installers =
+        std::make_shared<std::unordered_map<std::string, std::function<void()>>>();
+    // The state outlives every runtime it owns, so a stored pointer stays valid
+    // for the life of the deferred installers.
+    sol::state *const lazy_lua_state = &lua;
+    const auto register_lazy = [lazy_installers](
+    std::initializer_list<const char *> domains, std::function<void()> installer ) {
+        for( const char *domain : domains ) {
+            ( *lazy_installers )[domain] = installer;
+        }
+    };
     services.set_function( "format", [weak]( const std::string & text,
     const sol::table & arguments ) -> std::string {
         require_live_runtime( weak, "services.format" );
@@ -1865,16 +1881,25 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
     // may return them, so a domain function can never resolve an unregistered
     // metatable.
     cata::lua_platform::install_value_type_api( lua, services, require_read );
-    cata::lua_platform::install_registry_api( lua, services, require_read, require_read );
+    register_lazy( { "registry" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_registry_api( *lazy_lua_state, services, require_read, require_read );
+    } );
     cata::lua_platform::install_time_api( services, require_read, require_write );
     cata::lua_platform::install_game_handle_api( lua, services, runtime_generation,
             world_generation, require_read );
     cata::lua_platform::install_mapgen_service_api(
         services, runtime_generation, world_generation, require_read, require_write );
-    cata::lua_platform::install_creature_api( services, runtime_generation, world_generation,
-            require_read, require_write );
-    cata::lua_platform::install_effect_api( services, runtime_generation, world_generation,
-                                            require_read, require_write );
+    register_lazy( { "characters", "creatures", "monsters" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_creature_api( services, runtime_generation, world_generation,
+                    require_read, require_write );
+    } );
+    register_lazy( { "effects" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_effect_api( services, runtime_generation, world_generation,
+                                                    require_read, require_write );
+    } );
     cata::lua_platform::install_bionic_api( services, runtime_generation, world_generation,
                                             require_read, require_write );
     sol::table bionics = services["bionics"];
@@ -2143,21 +2168,42 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
                    lua_state, sol::make_object( lua_state, std::move( value ) ) );
     } );
     services["wounds"] = std::move( wounds );
-    cata::lua_platform::install_mutation_api( services, runtime_generation, world_generation,
-            require_read, require_write );
-    cata::lua_platform::install_skill_api( services, runtime_generation, world_generation,
-                                           require_read, require_write );
-    cata::lua_platform::install_proficiency_api( services, runtime_generation, world_generation,
-            require_read, require_write );
-    cata::lua_platform::install_vitamin_api( services, runtime_generation, world_generation,
-            require_read, require_write );
-    cata::lua_platform::install_addiction_api( services, runtime_generation, world_generation,
-            require_read, require_write );
-    cata::lua_platform::install_need_api( services, runtime_generation, world_generation,
-                                          require_read, require_write );
-    cata::lua_platform::install_activity_api(
-        services, runtime_generation, world_generation,
-        require_read, require_write );
+    register_lazy( { "mutations" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_mutation_api( services, runtime_generation, world_generation,
+                    require_read, require_write );
+    } );
+    register_lazy( { "skills" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_skill_api( services, runtime_generation, world_generation,
+                                                   require_read, require_write );
+    } );
+    register_lazy( { "proficiencies" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_proficiency_api( services, runtime_generation, world_generation,
+                    require_read, require_write );
+    } );
+    register_lazy( { "vitamins" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_vitamin_api( services, runtime_generation, world_generation,
+                    require_read, require_write );
+    } );
+    register_lazy( { "addictions" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_addiction_api( services, runtime_generation, world_generation,
+                    require_read, require_write );
+    } );
+    register_lazy( { "needs" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_need_api( services, runtime_generation, world_generation,
+                                                  require_read, require_write );
+    } );
+    register_lazy( { "activities" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_activity_api(
+                services, runtime_generation, world_generation,
+                require_read, require_write );
+    } );
     sol::table morale = lua.create_table();
     morale.set_function( "add", [require_write, runtime_generation, world_generation](
                              sol::this_state state, const cata::lua_platform::game_handle & handle,
@@ -2335,21 +2381,33 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
                    lua_state, sol::make_object( lua_state, std::move( value ) ) );
     } );
     services["martial_arts"] = std::move( martial_arts );
-    cata::lua_platform::install_vehicle_api( services, runtime_generation, world_generation,
-            require_read, require_write );
-    cata::lua_platform::install_npc_api(
-        services, runtime_generation, world_generation,
-        require_read, require_write, runtime_npc_identity_changed );
+    register_lazy( { "vehicles" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_vehicle_api( services, runtime_generation, world_generation,
+                    require_read, require_write );
+    } );
+    register_lazy( { "npcs" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_npc_api(
+                services, runtime_generation, world_generation,
+                require_read, require_write, runtime_npc_identity_changed );
+    } );
     cata::lua_platform::install_trade_api( services, runtime_generation, world_generation,
                                            require_read, require_write );
-    cata::lua_platform::install_magic_api( services, runtime_generation, world_generation,
-                                           require_read, require_write );
+    register_lazy( { "spells" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_magic_api( services, runtime_generation, world_generation,
+                                                   require_read, require_write );
+    } );
     cata::lua_platform::install_mission_api( services, runtime_generation, world_generation,
             require_read, require_write );
     cata::lua_platform::install_horde_api( services, runtime_generation, world_generation,
                                            require_read, require_write );
-    cata::lua_platform::install_world_api( services, runtime_generation, world_generation,
-                                           require_read, require_write );
+    register_lazy( { "world" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_world_api( services, runtime_generation, world_generation,
+                                                   require_read, require_write );
+    } );
     cata::lua_platform::install_map_api( services, runtime_generation, world_generation,
                                          require_read, require_write );
     cata::lua_platform::install_item_api( services, runtime_generation, world_generation,
@@ -2439,14 +2497,23 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
                    lua_state, sol::make_object( lua_state, changed ) );
     } );
     services["achievements"] = std::move( achievements );
-    cata::lua_platform::install_statistics_api( services, require_read );
-    cata::lua_platform::install_faction_api(
-        services, runtime_generation, world_generation,
-        require_read, require_write );
+    register_lazy( { "statistics" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_statistics_api( services, require_read );
+    } );
+    register_lazy( { "factions" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_faction_api(
+                services, runtime_generation, world_generation,
+                require_read, require_write );
+    } );
     cata::lua_platform::install_camp_api(
         services, runtime_generation, world_generation,
         require_read, require_write );
-    cata::lua_platform::install_weather_api( services, require_read, require_write );
+    register_lazy( { "weather" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_weather_api( services, require_read, require_write );
+    } );
     cata::lua_platform::install_crafting_api(
         services, runtime_generation, world_generation,
         require_read, require_write );
@@ -3564,8 +3631,11 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
     cata::lua_platform::install_game_world_service_api(
         services, runtime_generation, world_generation, require_read, require_write,
         require_write, has_callback );
-    cata::lua_platform::install_variable_api( services, runtime_generation, world_generation,
-            require_read, require_write, has_callback );
+    register_lazy( { "variables" },
+    [services, runtime_generation, world_generation, require_read, require_write, has_callback, lazy_lua_state] {
+        cata::lua_platform::install_variable_api( services, runtime_generation, world_generation,
+                    require_read, require_write, has_callback );
+    } );
 
     // Mod-authored diagnostics.  These mirror Cataclysm-BN's `gdebug.log_*`
     // and write to the native debug log with the owning Mod id.  Unlike the
@@ -3593,6 +3663,24 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
         log_line( "error", D_ERROR, text );
     } );
     services["log"] = std::move( platform_log );
+
+    // Resolve a deferred domain on first access.  Lua calls __index(table, key).
+    sol::table services_meta = lua.create_table();
+    services_meta.set_function(
+        "__index",
+        [services, lazy_installers]( const sol::table &, const sol::object &key ) -> sol::object {
+        if( key.get_type() != sol::type::string ) {
+            return sol::make_object( services.lua_state(), sol::lua_nil );
+        }
+        const std::string domain = key.as<std::string>();
+        const auto found = lazy_installers->find( domain );
+        if( found == lazy_installers->end() ) {
+            return sol::make_object( services.lua_state(), sol::lua_nil );
+        }
+        found->second();
+        return services.raw_get<sol::object>( domain );
+    } );
+    services[sol::metatable_key] = services_meta;
 
     boyd["services"] = std::move( services );
 }

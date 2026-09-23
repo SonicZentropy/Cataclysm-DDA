@@ -1269,7 +1269,7 @@
         "callee": "shared.install_value_type_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 1867
+          "line": 1883
         },
         "surfaces": [
           "platform_v1"
@@ -1280,7 +1280,7 @@
         "callee": "shared.install_game_handle_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 1870
+          "line": 1889
         },
         "surfaces": [
           "platform_v1"
@@ -1291,7 +1291,7 @@
         "callee": "shared.install_mission_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2347
+          "line": 2402
         },
         "surfaces": [
           "platform_v1"
@@ -1302,7 +1302,7 @@
         "callee": "shared.install_horde_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2349
+          "line": 2404
         },
         "surfaces": [
           "platform_v1"
@@ -1324,7 +1324,7 @@
         "callee": "shared.install_mapgen_service_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 1872
+          "line": 1891
         },
         "surfaces": [
           "platform_v1"
@@ -1335,7 +1335,7 @@
         "callee": "shared.install_trade_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2343
+          "line": 2395
         },
         "surfaces": [
           "platform_v1"
@@ -1346,7 +1346,7 @@
         "callee": "shared.install_zone_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2413
+          "line": 2471
         },
         "surfaces": [
           "platform_v1"
@@ -1357,7 +1357,7 @@
         "callee": "shared.install_camp_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2446
+          "line": 2510
         },
         "surfaces": [
           "platform_v1"
@@ -1368,7 +1368,7 @@
         "callee": "shared.install_overmap_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2582
+          "line": 2649
         },
         "surfaces": [
           "platform_v1"
@@ -1379,7 +1379,7 @@
         "callee": "shared.install_map_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2353
+          "line": 2411
         },
         "surfaces": [
           "platform_v1"
