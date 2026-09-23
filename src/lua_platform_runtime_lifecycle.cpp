@@ -1740,28 +1740,28 @@ void runtime_process_tasks()
                            "Lua Mod '%s' discarded %zu persistent tasks.  See debug.log for details.",
                            retired_task_ids.size() ), owner->mod_id, retired_task_ids.size() );
         }
-        // Snapshot this pass, but keep unstarted tasks cancellable and visible
-        // to queries until immediately before their own dispatch.
-        std::vector<persistent_task> due;
+        // Snapshot due task ids only; each task itself is moved out of the live
+        // list at dispatch, so a due task is not deep-copied (payload and
+        // participants) every turn while still staying cancellable until just
+        // before its own dispatch.
+        std::vector<std::pair<std::int64_t, std::uint64_t>> due;
         for( const persistent_task &task : owner->tasks ) {
             const auto handler = owner->handlers.find( task.handler_id );
             if( task.due_turn <= now && handler != owner->handlers.end() &&
                 handler->second.payload_version == task.payload_version ) {
-                due.push_back( task );
+                due.emplace_back( task.due_turn, task.id );
             }
         }
-        std::sort( due.begin(), due.end(), []( const persistent_task & lhs,
-        const persistent_task & rhs ) {
-            return std::tie( lhs.due_turn, lhs.id ) < std::tie( rhs.due_turn, rhs.id );
-        } );
-        for( const persistent_task &task : due ) {
+        std::sort( due.begin(), due.end() );
+        for( const std::pair<std::int64_t, std::uint64_t> &due_entry : due ) {
             const auto pending = std::find_if( owner->tasks.begin(), owner->tasks.end(),
-            [&task]( const persistent_task & candidate ) {
-                return candidate.id == task.id;
+            [&due_entry]( const persistent_task & candidate ) {
+                return candidate.id == due_entry.second;
             } );
             if( pending == owner->tasks.end() ) {
                 continue; // A preceding callback cancelled this task.
             }
+            persistent_task task = std::move( *pending );
             owner->tasks.erase( pending );
             const auto handler = owner->handlers.find( task.handler_id );
             if( handler == owner->handlers.end() ) {
