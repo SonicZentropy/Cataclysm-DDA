@@ -4799,109 +4799,109 @@ local VehicleSpawnDefinition = {}
 ---@field id any
 local WidgetDefinition = {}
 ---@param options BoydLuaValue
----@return any
+---@return BionicDefinition
 function BoydPlatformContent.Bionic(options) end
 ---@param options BoydLuaValue
----@return any
+---@return EnchantmentDefinition
 function BoydPlatformContent.Enchantment(options) end
 ---@param options BoydLuaValue
----@return any
+---@return EventStatisticDefinition
 function BoydPlatformContent.EventStatistic(options) end
 ---@param options BoydLuaValue
----@return any
+---@return EventTransformationDefinition
 function BoydPlatformContent.EventTransformation(options) end
 ---@param options BoydLuaValue
----@return any
+---@return MathFunctionDefinition
 function BoydPlatformContent.MathFunction(options) end
 ---@param options BoydLuaValue
----@return any
+---@return MissionDefinition
 function BoydPlatformContent.Mission(options) end
 ---@param options BoydLuaValue
----@return any
+---@return MutationDefinition
 function BoydPlatformContent.Mutation(options) end
 ---@param options BoydLuaValue
----@return any
+---@return PlantLifecycleDefinition
 function BoydPlatformContent.PlantLifecycle(options) end
 ---@param options BoydLuaValue
----@return any
+---@return PostProcessGeneratorDefinition
 function BoydPlatformContent.PostProcessGenerator(options) end
 ---@param options BoydLuaValue
----@return any
+---@return ProfessionDefinition
 function BoydPlatformContent.Profession(options) end
 ---@param options BoydLuaValue
----@return any
+---@return ProfessionItemBonusDefinition
 function BoydPlatformContent.ProfessionItemBonus(options) end
 ---@param options BoydLuaValue
----@return any
+---@return ProfessionItemSubstitutionDefinition
 function BoydPlatformContent.ProfessionItemSubstitution(options) end
 ---@param options BoydLuaValue
----@return any
+---@return RelicProcgenDefinition
 function BoydPlatformContent.RelicProcgen(options) end
 ---@param options BoydLuaValue
----@return any
+---@return SpellDefinition
 function BoydPlatformContent.Spell(options) end
 ---@param options BoydLuaValue
----@return any
+---@return TerrainTransformDefinition
 function BoydPlatformContent.TerrainTransform(options) end
 ---@param options BoydLuaValue
----@return any
+---@return VehiclePlacementDefinition
 function BoydPlatformContent.VehiclePlacement(options) end
 ---@param options BoydLuaValue
----@return any
+---@return VehicleSpawnDefinition
 function BoydPlatformContent.VehicleSpawn(options) end
 ---@param options BoydLuaValue
----@return any
+---@return WidgetDefinition
 function BoydPlatformContent.Widget(options) end
 ---@param id string
----@return any
+---@return BionicDefinition
 function BoydPlatformContent.edit_bionic(id) end
 ---@param id string
----@return any
+---@return EnchantmentDefinition
 function BoydPlatformContent.edit_enchantment(id) end
 ---@param id string
----@return any
+---@return EventStatisticDefinition
 function BoydPlatformContent.edit_event_statistic(id) end
 ---@param id string
----@return any
+---@return EventTransformationDefinition
 function BoydPlatformContent.edit_event_transformation(id) end
 ---@param id string
----@return any
+---@return MathFunctionDefinition
 function BoydPlatformContent.edit_math_function(id) end
 ---@param id string
----@return any
+---@return MissionDefinition
 function BoydPlatformContent.edit_mission(id) end
 ---@param id string
----@return any
+---@return MutationDefinition
 function BoydPlatformContent.edit_mutation(id) end
 ---@param id string
----@return any
+---@return PostProcessGeneratorDefinition
 function BoydPlatformContent.edit_post_process_generator(id) end
 ---@param id string
----@return any
+---@return ProfessionDefinition
 function BoydPlatformContent.edit_profession(id) end
 ---@param id string
----@return any
+---@return ProfessionItemBonusDefinition
 function BoydPlatformContent.edit_profession_item_bonus(id) end
 ---@param id string
----@return any
+---@return ProfessionItemSubstitutionDefinition
 function BoydPlatformContent.edit_profession_item_substitution(id) end
 ---@param id string
----@return any
+---@return RelicProcgenDefinition
 function BoydPlatformContent.edit_relic_procgen(id) end
 ---@param id string
----@return any
+---@return SpellDefinition
 function BoydPlatformContent.edit_spell(id) end
 ---@param id string
----@return any
+---@return TerrainTransformDefinition
 function BoydPlatformContent.edit_terrain_transform(id) end
 ---@param id string
----@return any
+---@return VehiclePlacementDefinition
 function BoydPlatformContent.edit_vehicle_placement(id) end
 ---@param id string
----@return any
+---@return VehicleSpawnDefinition
 function BoydPlatformContent.edit_vehicle_spawn(id) end
 ---@param id string
----@return any
+---@return WidgetDefinition
 function BoydPlatformContent.edit_widget(id) end
 ---@param dimension string
 ---@return any
@@ -11114,104 +11114,104 @@ local BoydPlatformModDefinition = {}
 ---@field dependencies string[]
 ---@field state BoydPlatformState
 ---@field content BoydPlatformContent
----@field item fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field recipe fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field requirement fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field tool_quality fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field proficiency fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field proficiency_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field monster fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field species fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field monster_attack fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field monster_faction fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field item_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field harvest fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field behavior fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field mutation_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field mutation_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field character_modifier fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field magic_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field emission fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field faction fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field terrain fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field furniture fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field trap fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field damage_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field ammo_effect fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field end_screen fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field activity_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field weather_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field widget fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field spell fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field technique fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field martial_art fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field mission fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field scenario fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field profession fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field addiction_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field field_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field effect_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field overmap_terrain fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field overmap_special fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field vehicle fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field vehicle_part fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field zone_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field vitamin fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field material fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field skill fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field start_location fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field region_settings fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field map_extra fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field construction fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field json_flag fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field body_part fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field anatomy fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field weakpoint_set fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field morale_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field disease_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field wound fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field connect_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field npc_class fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field option_slider fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field snippet_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field sound_effect fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field playlist fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field score fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field achievement fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field help_topic fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field item_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field recipe_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field recipe_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field ammunition_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field fault fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field fault_fix fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field fault_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field harvest_drop_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field item_action fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field monster_flag fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field monster_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field movement_mode fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field mutation fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field plant_lifecycle fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field relic_procgen fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field scent_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field speed_description fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field sub_body_part fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field terrain_transform fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field weapon_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field city fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field climbing_aid fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field dream fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field event_statistic fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field event_transformation fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field gate fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field math_function fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field overlay_order fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field post_process_generator fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field profession_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field speech_pool fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field trait_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
----@field vehicle_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field item fun(self: BoydPlatformMod, options: ItemDefinitionOptions): ItemDefinition
+---@field recipe fun(self: BoydPlatformMod, options: RecipeDefinitionOptions): RecipeDefinition
+---@field requirement fun(self: BoydPlatformMod, options: RequirementDefinitionOptions): RequirementDefinition
+---@field tool_quality fun(self: BoydPlatformMod, options: ToolQualityDefinitionOptions): ToolQualityDefinition
+---@field proficiency fun(self: BoydPlatformMod, options: ProficiencyDefinitionOptions): ProficiencyDefinition
+---@field proficiency_category fun(self: BoydPlatformMod, options: ProficiencyCategoryDefinitionOptions): ProficiencyCategoryDefinition
+---@field monster fun(self: BoydPlatformMod, options: MonsterDefinitionOptions): MonsterDefinition
+---@field species fun(self: BoydPlatformMod, options: SpeciesDefinitionOptions): SpeciesDefinition
+---@field monster_attack fun(self: BoydPlatformMod, options: MonsterAttackDefinitionOptions): MonsterAttackDefinition
+---@field monster_faction fun(self: BoydPlatformMod, options: MonsterFactionDefinitionOptions): MonsterFactionDefinition
+---@field item_group fun(self: BoydPlatformMod, options: ItemGroupDefinitionOptions): ItemGroupDefinition
+---@field harvest fun(self: BoydPlatformMod, options: HarvestDefinitionOptions): HarvestDefinition
+---@field behavior fun(self: BoydPlatformMod, options: BehaviorDefinitionOptions): BehaviorDefinition
+---@field mutation_category fun(self: BoydPlatformMod, options: MutationCategoryDefinitionOptions): MutationCategoryDefinition
+---@field mutation_type fun(self: BoydPlatformMod, options: MutationTypeDefinitionOptions): MutationTypeDefinition
+---@field character_modifier fun(self: BoydPlatformMod, options: CharacterModifierDefinitionOptions): CharacterModifierDefinition
+---@field magic_type fun(self: BoydPlatformMod, options: MagicTypeDefinitionOptions): MagicTypeDefinition
+---@field emission fun(self: BoydPlatformMod, options: EmissionDefinitionOptions): EmissionDefinition
+---@field faction fun(self: BoydPlatformMod, options: FactionDefinitionOptions): FactionDefinition
+---@field terrain fun(self: BoydPlatformMod, options: TerrainDefinitionOptions): TerrainDefinition
+---@field furniture fun(self: BoydPlatformMod, options: FurnitureDefinitionOptions): FurnitureDefinition
+---@field trap fun(self: BoydPlatformMod, options: TrapDefinitionOptions): TrapDefinition
+---@field damage_type fun(self: BoydPlatformMod, options: DamageTypeDefinitionOptions): DamageTypeDefinition
+---@field ammo_effect fun(self: BoydPlatformMod, options: AmmoEffectDefinitionOptions): AmmoEffectDefinition
+---@field end_screen fun(self: BoydPlatformMod, options: EndScreenDefinitionOptions): EndScreenDefinition
+---@field activity_type fun(self: BoydPlatformMod, options: ActivityTypeDefinitionOptions): ActivityTypeDefinition
+---@field weather_type fun(self: BoydPlatformMod, options: WeatherTypeDefinitionOptions): WeatherTypeDefinition
+---@field widget fun(self: BoydPlatformMod, options: BoydLuaValue): WidgetDefinition
+---@field spell fun(self: BoydPlatformMod, options: BoydLuaValue): SpellDefinition
+---@field technique fun(self: BoydPlatformMod, options: TechniqueDefinitionOptions): TechniqueDefinition
+---@field martial_art fun(self: BoydPlatformMod, options: MartialArtDefinitionOptions): MartialArtDefinition
+---@field mission fun(self: BoydPlatformMod, options: BoydLuaValue): MissionDefinition
+---@field scenario fun(self: BoydPlatformMod, options: ScenarioDefinitionOptions): ScenarioDefinition
+---@field profession fun(self: BoydPlatformMod, options: BoydLuaValue): ProfessionDefinition
+---@field addiction_type fun(self: BoydPlatformMod, options: AddictionTypeDefinitionOptions): AddictionTypeDefinition
+---@field field_type fun(self: BoydPlatformMod, options: FieldTypeDefinitionOptions): FieldTypeDefinition
+---@field effect_type fun(self: BoydPlatformMod, options: EffectTypeDefinitionOptions): EffectTypeDefinition
+---@field overmap_terrain fun(self: BoydPlatformMod, options: OvermapTerrainDefinitionOptions): OvermapTerrainDefinition
+---@field overmap_special fun(self: BoydPlatformMod, options: OvermapSpecialDefinitionOptions): OvermapSpecialDefinition
+---@field vehicle fun(self: BoydPlatformMod, options: VehicleDefinitionOptions): VehicleDefinition
+---@field vehicle_part fun(self: BoydPlatformMod, options: VehiclePartDefinitionOptions): VehiclePartDefinition
+---@field zone_type fun(self: BoydPlatformMod, options: ZoneTypeDefinitionOptions): ZoneTypeDefinition
+---@field vitamin fun(self: BoydPlatformMod, options: VitaminDefinitionOptions): VitaminDefinition
+---@field material fun(self: BoydPlatformMod, options: MaterialDefinitionOptions): MaterialDefinition
+---@field skill fun(self: BoydPlatformMod, options: SkillDefinitionOptions): SkillDefinition
+---@field start_location fun(self: BoydPlatformMod, options: StartLocationDefinitionOptions): StartLocationDefinition
+---@field region_settings fun(self: BoydPlatformMod, options: RegionSettingsDefinitionOptions): RegionSettingsDefinition
+---@field map_extra fun(self: BoydPlatformMod, options: MapExtraDefinitionOptions): MapExtraDefinition
+---@field construction fun(self: BoydPlatformMod, options: ConstructionDefinitionOptions): ConstructionDefinition
+---@field json_flag fun(self: BoydPlatformMod, options: JsonFlagDefinitionOptions): JsonFlagDefinition
+---@field body_part fun(self: BoydPlatformMod, options: BodyPartDefinitionOptions): BodyPartDefinition
+---@field anatomy fun(self: BoydPlatformMod, options: AnatomyDefinitionOptions): AnatomyDefinition
+---@field weakpoint_set fun(self: BoydPlatformMod, options: WeakpointSetDefinitionOptions): WeakpointSetDefinition
+---@field morale_type fun(self: BoydPlatformMod, options: MoraleTypeDefinitionOptions): MoraleTypeDefinition
+---@field disease_type fun(self: BoydPlatformMod, options: DiseaseTypeDefinitionOptions): DiseaseTypeDefinition
+---@field wound fun(self: BoydPlatformMod, options: WoundDefinitionOptions): WoundDefinition
+---@field connect_group fun(self: BoydPlatformMod, options: ConnectGroupDefinitionOptions): ConnectGroupDefinition
+---@field npc_class fun(self: BoydPlatformMod, options: NpcClassDefinitionOptions): NpcClassDefinition
+---@field option_slider fun(self: BoydPlatformMod, options: OptionSliderDefinitionOptions): OptionSliderDefinition
+---@field snippet_category fun(self: BoydPlatformMod, options: SnippetCategoryDefinitionOptions): SnippetCategoryDefinition
+---@field sound_effect fun(self: BoydPlatformMod, options: SoundEffectDefinitionOptions): SoundEffectDefinition
+---@field playlist fun(self: BoydPlatformMod, options: PlaylistDefinitionOptions): PlaylistDefinition
+---@field score fun(self: BoydPlatformMod, options: ScoreDefinitionOptions): ScoreDefinition
+---@field achievement fun(self: BoydPlatformMod, options: AchievementDefinitionOptions): AchievementDefinition
+---@field help_topic fun(self: BoydPlatformMod, options: HelpTopicDefinitionOptions): HelpTopicDefinition
+---@field item_category fun(self: BoydPlatformMod, options: ItemCategoryDefinitionOptions): ItemCategoryDefinition
+---@field recipe_category fun(self: BoydPlatformMod, options: RecipeCategoryDefinitionOptions): RecipeCategoryDefinition
+---@field recipe_group fun(self: BoydPlatformMod, options: RecipeGroupDefinitionOptions): RecipeGroupDefinition
+---@field ammunition_type fun(self: BoydPlatformMod, options: AmmunitionTypeDefinitionOptions): AmmunitionTypeDefinition
+---@field fault fun(self: BoydPlatformMod, options: FaultDefinitionOptions): FaultDefinition
+---@field fault_fix fun(self: BoydPlatformMod, options: FaultFixDefinitionOptions): FaultFixDefinition
+---@field fault_group fun(self: BoydPlatformMod, options: FaultGroupDefinitionOptions): FaultGroupDefinition
+---@field harvest_drop_type fun(self: BoydPlatformMod, options: HarvestDropTypeDefinitionOptions): HarvestDropTypeDefinition
+---@field item_action fun(self: BoydPlatformMod, options: ItemActionDefinitionOptions): ItemActionDefinition
+---@field monster_flag fun(self: BoydPlatformMod, options: MonsterFlagDefinitionOptions): MonsterFlagDefinition
+---@field monster_group fun(self: BoydPlatformMod, options: MonsterGroupDefinitionOptions): MonsterGroupDefinition
+---@field movement_mode fun(self: BoydPlatformMod, options: MovementModeDefinitionOptions): MovementModeDefinition
+---@field mutation fun(self: BoydPlatformMod, options: BoydLuaValue): MutationDefinition
+---@field plant_lifecycle fun(self: BoydPlatformMod, options: BoydLuaValue): PlantLifecycleDefinition
+---@field relic_procgen fun(self: BoydPlatformMod, options: BoydLuaValue): RelicProcgenDefinition
+---@field scent_type fun(self: BoydPlatformMod, options: ScentTypeDefinitionOptions): ScentTypeDefinition
+---@field speed_description fun(self: BoydPlatformMod, options: SpeedDescriptionDefinitionOptions): SpeedDescriptionDefinition
+---@field sub_body_part fun(self: BoydPlatformMod, options: SubBodyPartDefinitionOptions): SubBodyPartDefinition
+---@field terrain_transform fun(self: BoydPlatformMod, options: BoydLuaValue): TerrainTransformDefinition
+---@field weapon_category fun(self: BoydPlatformMod, options: WeaponCategoryDefinitionOptions): WeaponCategoryDefinition
+---@field city fun(self: BoydPlatformMod, options: CityDefinitionOptions): CityDefinition
+---@field climbing_aid fun(self: BoydPlatformMod, options: ClimbingAidDefinitionOptions): ClimbingAidDefinition
+---@field dream fun(self: BoydPlatformMod, options: DreamDefinitionOptions): DreamDefinition
+---@field event_statistic fun(self: BoydPlatformMod, options: BoydLuaValue): EventStatisticDefinition
+---@field event_transformation fun(self: BoydPlatformMod, options: BoydLuaValue): EventTransformationDefinition
+---@field gate fun(self: BoydPlatformMod, options: GateDefinitionOptions): GateDefinition
+---@field math_function fun(self: BoydPlatformMod, options: BoydLuaValue): MathFunctionDefinition
+---@field overlay_order fun(self: BoydPlatformMod, options: BoydLuaValue): OverlayOrderDefinition
+---@field post_process_generator fun(self: BoydPlatformMod, options: BoydLuaValue): PostProcessGeneratorDefinition
+---@field profession_group fun(self: BoydPlatformMod, options: ProfessionGroupDefinitionOptions): ProfessionGroupDefinition
+---@field speech_pool fun(self: BoydPlatformMod, options: SpeechPoolDefinitionOptions): SpeechPoolDefinition
+---@field trait_group fun(self: BoydPlatformMod, options: TraitGroupDefinitionOptions): TraitGroupDefinition
+---@field vehicle_group fun(self: BoydPlatformMod, options: VehicleGroupDefinitionOptions): VehicleGroupDefinition
 local BoydPlatformMod = {}
 
 ---@param value any
