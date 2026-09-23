@@ -72,7 +72,6 @@ constexpr std::size_t persistent_state_max_keys = 1024;
 constexpr std::size_t persistent_state_max_key_bytes = 256;
 constexpr std::size_t persistent_state_max_string_bytes = 64U * 1024U;
 constexpr std::size_t persistent_state_max_value_bytes = 512U * 1024U;
-constexpr std::size_t persistent_state_max_file_bytes = 1024U * 1024U;
 
 namespace detail
 {
@@ -103,11 +102,6 @@ script_persistent_value read_persistent_value( const JsonObject &entry );
 // exceeded.
 void assign_persistent_value( script_persistent_state &state, const std::string &key,
                               const script_persistent_value &value );
-
-// Versioned, typed JSON codec.  Integers and floating-point values deliberately
-// retain distinct types across a save/load round trip.
-void write_persistent_state( std::ostream &output, const script_persistent_state &state );
-script_persistent_state read_persistent_state( const JsonValue &input );
 
 } // namespace cata::lua_platform
 

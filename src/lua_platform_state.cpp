@@ -63,8 +63,6 @@ void script_array_value::serialize( JsonOut &json ) const
 namespace
 {
 
-constexpr int persistent_state_format_version = 1;
-
 std::size_t value_storage_size( const script_persistent_value &value )
 {
     return std::visit( []( const auto & entry ) -> std::size_t {
@@ -127,19 +125,6 @@ void validate_key_and_value( std::string_view key, const script_persistent_value
     }
     std::size_t nodes = 0;
     validate_value( value, 0, nodes );
-}
-
-void validate_state( const script_persistent_state &state )
-{
-    if( state.size() > persistent_state_max_keys ) {
-        throw std::invalid_argument( "Lua persistent state exceeds 1024 keys" );
-    }
-    for( const auto &[key, value] : state ) {
-        validate_key_and_value( key, value );
-    }
-    if( state_storage_size( state ) > persistent_state_max_value_bytes ) {
-        throw std::invalid_argument( "Lua persistent state exceeds 512 KiB" );
-    }
 }
 
 } // namespace
@@ -274,71 +259,6 @@ void assign_persistent_value( script_persistent_state &state, const std::string 
         throw std::invalid_argument( "Lua persistent state exceeds 512 KiB" );
     }
     state[key] = value;
-}
-
-void write_persistent_state( std::ostream &output, const script_persistent_state &state )
-{
-    validate_state( state );
-
-    std::vector<std::string> keys;
-    keys.reserve( state.size() );
-    for( const auto &[key, value] : state ) {
-        static_cast<void>( value );
-        keys.push_back( key );
-    }
-    std::sort( keys.begin(), keys.end() );
-
-    detail::bounded_state_output_buffer storage( persistent_state_max_file_bytes,
-            "Lua persistent state file exceeds 1 MiB after JSON encoding" );
-    std::ostream buffer( &storage );
-    buffer.exceptions( std::ios::badbit | std::ios::failbit );
-    JsonOut json( buffer, true );
-    // JsonOut defaults to fixed precision; persistent doubles must round-trip.
-    buffer.unsetf( std::ios_base::floatfield );
-    buffer.precision( std::numeric_limits<double>::max_digits10 );
-    json.start_object();
-    json.member( "version", persistent_state_format_version );
-    json.member( "values" );
-    json.start_object();
-    for( const std::string &key : keys ) {
-        const script_persistent_value &value = state.at( key );
-        json.member( key );
-        json.start_object();
-        detail::write_persistent_value( json, value );
-        json.end_object();
-    }
-    json.end_object();
-    json.end_object();
-
-    const std::string &serialized = storage.str();
-    output << serialized;
-    if( !output ) {
-        throw std::runtime_error( "Unable to write Lua persistent state" );
-    }
-}
-
-script_persistent_state read_persistent_state( const JsonValue &input )
-{
-    if( !input.test_object() ) {
-        throw std::invalid_argument( "Lua persistent state root must be an object" );
-    }
-    const JsonObject root = input.get_object();
-    if( root.get_int( "version" ) != persistent_state_format_version ) {
-        throw std::invalid_argument( "Unsupported Lua persistent state version" );
-    }
-    const JsonObject values = root.get_object( "values" );
-    if( values.size() > persistent_state_max_keys ) {
-        throw std::invalid_argument( "Lua persistent state exceeds 1024 keys" );
-    }
-
-    script_persistent_state result;
-    for( const JsonMember member : values ) {
-        const std::string key = member.name();
-        const JsonObject entry = member.get_object();
-        assign_persistent_value( result, key, detail::read_persistent_value( entry ) );
-    }
-    root.allow_omitted_members();
-    return result;
 }
 
 } // namespace cata::lua_platform
