@@ -1978,11 +1978,11 @@ sol::table selling_offers( sol::this_state lua, const game_handle &seller_handle
         row["item"] = game_handle::from_item( *entry,
         { "character_inventory", entry->uid().get_value(), 0, 0, 0, {} },
         runtime, world_generation );
-        sol::table holder = state.create_table();
-        holder["kind"] = "character";
-        holder["character"] = seller_handle;
         const auto parents = seller->parents( *entry );
+        sol::table holder = state.create_table();
         if( parents.empty() ) {
+            holder["kind"] = "character";
+            holder["character"] = seller_handle;
             holder["slot"] = seller->is_wielding( *entry ) ? "wielded" :
                              seller->is_worn( *entry ) ? "worn" : "inventory";
         } else {
@@ -2006,7 +2006,9 @@ sol::table selling_offers( sol::this_state lua, const game_handle &seller_handle
                     "wrong_holder", "A native offer has no exact containing pocket"
                 } );
             }
-            holder["slot"] = "contained";
+            // A nested Item is addressed by its exact container pocket; the
+            // "character"/"contained" combination is not a valid holder.
+            holder["kind"] = "container_pocket";
             holder["container"] = game_handle::from_item( parent,
             { "character_container", parent.uid().get_value(), 0, 0, 0, {} }, runtime, world_generation );
             holder["pocket_index"] = pocket_index;
