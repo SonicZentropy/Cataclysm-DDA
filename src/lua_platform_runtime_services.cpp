@@ -574,7 +574,7 @@ std::optional<int> invoke_use_handler( std::string_view mod_id,
             to_translation( "Lua-first Mod runtime is not ready." ).translated() );
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() ) {
         character->add_msg_if_player(
             to_translation( "Lua-first item handler is no longer registered." ).translated() );

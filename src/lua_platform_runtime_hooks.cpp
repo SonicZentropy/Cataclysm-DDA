@@ -588,7 +588,7 @@ std::optional<bool> invoke_widget_condition_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first widget condition unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -624,7 +624,7 @@ std::optional<widget_custom_handler_result> invoke_widget_custom_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first custom widget unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -715,7 +715,7 @@ std::optional<bool> invoke_enchantment_condition_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first enchantment condition unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -749,7 +749,7 @@ std::optional<double> invoke_enchantment_number_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first enchantment value unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -789,7 +789,7 @@ std::optional<bool> invoke_spell_condition_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first spell condition unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -833,7 +833,7 @@ std::optional<double> invoke_spell_stat_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first spell stat unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -885,7 +885,7 @@ void invoke_spell_effect_handler(
     if( !owner || !owner->world_is_ready ) {
         return;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first spell effect unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -920,7 +920,7 @@ std::optional<bool> invoke_mission_condition_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first mission condition unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -963,7 +963,7 @@ std::optional<std::int64_t> invoke_mission_deadline_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first mission deadline unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -1013,7 +1013,7 @@ std::optional<bool> invoke_mission_place_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         return std::nullopt;
     }
@@ -1055,7 +1055,7 @@ void invoke_mission_phase_handler(
     if( !owner || !owner->world_is_ready ) {
         return;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         return;
     }
@@ -1086,7 +1086,7 @@ std::optional<bool> invoke_mutation_condition_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first mutation condition unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -1774,7 +1774,9 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
                 continue;
             }
             sol::table payload = platform_callback_payload( *owner, arguments );
-            payload["hook"] = std::string( name );
+            // std::string_view pushes via lua_pushlstring, avoiding a temporary
+            // C++ string on every hook fire.
+            payload["hook"] = name;
             payload["cancellable"] =
                 cata::lua_platform::native_hook_supports_result_field( name, "allow" );
             sol::table shared;
@@ -1929,7 +1931,7 @@ std::optional<bool> invoke_shop_condition_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first shop policy unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2188,7 +2190,7 @@ void invoke_character_start_handler(
                                     << mod_id << ':' << handler_id << "'";
         return;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first " << kind
                                     << " start handler unavailable for '"
@@ -2231,7 +2233,7 @@ void invoke_recipe_completion_handler(
                                     << mod_id << ':' << handler_id << "'";
         return;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first recipe completion handler unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2263,7 +2265,7 @@ std::optional<bool> invoke_trap_trigger_handler(
                                     << mod_id << ':' << handler_id << "'";
         return false;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first trap handler unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2435,7 +2437,7 @@ void invoke_technique_application_handler(
                                     << mod_id << ':' << handler_id << "'";
         return;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first technique handler unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2478,7 +2480,7 @@ void invoke_item_consumption_handler(
                                     << mod_id << ':' << handler_id << "'";
         return;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first consumption handler unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2513,7 +2515,7 @@ void invoke_weakpoint_effect_handler(
                                     << mod_id << ':' << handler_id << "'";
         return;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first weakpoint handler unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2573,7 +2575,7 @@ std::optional<bool> invoke_behavior_condition_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first behavior condition unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2617,7 +2619,7 @@ std::optional<bool> invoke_shopkeeper_whitelist_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first shopkeeper whitelist unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2670,7 +2672,7 @@ std::optional<double> invoke_behavior_score_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first behavior score unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2722,7 +2724,7 @@ std::optional<bool> invoke_monster_attack_handler(
     if( !owner || !owner->world_is_ready ) {
         return std::nullopt;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first monster attack unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2771,7 +2773,7 @@ void invoke_monster_attack_result_handler(
                                     << mod_id << ':' << handler_id << "'";
         return;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first monster attack result handler unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2812,7 +2814,7 @@ void invoke_monster_death_handler(
                                     << mod_id << ':' << handler_id << "'";
         return;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first monster death handler unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2853,7 +2855,7 @@ std::optional<bool> invoke_npc_death_handler(
                                     << mod_id << ':' << handler_id << "'";
         return false;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first NPC death handler unavailable for '"
                                     << mod_id << ':' << handler_id << "'";
@@ -2905,7 +2907,7 @@ void invoke_examine_handler(
                                     << mod_id << ':' << handler_id << "'";
         return;
     }
-    const auto handler = owner->handlers.find( std::string( handler_id ) );
+    const auto handler = owner->handlers.find( handler_id );
     if( handler == owner->handlers.end() || owner->callback_depth >= 16 ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first examine handler unavailable for '"
                                     << mod_id << ':' << handler_id << "'";

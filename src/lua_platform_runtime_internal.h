@@ -182,7 +182,9 @@ class runtime : public std::enable_shared_from_this<runtime>
         std::filesystem::path mod_root;
         std::vector<mod_tileset_definition> native_tilesets;
         std::optional<std::size_t> tileset_registry_generation;
-        std::unordered_map<std::string, handler_definition> handlers;
+        // std::less<> gives allocation-free heterogeneous lookup by handler id
+        // on every dispatch, matching subscriptions and hooks below.
+        std::map<std::string, handler_definition, std::less<>> handlers;
         std::uint64_t next_anonymous_handler_id = 1;
         std::unordered_map<std::string, std::map<int, task_payload_migration>>
                 task_migrations;

@@ -3466,7 +3466,7 @@ std::size_t detail::checked_dense_array( const sol::table &values,
 
 bool runtime_has_handler( const runtime &value, const std::string_view handler_id )
 {
-    return value.handlers.count( std::string( handler_id ) ) != 0;
+    return value.handlers.count( handler_id ) != 0;
 }
 
 struct content_transaction::impl {
