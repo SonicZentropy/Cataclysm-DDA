@@ -662,6 +662,12 @@ bool prepare_mods( const std::vector<mod_source> &sources, std::string &error )
         }
     } catch( const std::exception &exception ) {
         error = exception.what();
+        // Retire handles, tilesets, and staged content for the partially loaded
+        // candidates instead of relying on raw destruction.
+        for( auto it = candidate.rbegin(); it != candidate.rend(); ++it ) {
+            discard_runtime( it->platform );
+        }
+        candidate.clear();
         return false;
     }
     prepared_states = std::move( candidate );
