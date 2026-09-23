@@ -8272,6 +8272,181 @@ function BoydPlatformModsApi.active() end
 ---@return any
 function BoydPlatformSafetyApi.snapshot() end
 
+---@class BoydAddictionsApi
+function BoydAddictionsApi.definition(...) end
+function BoydAddictionsApi.definitions(...) end
+function BoydAddictionsApi.expose(...) end
+function BoydAddictionsApi.get(...) end
+function BoydAddictionsApi.list(...) end
+function BoydAddictionsApi.remove(...) end
+function BoydAddictionsApi.run_effect(...) end
+function BoydAddictionsApi.set(...) end
+
+---@class BoydConstantsApi
+function BoydConstantsApi.snapshot(...) end
+
+---@class BoydCoordsApi
+function BoydCoordsApi.box(...) end
+function BoydCoordsApi.kinds(...) end
+function BoydCoordsApi.line(...) end
+function BoydCoordsApi.point(...) end
+function BoydCoordsApi.project_combine(...) end
+function BoydCoordsApi.project_remain(...) end
+function BoydCoordsApi.project_to(...) end
+function BoydCoordsApi.rectangle(...) end
+function BoydCoordsApi.tripoint(...) end
+
+---@class BoydEnumsApi
+function BoydEnumsApi.describe(...) end
+function BoydEnumsApi.has(...) end
+function BoydEnumsApi.kinds(...) end
+function BoydEnumsApi.value(...) end
+function BoydEnumsApi.values(...) end
+
+---@class BoydFollowersApi
+function BoydFollowersApi.add(...) end
+function BoydFollowersApi.list(...) end
+function BoydFollowersApi.remove(...) end
+
+---@class BoydNeedsApi
+function BoydNeedsApi.add_morale(...) end
+function BoydNeedsApi.clear_morale(...) end
+function BoydNeedsApi.daily_calories(...) end
+function BoydNeedsApi.get(...) end
+function BoydNeedsApi.get_gut_calories(...) end
+function BoydNeedsApi.get_gut_vitamin(...) end
+function BoydNeedsApi.get_vitamin(...) end
+function BoydNeedsApi.modify(...) end
+function BoydNeedsApi.modify_calories(...) end
+function BoydNeedsApi.modify_gut_calories(...) end
+function BoydNeedsApi.modify_gut_vitamin(...) end
+function BoydNeedsApi.modify_health(...) end
+function BoydNeedsApi.modify_sleep(...) end
+function BoydNeedsApi.modify_vitamin(...) end
+function BoydNeedsApi.morale(...) end
+function BoydNeedsApi.remove_morale(...) end
+function BoydNeedsApi.reset_sleep(...) end
+function BoydNeedsApi.set(...) end
+function BoydNeedsApi.set_calories(...) end
+function BoydNeedsApi.set_gut_calories(...) end
+function BoydNeedsApi.set_gut_vitamin(...) end
+function BoydNeedsApi.set_health(...) end
+function BoydNeedsApi.set_vitamin(...) end
+
+---@class BoydProficienciesApi
+function BoydProficienciesApi.categories(...) end
+function BoydProficienciesApi.category(...) end
+function BoydProficienciesApi.definition(...) end
+function BoydProficienciesApi.definitions(...) end
+function BoydProficienciesApi.get(...) end
+function BoydProficienciesApi.grant(...) end
+function BoydProficienciesApi.list(...) end
+function BoydProficienciesApi.practice(...) end
+function BoydProficienciesApi.remove(...) end
+function BoydProficienciesApi.set_progress(...) end
+
+---@class BoydSerdeApi
+function BoydSerdeApi.decode(...) end
+function BoydSerdeApi.encode(...) end
+function BoydSerdeApi.types(...) end
+
+---@class BoydSpellsApi
+function BoydSpellsApi.adjust_casting(...) end
+function BoydSpellsApi.can_learn(...) end
+function BoydSpellsApi.count(...) end
+function BoydSpellsApi.definition(...) end
+function BoydSpellsApi.definitions(...) end
+function BoydSpellsApi.difficulty(...) end
+function BoydSpellsApi.experience_for_level(...) end
+function BoydSpellsApi.forget(...) end
+function BoydSpellsApi.gain_experience(...) end
+function BoydSpellsApi.gain_levels(...) end
+function BoydSpellsApi.get(...) end
+function BoydSpellsApi.knows(...) end
+function BoydSpellsApi.learn(...) end
+function BoydSpellsApi.level_adjustment(...) end
+function BoydSpellsApi.level_sum(...) end
+function BoydSpellsApi.list(...) end
+function BoydSpellsApi.mana(...) end
+function BoydSpellsApi.modify_mana(...) end
+function BoydSpellsApi.queue_cast(...) end
+function BoydSpellsApi.school_level(...) end
+function BoydSpellsApi.school_level_adjustment(...) end
+function BoydSpellsApi.set_casting_ignore(...) end
+function BoydSpellsApi.set_experience(...) end
+function BoydSpellsApi.set_favorite(...) end
+function BoydSpellsApi.set_level(...) end
+function BoydSpellsApi.set_level_adjustment(...) end
+function BoydSpellsApi.set_mana(...) end
+function BoydSpellsApi.set_school_level_adjustment(...) end
+
+---@class BoydStatisticsApi
+function BoydStatisticsApi.definition(...) end
+function BoydStatisticsApi.definitions(...) end
+function BoydStatisticsApi.event(...) end
+function BoydStatisticsApi.event_types(...) end
+function BoydStatisticsApi.score(...) end
+function BoydStatisticsApi.scores(...) end
+function BoydStatisticsApi.transformation(...) end
+function BoydStatisticsApi.transformations(...) end
+function BoydStatisticsApi.value(...) end
+function BoydStatisticsApi.values(...) end
+
+---@class BoydTargetingApi
+function BoydTargetingApi.choose_adjacent(...) end
+function BoydTargetingApi.choose_adjacent_for_action(...) end
+function BoydTargetingApi.choose_adjacent_where(...) end
+function BoydTargetingApi.choose_adjacent_where_at(...) end
+function BoydTargetingApi.choose_area(...) end
+function BoydTargetingApi.choose_direction(...) end
+function BoydTargetingApi.choose_map_square(...) end
+function BoydTargetingApi.choose_overmap_point(...) end
+function BoydTargetingApi.choose_visible_map_square(...) end
+function BoydTargetingApi.look_around(...) end
+
+---@class BoydTimeApi
+function BoydTimeApi.advance(...) end
+function BoydTimeApi.before_time_starts(...) end
+function BoydTimeApi.calendar(...) end
+function BoydTimeApi.duration(...) end
+function BoydTimeApi.limits(...) end
+function BoydTimeApi.now(...) end
+function BoydTimeApi.point(...) end
+function BoydTimeApi.reschedule(...) end
+function BoydTimeApi.set_now(...) end
+function BoydTimeApi.snapshot(...) end
+function BoydTimeApi.turn_zero(...) end
+
+---@class BoydUnitsApi
+function BoydUnitsApi.kinds(...) end
+function BoydUnitsApi.new(...) end
+function BoydUnitsApi.units(...) end
+
+---@class BoydWorldApi
+function BoydWorldApi.bounds(...) end
+function BoydWorldApi.dimension(...) end
+function BoydWorldApi.emit(...) end
+function BoydWorldApi.field_strength(...) end
+function BoydWorldApi.find_location(...) end
+function BoydWorldApi.has_line_of_sight(...) end
+function BoydWorldApi.items_nearby(...) end
+function BoydWorldApi.light_level(...) end
+function BoydWorldApi.override_place_name(...) end
+function BoydWorldApi.points_nearby(...) end
+function BoydWorldApi.region(...) end
+function BoydWorldApi.remove_item(...) end
+function BoydWorldApi.reschedule_events(...) end
+function BoydWorldApi.schedule_location_copy(...) end
+function BoydWorldApi.schedule_location_revert(...) end
+function BoydWorldApi.spawn_item(...) end
+function BoydWorldApi.spawn_item_group(...) end
+function BoydWorldApi.spawn_item_in_container(...) end
+function BoydWorldApi.tile_has_flag(...) end
+function BoydWorldApi.to_absolute(...) end
+function BoydWorldApi.to_bubble(...) end
+function BoydWorldApi.transform_line(...) end
+function BoydWorldApi.transform_radius(...) end
+function BoydWorldApi.vehicles(...) end
 ---@class BoydPlatformServices
 ---@field log BoydPlatformLogApi Mod-authored diagnostics written to the native debug log.
 ---@field lore BoydPlatformLoreApi

@@ -74,6 +74,21 @@ class ExampleApiSyncTest(unittest.TestCase):
             "example/template Lua uses undeclared mod shorthands",
         )
 
+    def test_service_field_types_are_declared(self) -> None:
+        declared = set(re.findall(r"^---@class\s+(\w+)", self.declarations, re.MULTILINE))
+        referenced = set(
+            re.findall(
+                r"^---@field\s+\w+\s+(\w+)",
+                class_block(self.declarations, "BoydPlatformServices"),
+                re.MULTILINE,
+            )
+        )
+        self.assertEqual(
+            sorted(referenced - declared),
+            [],
+            "BoydPlatformServices references undeclared classes",
+        )
+
     def test_top_level_boyd_fields_are_declared(self) -> None:
         fields = set(
             FIELD_PATTERN.findall(class_block(self.declarations, "BoydPlatformV1"))
