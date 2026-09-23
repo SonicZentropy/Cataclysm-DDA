@@ -1738,6 +1738,11 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
         !aggregate.allowed ) {
         return aggregate;
     }
+    // Observe hooks have no declared result fields, so the per-handler shared
+    // results table and its result-field scans are pure overhead.
+    const cata::lua_platform::script_hook_spec *const spec =
+        cata::lua_platform::find_script_hook_spec( name );
+    const bool observe_hook = spec != nullptr && spec->result_fields.empty();
     for( const std::shared_ptr<runtime> &owner : detail::active_runtime_values() ) {
         if( !owner || !owner->world_is_ready ) {
             continue;
@@ -1772,19 +1777,22 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
             payload["hook"] = std::string( name );
             payload["cancellable"] =
                 cata::lua_platform::native_hook_supports_result_field( name, "allow" );
-            sol::table shared = owner->lua->create_table();
-            shared["allowed"] = aggregate.allowed;
-            shared["handled"] = aggregate.handled;
-            shared["text"] = aggregate.text;
-            if( aggregate.result ) {
-                shared["result"] = *aggregate.result;
+            sol::table shared;
+            if( !observe_hook ) {
+                shared = owner->lua->create_table();
+                shared["allowed"] = aggregate.allowed;
+                shared["handled"] = aggregate.handled;
+                shared["text"] = aggregate.text;
+                if( aggregate.result ) {
+                    shared["result"] = *aggregate.result;
+                }
+                sol::table strings = owner->lua->create_table();
+                for( std::size_t index = 0; index < aggregate.results.size(); ++index ) {
+                    strings[index + 1] = aggregate.results[index];
+                }
+                shared["results"] = std::move( strings );
+                payload["results"] = shared;
             }
-            sol::table strings = owner->lua->create_table();
-            for( std::size_t index = 0; index < aggregate.results.size(); ++index ) {
-                strings[index + 1] = aggregate.results[index];
-            }
-            shared["results"] = std::move( strings );
-            payload["results"] = shared;
             payload["prev"] = previous;
 
             const sol::protected_function &callback = handler->second.callback;
@@ -1798,14 +1806,16 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
 
             bool stop = false;
             cata::lua_platform::native_hook_result candidate = aggregate;
-            try {
-                apply_platform_hook_table( name, shared, candidate, stop, true );
-            } catch( const std::exception &exception ) {
-                DebugLog( D_ERROR, D_MAIN ) << "Lua-first native hook '" << owner->mod_id
-                                            << ':' << handler_id
-                                            << "' mutated invalid shared results: "
-                                            << exception.what();
-                continue;
+            if( !observe_hook ) {
+                try {
+                    apply_platform_hook_table( name, shared, candidate, stop, true );
+                } catch( const std::exception &exception ) {
+                    DebugLog( D_ERROR, D_MAIN ) << "Lua-first native hook '" << owner->mod_id
+                                                << ':' << handler_id
+                                                << "' mutated invalid shared results: "
+                                                << exception.what();
+                    continue;
+                }
             }
             sol::object returned = sol::make_object( *owner->lua, sol::lua_nil );
             bool accept_candidate = true;
@@ -1831,14 +1841,17 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
                         candidate.result = replacement;
                     }
                 } else if( returned.get_type() == sol::type::table ) {
-                    try {
-                        apply_platform_hook_table( name, returned.as<sol::table>(),
-                                                   candidate, stop, false );
-                    } catch( const std::exception &exception ) {
-                        DebugLog( D_ERROR, D_MAIN ) << "Lua-first native hook '" << owner->mod_id
-                                                    << ':' << handler_id << "' returned invalid data: "
-                                                    << exception.what();
-                        accept_candidate = false;
+                    if( !observe_hook ) {
+                        try {
+                            apply_platform_hook_table( name, returned.as<sol::table>(),
+                                                       candidate, stop, false );
+                        } catch( const std::exception &exception ) {
+                            DebugLog( D_ERROR, D_MAIN ) << "Lua-first native hook '" << owner->mod_id
+                                                        << ':' << handler_id
+                                                        << "' returned invalid data: "
+                                                        << exception.what();
+                            accept_candidate = false;
+                        }
                     }
                 } else if( returned.get_type() != sol::type::nil ) {
                     DebugLog( D_ERROR, D_MAIN ) << "Lua-first native hook '" << owner->mod_id

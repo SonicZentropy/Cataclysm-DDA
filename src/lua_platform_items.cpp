@@ -1433,11 +1433,16 @@ script_unit_value energy_value( const units::energy &value )
 
 sol::table typed_string_id_page(
     sol::state_view lua, std::vector<std::string> ids,
-    const std::string &kind, const int limit )
+    const std::string &kind, const int limit,
+    const bool already_sorted )
 {
-    std::sort( ids.begin(), ids.end() );
-    ids.erase(
-        std::unique( ids.begin(), ids.end() ), ids.end() );
+    // Callers built from std::set/std::map keys are already sorted and unique;
+    // only sort when a caller cannot guarantee it.
+    if( !already_sorted ) {
+        std::sort( ids.begin(), ids.end() );
+        ids.erase(
+            std::unique( ids.begin(), ids.end() ), ids.end() );
+    }
     const std::size_t returned = std::min(
                                      ids.size(),
                                      static_cast<std::size_t>( limit ) );
@@ -1459,7 +1464,7 @@ sol::table typed_string_id_page(
 sol::table item_classification(
     sol::state_view lua, const item &entry )
 {
-    sol::table result = lua.create_table();
+    sol::table result = lua.create_table( 0, 48 );
     result["null"] = entry.is_null();
     result["money"] = entry.is_money();
     result["gun"] = entry.is_gun();
@@ -1512,7 +1517,9 @@ sol::table snapshot_item(
     sol::state_view lua, const item &entry,
     const int relation_limit )
 {
-    sol::table result = lua.create_table();
+    // Pre-size the record table: this snapshot writes ~50 fields, and growing
+    // the hash part incrementally rehashes several times per item.
+    sol::table result = lua.create_table( 0, 64 );
     result["uid"] = entry.uid().get_value();
     result["id"] = script_game_id(
                        "item", entry.typeId().str() );
@@ -1526,7 +1533,7 @@ sol::table snapshot_item(
 
     const item_category &category =
         entry.get_category_shallow();
-    sol::table category_value = lua.create_table();
+    sol::table category_value = lua.create_table( 0, 2 );
     category_value["id"] = category.get_id().str();
     category_value["name"] = category.name_header();
     result["category"] = std::move( category_value );
@@ -1562,10 +1569,10 @@ sol::table snapshot_item(
     if( entry.get_comestible() ) {
         const nutrients effective =
             default_character_compute_effective_nutrients( entry );
-        sol::table nutrition = lua.create_table();
+        sol::table nutrition = lua.create_table( 0, 4 );
         nutrition["calories"] = effective.kcal();
         nutrition["fun"] = entry.get_comestible_fun();
-        sol::table vitamins = lua.create_table();
+        sol::table vitamins = lua.create_table( 0, 32 );
         for( const auto &vitamin : effective.vitamins() ) {
             vitamins[vitamin.first.str()] = vitamin.second;
         }
@@ -1575,7 +1582,7 @@ sol::table snapshot_item(
         result["nutrition"] = sol::nil;
     }
 
-    sol::table condition = lua.create_table();
+    sol::table condition = lua.create_table( 0, 12 );
     condition["damage"] = entry.damage();
     condition["degradation"] = entry.degradation();
     condition["burnt"] = entry.burnt;
@@ -1594,7 +1601,7 @@ sol::table snapshot_item(
         entry.get_relative_health();
     result["condition"] = std::move( condition );
 
-    sol::table resources = lua.create_table();
+    sol::table resources = lua.create_table( 0, 12 );
     resources["ammo_remaining"] =
         entry.ammo_remaining();
     resources["ammo_capacity_remaining"] =
@@ -1631,7 +1638,7 @@ sol::table snapshot_item(
     }
     result["materials"] = typed_string_id_page(
                               lua, std::move( materials ),
-                              "material", relation_limit );
+                              "material", relation_limit, true );
 
     std::vector<std::string> type_flags;
     type_flags.reserve( entry.type->get_flags().size() );
@@ -1640,7 +1647,7 @@ sol::table snapshot_item(
     }
     result["type_flags"] = typed_string_id_page(
                                lua, std::move( type_flags ),
-                               "json_flag", relation_limit );
+                               "json_flag", relation_limit, true );
 
     std::vector<std::string> own_flags;
     own_flags.reserve( entry.get_flags().size() );
@@ -1649,7 +1656,7 @@ sol::table snapshot_item(
     }
     result["own_flags"] = typed_string_id_page(
                               lua, std::move( own_flags ),
-                              "json_flag", relation_limit );
+                              "json_flag", relation_limit, true );
 
     std::vector<std::string> faults;
     faults.reserve( entry.faults.size() );
@@ -1658,7 +1665,7 @@ sol::table snapshot_item(
     }
     result["faults"] = typed_string_id_page(
                            lua, std::move( faults ),
-                           "fault", relation_limit );
+                           "fault", relation_limit, true );
 
     const std::set<matec_id> entry_techniques =
         entry.get_techniques();
@@ -1670,11 +1677,11 @@ sol::table snapshot_item(
     result["techniques"] = typed_string_id_page(
                                lua, std::move( techniques ),
                                "martial_art_technique",
-                               relation_limit );
+                               relation_limit, true );
 
     const faction_id owner = entry.get_owner();
     if( !owner.is_null() ) {
-        sol::table owner_value = lua.create_table();
+        sol::table owner_value = lua.create_table( 0, 2 );
         owner_value["id"] =
             script_game_id( "faction", owner.str() );
         owner_value["name"] =
@@ -1683,7 +1690,7 @@ sol::table snapshot_item(
     }
     const faction_id old_owner = entry.get_old_owner();
     if( !old_owner.is_null() ) {
-        sol::table owner_value = lua.create_table();
+        sol::table owner_value = lua.create_table( 0, 2 );
         owner_value["id"] =
             script_game_id( "faction", old_owner.str() );
         owner_value["name"] =
@@ -1930,7 +1937,7 @@ item_updates read_item_updates(
 sol::table mutable_item_state(
     sol::state_view lua, const item &entry )
 {
-    sol::table result = lua.create_table();
+    sol::table result = lua.create_table( 0, 24 );
     result["uid"] = entry.uid().get_value();
     result["id"] = script_game_id(
                        "item", entry.typeId().str() );

@@ -1291,7 +1291,7 @@
         "callee": "shared.install_mission_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2345
+          "line": 2347
         },
         "surfaces": [
           "platform_v1"
@@ -1302,7 +1302,7 @@
         "callee": "shared.install_horde_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2347
+          "line": 2349
         },
         "surfaces": [
           "platform_v1"
@@ -1324,7 +1324,7 @@
         "callee": "shared.install_mapgen_service_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 1864
+          "line": 1872
         },
         "surfaces": [
           "platform_v1"
@@ -1335,7 +1335,7 @@
         "callee": "shared.install_trade_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2341
+          "line": 2343
         },
         "surfaces": [
           "platform_v1"
@@ -1346,7 +1346,7 @@
         "callee": "shared.install_zone_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2411
+          "line": 2413
         },
         "surfaces": [
           "platform_v1"
@@ -1357,7 +1357,7 @@
         "callee": "shared.install_camp_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2444
+          "line": 2446
         },
         "surfaces": [
           "platform_v1"
@@ -1368,7 +1368,7 @@
         "callee": "shared.install_overmap_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2580
+          "line": 2582
         },
         "surfaces": [
           "platform_v1"
@@ -1379,7 +1379,7 @@
         "callee": "shared.install_map_api",
         "source": {
           "path": "src/lua_platform_runtime_services.cpp",
-          "line": 2351
+          "line": 2353
         },
         "surfaces": [
           "platform_v1"

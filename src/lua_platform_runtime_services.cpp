@@ -1861,14 +1861,16 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
         return distribution( owner->random_engine );
     };
 
-    cata::lua_platform::install_mapgen_service_api(
-        services, runtime_generation, world_generation, require_read, require_write );
-
+    // Register the shared value and handle usertypes before the domains that
+    // may return them, so a domain function can never resolve an unregistered
+    // metatable.
     cata::lua_platform::install_value_type_api( lua, services, require_read );
     cata::lua_platform::install_registry_api( lua, services, require_read, require_read );
     cata::lua_platform::install_time_api( services, require_read, require_write );
     cata::lua_platform::install_game_handle_api( lua, services, runtime_generation,
             world_generation, require_read );
+    cata::lua_platform::install_mapgen_service_api(
+        services, runtime_generation, world_generation, require_read, require_write );
     cata::lua_platform::install_creature_api( services, runtime_generation, world_generation,
             require_read, require_write );
     cata::lua_platform::install_effect_api( services, runtime_generation, world_generation,

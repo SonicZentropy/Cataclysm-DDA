@@ -876,6 +876,16 @@ bool reload_active_mods( std::string &error )
         return false;
     }
 
+    // Re-run engine-state validation (unknown fill terrain, overmap terrain,
+    // tileset image escapes) for the reload candidate.  Content is unchanged,
+    // but this keeps reloads subject to the same gate as a fresh load.
+    for( const runtime_state &state : prepared_states ) {
+        if( !validate_runtime( state.platform, true, error ) ) {
+            discard_prepared_mods();
+            return false;
+        }
+    }
+
     std::vector<std::shared_ptr<runtime>> replacement;
     replacement.reserve( prepared_states.size() );
     for( const runtime_state &state : prepared_states ) {
