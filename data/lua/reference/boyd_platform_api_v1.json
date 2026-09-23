@@ -7,7 +7,7 @@
     "root_class": "BoydPlatformV1"
   },
   "lua_luals": {
-    "class_count": 721,
+    "class_count": 726,
     "classes": [
       {
         "fields": [
@@ -1105,27 +1105,27 @@
       {
         "fields": [
           {
-            "line": 10740,
+            "line": 10758,
             "name": "items",
             "type": "table"
           },
           {
-            "line": 10743,
+            "line": 10761,
             "name": "limit",
             "type": "integer"
           },
           {
-            "line": 10742,
+            "line": 10760,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 10741,
+            "line": 10759,
             "name": "total",
             "type": "integer"
           },
           {
-            "line": 10744,
+            "line": 10762,
             "name": "truncated",
             "type": "boolean"
           }
@@ -2325,67 +2325,67 @@
       {
         "fields": [
           {
-            "line": 10727,
+            "line": 10745,
             "name": "focus",
             "type": "integer"
           },
           {
-            "line": 10729,
+            "line": 10747,
             "name": "hunger",
             "type": "integer"
           },
           {
-            "line": 10723,
+            "line": 10741,
             "name": "moves",
             "type": "integer"
           },
           {
-            "line": 10719,
+            "line": 10737,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 10726,
+            "line": 10744,
             "name": "pain",
             "type": "integer"
           },
           {
-            "line": 10731,
+            "line": 10749,
             "name": "sleepiness",
             "type": "integer"
           },
           {
-            "line": 10728,
+            "line": 10746,
             "name": "speed",
             "type": "integer"
           },
           {
-            "line": 10724,
+            "line": 10742,
             "name": "stamina",
             "type": "integer"
           },
           {
-            "line": 10725,
+            "line": 10743,
             "name": "stamina_max",
             "type": "integer"
           },
           {
-            "line": 10730,
+            "line": 10748,
             "name": "thirst",
             "type": "integer"
           },
           {
-            "line": 10720,
+            "line": 10738,
             "name": "x",
             "type": "integer"
           },
           {
-            "line": 10721,
+            "line": 10739,
             "name": "y",
             "type": "integer"
           },
           {
-            "line": 10722,
+            "line": 10740,
             "name": "z",
             "type": "integer"
           }
@@ -2399,32 +2399,32 @@
       {
         "fields": [
           {
-            "line": 11031,
+            "line": 11218,
             "name": "kinds",
             "type": "fun():"
           },
           {
-            "line": 11026,
+            "line": 11213,
             "name": "point",
             "type": "fun(origin:"
           },
           {
-            "line": 11030,
+            "line": 11217,
             "name": "project_combine",
             "type": "fun(coarse:"
           },
           {
-            "line": 11029,
+            "line": 11216,
             "name": "project_remain",
             "type": "fun(value:"
           },
           {
-            "line": 11028,
+            "line": 11215,
             "name": "project_to",
             "type": "fun(value:"
           },
           {
-            "line": 11027,
+            "line": 11214,
             "name": "tripoint",
             "type": "fun(origin:"
           }
@@ -2434,67 +2434,67 @@
       {
         "fields": [
           {
-            "line": 10983,
+            "line": 11170,
             "name": "active_mods",
             "type": "table"
           },
           {
-            "line": 10985,
+            "line": 11172,
             "name": "add_hook",
             "type": "fun(hook_name:"
           },
           {
-            "line": 10987,
+            "line": 11174,
             "name": "bionic_functions",
             "type": "table"
           },
           {
-            "line": 10984,
+            "line": 11171,
             "name": "cata_internal",
             "type": "table"
           },
           {
-            "line": 10980,
+            "line": 11167,
             "name": "current_mod",
             "type": "string"
           },
           {
-            "line": 10986,
+            "line": 11173,
             "name": "iuse_functions",
             "type": "table"
           },
           {
-            "line": 10992,
+            "line": 11179,
             "name": "mapgen_functions",
             "type": "table"
           },
           {
-            "line": 10982,
+            "line": 11169,
             "name": "mod_runtime",
             "type": "table<string,"
           },
           {
-            "line": 10981,
+            "line": 11168,
             "name": "mod_storage",
             "type": "table<string,"
           },
           {
-            "line": 10989,
+            "line": 11176,
             "name": "monster_ai_functions",
             "type": "table"
           },
           {
-            "line": 10991,
+            "line": 11178,
             "name": "monster_functions",
             "type": "table"
           },
           {
-            "line": 10988,
+            "line": 11175,
             "name": "mutation_functions",
             "type": "table"
           },
           {
-            "line": 10990,
+            "line": 11177,
             "name": "npc_ai_functions",
             "type": "table"
           }
@@ -2504,67 +2504,67 @@
       {
         "fields": [
           {
-            "line": 11001,
+            "line": 11188,
             "name": "abs_to_bub",
             "type": "fun(position:"
           },
           {
-            "line": 11002,
+            "line": 11189,
             "name": "add_msg",
             "type": "fun(text:"
           },
           {
-            "line": 11009,
+            "line": 11196,
             "name": "add_on_every_x_hook",
             "type": "fun(interval:"
           },
           {
-            "line": 11000,
+            "line": 11187,
             "name": "bub_to_abs",
             "type": "fun(position:"
           },
           {
-            "line": 11006,
+            "line": 11193,
             "name": "create_item",
             "type": "fun(position:"
           },
           {
-            "line": 11004,
+            "line": 11191,
             "name": "current_turn",
             "type": "fun():"
           },
           {
-            "line": 10997,
+            "line": 11184,
             "name": "get_avatar",
             "type": "fun():"
           },
           {
-            "line": 10998,
+            "line": 11185,
             "name": "get_creature_at",
             "type": "fun(position:"
           },
           {
-            "line": 11003,
+            "line": 11190,
             "name": "get_messages",
             "type": "fun(limit?:"
           },
           {
-            "line": 10999,
+            "line": 11186,
             "name": "get_monster_at",
             "type": "fun(position:"
           },
           {
-            "line": 11008,
+            "line": 11195,
             "name": "place_player_local_at",
             "type": "fun(target:"
           },
           {
-            "line": 11007,
+            "line": 11194,
             "name": "place_player_overmap_at",
             "type": "fun(target:"
           },
           {
-            "line": 11005,
+            "line": 11192,
             "name": "rng",
             "type": "table"
           }
@@ -2574,42 +2574,42 @@
       {
         "fields": [
           {
-            "line": 11018,
+            "line": 11205,
             "name": "clear_lua_log",
             "type": "fun():"
           },
           {
-            "line": 11017,
+            "line": 11204,
             "name": "debugmsg",
             "type": "fun(text:"
           },
           {
-            "line": 11016,
+            "line": 11203,
             "name": "log_error",
             "type": "fun(text:"
           },
           {
-            "line": 11014,
+            "line": 11201,
             "name": "log_info",
             "type": "fun(text:"
           },
           {
-            "line": 11015,
+            "line": 11202,
             "name": "log_warn",
             "type": "fun(text:"
           },
           {
-            "line": 11020,
+            "line": 11207,
             "name": "reload_lua_code",
             "type": "fun():"
           },
           {
-            "line": 11021,
+            "line": 11208,
             "name": "save_game",
             "type": "fun():"
           },
           {
-            "line": 11019,
+            "line": 11206,
             "name": "set_log_capacity",
             "type": "fun(capacity:"
           }
@@ -2639,52 +2639,52 @@
       {
         "fields": [
           {
-            "line": 10753,
+            "line": 10771,
             "name": "attitude",
             "type": "string"
           },
           {
-            "line": 10754,
+            "line": 10772,
             "name": "dead",
             "type": "boolean"
           },
           {
-            "line": 10749,
+            "line": 10767,
             "name": "display_name",
             "type": "string"
           },
           {
-            "line": 10752,
+            "line": 10770,
             "name": "distance",
             "type": "integer"
           },
           {
-            "line": 10755,
+            "line": 10773,
             "name": "hp",
             "type": "integer"
           },
           {
-            "line": 10756,
+            "line": 10774,
             "name": "hp_max",
             "type": "integer"
           },
           {
-            "line": 10747,
+            "line": 10765,
             "name": "kind",
             "type": "'avatar'|'npc'|'monster'|'creature'"
           },
           {
-            "line": 10748,
+            "line": 10766,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 10750,
+            "line": 10768,
             "name": "position",
             "type": "TripointCoord"
           },
           {
-            "line": 10751,
+            "line": 10769,
             "name": "visible",
             "type": "boolean"
           }
@@ -2718,22 +2718,22 @@
       {
         "fields": [
           {
-            "line": 9999,
+            "line": 10017,
             "name": "body_part",
             "type": "GameId"
           },
           {
-            "line": 10002,
+            "line": 10020,
             "name": "force",
             "type": "boolean"
           },
           {
-            "line": 10001,
+            "line": 10019,
             "name": "intensity",
             "type": "integer"
           },
           {
-            "line": 10000,
+            "line": 10018,
             "name": "permanent",
             "type": "boolean"
           }
@@ -2743,22 +2743,22 @@
       {
         "fields": [
           {
-            "line": 10166,
+            "line": 10184,
             "name": "items",
             "type": "GameId[]"
           },
           {
-            "line": 10168,
+            "line": 10186,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 10167,
+            "line": 10185,
             "name": "total",
             "type": "integer"
           },
           {
-            "line": 10169,
+            "line": 10187,
             "name": "truncated",
             "type": "boolean"
           }
@@ -2768,12 +2768,12 @@
       {
         "fields": [
           {
-            "line": 10173,
+            "line": 10191,
             "name": "effects",
             "type": "BoydEffectRelatedIdPage"
           },
           {
-            "line": 10172,
+            "line": 10190,
             "name": "mutations",
             "type": "BoydEffectRelatedIdPage"
           }
@@ -2783,112 +2783,112 @@
       {
         "fields": [
           {
-            "line": 10197,
+            "line": 10215,
             "name": "blocks_effects",
             "type": "BoydEffectRelatedIdPage"
           },
           {
-            "line": 10195,
+            "line": 10213,
             "name": "body_part",
             "type": "GameId"
           },
           {
-            "line": 10178,
+            "line": 10196,
             "name": "description",
             "type": "string"
           },
           {
-            "line": 10182,
+            "line": 10200,
             "name": "duration",
             "type": "TimeDuration"
           },
           {
-            "line": 10192,
+            "line": 10210,
             "name": "duration_add_percent",
             "type": "integer"
           },
           {
-            "line": 10188,
+            "line": 10206,
             "name": "effective_intensity",
             "type": "integer"
           },
           {
-            "line": 10191,
+            "line": 10209,
             "name": "harmful_cough",
             "type": "boolean"
           },
           {
-            "line": 10176,
+            "line": 10194,
             "name": "id",
             "type": "GameId"
           },
           {
-            "line": 10190,
+            "line": 10208,
             "name": "impairs_movement",
             "type": "boolean"
           },
           {
-            "line": 10185,
+            "line": 10203,
             "name": "intensity",
             "type": "integer"
           },
           {
-            "line": 10193,
+            "line": 10211,
             "name": "intensity_add",
             "type": "integer"
           },
           {
-            "line": 10194,
+            "line": 10212,
             "name": "intensity_duration",
             "type": "TimeDuration"
           },
           {
-            "line": 10183,
+            "line": 10201,
             "name": "maximum_duration",
             "type": "TimeDuration"
           },
           {
-            "line": 10187,
+            "line": 10205,
             "name": "maximum_effective_intensity",
             "type": "integer"
           },
           {
-            "line": 10186,
+            "line": 10204,
             "name": "maximum_intensity",
             "type": "integer"
           },
           {
-            "line": 10180,
+            "line": 10198,
             "name": "mod_source",
             "type": "string"
           },
           {
-            "line": 10177,
+            "line": 10195,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 10189,
+            "line": 10207,
             "name": "permanent",
             "type": "boolean"
           },
           {
-            "line": 10196,
+            "line": 10214,
             "name": "resisted_by",
             "type": "BoydEffectResistanceIds"
           },
           {
-            "line": 10179,
+            "line": 10197,
             "name": "short_description",
             "type": "string"
           },
           {
-            "line": 10184,
+            "line": 10202,
             "name": "start_time",
             "type": "TimePoint"
           },
           {
-            "line": 10181,
+            "line": 10199,
             "name": "uses_body_part_description",
             "type": "boolean"
           }
@@ -2898,7 +2898,7 @@
       {
         "fields": [
           {
-            "line": 10200,
+            "line": 10218,
             "name": "value",
             "type": "BoydEffectSnapshot"
           }
@@ -2916,22 +2916,22 @@
       {
         "fields": [
           {
-            "line": 9201,
+            "line": 9219,
             "name": "handle",
             "type": "GameHandle"
           },
           {
-            "line": 9202,
+            "line": 9220,
             "name": "item",
             "type": "table<string,"
           },
           {
-            "line": 9200,
+            "line": 9218,
             "name": "source_handle_stale",
             "type": "boolean"
           },
           {
-            "line": 9199,
+            "line": 9217,
             "name": "source_uid",
             "type": "integer"
           }
@@ -2941,7 +2941,7 @@
       {
         "fields": [
           {
-            "line": 9196,
+            "line": 9214,
             "name": "code",
             "type": "BoydEquipmentErrorCode"
           }
@@ -2951,12 +2951,12 @@
       {
         "fields": [
           {
-            "line": 9220,
+            "line": 9238,
             "name": "error",
             "type": "BoydEquipmentError"
           },
           {
-            "line": 9219,
+            "line": 9237,
             "name": "value",
             "type": "BoydEquipmentValue"
           }
@@ -2966,62 +2966,62 @@
       {
         "fields": [
           {
-            "line": 9205,
+            "line": 9223,
             "name": "accepted",
             "type": "true"
           },
           {
-            "line": 9206,
+            "line": 9224,
             "name": "changed",
             "type": "boolean"
           },
           {
-            "line": 9212,
+            "line": 9230,
             "name": "destination_holder",
             "type": "BoydItemHolder"
           },
           {
-            "line": 9215,
+            "line": 9233,
             "name": "displaced",
             "type": "BoydEquipmentDisplacedItem[]"
           },
           {
-            "line": 9216,
+            "line": 9234,
             "name": "displaced_count",
             "type": "integer"
           },
           {
-            "line": 9213,
+            "line": 9231,
             "name": "handle",
             "type": "GameHandle"
           },
           {
-            "line": 9214,
+            "line": 9232,
             "name": "item",
             "type": "table<string,"
           },
           {
-            "line": 9210,
+            "line": 9228,
             "name": "old_handle_stale",
             "type": "boolean"
           },
           {
-            "line": 9207,
+            "line": 9225,
             "name": "operation",
             "type": "BoydEquipmentOperation"
           },
           {
-            "line": 9209,
+            "line": 9227,
             "name": "source_handle_stale",
             "type": "boolean"
           },
           {
-            "line": 9211,
+            "line": 9229,
             "name": "source_holder",
             "type": "BoydItemHolder"
           },
           {
-            "line": 9208,
+            "line": 9226,
             "name": "source_uid",
             "type": "integer"
           }
@@ -3031,32 +3031,32 @@
       {
         "fields": [
           {
-            "line": 8763,
+            "line": 8781,
             "name": "has_more",
             "type": "boolean"
           },
           {
-            "line": 8758,
+            "line": 8776,
             "name": "items",
             "type": "BoydFactionSnapshot[]"
           },
           {
-            "line": 8760,
+            "line": 8778,
             "name": "limit",
             "type": "integer"
           },
           {
-            "line": 8759,
+            "line": 8777,
             "name": "offset",
             "type": "integer"
           },
           {
-            "line": 8762,
+            "line": 8780,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 8761,
+            "line": 8779,
             "name": "total",
             "type": "integer"
           }
@@ -3066,22 +3066,22 @@
       {
         "fields": [
           {
-            "line": 8738,
+            "line": 8756,
             "name": "consumes_food",
             "type": "boolean"
           },
           {
-            "line": 8740,
+            "line": 8758,
             "name": "limited_area_claim",
             "type": "boolean"
           },
           {
-            "line": 8739,
+            "line": 8757,
             "name": "lone_wolf",
             "type": "boolean"
           },
           {
-            "line": 8741,
+            "line": 8759,
             "name": "stealing",
             "type": "'ask'|'always'|'never'"
           }
@@ -3156,27 +3156,27 @@
       {
         "fields": [
           {
-            "line": 8723,
+            "line": 8741,
             "name": "likes",
             "type": "integer"
           },
           {
-            "line": 8726,
+            "line": 8744,
             "name": "ranking",
             "type": "string"
           },
           {
-            "line": 8727,
+            "line": 8745,
             "name": "respect",
             "type": "string"
           },
           {
-            "line": 8724,
+            "line": 8742,
             "name": "respects",
             "type": "integer"
           },
           {
-            "line": 8725,
+            "line": 8743,
             "name": "trusts",
             "type": "integer"
           }
@@ -3186,32 +3186,32 @@
       {
         "fields": [
           {
-            "line": 8735,
+            "line": 8753,
             "name": "combat_ability",
             "type": "string"
           },
           {
-            "line": 8733,
+            "line": 8751,
             "name": "food_kcal",
             "type": "integer"
           },
           {
-            "line": 8731,
+            "line": 8749,
             "name": "power",
             "type": "integer"
           },
           {
-            "line": 8730,
+            "line": 8748,
             "name": "size",
             "type": "integer"
           },
           {
-            "line": 8732,
+            "line": 8750,
             "name": "wealth",
             "type": "integer"
           },
           {
-            "line": 8734,
+            "line": 8752,
             "name": "wealth_description",
             "type": "string"
           }
@@ -3221,62 +3221,62 @@
       {
         "fields": [
           {
-            "line": 8752,
+            "line": 8770,
             "name": "currency",
             "type": "GameId"
           },
           {
-            "line": 8746,
+            "line": 8764,
             "name": "description",
             "type": "string"
           },
           {
-            "line": 8744,
+            "line": 8762,
             "name": "id",
             "type": "GameId"
           },
           {
-            "line": 8748,
+            "line": 8766,
             "name": "known_by_player",
             "type": "boolean"
           },
           {
-            "line": 8754,
+            "line": 8772,
             "name": "members",
             "type": "integer"
           },
           {
-            "line": 8753,
+            "line": 8771,
             "name": "monster_faction",
             "type": "GameId"
           },
           {
-            "line": 8745,
+            "line": 8763,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 8751,
+            "line": 8769,
             "name": "policy",
             "type": "BoydFactionPolicy"
           },
           {
-            "line": 8755,
+            "line": 8773,
             "name": "relationship_targets",
             "type": "integer"
           },
           {
-            "line": 8749,
+            "line": 8767,
             "name": "reputation",
             "type": "BoydFactionReputation"
           },
           {
-            "line": 8750,
+            "line": 8768,
             "name": "resources",
             "type": "BoydFactionResources"
           },
           {
-            "line": 8747,
+            "line": 8765,
             "name": "summary",
             "type": "string"
           }
@@ -4357,7 +4357,7 @@
       {
         "fields": [
           {
-            "line": 8887,
+            "line": 8905,
             "name": "target",
             "type": "TripointCoord"
           }
@@ -4367,32 +4367,32 @@
       {
         "fields": [
           {
-            "line": 8890,
+            "line": 8908,
             "name": "accepted",
             "type": "boolean"
           },
           {
-            "line": 8891,
+            "line": 8909,
             "name": "destroyed",
             "type": "boolean"
           },
           {
-            "line": 8895,
+            "line": 8913,
             "name": "handle",
             "type": "GameHandle"
           },
           {
-            "line": 8894,
+            "line": 8912,
             "name": "item",
             "type": "table<string,"
           },
           {
-            "line": 8893,
+            "line": 8911,
             "name": "method",
             "type": "string"
           },
           {
-            "line": 8892,
+            "line": 8910,
             "name": "stale",
             "type": "boolean"
           }
@@ -4402,22 +4402,22 @@
       {
         "fields": [
           {
-            "line": 8901,
+            "line": 8919,
             "name": "activity",
             "type": "table<string,"
           },
           {
-            "line": 8900,
+            "line": 8918,
             "name": "input_handle_retired",
             "type": "boolean"
           },
           {
-            "line": 8899,
+            "line": 8917,
             "name": "item_uid",
             "type": "integer"
           },
           {
-            "line": 8898,
+            "line": 8916,
             "name": "quantity",
             "type": "integer"
           }
@@ -4431,12 +4431,12 @@
       {
         "fields": [
           {
-            "line": 8933,
+            "line": 8951,
             "name": "count",
             "type": "integer"
           },
           {
-            "line": 8932,
+            "line": 8950,
             "name": "items",
             "type": "BoydItemCategorySpawnRateResult[]"
           }
@@ -4446,12 +4446,12 @@
       {
         "fields": [
           {
-            "line": 8922,
+            "line": 8940,
             "name": "id",
             "type": "GameId"
           },
           {
-            "line": 8923,
+            "line": 8941,
             "name": "spawn_rate",
             "type": "number"
           }
@@ -4461,22 +4461,22 @@
       {
         "fields": [
           {
-            "line": 8928,
+            "line": 8946,
             "name": "after",
             "type": "number"
           },
           {
-            "line": 8927,
+            "line": 8945,
             "name": "before",
             "type": "number"
           },
           {
-            "line": 8929,
+            "line": 8947,
             "name": "changed",
             "type": "boolean"
           },
           {
-            "line": 8926,
+            "line": 8944,
             "name": "id",
             "type": "GameId"
           }
@@ -4486,17 +4486,17 @@
       {
         "fields": [
           {
-            "line": 8915,
+            "line": 8933,
             "name": "force",
             "type": "boolean"
           },
           {
-            "line": 8917,
+            "line": 8935,
             "name": "holder",
             "type": "GameHandle"
           },
           {
-            "line": 8916,
+            "line": 8934,
             "name": "message",
             "type": "boolean"
           }
@@ -4506,42 +4506,42 @@
       {
         "fields": [
           {
-            "line": 8834,
+            "line": 8852,
             "name": "character",
             "type": "GameHandle"
           },
           {
-            "line": 8837,
+            "line": 8855,
             "name": "container",
             "type": "GameHandle"
           },
           {
-            "line": 8833,
+            "line": 8851,
             "name": "kind",
             "type": "'character'|'map_tile'|'container_pocket'|'vehicle_cargo'"
           },
           {
-            "line": 8840,
+            "line": 8858,
             "name": "part",
             "type": "GameHandle"
           },
           {
-            "line": 8838,
+            "line": 8856,
             "name": "pocket_index",
             "type": "integer"
           },
           {
-            "line": 8835,
+            "line": 8853,
             "name": "slot",
             "type": "'inventory'|'worn'|'wielded'"
           },
           {
-            "line": 8836,
+            "line": 8854,
             "name": "tile",
             "type": "MapTileToken"
           },
           {
-            "line": 8839,
+            "line": 8857,
             "name": "vehicle",
             "type": "GameHandle"
           }
@@ -4551,37 +4551,37 @@
       {
         "fields": [
           {
-            "line": 8824,
+            "line": 8842,
             "name": "continuation_id",
             "type": "integer"
           },
           {
-            "line": 8825,
+            "line": 8843,
             "name": "holder",
             "type": "BoydItemHolder"
           },
           {
-            "line": 8827,
+            "line": 8845,
             "name": "max_depth",
             "type": "integer"
           },
           {
-            "line": 8826,
+            "line": 8844,
             "name": "page_size",
             "type": "integer"
           },
           {
-            "line": 8830,
+            "line": 8848,
             "name": "reason",
             "type": "'page'|'node_budget'"
           },
           {
-            "line": 8828,
+            "line": 8846,
             "name": "recursive",
             "type": "boolean"
           },
           {
-            "line": 8829,
+            "line": 8847,
             "name": "same_runtime_world_holder",
             "type": "boolean"
           }
@@ -4591,32 +4591,32 @@
       {
         "fields": [
           {
-            "line": 8846,
+            "line": 8864,
             "name": "depth",
             "type": "integer"
           },
           {
-            "line": 8843,
+            "line": 8861,
             "name": "handle",
             "type": "GameHandle"
           },
           {
-            "line": 8845,
+            "line": 8863,
             "name": "holder",
             "type": "BoydItemHolder"
           },
           {
-            "line": 8848,
+            "line": 8866,
             "name": "parent_uid",
             "type": "integer"
           },
           {
-            "line": 8844,
+            "line": 8862,
             "name": "snapshot",
             "type": "table<string,"
           },
           {
-            "line": 8847,
+            "line": 8865,
             "name": "uid",
             "type": "integer"
           }
@@ -4626,57 +4626,57 @@
       {
         "fields": [
           {
-            "line": 8855,
+            "line": 8873,
             "name": "complete",
             "type": "boolean"
           },
           {
-            "line": 8860,
+            "line": 8878,
             "name": "continuation",
             "type": "BoydItemPageContinuation"
           },
           {
-            "line": 8852,
+            "line": 8870,
             "name": "holder",
             "type": "BoydItemHolder"
           },
           {
-            "line": 8851,
+            "line": 8869,
             "name": "items",
             "type": "BoydItemPageEntry[]"
           },
           {
-            "line": 8858,
+            "line": 8876,
             "name": "max_depth",
             "type": "integer"
           },
           {
-            "line": 8861,
+            "line": 8879,
             "name": "next",
             "type": "BoydItemPageContinuation"
           },
           {
-            "line": 8853,
+            "line": 8871,
             "name": "page_size",
             "type": "integer"
           },
           {
-            "line": 8859,
+            "line": 8877,
             "name": "recursive",
             "type": "boolean"
           },
           {
-            "line": 8854,
+            "line": 8872,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 8857,
+            "line": 8875,
             "name": "stop_reason",
             "type": "'empty'|'complete'|'page'|'node_budget'|'max_depth'|'cycle'|'repeated_item'|'invalid_pocket'|'stale_cursor'"
           },
           {
-            "line": 8856,
+            "line": 8874,
             "name": "truncated",
             "type": "boolean"
           }
@@ -4686,47 +4686,47 @@
       {
         "fields": [
           {
-            "line": 8904,
+            "line": 8922,
             "name": "accepted",
             "type": "boolean"
           },
           {
-            "line": 8905,
+            "line": 8923,
             "name": "changed",
             "type": "boolean"
           },
           {
-            "line": 8909,
+            "line": 8927,
             "name": "handle",
             "type": "GameHandle"
           },
           {
-            "line": 8911,
+            "line": 8929,
             "name": "holder",
             "type": "BoydItemHolder"
           },
           {
-            "line": 8912,
+            "line": 8930,
             "name": "item",
             "type": "table<string,"
           },
           {
-            "line": 8908,
+            "line": 8926,
             "name": "old_handle_stale",
             "type": "boolean"
           },
           {
-            "line": 8906,
+            "line": 8924,
             "name": "quantity",
             "type": "integer"
           },
           {
-            "line": 8907,
+            "line": 8925,
             "name": "source_handle_stale",
             "type": "boolean"
           },
           {
-            "line": 8910,
+            "line": 8928,
             "name": "source_holder",
             "type": "BoydItemHolder"
           }
@@ -4736,17 +4736,17 @@
       {
         "fields": [
           {
-            "line": 8876,
+            "line": 8894,
             "name": "active",
             "type": "boolean"
           },
           {
-            "line": 8877,
+            "line": 8895,
             "name": "browsed",
             "type": "boolean"
           },
           {
-            "line": 8875,
+            "line": 8893,
             "name": "carrier",
             "type": "GameHandle"
           }
@@ -4756,27 +4756,27 @@
       {
         "fields": [
           {
-            "line": 8881,
+            "line": 8899,
             "name": "after",
             "type": "table<string,"
           },
           {
-            "line": 8880,
+            "line": 8898,
             "name": "before",
             "type": "table<string,"
           },
           {
-            "line": 8882,
+            "line": 8900,
             "name": "changed",
             "type": "boolean"
           },
           {
-            "line": 8884,
+            "line": 8902,
             "name": "handle",
             "type": "GameHandle"
           },
           {
-            "line": 8883,
+            "line": 8901,
             "name": "old_handle_stale",
             "type": "boolean"
           }
@@ -4786,47 +4786,47 @@
       {
         "fields": [
           {
-            "line": 8869,
+            "line": 8887,
             "name": "active",
             "type": "boolean"
           },
           {
-            "line": 8870,
+            "line": 8888,
             "name": "browsed",
             "type": "boolean"
           },
           {
-            "line": 8867,
+            "line": 8885,
             "name": "burnt",
             "type": "integer"
           },
           {
-            "line": 8864,
+            "line": 8882,
             "name": "charges",
             "type": "integer"
           },
           {
-            "line": 8865,
+            "line": 8883,
             "name": "damage",
             "type": "integer"
           },
           {
-            "line": 8866,
+            "line": 8884,
             "name": "degradation",
             "type": "integer"
           },
           {
-            "line": 8868,
+            "line": 8886,
             "name": "favorite",
             "type": "boolean"
           },
           {
-            "line": 8871,
+            "line": 8889,
             "name": "relative_rot",
             "type": "number"
           },
           {
-            "line": 8872,
+            "line": 8890,
             "name": "rot",
             "type": "TimeDuration"
           }
@@ -5073,47 +5073,47 @@
       {
         "fields": [
           {
-            "line": 8640,
+            "line": 8658,
             "name": "abandoned",
             "type": "BoydMissionSnapshot"
           },
           {
-            "line": 8638,
+            "line": 8656,
             "name": "after",
             "type": "BoydMissionSnapshot"
           },
           {
-            "line": 8637,
+            "line": 8655,
             "name": "before",
             "type": "BoydMissionSnapshot"
           },
           {
-            "line": 8639,
+            "line": 8657,
             "name": "cancelled",
             "type": "BoydMissionSnapshot"
           },
           {
-            "line": 8643,
+            "line": 8661,
             "name": "changed",
             "type": "boolean"
           },
           {
-            "line": 8642,
+            "line": 8660,
             "name": "cleared",
             "type": "boolean"
           },
           {
-            "line": 8645,
+            "line": 8663,
             "name": "forced",
             "type": "boolean"
           },
           {
-            "line": 8641,
+            "line": 8659,
             "name": "removed",
             "type": "boolean"
           },
           {
-            "line": 8644,
+            "line": 8662,
             "name": "step",
             "type": "integer"
           }
@@ -5123,42 +5123,42 @@
       {
         "fields": [
           {
-            "line": 8632,
+            "line": 8650,
             "name": "has_more",
             "type": "boolean"
           },
           {
-            "line": 8627,
+            "line": 8645,
             "name": "items",
             "type": "BoydMissionSnapshot[]"
           },
           {
-            "line": 8630,
+            "line": 8648,
             "name": "limit",
             "type": "integer"
           },
           {
-            "line": 8629,
+            "line": 8647,
             "name": "offset",
             "type": "integer"
           },
           {
-            "line": 8633,
+            "line": 8651,
             "name": "owner",
             "type": "GameHandle"
           },
           {
-            "line": 8631,
+            "line": 8649,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 8634,
+            "line": 8652,
             "name": "status",
             "type": "'all'|'reserved'|'active'|'success'|'failure'"
           },
           {
-            "line": 8628,
+            "line": 8646,
             "name": "total",
             "type": "integer"
           }
@@ -5188,107 +5188,107 @@
       {
         "fields": [
           {
-            "line": 8610,
+            "line": 8628,
             "name": "assigned",
             "type": "boolean"
           },
           {
-            "line": 8622,
+            "line": 8640,
             "name": "assigned_player_id",
             "type": "integer"
           },
           {
-            "line": 8615,
+            "line": 8633,
             "name": "deadline",
             "type": "TimePoint"
           },
           {
-            "line": 8608,
+            "line": 8626,
             "name": "description",
             "type": "string"
           },
           {
-            "line": 8612,
+            "line": 8630,
             "name": "failed",
             "type": "boolean"
           },
           {
-            "line": 8618,
+            "line": 8636,
             "name": "follow_up",
             "type": "GameId"
           },
           {
-            "line": 8614,
+            "line": 8632,
             "name": "has_deadline",
             "type": "boolean"
           },
           {
-            "line": 8624,
+            "line": 8642,
             "name": "has_generic_rewards",
             "type": "boolean"
           },
           {
-            "line": 8616,
+            "line": 8634,
             "name": "has_target",
             "type": "boolean"
           },
           {
-            "line": 8606,
+            "line": 8624,
             "name": "id",
             "type": "GameId"
           },
           {
-            "line": 8611,
+            "line": 8629,
             "name": "in_progress",
             "type": "boolean"
           },
           {
-            "line": 8620,
+            "line": 8638,
             "name": "item",
             "type": "GameId"
           },
           {
-            "line": 8623,
+            "line": 8641,
             "name": "likely_rewards",
             "type": "table"
           },
           {
-            "line": 8607,
+            "line": 8625,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 8621,
+            "line": 8639,
             "name": "npc_id",
             "type": "integer"
           },
           {
-            "line": 8613,
+            "line": 8631,
             "name": "selected",
             "type": "boolean"
           },
           {
-            "line": 8609,
+            "line": 8627,
             "name": "status",
             "type": "'reserved'|'active'|'success'|'failure'"
           },
           {
-            "line": 8617,
+            "line": 8635,
             "name": "target",
             "type": "TripointCoord"
           },
           {
-            "line": 8604,
+            "line": 8622,
             "name": "token",
             "type": "MissionToken"
           },
           {
-            "line": 8605,
+            "line": 8623,
             "name": "uid",
             "type": "integer"
           },
           {
-            "line": 8619,
+            "line": 8637,
             "name": "value",
             "type": "integer"
           }
@@ -5306,17 +5306,17 @@
       {
         "fields": [
           {
-            "line": 10007,
+            "line": 10025,
             "name": "capped",
             "type": "boolean"
           },
           {
-            "line": 10006,
+            "line": 10024,
             "name": "decay_start",
             "type": "TimeDuration"
           },
           {
-            "line": 10005,
+            "line": 10023,
             "name": "duration",
             "type": "TimeDuration"
           }
@@ -5330,22 +5330,22 @@
       {
         "fields": [
           {
-            "line": 10735,
+            "line": 10753,
             "name": "count",
             "type": "integer"
           },
           {
-            "line": 10736,
+            "line": 10754,
             "name": "current_id",
             "type": "string"
           },
           {
-            "line": 10737,
+            "line": 10755,
             "name": "desired_id",
             "type": "string"
           },
           {
-            "line": 10734,
+            "line": 10752,
             "name": "items",
             "type": "table"
           }
@@ -5355,17 +5355,17 @@
       {
         "fields": [
           {
-            "line": 10241,
+            "line": 10259,
             "name": "limit",
             "type": "integer"
           },
           {
-            "line": 10240,
+            "line": 10258,
             "name": "offset",
             "type": "integer"
           },
           {
-            "line": 10242,
+            "line": 10260,
             "name": "order",
             "type": "\"id\"|\"native\""
           }
@@ -5375,17 +5375,17 @@
       {
         "fields": [
           {
-            "line": 9995,
+            "line": 10013,
             "name": "removed",
             "type": "GameId[]"
           },
           {
-            "line": 9996,
+            "line": 10014,
             "name": "removed_count",
             "type": "integer"
           },
           {
-            "line": 9994,
+            "line": 10012,
             "name": "type",
             "type": "string"
           }
@@ -5403,17 +5403,17 @@
       {
         "fields": [
           {
-            "line": 9447,
+            "line": 9465,
             "name": "completed",
             "type": "boolean"
           },
           {
-            "line": 9446,
+            "line": 9464,
             "name": "started",
             "type": "boolean"
           },
           {
-            "line": 9445,
+            "line": 9463,
             "name": "status",
             "type": "BoydNpcDialogueStatus"
           }
@@ -5431,42 +5431,42 @@
       {
         "fields": [
           {
-            "line": 9336,
+            "line": 9354,
             "name": "action",
             "type": "'assign'|'success'|'failure'|'clear'|'reward'"
           },
           {
-            "line": 9341,
+            "line": 9359,
             "name": "after",
             "type": "BoydNpcMissionsState"
           },
           {
-            "line": 9340,
+            "line": 9358,
             "name": "before",
             "type": "BoydNpcMissionsState"
           },
           {
-            "line": 9338,
+            "line": 9356,
             "name": "forced",
             "type": "boolean"
           },
           {
-            "line": 9339,
+            "line": 9357,
             "name": "owed_delta",
             "type": "integer"
           },
           {
-            "line": 9337,
+            "line": 9355,
             "name": "owner",
             "type": "GameHandle"
           },
           {
-            "line": 9343,
+            "line": 9361,
             "name": "provider_after",
             "type": "BoydNpcProviderState"
           },
           {
-            "line": 9342,
+            "line": 9360,
             "name": "provider_before",
             "type": "BoydNpcProviderState"
           }
@@ -5476,22 +5476,22 @@
       {
         "fields": [
           {
-            "line": 9333,
+            "line": 9351,
             "name": "after",
             "type": "BoydNpcMissionsState"
           },
           {
-            "line": 9332,
+            "line": 9350,
             "name": "before",
             "type": "BoydNpcMissionsState"
           },
           {
-            "line": 9330,
+            "line": 9348,
             "name": "mission",
             "type": "BoydNpcMissionSnapshot"
           },
           {
-            "line": 9331,
+            "line": 9349,
             "name": "owner",
             "type": "GameHandle"
           }
@@ -5501,17 +5501,17 @@
       {
         "fields": [
           {
-            "line": 9327,
+            "line": 9345,
             "name": "after",
             "type": "BoydNpcMissionsState"
           },
           {
-            "line": 9326,
+            "line": 9344,
             "name": "before",
             "type": "BoydNpcMissionsState"
           },
           {
-            "line": 9325,
+            "line": 9343,
             "name": "mission",
             "type": "BoydNpcMissionSnapshot"
           }
@@ -5521,22 +5521,22 @@
       {
         "fields": [
           {
-            "line": 9288,
+            "line": 9306,
             "name": "items",
             "type": "BoydNpcMissionSnapshot[]"
           },
           {
-            "line": 9290,
+            "line": 9308,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 9289,
+            "line": 9307,
             "name": "total",
             "type": "integer"
           },
           {
-            "line": 9291,
+            "line": 9309,
             "name": "truncated",
             "type": "boolean"
           }
@@ -5546,57 +5546,57 @@
       {
         "fields": [
           {
-            "line": 9280,
+            "line": 9298,
             "name": "assigned",
             "type": "boolean"
           },
           {
-            "line": 9282,
+            "line": 9300,
             "name": "failed",
             "type": "boolean"
           },
           {
-            "line": 9285,
+            "line": 9303,
             "name": "follow_up",
             "type": "GameId"
           },
           {
-            "line": 9284,
+            "line": 9302,
             "name": "generic_reward_claimed",
             "type": "boolean"
           },
           {
-            "line": 9283,
+            "line": 9301,
             "name": "has_generic_rewards",
             "type": "boolean"
           },
           {
-            "line": 9277,
+            "line": 9295,
             "name": "id",
             "type": "GameId"
           },
           {
-            "line": 9281,
+            "line": 9299,
             "name": "in_progress",
             "type": "boolean"
           },
           {
-            "line": 9278,
+            "line": 9296,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 9279,
+            "line": 9297,
             "name": "status",
             "type": "BoydNpcMissionStatus"
           },
           {
-            "line": 9275,
+            "line": 9293,
             "name": "token",
             "type": "MissionToken"
           },
           {
-            "line": 9276,
+            "line": 9294,
             "name": "uid",
             "type": "integer"
           }
@@ -5610,32 +5610,32 @@
       {
         "fields": [
           {
-            "line": 9296,
+            "line": 9314,
             "name": "assigned",
             "type": "BoydNpcMissionPage"
           },
           {
-            "line": 9295,
+            "line": 9313,
             "name": "available",
             "type": "BoydNpcMissionPage"
           },
           {
-            "line": 9294,
+            "line": 9312,
             "name": "provider_id",
             "type": "integer"
           },
           {
-            "line": 9297,
+            "line": 9315,
             "name": "selected",
             "type": "BoydNpcMissionSnapshot"
           },
           {
-            "line": 9299,
+            "line": 9317,
             "name": "selected_invalid",
             "type": "boolean"
           },
           {
-            "line": 9298,
+            "line": 9316,
             "name": "selected_stale",
             "type": "boolean"
           }
@@ -5645,12 +5645,12 @@
       {
         "fields": [
           {
-            "line": 9322,
+            "line": 9340,
             "name": "after",
             "type": "BoydNpcMissionsState"
           },
           {
-            "line": 9321,
+            "line": 9339,
             "name": "before",
             "type": "BoydNpcMissionsState"
           }
@@ -5660,32 +5660,32 @@
       {
         "fields": [
           {
-            "line": 9249,
+            "line": 9267,
             "name": "anger",
             "type": "integer"
           },
           {
-            "line": 9247,
+            "line": 9265,
             "name": "fear",
             "type": "integer"
           },
           {
-            "line": 9250,
+            "line": 9268,
             "name": "owed",
             "type": "integer"
           },
           {
-            "line": 9251,
+            "line": 9269,
             "name": "sold",
             "type": "integer"
           },
           {
-            "line": 9246,
+            "line": 9264,
             "name": "trust",
             "type": "integer"
           },
           {
-            "line": 9248,
+            "line": 9266,
             "name": "value",
             "type": "integer"
           }
@@ -5699,87 +5699,87 @@
       {
         "fields": [
           {
-            "line": 9314,
+            "line": 9332,
             "name": "activity",
             "type": "GameId"
           },
           {
-            "line": 9316,
+            "line": 9334,
             "name": "attitude",
             "type": "integer"
           },
           {
-            "line": 9304,
+            "line": 9322,
             "name": "avatar",
             "type": "boolean"
           },
           {
-            "line": 9307,
+            "line": 9325,
             "name": "bionics",
             "type": "integer"
           },
           {
-            "line": 9311,
+            "line": 9329,
             "name": "bitten",
             "type": "boolean"
           },
           {
-            "line": 9310,
+            "line": 9328,
             "name": "bleeding",
             "type": "boolean"
           },
           {
-            "line": 9317,
+            "line": 9335,
             "name": "busy_turns",
             "type": "integer"
           },
           {
-            "line": 9318,
+            "line": 9336,
             "name": "current_activity",
             "type": "string"
           },
           {
-            "line": 9305,
+            "line": 9323,
             "name": "hp",
             "type": "integer"
           },
           {
-            "line": 9302,
+            "line": 9320,
             "name": "id",
             "type": "integer"
           },
           {
-            "line": 9312,
+            "line": 9330,
             "name": "infected",
             "type": "boolean"
           },
           {
-            "line": 9313,
+            "line": 9331,
             "name": "inventory_stacks",
             "type": "integer"
           },
           {
-            "line": 9306,
+            "line": 9324,
             "name": "maximum_hp",
             "type": "integer"
           },
           {
-            "line": 9309,
+            "line": 9327,
             "name": "mounted",
             "type": "boolean"
           },
           {
-            "line": 9308,
+            "line": 9326,
             "name": "mutations",
             "type": "integer"
           },
           {
-            "line": 9303,
+            "line": 9321,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 9315,
+            "line": 9333,
             "name": "owed",
             "type": "integer"
           }
@@ -5809,87 +5809,87 @@
       {
         "fields": [
           {
-            "line": 9270,
+            "line": 9288,
             "name": "ai_rules",
             "type": "table<string,"
           },
           {
-            "line": 9257,
+            "line": 9275,
             "name": "assigned_missions_value",
             "type": "integer"
           },
           {
-            "line": 9264,
+            "line": 9282,
             "name": "attitude",
             "type": "GameId"
           },
           {
-            "line": 9265,
+            "line": 9283,
             "name": "attitude_name",
             "type": "string"
           },
           {
-            "line": 9261,
+            "line": 9279,
             "name": "class",
             "type": "GameId"
           },
           {
-            "line": 9266,
+            "line": 9284,
             "name": "dead",
             "type": "boolean"
           },
           {
-            "line": 9259,
+            "line": 9277,
             "name": "display_name",
             "type": "string"
           },
           {
-            "line": 9263,
+            "line": 9281,
             "name": "faction",
             "type": "GameId|nil"
           },
           {
-            "line": 9268,
+            "line": 9286,
             "name": "first_topic",
             "type": "string"
           },
           {
-            "line": 9254,
+            "line": 9272,
             "name": "handle",
             "type": "GameHandle"
           },
           {
-            "line": 9255,
+            "line": 9273,
             "name": "id",
             "type": "integer"
           },
           {
-            "line": 9258,
+            "line": 9276,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 9269,
+            "line": 9287,
             "name": "opinion",
             "type": "BoydNpcOpinion"
           },
           {
-            "line": 9267,
+            "line": 9285,
             "name": "player_ally",
             "type": "boolean"
           },
           {
-            "line": 9260,
+            "line": 9278,
             "name": "position",
             "type": "TripointCoord"
           },
           {
-            "line": 9262,
+            "line": 9280,
             "name": "template",
             "type": "GameId|nil"
           },
           {
-            "line": 9256,
+            "line": 9274,
             "name": "unique_id",
             "type": "string"
           }
@@ -5903,32 +5903,32 @@
       {
         "fields": [
           {
-            "line": 9628,
+            "line": 9646,
             "name": "dialogue",
             "type": "BoydNpcDialogueActionsApi"
           },
           {
-            "line": 9625,
+            "line": 9643,
             "name": "grooming",
             "type": "BoydNpcGroomingApi"
           },
           {
-            "line": 9624,
+            "line": 9642,
             "name": "medical",
             "type": "BoydNpcMedicalApi"
           },
           {
-            "line": 9627,
+            "line": 9645,
             "name": "missions",
             "type": "BoydNpcMissionsApi"
           },
           {
-            "line": 9466,
+            "line": 9484,
             "name": "orders",
             "type": "BoydNpcOrdersApi"
           },
           {
-            "line": 9626,
+            "line": 9644,
             "name": "training",
             "type": "BoydNpcTrainingApi"
           }
@@ -5938,22 +5938,22 @@
       {
         "fields": [
           {
-            "line": 10010,
+            "line": 10028,
             "name": "items",
             "type": "GameId[]"
           },
           {
-            "line": 10012,
+            "line": 10030,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 10011,
+            "line": 10029,
             "name": "total",
             "type": "integer"
           },
           {
-            "line": 10013,
+            "line": 10031,
             "name": "truncated",
             "type": "boolean"
           }
@@ -6230,12 +6230,12 @@
       {
         "fields": [
           {
-            "line": 9923,
+            "line": 9941,
             "name": "activity",
             "type": "BoydPlatformActivitySnapshot"
           },
           {
-            "line": 9922,
+            "line": 9940,
             "name": "changed",
             "type": "boolean"
           }
@@ -6245,57 +6245,57 @@
       {
         "fields": [
           {
-            "line": 9909,
+            "line": 9927,
             "name": "active",
             "type": "boolean"
           },
           {
-            "line": 9916,
+            "line": 9934,
             "name": "auto_resume",
             "type": "boolean"
           },
           {
-            "line": 9910,
+            "line": 9928,
             "name": "id",
             "type": "GameId"
           },
           {
-            "line": 9914,
+            "line": 9932,
             "name": "interruptible",
             "type": "boolean"
           },
           {
-            "line": 9915,
+            "line": 9933,
             "name": "interruptible_with_keyboard",
             "type": "boolean"
           },
           {
-            "line": 9913,
+            "line": 9931,
             "name": "moves_left",
             "type": "integer"
           },
           {
-            "line": 9912,
+            "line": 9930,
             "name": "moves_total",
             "type": "integer"
           },
           {
-            "line": 9919,
+            "line": 9937,
             "name": "progress",
             "type": "number"
           },
           {
-            "line": 9918,
+            "line": 9936,
             "name": "resumable",
             "type": "boolean"
           },
           {
-            "line": 9917,
+            "line": 9935,
             "name": "rooted",
             "type": "boolean"
           },
           {
-            "line": 9911,
+            "line": 9929,
             "name": "verb",
             "type": "string"
           }
@@ -6335,22 +6335,22 @@
       {
         "fields": [
           {
-            "line": 10354,
+            "line": 10372,
             "name": "has_capacity",
             "type": "boolean"
           },
           {
-            "line": 10351,
+            "line": 10369,
             "name": "installed_count",
             "type": "integer"
           },
           {
-            "line": 10353,
+            "line": 10371,
             "name": "maximum_power",
             "type": "UnitValue"
           },
           {
-            "line": 10352,
+            "line": 10370,
             "name": "power",
             "type": "UnitValue"
           }
@@ -6646,27 +6646,27 @@
       {
         "fields": [
           {
-            "line": 10694,
+            "line": 10712,
             "name": "environment",
             "type": "BoydPlatformEnvironmentQueries"
           },
           {
-            "line": 10693,
+            "line": 10711,
             "name": "math",
             "type": "BoydPlatformMathApi"
           },
           {
-            "line": 10692,
+            "line": 10710,
             "name": "mods",
             "type": "BoydPlatformModQueries"
           },
           {
-            "line": 10695,
+            "line": 10713,
             "name": "options",
             "type": "BoydPlatformGameplayOptionsApi"
           },
           {
-            "line": 10691,
+            "line": 10709,
             "name": "strings",
             "type": "BoydPlatformStringPredicates"
           }
@@ -6801,8 +6801,587 @@
         "name": "BoydPlatformMessagesApi"
       },
       {
+        "fields": [
+          {
+            "line": 11005,
+            "name": "achievement",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10967,
+            "name": "activity_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10976,
+            "name": "addiction_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10965,
+            "name": "ammo_effect",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11010,
+            "name": "ammunition_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10993,
+            "name": "anatomy",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10954,
+            "name": "behavior",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10992,
+            "name": "body_part",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10957,
+            "name": "character_modifier",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11027,
+            "name": "city",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11028,
+            "name": "climbing_aid",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10998,
+            "name": "connect_group",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10990,
+            "name": "construction",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10941,
+            "name": "content",
+            "type": "BoydPlatformContent"
+          },
+          {
+            "line": 10964,
+            "name": "damage_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10939,
+            "name": "dependencies",
+            "type": "string[]"
+          },
+          {
+            "line": 10996,
+            "name": "disease_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11029,
+            "name": "dream",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10978,
+            "name": "effect_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10959,
+            "name": "emission",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10966,
+            "name": "end_screen",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11030,
+            "name": "event_statistic",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11031,
+            "name": "event_transformation",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10960,
+            "name": "faction",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11011,
+            "name": "fault",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11012,
+            "name": "fault_fix",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11013,
+            "name": "fault_group",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10977,
+            "name": "field_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10962,
+            "name": "furniture",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11032,
+            "name": "gate",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10953,
+            "name": "harvest",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11014,
+            "name": "harvest_drop_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11006,
+            "name": "help_topic",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10936,
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "line": 10942,
+            "name": "item",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11015,
+            "name": "item_action",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11007,
+            "name": "item_category",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10952,
+            "name": "item_group",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10991,
+            "name": "json_flag",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10958,
+            "name": "magic_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10989,
+            "name": "map_extra",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10972,
+            "name": "martial_art",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10985,
+            "name": "material",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11033,
+            "name": "math_function",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10973,
+            "name": "mission",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10948,
+            "name": "monster",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10950,
+            "name": "monster_attack",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10951,
+            "name": "monster_faction",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11016,
+            "name": "monster_flag",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11017,
+            "name": "monster_group",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10995,
+            "name": "morale_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11018,
+            "name": "movement_mode",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11019,
+            "name": "mutation",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10955,
+            "name": "mutation_category",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10956,
+            "name": "mutation_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10937,
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "line": 10999,
+            "name": "npc_class",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11000,
+            "name": "option_slider",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11034,
+            "name": "overlay_order",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10980,
+            "name": "overmap_special",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10979,
+            "name": "overmap_terrain",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11020,
+            "name": "plant_lifecycle",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11003,
+            "name": "playlist",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11035,
+            "name": "post_process_generator",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10975,
+            "name": "profession",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11036,
+            "name": "profession_group",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10946,
+            "name": "proficiency",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10947,
+            "name": "proficiency_category",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10943,
+            "name": "recipe",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11008,
+            "name": "recipe_category",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11009,
+            "name": "recipe_group",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10988,
+            "name": "region_settings",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11021,
+            "name": "relic_procgen",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10944,
+            "name": "requirement",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10974,
+            "name": "scenario",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11022,
+            "name": "scent_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11004,
+            "name": "score",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10986,
+            "name": "skill",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11001,
+            "name": "snippet_category",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11002,
+            "name": "sound_effect",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10949,
+            "name": "species",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11037,
+            "name": "speech_pool",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11023,
+            "name": "speed_description",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10970,
+            "name": "spell",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10987,
+            "name": "start_location",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10940,
+            "name": "state",
+            "type": "BoydPlatformState"
+          },
+          {
+            "line": 11024,
+            "name": "sub_body_part",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10971,
+            "name": "technique",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10961,
+            "name": "terrain",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11025,
+            "name": "terrain_transform",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10945,
+            "name": "tool_quality",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11038,
+            "name": "trait_group",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10963,
+            "name": "trap",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10981,
+            "name": "vehicle",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11039,
+            "name": "vehicle_group",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10982,
+            "name": "vehicle_part",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10938,
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "line": 10984,
+            "name": "vitamin",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10994,
+            "name": "weakpoint_set",
+            "type": "fun(self:"
+          },
+          {
+            "line": 11026,
+            "name": "weapon_category",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10968,
+            "name": "weather_type",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10969,
+            "name": "widget",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10997,
+            "name": "wound",
+            "type": "fun(self:"
+          },
+          {
+            "line": 10983,
+            "name": "zone_type",
+            "type": "fun(self:"
+          }
+        ],
+        "name": "BoydPlatformMod"
+      },
+      {
+        "fields": [
+          {
+            "line": 10928,
+            "name": "authors",
+            "type": "string[]"
+          },
+          {
+            "line": 10930,
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "line": 10932,
+            "name": "core",
+            "type": "boolean"
+          },
+          {
+            "line": 10927,
+            "name": "dependencies",
+            "type": "string[]"
+          },
+          {
+            "line": 10929,
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "line": 10931,
+            "name": "entry",
+            "type": "string"
+          },
+          {
+            "line": 10924,
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "line": 10925,
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "line": 10926,
+            "name": "version",
+            "type": "string"
+          }
+        ],
+        "name": "BoydPlatformModDefinition"
+      },
+      {
         "fields": [],
         "name": "BoydPlatformModQueries"
+      },
+      {
+        "fields": [],
+        "name": "BoydPlatformModsApi"
       },
       {
         "fields": [],
@@ -6811,17 +7390,17 @@
       {
         "fields": [
           {
-            "line": 10558,
+            "line": 10576,
             "name": "capped",
             "type": "boolean"
           },
           {
-            "line": 10557,
+            "line": 10575,
             "name": "decay_start",
             "type": "TimeDuration"
           },
           {
-            "line": 10556,
+            "line": 10574,
             "name": "duration",
             "type": "TimeDuration"
           }
@@ -6894,6 +7473,10 @@
       },
       {
         "fields": [],
+        "name": "BoydPlatformOptionsApi"
+      },
+      {
+        "fields": [],
         "name": "BoydPlatformPresentation"
       },
       {
@@ -6903,32 +7486,32 @@
       {
         "fields": [
           {
-            "line": 10474,
+            "line": 10492,
             "name": "category",
             "type": "GameId"
           },
           {
-            "line": 10470,
+            "line": 10488,
             "name": "changed",
             "type": "boolean"
           },
           {
-            "line": 10471,
+            "line": 10489,
             "name": "forgotten_count",
             "type": "integer"
           },
           {
-            "line": 10473,
+            "line": 10491,
             "name": "known_after",
             "type": "integer"
           },
           {
-            "line": 10472,
+            "line": 10490,
             "name": "known_before",
             "type": "integer"
           },
           {
-            "line": 10475,
+            "line": 10493,
             "name": "subcategory",
             "type": "string"
           }
@@ -6959,319 +7542,333 @@
         "name": "BoydPlatformRuntime"
       },
       {
+        "fields": [],
+        "name": "BoydPlatformSafetyApi"
+      },
+      {
         "fields": [
           {
-            "line": 8266,
+            "line": 8282,
             "name": "achievements",
             "type": "BoydPlatformAchievementsApi"
           },
           {
-            "line": 8267,
+            "line": 8283,
             "name": "activities",
             "type": "BoydPlatformActivitiesApi"
           },
           {
-            "line": 8268,
+            "line": 8284,
             "name": "addictions",
             "type": "BoydAddictionsApi"
           },
           {
-            "line": 8269,
+            "line": 8285,
             "name": "bionics",
             "type": "BoydPlatformBionicsApi"
           },
           {
-            "line": 8270,
+            "line": 8286,
             "name": "camps",
             "type": "BoydCampsApi"
           },
           {
-            "line": 8271,
+            "line": 8287,
             "name": "characters",
             "type": "BoydCharactersApi"
           },
           {
-            "line": 8272,
+            "line": 8288,
             "name": "constants",
             "type": "BoydConstantsApi"
           },
           {
-            "line": 8273,
+            "line": 8289,
             "name": "coords",
             "type": "BoydCoordsApi"
           },
           {
-            "line": 8274,
-            "name": "crafting",
-            "type": "BoydCraftingApi"
-          },
-          {
-            "line": 8275,
+            "line": 8290,
             "name": "creatures",
             "type": "BoydCreaturesApi"
           },
           {
-            "line": 8276,
+            "line": 8291,
             "name": "effects",
             "type": "BoydEffectsApi"
           },
           {
-            "line": 8277,
+            "line": 8292,
             "name": "enums",
             "type": "BoydEnumsApi"
           },
           {
-            "line": 8322,
+            "line": 8337,
             "name": "equipment",
             "type": "BoydEquipmentApi"
           },
           {
-            "line": 8278,
+            "line": 8293,
             "name": "factions",
             "type": "BoydFactionsApi"
           },
           {
-            "line": 8279,
+            "line": 8294,
             "name": "followers",
             "type": "BoydFollowersApi"
           },
           {
-            "line": 8321,
+            "line": 8336,
             "name": "gameplay",
             "type": "BoydPlatformGameplayApi"
           },
           {
-            "line": 8280,
+            "line": 8295,
             "name": "handles",
             "type": "BoydHandlesApi"
           },
           {
-            "line": 8282,
+            "line": 8297,
             "name": "hordes",
             "type": "BoydHordesApi"
           },
           {
-            "line": 8281,
+            "line": 8296,
             "name": "interaction",
             "type": "BoydPlatformInteractionApi"
           },
           {
-            "line": 8283,
+            "line": 8298,
             "name": "inventory",
             "type": "BoydPlatformInventoryApi"
           },
           {
-            "line": 8285,
+            "line": 8300,
             "name": "item_categories",
             "type": "BoydItemCategoriesApi"
           },
           {
-            "line": 8284,
+            "line": 8299,
             "name": "items",
             "type": "BoydItemsApi"
           },
           {
-            "line": 8260,
+            "line": 8276,
             "name": "log",
             "type": "BoydPlatformLogApi"
           },
           {
-            "line": 8261,
+            "line": 8277,
             "name": "lore",
             "type": "BoydPlatformLoreApi"
           },
           {
-            "line": 8291,
+            "line": 8306,
             "name": "map",
             "type": "BoydMapApi"
           },
           {
-            "line": 8290,
+            "line": 8305,
             "name": "mapgen",
             "type": "BoydMapgenApi"
           },
           {
-            "line": 8286,
+            "line": 8301,
             "name": "martial_arts",
             "type": "BoydPlatformMartialArtsApi"
           },
           {
-            "line": 8287,
+            "line": 8302,
             "name": "messages",
             "type": "BoydPlatformMessagesApi"
           },
           {
-            "line": 8288,
+            "line": 8303,
             "name": "missions",
             "type": "BoydMissionsApi"
           },
           {
-            "line": 8305,
+            "line": 8339,
+            "name": "mods",
+            "type": "BoydPlatformModsApi"
+          },
+          {
+            "line": 8320,
             "name": "monsters",
             "type": "BoydMonstersApi"
           },
           {
-            "line": 8289,
+            "line": 8304,
             "name": "morale",
             "type": "BoydPlatformMoraleApi"
           },
           {
-            "line": 8292,
+            "line": 8307,
             "name": "mutations",
             "type": "BoydMutationsApi"
           },
           {
-            "line": 8262,
+            "line": 8278,
             "name": "native_events",
             "type": "BoydPlatformNativeEventsApi"
           },
           {
-            "line": 8293,
+            "line": 8308,
             "name": "needs",
             "type": "BoydNeedsApi"
           },
           {
-            "line": 8294,
+            "line": 8309,
             "name": "npcs",
             "type": "BoydNpcsApi"
           },
           {
-            "line": 8295,
+            "line": 8338,
+            "name": "options",
+            "type": "BoydPlatformOptionsApi"
+          },
+          {
+            "line": 8310,
             "name": "overmap",
             "type": "BoydOvermapApi"
           },
           {
-            "line": 8296,
+            "line": 8311,
             "name": "proficiencies",
             "type": "BoydProficienciesApi"
           },
           {
-            "line": 8297,
+            "line": 8312,
             "name": "random",
             "type": "BoydPlatformRandomApi"
           },
           {
-            "line": 8298,
+            "line": 8313,
             "name": "recipes",
             "type": "BoydPlatformRecipesApi"
           },
           {
-            "line": 8301,
+            "line": 8316,
             "name": "registry",
             "type": "BoydRegistryApi"
           },
           {
-            "line": 8299,
+            "line": 8314,
             "name": "relocation",
             "type": "BoydRelocationApi"
           },
           {
-            "line": 8300,
+            "line": 8315,
             "name": "requirements",
             "type": "BoydRequirementsApi"
           },
           {
-            "line": 8302,
+            "line": 8340,
+            "name": "safety",
+            "type": "BoydPlatformSafetyApi"
+          },
+          {
+            "line": 8317,
             "name": "serde",
             "type": "BoydSerdeApi"
           },
           {
-            "line": 8303,
+            "line": 8318,
             "name": "skills",
             "type": "BoydSkillsApi"
           },
           {
-            "line": 8263,
+            "line": 8279,
             "name": "snippets",
             "type": "BoydPlatformSnippetsApi"
           },
           {
-            "line": 8304,
+            "line": 8319,
             "name": "sound",
             "type": "BoydPlatformSoundApi"
           },
           {
-            "line": 8306,
+            "line": 8321,
             "name": "spawns",
             "type": "BoydSpawnsApi"
           },
           {
-            "line": 8307,
+            "line": 8322,
             "name": "spells",
             "type": "BoydSpellsApi"
           },
           {
-            "line": 8308,
+            "line": 8323,
             "name": "statistics",
             "type": "BoydStatisticsApi"
           },
           {
-            "line": 8309,
+            "line": 8324,
             "name": "targeting",
             "type": "BoydTargetingApi"
           },
           {
-            "line": 8264,
+            "line": 8280,
             "name": "text",
             "type": "BoydPlatformTextApi"
           },
           {
-            "line": 8265,
+            "line": 8281,
             "name": "tileset",
             "type": "BoydPlatformTilesetApi"
           },
           {
-            "line": 8310,
+            "line": 8325,
             "name": "time",
             "type": "BoydTimeApi"
           },
           {
-            "line": 8311,
+            "line": 8326,
             "name": "trade",
             "type": "BoydTradeApi"
           },
           {
-            "line": 8312,
+            "line": 8327,
             "name": "types",
             "type": "BoydTypesApi"
           },
           {
-            "line": 8313,
+            "line": 8328,
             "name": "units",
             "type": "BoydUnitsApi"
           },
           {
-            "line": 8314,
+            "line": 8329,
             "name": "variables",
             "type": "BoydVariablesApi"
           },
           {
-            "line": 8315,
+            "line": 8330,
             "name": "vehicles",
             "type": "BoydVehiclesApi"
           },
           {
-            "line": 8316,
+            "line": 8331,
             "name": "vitamins",
             "type": "BoydVitaminsApi"
           },
           {
-            "line": 8317,
+            "line": 8332,
             "name": "weather",
             "type": "BoydWeatherApi"
           },
           {
-            "line": 8319,
+            "line": 8334,
             "name": "world",
             "type": "BoydWorldApi"
           },
           {
-            "line": 8318,
+            "line": 8333,
             "name": "wounds",
             "type": "BoydPlatformWoundsApi"
           },
           {
-            "line": 8320,
+            "line": 8335,
             "name": "zones",
             "type": "BoydZonesApi"
           }
@@ -7544,47 +8141,52 @@
       {
         "fields": [
           {
-            "line": 10907,
+            "line": 11093,
             "name": "ModDefinition",
             "type": "fun(options:"
           },
           {
-            "line": 10908,
+            "line": 11094,
             "name": "content",
             "type": "BoydPlatformContent"
           },
           {
-            "line": 10910,
+            "line": 11096,
             "name": "dialogue",
             "type": "BoydPlatformDialogueApi"
           },
           {
-            "line": 10906,
+            "line": 11101,
+            "name": "mod",
+            "type": "fun(definition:"
+          },
+          {
+            "line": 11092,
             "name": "platform_version",
             "type": "1"
           },
           {
-            "line": 10913,
+            "line": 11099,
             "name": "presentation",
             "type": "BoydPlatformPresentation"
           },
           {
-            "line": 10909,
+            "line": 11095,
             "name": "runtime",
             "type": "BoydPlatformRuntime"
           },
           {
-            "line": 10914,
+            "line": 11100,
             "name": "services",
             "type": "BoydPlatformServices"
           },
           {
-            "line": 10911,
+            "line": 11097,
             "name": "state",
             "type": "BoydPlatformState"
           },
           {
-            "line": 10912,
+            "line": 11098,
             "name": "tasks",
             "type": "BoydPlatformTasks"
           }
@@ -7594,17 +8196,17 @@
       {
         "fields": [
           {
-            "line": 9958,
+            "line": 9976,
             "name": "after",
             "type": "BoydPlatformWoundSnapshot[]"
           },
           {
-            "line": 9957,
+            "line": 9975,
             "name": "before",
             "type": "BoydPlatformWoundSnapshot[]"
           },
           {
-            "line": 9956,
+            "line": 9974,
             "name": "changed",
             "type": "boolean"
           }
@@ -7614,32 +8216,32 @@
       {
         "fields": [
           {
-            "line": 9949,
+            "line": 9967,
             "name": "base_pain",
             "type": "integer"
           },
           {
-            "line": 9950,
+            "line": 9968,
             "name": "current_pain",
             "type": "integer"
           },
           {
-            "line": 9953,
+            "line": 9971,
             "name": "healing_fraction",
             "type": "number"
           },
           {
-            "line": 9952,
+            "line": 9970,
             "name": "healing_progress",
             "type": "TimeDuration"
           },
           {
-            "line": 9951,
+            "line": 9969,
             "name": "healing_time",
             "type": "TimeDuration"
           },
           {
-            "line": 9948,
+            "line": 9966,
             "name": "id",
             "type": "GameId"
           }
@@ -7653,37 +8255,37 @@
       {
         "fields": [
           {
-            "line": 10391,
+            "line": 10409,
             "name": "batch",
             "type": "integer"
           },
           {
-            "line": 10390,
+            "line": 10408,
             "name": "has_more",
             "type": "boolean"
           },
           {
-            "line": 10385,
+            "line": 10403,
             "name": "items",
             "type": "table"
           },
           {
-            "line": 10388,
+            "line": 10406,
             "name": "limit",
             "type": "integer"
           },
           {
-            "line": 10387,
+            "line": 10405,
             "name": "offset",
             "type": "integer"
           },
           {
-            "line": 10389,
+            "line": 10407,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 10386,
+            "line": 10404,
             "name": "total",
             "type": "integer"
           }
@@ -7693,47 +8295,47 @@
       {
         "fields": [
           {
-            "line": 10376,
+            "line": 10394,
             "name": "batch",
             "type": "integer"
           },
           {
-            "line": 10379,
+            "line": 10397,
             "name": "craftable",
             "type": "boolean"
           },
           {
-            "line": 10382,
+            "line": 10400,
             "name": "flag",
             "type": "string"
           },
           {
-            "line": 10377,
+            "line": 10395,
             "name": "include_obsolete",
             "type": "boolean"
           },
           {
-            "line": 10378,
+            "line": 10396,
             "name": "known",
             "type": "boolean"
           },
           {
-            "line": 10375,
+            "line": 10393,
             "name": "limit",
             "type": "integer"
           },
           {
-            "line": 10374,
+            "line": 10392,
             "name": "offset",
             "type": "integer"
           },
           {
-            "line": 10381,
+            "line": 10399,
             "name": "result",
             "type": "GameId"
           },
           {
-            "line": 10380,
+            "line": 10398,
             "name": "skill",
             "type": "GameId"
           }
@@ -7747,7 +8349,7 @@
       {
         "fields": [
           {
-            "line": 10948,
+            "line": 11135,
             "name": "definitions",
             "type": "BoydRegistryDefinitionsApi"
           }
@@ -7761,27 +8363,27 @@
       {
         "fields": [
           {
-            "line": 10937,
+            "line": 11124,
             "name": "details",
             "type": "boolean"
           },
           {
-            "line": 10935,
+            "line": 11122,
             "name": "limit",
             "type": "integer"
           },
           {
-            "line": 10934,
+            "line": 11121,
             "name": "offset",
             "type": "integer"
           },
           {
-            "line": 10938,
+            "line": 11125,
             "name": "order",
             "type": "\"id\"|\"native\""
           },
           {
-            "line": 10936,
+            "line": 11123,
             "name": "query",
             "type": "string"
           }
@@ -7850,17 +8452,17 @@
       {
         "fields": [
           {
-            "line": 10396,
+            "line": 10414,
             "name": "batch",
             "type": "integer"
           },
           {
-            "line": 10395,
+            "line": 10413,
             "name": "limit",
             "type": "integer"
           },
           {
-            "line": 10394,
+            "line": 10412,
             "name": "offset",
             "type": "integer"
           }
@@ -7894,37 +8496,37 @@
       {
         "fields": [
           {
-            "line": 9858,
+            "line": 9876,
             "name": "charges",
             "type": "integer"
           },
           {
-            "line": 9857,
+            "line": 9875,
             "name": "count",
             "type": "integer"
           },
           {
-            "line": 9853,
+            "line": 9871,
             "name": "item",
             "type": "GameHandle"
           },
           {
-            "line": 9854,
+            "line": 9872,
             "name": "item_name",
             "type": "string"
           },
           {
-            "line": 9856,
+            "line": 9874,
             "name": "price",
             "type": "number"
           },
           {
-            "line": 9855,
+            "line": 9873,
             "name": "quantity",
             "type": "integer"
           },
           {
-            "line": 9852,
+            "line": 9870,
             "name": "source_holder",
             "type": "BoydTradeQuoteHolder"
           }
@@ -8017,172 +8619,172 @@
       {
         "fields": [
           {
-            "line": 10529,
+            "line": 10547,
             "name": "area",
             "type": "string"
           },
           {
-            "line": 10531,
+            "line": 10549,
             "name": "attack_vectors",
             "type": "BoydTechniqueIdPage"
           },
           {
-            "line": 10504,
+            "line": 10522,
             "name": "avatar_message",
             "type": "string"
           },
           {
-            "line": 10514,
+            "line": 10532,
             "name": "block_counter",
             "type": "boolean"
           },
           {
-            "line": 10510,
+            "line": 10528,
             "name": "critical_compatible",
             "type": "boolean"
           },
           {
-            "line": 10509,
+            "line": 10527,
             "name": "critical_only",
             "type": "boolean"
           },
           {
-            "line": 10506,
+            "line": 10524,
             "name": "defensive",
             "type": "boolean"
           },
           {
-            "line": 10501,
+            "line": 10519,
             "name": "description",
             "type": "string"
           },
           {
-            "line": 10517,
+            "line": 10535,
             "name": "disarms",
             "type": "boolean"
           },
           {
-            "line": 10513,
+            "line": 10531,
             "name": "dodge_counter",
             "type": "boolean"
           },
           {
-            "line": 10524,
+            "line": 10542,
             "name": "down_duration",
             "type": "integer"
           },
           {
-            "line": 10508,
+            "line": 10526,
             "name": "dummy",
             "type": "boolean"
           },
           {
-            "line": 10532,
+            "line": 10550,
             "name": "eocs",
             "type": "BoydTechniqueIdPage"
           },
           {
-            "line": 10530,
+            "line": 10548,
             "name": "flags",
             "type": "BoydTechniqueFlagPage"
           },
           {
-            "line": 10502,
+            "line": 10520,
             "name": "flavor_description",
             "type": "string"
           },
           {
-            "line": 10503,
+            "line": 10521,
             "name": "goal",
             "type": "string"
           },
           {
-            "line": 10516,
+            "line": 10534,
             "name": "grab_break",
             "type": "boolean"
           },
           {
-            "line": 10499,
+            "line": 10517,
             "name": "id",
             "type": "GameId"
           },
           {
-            "line": 10526,
+            "line": 10544,
             "name": "knockback_distance",
             "type": "integer"
           },
           {
-            "line": 10528,
+            "line": 10546,
             "name": "knockback_follow",
             "type": "boolean"
           },
           {
-            "line": 10527,
+            "line": 10545,
             "name": "knockback_spread",
             "type": "number"
           },
           {
-            "line": 10515,
+            "line": 10533,
             "name": "miss_recovery",
             "type": "boolean"
           },
           {
-            "line": 10500,
+            "line": 10518,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 10519,
+            "line": 10537,
             "name": "needs_ammo",
             "type": "boolean"
           },
           {
-            "line": 10505,
+            "line": 10523,
             "name": "npc_message",
             "type": "string"
           },
           {
-            "line": 10512,
+            "line": 10530,
             "name": "reach_compatible",
             "type": "boolean"
           },
           {
-            "line": 10511,
+            "line": 10529,
             "name": "reach_only",
             "type": "boolean"
           },
           {
-            "line": 10523,
+            "line": 10541,
             "name": "repeat_max",
             "type": "integer"
           },
           {
-            "line": 10522,
+            "line": 10540,
             "name": "repeat_min",
             "type": "integer"
           },
           {
-            "line": 10507,
+            "line": 10525,
             "name": "side_switch",
             "type": "boolean"
           },
           {
-            "line": 10525,
+            "line": 10543,
             "name": "stun_duration",
             "type": "integer"
           },
           {
-            "line": 10518,
+            "line": 10536,
             "name": "take_weapon",
             "type": "boolean"
           },
           {
-            "line": 10520,
+            "line": 10538,
             "name": "wall_adjacent",
             "type": "boolean"
           },
           {
-            "line": 10521,
+            "line": 10539,
             "name": "weight",
             "type": "integer"
           }
@@ -8192,22 +8794,22 @@
       {
         "fields": [
           {
-            "line": 10493,
+            "line": 10511,
             "name": "items",
             "type": "string[]"
           },
           {
-            "line": 10495,
+            "line": 10513,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 10494,
+            "line": 10512,
             "name": "total",
             "type": "integer"
           },
           {
-            "line": 10496,
+            "line": 10514,
             "name": "truncated",
             "type": "boolean"
           }
@@ -8217,22 +8819,22 @@
       {
         "fields": [
           {
-            "line": 10487,
+            "line": 10505,
             "name": "items",
             "type": "GameId[]"
           },
           {
-            "line": 10489,
+            "line": 10507,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 10488,
+            "line": 10506,
             "name": "total",
             "type": "integer"
           },
           {
-            "line": 10490,
+            "line": 10508,
             "name": "truncated",
             "type": "boolean"
           }
@@ -8242,22 +8844,22 @@
       {
         "fields": [
           {
-            "line": 10778,
+            "line": 10796,
             "name": "season_id",
             "type": "string"
           },
           {
-            "line": 10779,
+            "line": 10797,
             "name": "season_name",
             "type": "string"
           },
           {
-            "line": 10776,
+            "line": 10794,
             "name": "turn",
             "type": "integer"
           },
           {
-            "line": 10777,
+            "line": 10795,
             "name": "year",
             "type": "integer"
           }
@@ -8267,12 +8869,12 @@
       {
         "fields": [
           {
-            "line": 9663,
+            "line": 9681,
             "name": "currency",
             "type": "'cash'"
           },
           {
-            "line": 9662,
+            "line": 9680,
             "name": "strategy",
             "type": "'npc_allowance'"
           }
@@ -8286,7 +8888,7 @@
       {
         "fields": [
           {
-            "line": 9791,
+            "line": 9809,
             "name": "code",
             "type": "BoydTradeCommitErrorCode"
           }
@@ -8296,27 +8898,27 @@
       {
         "fields": [
           {
-            "line": 9794,
+            "line": 9812,
             "name": "direction",
             "type": "'seller_to_buyer'|'buyer_to_seller'"
           },
           {
-            "line": 9795,
+            "line": 9813,
             "name": "item_uid",
             "type": "integer"
           },
           {
-            "line": 9797,
+            "line": 9815,
             "name": "quantity",
             "type": "integer"
           },
           {
-            "line": 9798,
+            "line": 9816,
             "name": "total",
             "type": "integer"
           },
           {
-            "line": 9796,
+            "line": 9814,
             "name": "transferred_item_uid",
             "type": "integer"
           }
@@ -8326,12 +8928,12 @@
       {
         "fields": [
           {
-            "line": 9822,
+            "line": 9840,
             "name": "error",
             "type": "BoydTradeCommitError"
           },
           {
-            "line": 9821,
+            "line": 9839,
             "name": "value",
             "type": "BoydTradeCommitValue"
           }
@@ -8341,92 +8943,92 @@
       {
         "fields": [
           {
-            "line": 9802,
+            "line": 9820,
             "name": "allowance",
             "type": "integer"
           },
           {
-            "line": 9803,
+            "line": 9821,
             "name": "allowance_offer_price",
             "type": "number"
           },
           {
-            "line": 9816,
+            "line": 9834,
             "name": "buyer_cash_after",
             "type": "integer"
           },
           {
-            "line": 9814,
+            "line": 9832,
             "name": "buyer_cash_before",
             "type": "integer"
           },
           {
-            "line": 9806,
+            "line": 9824,
             "name": "commit_generation",
             "type": "integer"
           },
           {
-            "line": 9801,
+            "line": 9819,
             "name": "committed",
             "type": "true"
           },
           {
-            "line": 9804,
+            "line": 9822,
             "name": "consumed",
             "type": "true"
           },
           {
-            "line": 9808,
+            "line": 9826,
             "name": "currency",
             "type": "'cash'"
           },
           {
-            "line": 9811,
+            "line": 9829,
             "name": "debt_after",
             "type": "integer"
           },
           {
-            "line": 9810,
+            "line": 9828,
             "name": "debt_before",
             "type": "integer"
           },
           {
-            "line": 9818,
+            "line": 9836,
             "name": "lines",
             "type": "BoydTradeCommitLineResult[]"
           },
           {
-            "line": 9805,
+            "line": 9823,
             "name": "quote_id",
             "type": "integer"
           },
           {
-            "line": 9817,
+            "line": 9835,
             "name": "seller_cash_after",
             "type": "integer"
           },
           {
-            "line": 9815,
+            "line": 9833,
             "name": "seller_cash_before",
             "type": "integer"
           },
           {
-            "line": 9809,
+            "line": 9827,
             "name": "settlement_amount",
             "type": "integer"
           },
           {
-            "line": 9807,
+            "line": 9825,
             "name": "settlement_strategy",
             "type": "BoydTradeCommitSettlementStrategy"
           },
           {
-            "line": 9813,
+            "line": 9831,
             "name": "sold_after",
             "type": "integer"
           },
           {
-            "line": 9812,
+            "line": 9830,
             "name": "sold_before",
             "type": "integer"
           }
@@ -8436,12 +9038,12 @@
       {
         "fields": [
           {
-            "line": 9659,
+            "line": 9677,
             "name": "currency",
             "type": "'cash'"
           },
           {
-            "line": 9658,
+            "line": 9676,
             "name": "strategy",
             "type": "'npc_debt'"
           }
@@ -8451,27 +9053,27 @@
       {
         "fields": [
           {
-            "line": 9670,
+            "line": 9688,
             "name": "character",
             "type": "GameHandle"
           },
           {
-            "line": 9672,
+            "line": 9690,
             "name": "container",
             "type": "GameHandle"
           },
           {
-            "line": 9669,
+            "line": 9687,
             "name": "kind",
             "type": "'character'"
           },
           {
-            "line": 9673,
+            "line": 9691,
             "name": "pocket_index",
             "type": "integer"
           },
           {
-            "line": 9671,
+            "line": 9689,
             "name": "slot",
             "type": "'inventory'|'worn'|'wielded'|'contained'"
           }
@@ -8481,12 +9083,12 @@
       {
         "fields": [
           {
-            "line": 9676,
+            "line": 9694,
             "name": "locator",
             "type": "table<string,"
           },
           {
-            "line": 9677,
+            "line": 9695,
             "name": "mutation_generation",
             "type": "integer"
           }
@@ -8496,27 +9098,27 @@
       {
         "fields": [
           {
-            "line": 9684,
+            "line": 9702,
             "name": "destination_holder",
             "type": "BoydTradeQuoteHolder"
           },
           {
-            "line": 9680,
+            "line": 9698,
             "name": "direction",
             "type": "'seller_to_buyer'|'buyer_to_seller'"
           },
           {
-            "line": 9681,
+            "line": 9699,
             "name": "item",
             "type": "GameHandle"
           },
           {
-            "line": 9682,
+            "line": 9700,
             "name": "quantity",
             "type": "integer"
           },
           {
-            "line": 9683,
+            "line": 9701,
             "name": "source_holder",
             "type": "BoydTradeQuoteHolder"
           }
@@ -8526,77 +9128,77 @@
       {
         "fields": [
           {
-            "line": 9704,
+            "line": 9722,
             "name": "accepted",
             "type": "boolean"
           },
           {
-            "line": 9696,
+            "line": 9714,
             "name": "charges_at_quote",
             "type": "integer"
           },
           {
-            "line": 9698,
+            "line": 9716,
             "name": "destination_holder",
             "type": "BoydTradeQuoteHolderSnapshot"
           },
           {
-            "line": 9700,
+            "line": 9718,
             "name": "destination_holder_mutation_generation",
             "type": "integer"
           },
           {
-            "line": 9691,
+            "line": 9709,
             "name": "direction",
             "type": "'seller_to_buyer'|'buyer_to_seller'"
           },
           {
-            "line": 9692,
+            "line": 9710,
             "name": "item",
             "type": "GameHandle"
           },
           {
-            "line": 9694,
+            "line": 9712,
             "name": "item_identity_generation",
             "type": "integer"
           },
           {
-            "line": 9693,
+            "line": 9711,
             "name": "item_uid",
             "type": "integer"
           },
           {
-            "line": 9695,
+            "line": 9713,
             "name": "quantity",
             "type": "integer"
           },
           {
-            "line": 9705,
+            "line": 9723,
             "name": "rejection_reason",
             "type": "string"
           },
           {
-            "line": 9697,
+            "line": 9715,
             "name": "source_holder",
             "type": "BoydTradeQuoteHolderSnapshot"
           },
           {
-            "line": 9699,
+            "line": 9717,
             "name": "source_holder_mutation_generation",
             "type": "integer"
           },
           {
-            "line": 9703,
+            "line": 9721,
             "name": "tax",
             "type": "integer"
           },
           {
-            "line": 9702,
+            "line": 9720,
             "name": "total",
             "type": "integer"
           },
           {
-            "line": 9701,
+            "line": 9719,
             "name": "unit_price",
             "type": "integer"
           }
@@ -8606,12 +9208,12 @@
       {
         "fields": [
           {
-            "line": 9688,
+            "line": 9706,
             "name": "expiry_turns",
             "type": "integer"
           },
           {
-            "line": 9687,
+            "line": 9705,
             "name": "settlement",
             "type": "BoydTradeQuoteSettlement"
           }
@@ -8621,17 +9223,17 @@
       {
         "fields": [
           {
-            "line": 9653,
+            "line": 9671,
             "name": "allowance",
             "type": "integer"
           },
           {
-            "line": 9652,
+            "line": 9670,
             "name": "currency",
             "type": "'cash'"
           },
           {
-            "line": 9651,
+            "line": 9669,
             "name": "strategy",
             "type": "BoydTradeQuoteSettlementStrategy"
           }
@@ -8641,167 +9243,167 @@
       {
         "fields": [
           {
-            "line": 9709,
+            "line": 9727,
             "name": "allowance",
             "type": "integer"
           },
           {
-            "line": 9710,
+            "line": 9728,
             "name": "allowance_offer_price",
             "type": "number"
           },
           {
-            "line": 9738,
+            "line": 9756,
             "name": "available_settlement_modes",
             "type": "string[]"
           },
           {
-            "line": 9712,
+            "line": 9730,
             "name": "buyer",
             "type": "GameHandle"
           },
           {
-            "line": 9733,
+            "line": 9751,
             "name": "buyer_cash_before",
             "type": "integer"
           },
           {
-            "line": 9716,
+            "line": 9734,
             "name": "buyer_identity_generation",
             "type": "integer"
           },
           {
-            "line": 9714,
+            "line": 9732,
             "name": "buyer_stable_id",
             "type": "integer"
           },
           {
-            "line": 9725,
+            "line": 9743,
             "name": "buyer_to_seller_total",
             "type": "integer"
           },
           {
-            "line": 9723,
+            "line": 9741,
             "name": "currency",
             "type": "'cash'"
           },
           {
-            "line": 9730,
+            "line": 9748,
             "name": "debt_after",
             "type": "integer|nil"
           },
           {
-            "line": 9729,
+            "line": 9747,
             "name": "debt_before",
             "type": "integer|nil"
           },
           {
-            "line": 9720,
+            "line": 9738,
             "name": "debt_generation",
             "type": "integer"
           },
           {
-            "line": 9737,
+            "line": 9755,
             "name": "expires_turn",
             "type": "integer"
           },
           {
-            "line": 9719,
+            "line": 9737,
             "name": "faction_generation",
             "type": "integer"
           },
           {
-            "line": 9735,
+            "line": 9753,
             "name": "free_exchange",
             "type": "boolean"
           },
           {
-            "line": 9717,
+            "line": 9735,
             "name": "holder_mutation_generation",
             "type": "integer"
           },
           {
-            "line": 9736,
+            "line": 9754,
             "name": "issued_turn",
             "type": "integer"
           },
           {
-            "line": 9739,
+            "line": 9757,
             "name": "lines",
             "type": "BoydTradeQuoteLineSnapshot[]"
           },
           {
-            "line": 9726,
+            "line": 9744,
             "name": "net",
             "type": "integer"
           },
           {
-            "line": 9721,
+            "line": 9739,
             "name": "opinion_generation",
             "type": "integer"
           },
           {
-            "line": 9718,
+            "line": 9736,
             "name": "pricing_generation",
             "type": "integer"
           },
           {
-            "line": 9740,
+            "line": 9758,
             "name": "rejection_reasons",
             "type": "string[]"
           },
           {
-            "line": 9711,
+            "line": 9729,
             "name": "seller",
             "type": "GameHandle"
           },
           {
-            "line": 9734,
+            "line": 9752,
             "name": "seller_cash_before",
             "type": "integer"
           },
           {
-            "line": 9715,
+            "line": 9733,
             "name": "seller_identity_generation",
             "type": "integer"
           },
           {
-            "line": 9713,
+            "line": 9731,
             "name": "seller_stable_id",
             "type": "integer"
           },
           {
-            "line": 9724,
+            "line": 9742,
             "name": "seller_to_buyer_total",
             "type": "integer"
           },
           {
-            "line": 9728,
+            "line": 9746,
             "name": "settlement_amount",
             "type": "integer"
           },
           {
-            "line": 9722,
+            "line": 9740,
             "name": "settlement_strategy",
             "type": "BoydTradeQuoteSettlementStrategy"
           },
           {
-            "line": 9732,
+            "line": 9750,
             "name": "sold_after",
             "type": "integer|nil"
           },
           {
-            "line": 9731,
+            "line": 9749,
             "name": "sold_before",
             "type": "integer|nil"
           },
           {
-            "line": 9727,
+            "line": 9745,
             "name": "tax",
             "type": "integer"
           },
           {
-            "line": 9708,
+            "line": 9726,
             "name": "token",
             "type": "TradeQuoteToken"
           }
@@ -8811,7 +9413,7 @@
       {
         "fields": [
           {
-            "line": 10073,
+            "line": 10091,
             "name": "null",
             "type": "NullValue"
           }
@@ -8821,7 +9423,7 @@
       {
         "fields": [
           {
-            "line": 10100,
+            "line": 10118,
             "name": "value",
             "type": "BoydVariableCopyValue"
           }
@@ -8831,12 +9433,12 @@
       {
         "fields": [
           {
-            "line": 10097,
+            "line": 10115,
             "name": "destination_existed",
             "type": "boolean"
           },
           {
-            "line": 10096,
+            "line": 10114,
             "name": "source_exists",
             "type": "boolean"
           }
@@ -8846,7 +9448,7 @@
       {
         "fields": [
           {
-            "line": 10090,
+            "line": 10108,
             "name": "value",
             "type": "BoydVariableReadValue"
           }
@@ -8856,12 +9458,12 @@
       {
         "fields": [
           {
-            "line": 10086,
+            "line": 10104,
             "name": "exists",
             "type": "boolean"
           },
           {
-            "line": 10087,
+            "line": 10105,
             "name": "value",
             "type": "any"
           }
@@ -8895,37 +9497,37 @@
       {
         "fields": [
           {
-            "line": 8491,
+            "line": 8509,
             "name": "after",
             "type": "BoydVehiclePartSnapshot"
           },
           {
-            "line": 8490,
+            "line": 8508,
             "name": "before",
             "type": "BoydVehiclePartSnapshot"
           },
           {
-            "line": 8489,
+            "line": 8507,
             "name": "changed",
             "type": "boolean"
           },
           {
-            "line": 8493,
+            "line": 8511,
             "name": "part",
             "type": "GameHandle"
           },
           {
-            "line": 8495,
+            "line": 8513,
             "name": "part_error",
             "type": "string"
           },
           {
-            "line": 8494,
+            "line": 8512,
             "name": "part_stale",
             "type": "boolean"
           },
           {
-            "line": 8492,
+            "line": 8510,
             "name": "vehicle",
             "type": "GameHandle"
           }
@@ -8950,7 +9552,7 @@
       {
         "fields": [
           {
-            "line": 8498,
+            "line": 8516,
             "name": "status",
             "type": "\"cancelled\"|\"no_vehicle\"|\"no_value\"|\"no_output\"|\"payment_cancelled\"|\"invalidated\"|\"repairing\"|\"removing\"|\"installing\""
           }
@@ -8960,102 +9562,102 @@
       {
         "fields": [
           {
-            "line": 8454,
+            "line": 8472,
             "name": "ammo",
             "type": "table<string,"
           },
           {
-            "line": 8449,
+            "line": 8467,
             "name": "available",
             "type": "boolean"
           },
           {
-            "line": 8448,
+            "line": 8466,
             "name": "broken",
             "type": "boolean"
           },
           {
-            "line": 8447,
+            "line": 8465,
             "name": "damage_percent",
             "type": "number"
           },
           {
-            "line": 8446,
+            "line": 8464,
             "name": "durability",
             "type": "integer"
           },
           {
-            "line": 8450,
+            "line": 8468,
             "name": "enabled",
             "type": "boolean"
           },
           {
-            "line": 8452,
+            "line": 8470,
             "name": "fake",
             "type": "boolean"
           },
           {
-            "line": 8453,
+            "line": 8471,
             "name": "features",
             "type": "table<string,"
           },
           {
-            "line": 8435,
+            "line": 8453,
             "name": "handle",
             "type": "GameHandle"
           },
           {
-            "line": 8445,
+            "line": 8463,
             "name": "hp",
             "type": "integer"
           },
           {
-            "line": 8439,
+            "line": 8457,
             "name": "id",
             "type": "GameId"
           },
           {
-            "line": 8438,
+            "line": 8456,
             "name": "index",
             "type": "integer"
           },
           {
-            "line": 8440,
+            "line": 8458,
             "name": "location",
             "type": "GameId"
           },
           {
-            "line": 8442,
+            "line": 8460,
             "name": "mount",
             "type": "table<string,"
           },
           {
-            "line": 8441,
+            "line": 8459,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 8437,
+            "line": 8455,
             "name": "part_uid",
             "type": "integer"
           },
           {
-            "line": 8443,
+            "line": 8461,
             "name": "position",
             "type": "TripointCoord"
           },
           {
-            "line": 8451,
+            "line": 8469,
             "name": "removed",
             "type": "boolean"
           },
           {
-            "line": 8444,
+            "line": 8462,
             "name": "variant",
             "type": "string"
           },
           {
-            "line": 8436,
+            "line": 8454,
             "name": "vehicle",
             "type": "GameHandle"
           }
@@ -9065,42 +9667,42 @@
       {
         "fields": [
           {
-            "line": 8462,
+            "line": 8480,
             "name": "has_more",
             "type": "boolean"
           },
           {
-            "line": 8463,
+            "line": 8481,
             "name": "include_fake",
             "type": "boolean"
           },
           {
-            "line": 8464,
+            "line": 8482,
             "name": "include_removed",
             "type": "boolean"
           },
           {
-            "line": 8457,
+            "line": 8475,
             "name": "items",
             "type": "BoydVehiclePartSnapshot[]"
           },
           {
-            "line": 8459,
+            "line": 8477,
             "name": "limit",
             "type": "integer"
           },
           {
-            "line": 8458,
+            "line": 8476,
             "name": "offset",
             "type": "integer"
           },
           {
-            "line": 8461,
+            "line": 8479,
             "name": "returned",
             "type": "integer"
           },
           {
-            "line": 8460,
+            "line": 8478,
             "name": "total",
             "type": "integer"
           }
@@ -9110,47 +9712,47 @@
       {
         "fields": [
           {
-            "line": 8468,
+            "line": 8486,
             "name": "display_name",
             "type": "string"
           },
           {
-            "line": 8475,
+            "line": 8493,
             "name": "lift",
             "type": "table<string,"
           },
           {
-            "line": 8474,
+            "line": 8492,
             "name": "motion",
             "type": "table<string,"
           },
           {
-            "line": 8467,
+            "line": 8485,
             "name": "name",
             "type": "string"
           },
           {
-            "line": 8471,
+            "line": 8489,
             "name": "parts",
             "type": "integer"
           },
           {
-            "line": 8470,
+            "line": 8488,
             "name": "position",
             "type": "TripointCoord"
           },
           {
-            "line": 8469,
+            "line": 8487,
             "name": "prototype",
             "type": "GameId"
           },
           {
-            "line": 8472,
+            "line": 8490,
             "name": "real_parts",
             "type": "integer"
           },
           {
-            "line": 8473,
+            "line": 8491,
             "name": "state",
             "type": "table<string,"
           }
@@ -9160,27 +9762,27 @@
       {
         "fields": [
           {
-            "line": 8479,
+            "line": 8497,
             "name": "fuel_percent",
             "type": "integer"
           },
           {
-            "line": 8481,
+            "line": 8499,
             "name": "merge_wrecks",
             "type": "boolean"
           },
           {
-            "line": 8482,
+            "line": 8500,
             "name": "owner",
             "type": "GameId"
           },
           {
-            "line": 8478,
+            "line": 8496,
             "name": "rotation_degrees",
             "type": "integer"
           },
           {
-            "line": 8480,
+            "line": 8498,
             "name": "status",
             "type": "integer"
           }
@@ -9190,12 +9792,12 @@
       {
         "fields": [
           {
-            "line": 8485,
+            "line": 8503,
             "name": "handle",
             "type": "GameHandle"
           },
           {
-            "line": 8486,
+            "line": 8504,
             "name": "vehicle",
             "type": "BoydVehicleSnapshot"
           }
@@ -9229,22 +9831,22 @@
       {
         "fields": [
           {
-            "line": 10921,
+            "line": 11108,
             "name": "limit",
             "type": "integer"
           },
           {
-            "line": 10920,
+            "line": 11107,
             "name": "offset",
             "type": "integer"
           },
           {
-            "line": 10923,
+            "line": 11110,
             "name": "order",
             "type": "\"id\"|\"native\""
           },
           {
-            "line": 10922,
+            "line": 11109,
             "name": "query",
             "type": "string"
           }
@@ -9772,22 +10374,22 @@
       {
         "fields": [
           {
-            "line": 10782,
+            "line": 10800,
             "name": "id",
             "type": "string"
           },
           {
-            "line": 10783,
+            "line": 10801,
             "name": "temperature_c",
             "type": "number"
           },
           {
-            "line": 10785,
+            "line": 10803,
             "name": "wind_direction",
             "type": "number"
           },
           {
-            "line": 10784,
+            "line": 10802,
             "name": "wind_speed",
             "type": "number"
           }
@@ -13998,27 +14600,27 @@
       {
         "fields": [
           {
-            "line": 8598,
+            "line": 8616,
             "name": "identity_generation",
             "type": "integer"
           },
           {
-            "line": 8601,
+            "line": 8619,
             "name": "is_valid",
             "type": "fun(self:"
           },
           {
-            "line": 8599,
+            "line": 8617,
             "name": "runtime_generation",
             "type": "integer"
           },
           {
-            "line": 8597,
+            "line": 8615,
             "name": "uid",
             "type": "integer"
           },
           {
-            "line": 8600,
+            "line": 8618,
             "name": "world_generation",
             "type": "integer"
           }
@@ -18789,82 +19391,82 @@
       {
         "fields": [
           {
-            "line": 9637,
+            "line": 9655,
             "name": "buyer_identity_generation",
             "type": "integer"
           },
           {
-            "line": 9635,
+            "line": 9653,
             "name": "buyer_stable_id",
             "type": "integer"
           },
           {
-            "line": 9641,
+            "line": 9659,
             "name": "debt_generation",
             "type": "integer"
           },
           {
-            "line": 9644,
+            "line": 9662,
             "name": "expires_turn",
             "type": "integer"
           },
           {
-            "line": 9640,
+            "line": 9658,
             "name": "faction_generation",
             "type": "integer"
           },
           {
-            "line": 9638,
+            "line": 9656,
             "name": "holder_mutation_generation",
             "type": "integer"
           },
           {
-            "line": 9646,
+            "line": 9664,
             "name": "is_valid",
             "type": "fun(self:"
           },
           {
-            "line": 9643,
+            "line": 9661,
             "name": "issued_turn",
             "type": "integer"
           },
           {
-            "line": 9642,
+            "line": 9660,
             "name": "opinion_generation",
             "type": "integer"
           },
           {
-            "line": 9639,
+            "line": 9657,
             "name": "pricing_generation",
             "type": "integer"
           },
           {
-            "line": 9631,
+            "line": 9649,
             "name": "quote_id",
             "type": "integer"
           },
           {
-            "line": 9645,
+            "line": 9663,
             "name": "registered",
             "type": "boolean"
           },
           {
-            "line": 9632,
+            "line": 9650,
             "name": "runtime_generation",
             "type": "integer"
           },
           {
-            "line": 9636,
+            "line": 9654,
             "name": "seller_identity_generation",
             "type": "integer"
           },
           {
-            "line": 9634,
+            "line": 9652,
             "name": "seller_stable_id",
             "type": "integer"
           },
           {
-            "line": 9633,
+            "line": 9651,
             "name": "world_generation",
             "type": "integer"
           }
@@ -20577,7 +21179,7 @@
         "name": "ZoneTypeDefinitionOptions"
       }
     ],
-    "function_count": 1300,
+    "function_count": 1313,
     "functions": [
       {
         "line": "2713",
@@ -20820,25 +21422,25 @@
         "parameters": "damage_type, amount"
       },
       {
-        "line": "10060",
+        "line": "10078",
         "name": "grant",
         "owner": "BoydBionicsApi",
         "parameters": "character, bionic"
       },
       {
-        "line": "10054",
+        "line": "10072",
         "name": "has",
         "owner": "BoydBionicsApi",
         "parameters": "character, bionic"
       },
       {
-        "line": "10066",
+        "line": "10084",
         "name": "remove_type",
         "owner": "BoydBionicsApi",
         "parameters": "character, bionic"
       },
       {
-        "line": "10048",
+        "line": "10066",
         "name": "summary",
         "owner": "BoydBionicsApi",
         "parameters": "character"
@@ -21120,145 +21722,145 @@
         "parameters": "character, body_part_limit"
       },
       {
-        "line": "10768",
+        "line": "10786",
         "name": "nearby",
         "owner": "BoydCreaturesApi",
         "parameters": "observer, options"
       },
       {
-        "line": "10763",
+        "line": "10781",
         "name": "snapshot",
         "owner": "BoydCreaturesApi",
         "parameters": "handle"
       },
       {
-        "line": "10773",
+        "line": "10791",
         "name": "visible_monsters",
         "owner": "BoydCreaturesApi",
         "parameters": "observer, direction"
       },
       {
-        "line": "10212",
+        "line": "10230",
         "name": "add",
         "owner": "BoydEffectsApi",
         "parameters": "character, effect, duration, options"
       },
       {
-        "line": "10227",
+        "line": "10245",
         "name": "get",
         "owner": "BoydEffectsApi",
         "parameters": "character, effect, body_part"
       },
       {
-        "line": "10220",
+        "line": "10238",
         "name": "has",
         "owner": "BoydEffectsApi",
         "parameters": "character, effect, body_part, intensity"
       },
       {
-        "line": "10234",
+        "line": "10252",
         "name": "remove",
         "owner": "BoydEffectsApi",
         "parameters": "character, effect, body_part"
       },
       {
-        "line": "9243",
+        "line": "9261",
         "name": "unequip",
         "owner": "BoydEquipmentApi",
         "parameters": "actor, item, destination_holder"
       },
       {
-        "line": "9237",
+        "line": "9255",
         "name": "wear",
         "owner": "BoydEquipmentApi",
         "parameters": "actor, item, source_holder, displaced_destination"
       },
       {
-        "line": "9230",
+        "line": "9248",
         "name": "wield",
         "owner": "BoydEquipmentApi",
         "parameters": "actor, item, source_holder, displaced_destination"
       },
       {
-        "line": "8792",
+        "line": "8810",
         "name": "food",
         "owner": "BoydFactionsApi",
         "parameters": "id, options"
       },
       {
-        "line": "8776",
+        "line": "8794",
         "name": "for_character",
         "owner": "BoydFactionsApi",
         "parameters": "character"
       },
       {
-        "line": "8773",
+        "line": "8791",
         "name": "get",
         "owner": "BoydFactionsApi",
         "parameters": "id"
       },
       {
-        "line": "8770",
+        "line": "8788",
         "name": "list",
         "owner": "BoydFactionsApi",
         "parameters": "options"
       },
       {
-        "line": "8780",
+        "line": "8798",
         "name": "members",
         "owner": "BoydFactionsApi",
         "parameters": "id, options"
       },
       {
-        "line": "8812",
+        "line": "8830",
         "name": "modify_food",
         "owner": "BoydFactionsApi",
         "parameters": "id, kcal"
       },
       {
-        "line": "8804",
+        "line": "8822",
         "name": "modify_reputation",
         "owner": "BoydFactionsApi",
         "parameters": "id, deltas"
       },
       {
-        "line": "8808",
+        "line": "8826",
         "name": "modify_resources",
         "owner": "BoydFactionsApi",
         "parameters": "id, deltas"
       },
       {
-        "line": "8788",
+        "line": "8806",
         "name": "relationship",
         "owner": "BoydFactionsApi",
         "parameters": "id, target"
       },
       {
-        "line": "8784",
+        "line": "8802",
         "name": "relationships",
         "owner": "BoydFactionsApi",
         "parameters": "id, options"
       },
       {
-        "line": "8796",
+        "line": "8814",
         "name": "rename",
         "owner": "BoydFactionsApi",
         "parameters": "id, name"
       },
       {
-        "line": "8800",
+        "line": "8818",
         "name": "set_known",
         "owner": "BoydFactionsApi",
         "parameters": "id, known"
       },
       {
-        "line": "8816",
+        "line": "8834",
         "name": "set_policy",
         "owner": "BoydFactionsApi",
         "parameters": "id, options"
       },
       {
-        "line": "8821",
+        "line": "8839",
         "name": "set_relationship",
         "owner": "BoydFactionsApi",
         "parameters": "id, target, options"
@@ -21366,283 +21968,283 @@
         "parameters": "token, options"
       },
       {
-        "line": "9119",
+        "line": "9137",
         "name": "category_count",
         "owner": "BoydInventoryApi",
         "parameters": "character, category"
       },
       {
-        "line": "9072",
+        "line": "9090",
         "name": "choose",
         "owner": "BoydInventoryApi",
         "parameters": "character, candidates, title"
       },
       {
-        "line": "9077",
+        "line": "9095",
         "name": "choose_many",
         "owner": "BoydInventoryApi",
         "parameters": "character, candidates, title"
       },
       {
-        "line": "9087",
+        "line": "9105",
         "name": "choose_many_map",
         "owner": "BoydInventoryApi",
         "parameters": "character, candidates, options"
       },
       {
-        "line": "9082",
+        "line": "9100",
         "name": "choose_map",
         "owner": "BoydInventoryApi",
         "parameters": "character, candidates, options"
       },
       {
-        "line": "9152",
+        "line": "9170",
         "name": "consume",
         "owner": "BoydInventoryApi",
         "parameters": "character, item_type, count, charges"
       },
       {
-        "line": "9163",
+        "line": "9181",
         "name": "consume_sum",
         "owner": "BoydInventoryApi",
         "parameters": "character, entries"
       },
       {
-        "line": "9141",
+        "line": "9159",
         "name": "give",
         "owner": "BoydInventoryApi",
         "parameters": "character, item_type, quantity, options"
       },
       {
-        "line": "9146",
+        "line": "9164",
         "name": "give_group",
         "owner": "BoydInventoryApi",
         "parameters": "character, group, options"
       },
       {
-        "line": "9159",
+        "line": "9177",
         "name": "hand_in",
         "owner": "BoydInventoryApi",
         "parameters": "character, recipient, item_type, count, charges"
       },
       {
-        "line": "9115",
+        "line": "9133",
         "name": "has_item_flag",
         "owner": "BoydInventoryApi",
         "parameters": "character, flag"
       },
       {
-        "line": "9096",
+        "line": "9114",
         "name": "has_items_sum",
         "owner": "BoydInventoryApi",
         "parameters": "character, entries"
       },
       {
-        "line": "9102",
+        "line": "9120",
         "name": "has_software",
         "owner": "BoydInventoryApi",
         "parameters": "character, software, minimum_charges, device"
       },
       {
-        "line": "9132",
+        "line": "9150",
         "name": "has_stolen_from",
         "owner": "BoydInventoryApi",
         "parameters": "holder, owner"
       },
       {
-        "line": "9107",
+        "line": "9125",
         "name": "has_worn_flag",
         "owner": "BoydInventoryApi",
         "parameters": "character, flag, body_part"
       },
       {
-        "line": "9111",
+        "line": "9129",
         "name": "is_wearing",
         "owner": "BoydInventoryApi",
         "parameters": "character, item_type"
       },
       {
-        "line": "9124",
+        "line": "9142",
         "name": "item_radiation",
         "owner": "BoydInventoryApi",
         "parameters": "character, flag, aggregate"
       },
       {
-        "line": "9092",
+        "line": "9110",
         "name": "resources",
         "owner": "BoydInventoryApi",
         "parameters": "character, item_type, quantity"
       },
       {
-        "line": "9135",
+        "line": "9153",
         "name": "weapon_state",
         "owner": "BoydInventoryApi",
         "parameters": "character"
       },
       {
-        "line": "9128",
+        "line": "9146",
         "name": "wielded_matches",
         "owner": "BoydInventoryApi",
         "parameters": "character, criterion"
       },
       {
-        "line": "8945",
+        "line": "8963",
         "name": "set_spawn_rate",
         "owner": "BoydItemCategoriesApi",
         "parameters": "id, rate"
       },
       {
-        "line": "8949",
+        "line": "8967",
         "name": "set_spawn_rates",
         "owner": "BoydItemCategoriesApi",
         "parameters": "updates"
       },
       {
-        "line": "8940",
+        "line": "8958",
         "name": "spawn_rate",
         "owner": "BoydItemCategoriesApi",
         "parameters": "id"
       },
       {
-        "line": "9032",
+        "line": "9050",
         "name": "activate",
         "owner": "BoydItemsApi",
         "parameters": "item_handle, character_handle, method, options"
       },
       {
-        "line": "9021",
+        "line": "9039",
         "name": "ammo_sufficient",
         "owner": "BoydItemsApi",
         "parameters": "item_handle, character, method, quantity"
       },
       {
-        "line": "9063",
+        "line": "9081",
         "name": "clear_old_owner",
         "owner": "BoydItemsApi",
         "parameters": "item_handle"
       },
       {
-        "line": "9060",
+        "line": "9078",
         "name": "clear_owner",
         "owner": "BoydItemsApi",
         "parameters": "item_handle, remember_previous"
       },
       {
-        "line": "9011",
+        "line": "9029",
         "name": "erase_var",
         "owner": "BoydItemsApi",
         "parameters": "handle, key"
       },
       {
-        "line": "8971",
+        "line": "8989",
         "name": "food_fun",
         "owner": "BoydItemsApi",
         "parameters": "id"
       },
       {
-        "line": "9002",
+        "line": "9020",
         "name": "get_var",
         "owner": "BoydItemsApi",
         "parameters": "handle, key"
       },
       {
-        "line": "8988",
+        "line": "9006",
         "name": "gun_damage",
         "owner": "BoydItemsApi",
         "parameters": "handle, damage_type, with_ammo"
       },
       {
-        "line": "9015",
+        "line": "9033",
         "name": "has_flag",
         "owner": "BoydItemsApi",
         "parameters": "handle, flag"
       },
       {
-        "line": "9046",
+        "line": "9064",
         "name": "has_technique",
         "owner": "BoydItemsApi",
         "parameters": "handle, technique"
       },
       {
-        "line": "8983",
+        "line": "9001",
         "name": "melee_damage",
         "owner": "BoydItemsApi",
         "parameters": "handle, damage_type"
       },
       {
-        "line": "8964",
+        "line": "8982",
         "name": "page",
         "owner": "BoydItemsApi",
         "parameters": "holder, options, continuation"
       },
       {
-        "line": "8975",
+        "line": "8993",
         "name": "possible_from_group",
         "owner": "BoydItemsApi",
         "parameters": "group, options"
       },
       {
-        "line": "8993",
+        "line": "9011",
         "name": "quality",
         "owner": "BoydItemsApi",
         "parameters": "handle, quality, strict"
       },
       {
-        "line": "9037",
+        "line": "9055",
         "name": "set_fault",
         "owner": "BoydItemsApi",
         "parameters": "handle, fault, options"
       },
       {
-        "line": "9026",
+        "line": "9044",
         "name": "set_flag",
         "owner": "BoydItemsApi",
         "parameters": "handle, flag, enabled"
       },
       {
-        "line": "9056",
+        "line": "9074",
         "name": "set_owner",
         "owner": "BoydItemsApi",
         "parameters": "item_handle, owner, remember_previous"
       },
       {
-        "line": "9042",
+        "line": "9060",
         "name": "set_random_fault",
         "owner": "BoydItemsApi",
         "parameters": "handle, fault_type, options"
       },
       {
-        "line": "9051",
+        "line": "9069",
         "name": "set_technique",
         "owner": "BoydItemsApi",
         "parameters": "handle, technique, enabled"
       },
       {
-        "line": "9007",
+        "line": "9025",
         "name": "set_var",
         "owner": "BoydItemsApi",
         "parameters": "handle, key, value"
       },
       {
-        "line": "8968",
+        "line": "8986",
         "name": "snapshot",
         "owner": "BoydItemsApi",
         "parameters": "handle, relation_limit"
       },
       {
-        "line": "8959",
+        "line": "8977",
         "name": "transfer",
         "owner": "BoydItemsApi",
         "parameters": "item_handle, source_holder, destination_holder, quantity"
       },
       {
-        "line": "8998",
+        "line": "9016",
         "name": "transform",
         "owner": "BoydItemsApi",
         "parameters": "handle, target, options"
       },
       {
-        "line": "8979",
+        "line": "8997",
         "name": "update",
         "owner": "BoydItemsApi",
         "parameters": "handle, updates"
@@ -21672,13 +22274,13 @@
         "parameters": "target, update, options"
       },
       {
-        "line": "8394",
+        "line": "8412",
         "name": "define",
         "owner": "BoydMapgenApi",
         "parameters": "descriptor"
       },
       {
-        "line": "8396",
+        "line": "8414",
         "name": "limits",
         "owner": "BoydMapgenApi",
         "parameters": ""
@@ -21696,7 +22298,7 @@
         "parameters": "handler_id, options"
       },
       {
-        "line": "8399",
+        "line": "8417",
         "name": "register_palette",
         "owner": "BoydMapgenApi",
         "parameters": "descriptor"
@@ -21708,655 +22310,655 @@
         "parameters": "id"
       },
       {
-        "line": "8720",
+        "line": "8738",
         "name": "abandon",
         "owner": "BoydMissionsApi",
         "parameters": "owner, token"
       },
       {
-        "line": "8686",
+        "line": "8704",
         "name": "assign",
         "owner": "BoydMissionsApi",
         "parameters": "owner, token"
       },
       {
-        "line": "8716",
+        "line": "8734",
         "name": "cancel",
         "owner": "BoydMissionsApi",
         "parameters": "token"
       },
       {
-        "line": "8713",
+        "line": "8731",
         "name": "complete",
         "owner": "BoydMissionsApi",
         "parameters": "owner, token, force"
       },
       {
-        "line": "8655",
+        "line": "8673",
         "name": "definition",
         "owner": "BoydMissionsApi",
         "parameters": "id"
       },
       {
-        "line": "8652",
+        "line": "8670",
         "name": "definitions",
         "owner": "BoydMissionsApi",
         "parameters": "options"
       },
       {
-        "line": "8708",
+        "line": "8726",
         "name": "fail",
         "owner": "BoydMissionsApi",
         "parameters": "owner, token"
       },
       {
-        "line": "8662",
+        "line": "8680",
         "name": "get",
         "owner": "BoydMissionsApi",
         "parameters": "token"
       },
       {
-        "line": "8669",
+        "line": "8687",
         "name": "has_active",
         "owner": "BoydMissionsApi",
         "parameters": "owner, id"
       },
       {
-        "line": "8699",
+        "line": "8717",
         "name": "is_complete",
         "owner": "BoydMissionsApi",
         "parameters": "owner, token, npc_id"
       },
       {
-        "line": "8659",
+        "line": "8677",
         "name": "list",
         "owner": "BoydMissionsApi",
         "parameters": "owner, options"
       },
       {
-        "line": "8673",
+        "line": "8691",
         "name": "random_definition",
         "owner": "BoydMissionsApi",
         "parameters": "origin, position"
       },
       {
-        "line": "8677",
+        "line": "8695",
         "name": "reserve",
         "owner": "BoydMissionsApi",
         "parameters": "id, npc_id"
       },
       {
-        "line": "8682",
+        "line": "8700",
         "name": "reserve_random",
         "owner": "BoydMissionsApi",
         "parameters": "origin, position, npc_id"
       },
       {
-        "line": "8694",
+        "line": "8712",
         "name": "select",
         "owner": "BoydMissionsApi",
         "parameters": "owner, token"
       },
       {
-        "line": "8665",
+        "line": "8683",
         "name": "selected",
         "owner": "BoydMissionsApi",
         "parameters": "owner"
       },
       {
-        "line": "8690",
+        "line": "8708",
         "name": "set_deadline",
         "owner": "BoydMissionsApi",
         "parameters": "token, deadline"
       },
       {
-        "line": "8704",
+        "line": "8722",
         "name": "step_complete",
         "owner": "BoydMissionsApi",
         "parameters": "owner, token, step"
       },
       {
-        "line": "10969",
+        "line": "11156",
         "name": "set_friendly",
         "owner": "BoydMonstersApi",
         "parameters": "monster, friendly"
       },
       {
-        "line": "10034",
+        "line": "10052",
         "name": "add",
         "owner": "BoydMoraleApi",
         "parameters": "character, morale, bonus, max_bonus, options"
       },
       {
-        "line": "10040",
+        "line": "10058",
         "name": "remove",
         "owner": "BoydMoraleApi",
         "parameters": "character, morale"
       },
       {
-        "line": "10247",
+        "line": "10265",
         "name": "definitions",
         "owner": "BoydMutationsApi",
         "parameters": "options"
       },
       {
-        "line": "10298",
+        "line": "10316",
         "name": "erase",
         "owner": "BoydMutationsApi",
         "parameters": "character, mutation"
       },
       {
-        "line": "10283",
+        "line": "10301",
         "name": "grant",
         "owner": "BoydMutationsApi",
         "parameters": "character, mutation, variant"
       },
       {
-        "line": "10253",
+        "line": "10271",
         "name": "has",
         "owner": "BoydMutationsApi",
         "parameters": "character, mutation"
       },
       {
-        "line": "10313",
+        "line": "10331",
         "name": "invoke_activation",
         "owner": "BoydMutationsApi",
         "parameters": "character, mutation, active"
       },
       {
-        "line": "10267",
+        "line": "10285",
         "name": "is_purifiable",
         "owner": "BoydMutationsApi",
         "parameters": "character, mutation"
       },
       {
-        "line": "10260",
+        "line": "10278",
         "name": "is_visible_to",
         "owner": "BoydMutationsApi",
         "parameters": "observed, observer, mutation"
       },
       {
-        "line": "10336",
+        "line": "10354",
         "name": "mutate_category",
         "owner": "BoydMutationsApi",
         "parameters": "character, category, use_vitamins, true_random"
       },
       {
-        "line": "10305",
+        "line": "10323",
         "name": "remove",
         "owner": "BoydMutationsApi",
         "parameters": "character, mutation"
       },
       {
-        "line": "10328",
+        "line": "10346",
         "name": "remove_category",
         "owner": "BoydMutationsApi",
         "parameters": "character, category"
       },
       {
-        "line": "10345",
+        "line": "10363",
         "name": "remove_type",
         "owner": "BoydMutationsApi",
         "parameters": "character, mutation_type"
       },
       {
-        "line": "10291",
+        "line": "10309",
         "name": "replace",
         "owner": "BoydMutationsApi",
         "parameters": "character, mutation, variant"
       },
       {
-        "line": "10322",
+        "line": "10340",
         "name": "set_active",
         "owner": "BoydMutationsApi",
         "parameters": "character, mutation, active, retrigger"
       },
       {
-        "line": "10275",
+        "line": "10293",
         "name": "set_purifiable",
         "owner": "BoydMutationsApi",
         "parameters": "character, mutation, purifiable"
       },
       {
-        "line": "9437",
+        "line": "9455",
         "name": "finish",
         "owner": "BoydNpcDialogueActionsApi",
         "parameters": "handle"
       },
       {
-        "line": "9440",
+        "line": "9458",
         "name": "provoke_combat",
         "owner": "BoydNpcDialogueActionsApi",
         "parameters": "handle"
       },
       {
-        "line": "9409",
+        "line": "9427",
         "name": "open_style",
         "owner": "BoydNpcGroomingApi",
         "parameters": "provider, client, area"
       },
       {
-        "line": "9414",
+        "line": "9432",
         "name": "provide",
         "owner": "BoydNpcGroomingApi",
         "parameters": "provider, client, service"
       },
       {
-        "line": "9397",
+        "line": "9415",
         "name": "open_bionic_service",
         "owner": "BoydNpcMedicalApi",
         "parameters": "provider, operation, patient"
       },
       {
-        "line": "9392",
+        "line": "9410",
         "name": "provide_aid",
         "owner": "BoydNpcMedicalApi",
         "parameters": "provider, patient, level, include_allies"
       },
       {
-        "line": "9401",
+        "line": "9419",
         "name": "repair_bionic_limbs",
         "owner": "BoydNpcMedicalApi",
         "parameters": "provider, patient"
       },
       {
-        "line": "9362",
+        "line": "9380",
         "name": "add_assigned",
         "owner": "BoydNpcMissionsApi",
         "parameters": "provider, owner, mission"
       },
       {
-        "line": "9366",
+        "line": "9384",
         "name": "assign_selected",
         "owner": "BoydNpcMissionsApi",
         "parameters": "provider, owner"
       },
       {
-        "line": "9383",
+        "line": "9401",
         "name": "claim_selected_reward",
         "owner": "BoydNpcMissionsApi",
         "parameters": "provider, owner"
       },
       {
-        "line": "9379",
+        "line": "9397",
         "name": "clear_selected",
         "owner": "BoydNpcMissionsApi",
         "parameters": "provider, owner"
       },
       {
-        "line": "9375",
+        "line": "9393",
         "name": "fail_selected",
         "owner": "BoydNpcMissionsApi",
         "parameters": "provider, owner"
       },
       {
-        "line": "9357",
+        "line": "9375",
         "name": "offer",
         "owner": "BoydNpcMissionsApi",
         "parameters": "provider, mission"
       },
       {
-        "line": "9353",
+        "line": "9371",
         "name": "select",
         "owner": "BoydNpcMissionsApi",
         "parameters": "provider, token"
       },
       {
-        "line": "9349",
+        "line": "9367",
         "name": "state",
         "owner": "BoydNpcMissionsApi",
         "parameters": "provider"
       },
       {
-        "line": "9371",
+        "line": "9389",
         "name": "succeed_selected",
         "owner": "BoydNpcMissionsApi",
         "parameters": "provider, owner, force"
       },
       {
-        "line": "9460",
+        "line": "9478",
         "name": "choose_combat_style",
         "owner": "BoydNpcOrdersApi",
         "parameters": "handle"
       },
       {
-        "line": "9463",
+        "line": "9481",
         "name": "open_character_sheet",
         "owner": "BoydNpcOrdersApi",
         "parameters": "handle"
       },
       {
-        "line": "9457",
+        "line": "9475",
         "name": "open_pickup_rules",
         "owner": "BoydNpcOrdersApi",
         "parameters": "handle"
       },
       {
-        "line": "9454",
+        "line": "9472",
         "name": "run",
         "owner": "BoydNpcOrdersApi",
         "parameters": "handle, order"
       },
       {
-        "line": "9421",
+        "line": "9439",
         "name": "offerings",
         "owner": "BoydNpcTrainingApi",
         "parameters": "teacher, student"
       },
       {
-        "line": "9426",
+        "line": "9444",
         "name": "start",
         "owner": "BoydNpcTrainingApi",
         "parameters": "teacher, students, subject"
       },
       {
-        "line": "9431",
+        "line": "9449",
         "name": "start_selected",
         "owner": "BoydNpcTrainingApi",
         "parameters": "provider, student, mode"
       },
       {
-        "line": "9515",
+        "line": "9533",
         "name": "add_debt",
         "owner": "BoydNpcsApi",
         "parameters": "handle, amount"
       },
       {
-        "line": "9519",
+        "line": "9537",
         "name": "add_faction_rep",
         "owner": "BoydNpcsApi",
         "parameters": "handle, amount"
       },
       {
-        "line": "9538",
+        "line": "9556",
         "name": "ai_rule_catalog",
         "owner": "BoydNpcsApi",
         "parameters": ""
       },
       {
-        "line": "9623",
+        "line": "9641",
         "name": "ai_rules",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9584",
+        "line": "9602",
         "name": "become_hostile",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9473",
+        "line": "9491",
         "name": "class",
         "owner": "BoydNpcsApi",
         "parameters": "id"
       },
       {
-        "line": "9470",
+        "line": "9488",
         "name": "classes",
         "owner": "BoydNpcsApi",
         "parameters": "options"
       },
       {
-        "line": "9591",
+        "line": "9609",
         "name": "clear_stolen_item_claim",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9600",
+        "line": "9618",
         "name": "companion_state",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9558",
+        "line": "9576",
         "name": "copy_ai_rules",
         "owner": "BoydNpcsApi",
         "parameters": "target, source"
       },
       {
-        "line": "9489",
+        "line": "9507",
         "name": "count_allies",
         "owner": "BoydNpcsApi",
         "parameters": "global"
       },
       {
-        "line": "9593",
+        "line": "9611",
         "name": "destinations",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9486",
+        "line": "9504",
         "name": "find_unique",
         "owner": "BoydNpcsApi",
         "parameters": "unique_id"
       },
       {
-        "line": "9569",
+        "line": "9587",
         "name": "follow_temporarily",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9483",
+        "line": "9501",
         "name": "get",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9499",
+        "line": "9517",
         "name": "has_follower_nearby",
         "owner": "BoydNpcsApi",
         "parameters": "origin, class, radius"
       },
       {
-        "line": "9494",
+        "line": "9512",
         "name": "has_role_nearby",
         "owner": "BoydNpcsApi",
         "parameters": "origin, role, radius"
       },
       {
-        "line": "9577",
+        "line": "9595",
         "name": "join_player",
         "owner": "BoydNpcsApi",
         "parameters": "handle, avatar"
       },
       {
-        "line": "9598",
+        "line": "9616",
         "name": "lead_to",
         "owner": "BoydNpcsApi",
         "parameters": "handle, goal"
       },
       {
-        "line": "9580",
+        "line": "9598",
         "name": "leave_player",
         "owner": "BoydNpcsApi",
         "parameters": "handle, avatar"
       },
       {
-        "line": "9476",
+        "line": "9494",
         "name": "list",
         "owner": "BoydNpcsApi",
         "parameters": "options"
       },
       {
-        "line": "9571",
+        "line": "9589",
         "name": "make_neutral",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9561",
+        "line": "9579",
         "name": "make_thankful",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9511",
+        "line": "9529",
         "name": "modify_opinion",
         "owner": "BoydNpcsApi",
         "parameters": "handle, deltas"
       },
       {
-        "line": "9607",
+        "line": "9625",
         "name": "offer_item",
         "owner": "BoydNpcsApi",
         "parameters": "recipient, giver, item, use_item"
       },
       {
-        "line": "9602",
+        "line": "9620",
         "name": "open_companion_missions",
         "owner": "BoydNpcsApi",
         "parameters": "handle, role"
       },
       {
-        "line": "9617",
+        "line": "9635",
         "name": "open_control_menu",
         "owner": "BoydNpcsApi",
         "parameters": "avatar"
       },
       {
-        "line": "9612",
+        "line": "9630",
         "name": "open_dialogue",
         "owner": "BoydNpcsApi",
         "parameters": "npc, speaker, topic"
       },
       {
-        "line": "9615",
+        "line": "9633",
         "name": "open_rules",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9596",
+        "line": "9614",
         "name": "plan_travel",
         "owner": "BoydNpcsApi",
         "parameters": "handle, goal"
       },
       {
-        "line": "9565",
+        "line": "9583",
         "name": "record_refusal",
         "owner": "BoydNpcsApi",
         "parameters": "handle, request"
       },
       {
-        "line": "9503",
+        "line": "9521",
         "name": "rename",
         "owner": "BoydNpcsApi",
         "parameters": "handle, name"
       },
       {
-        "line": "9588",
+        "line": "9606",
         "name": "request_talk",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9543",
+        "line": "9561",
         "name": "set_ai_policy",
         "owner": "BoydNpcsApi",
         "parameters": "handle, family, rule"
       },
       {
-        "line": "9553",
+        "line": "9571",
         "name": "set_ally_override",
         "owner": "BoydNpcsApi",
         "parameters": "handle, rule, state"
       },
       {
-        "line": "9548",
+        "line": "9566",
         "name": "set_ally_rule",
         "owner": "BoydNpcsApi",
         "parameters": "handle, rule, enabled"
       },
       {
-        "line": "9507",
+        "line": "9525",
         "name": "set_attitude",
         "owner": "BoydNpcsApi",
         "parameters": "handle, attitude"
       },
       {
-        "line": "9523",
+        "line": "9541",
         "name": "set_class",
         "owner": "BoydNpcsApi",
         "parameters": "handle, class"
       },
       {
-        "line": "9601",
+        "line": "9619",
         "name": "set_companion_role",
         "owner": "BoydNpcsApi",
         "parameters": "handle, role"
       },
       {
-        "line": "9527",
+        "line": "9545",
         "name": "set_faction",
         "owner": "BoydNpcsApi",
         "parameters": "handle, faction"
       },
       {
-        "line": "9531",
+        "line": "9549",
         "name": "set_first_topic",
         "owner": "BoydNpcsApi",
         "parameters": "handle, topic"
       },
       {
-        "line": "9597",
+        "line": "9615",
         "name": "set_goal",
         "owner": "BoydNpcsApi",
         "parameters": "handle, goal"
       },
       {
-        "line": "9599",
+        "line": "9617",
         "name": "set_guard_position",
         "owner": "BoydNpcsApi",
         "parameters": "handle, position"
       },
       {
-        "line": "9583",
+        "line": "9601",
         "name": "set_guarding",
         "owner": "BoydNpcsApi",
         "parameters": "handle, enabled"
       },
       {
-        "line": "9536",
+        "line": "9554",
         "name": "set_radio_representative",
         "owner": "BoydNpcsApi",
         "parameters": "handle, avatar, enabled"
       },
       {
-        "line": "9572",
+        "line": "9590",
         "name": "start_fleeing",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9573",
+        "line": "9591",
         "name": "start_mugging",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9570",
+        "line": "9588",
         "name": "stop_temporary_following",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
       },
       {
-        "line": "9620",
+        "line": "9638",
         "name": "take_control",
         "owner": "BoydNpcsApi",
         "parameters": "handle, avatar"
       },
       {
-        "line": "9480",
+        "line": "9498",
         "name": "visible_allies",
         "owner": "BoydNpcsApi",
         "parameters": ""
       },
       {
-        "line": "9590",
+        "line": "9608",
         "name": "warn_player_departure",
         "owner": "BoydNpcsApi",
         "parameters": "handle"
@@ -22380,139 +22982,139 @@
         "parameters": "position"
       },
       {
-        "line": "9906",
+        "line": "9924",
         "name": "complete",
         "owner": "BoydPlatformAchievementsApi",
         "parameters": "id"
       },
       {
-        "line": "8327",
+        "line": "8345",
         "name": "assign_npc_job",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "handle, job"
       },
       {
-        "line": "9940",
+        "line": "9958",
         "name": "assign_timed",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character, id, duration"
       },
       {
-        "line": "9945",
+        "line": "9963",
         "name": "cancel",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character"
       },
       {
-        "line": "8330",
+        "line": "8348",
         "name": "clear_backlog",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character_handle"
       },
       {
-        "line": "8333",
+        "line": "8351",
         "name": "dismount",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "npc_handle"
       },
       {
-        "line": "8340",
+        "line": "8358",
         "name": "drop_item",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character_handle, item_handle, quantity, placement, force_ground"
       },
       {
-        "line": "8343",
+        "line": "8361",
         "name": "drop_nonfavorite_items",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "npc_handle"
       },
       {
-        "line": "8346",
+        "line": "8364",
         "name": "offer_interruption",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "reason"
       },
       {
-        "line": "8349",
+        "line": "8367",
         "name": "offer_portal_storm_interruption",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "message"
       },
       {
-        "line": "8355",
+        "line": "8373",
         "name": "pickup_item",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character_handle, item_handle, quantity, autopickup"
       },
       {
-        "line": "8363",
+        "line": "8381",
         "name": "read",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character_handle, book_handle, duration, ereader_handle, continuous, learner_handle"
       },
       {
-        "line": "8366",
+        "line": "8384",
         "name": "resume",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character_handle"
       },
       {
-        "line": "8369",
+        "line": "8387",
         "name": "revert_npc_job",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "handle"
       },
       {
-        "line": "9931",
+        "line": "9949",
         "name": "snapshot",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character"
       },
       {
-        "line": "8374",
+        "line": "8392",
         "name": "socialize",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character_handle, partner_handle, duration"
       },
       {
-        "line": "8380",
+        "line": "8398",
         "name": "start_training",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "teacher_handle, trainee_handles, subject_id, duration"
       },
       {
-        "line": "8383",
+        "line": "8401",
         "name": "suspend",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character_handle"
       },
       {
-        "line": "8386",
+        "line": "8404",
         "name": "target_practice",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character_handle"
       },
       {
-        "line": "8391",
+        "line": "8409",
         "name": "wait_for_npc",
         "owner": "BoydPlatformActivitiesApi",
         "parameters": "character_handle, npc_handle, duration"
       },
       {
-        "line": "10365",
+        "line": "10383",
         "name": "grant",
         "owner": "BoydPlatformBionicsApi",
         "parameters": "character, id"
       },
       {
-        "line": "10371",
+        "line": "10389",
         "name": "remove_type",
         "owner": "BoydPlatformBionicsApi",
         "parameters": "character, id"
       },
       {
-        "line": "10359",
+        "line": "10377",
         "name": "summary",
         "owner": "BoydPlatformBionicsApi",
         "parameters": "character"
@@ -24252,67 +24854,67 @@
         "parameters": "dimension"
       },
       {
-        "line": "10635",
+        "line": "10653",
         "name": "dimension",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": ""
       },
       {
-        "line": "10673",
+        "line": "10691",
         "name": "field_exists",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": "position, field_id"
       },
       {
-        "line": "10656",
+        "line": "10674",
         "name": "furniture_has_flag",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": "position, flag"
       },
       {
-        "line": "10668",
+        "line": "10686",
         "name": "furniture_id",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": "position"
       },
       {
-        "line": "10683",
+        "line": "10701",
         "name": "is_indoor_tile",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": "position"
       },
       {
-        "line": "10639",
+        "line": "10657",
         "name": "is_night",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": ""
       },
       {
-        "line": "10643",
+        "line": "10661",
         "name": "is_outside",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": "position"
       },
       {
-        "line": "10650",
+        "line": "10668",
         "name": "line_of_sight",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": "from, to, range, with_fields"
       },
       {
-        "line": "10688",
+        "line": "10706",
         "name": "safe_mode_dangerous",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": "direction"
       },
       {
-        "line": "10678",
+        "line": "10696",
         "name": "terrain_has_flag",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": "position, flag"
       },
       {
-        "line": "10662",
+        "line": "10680",
         "name": "terrain_id",
         "owner": "BoydPlatformEnvironmentQueries",
         "parameters": "position"
@@ -24360,31 +24962,31 @@
         "parameters": "title, options"
       },
       {
-        "line": "9898",
+        "line": "9916",
         "name": "is_wearing",
         "owner": "BoydPlatformInventoryApi",
         "parameters": "character, item"
       },
       {
-        "line": "9889",
+        "line": "9907",
         "name": "wielded",
         "owner": "BoydPlatformInventoryApi",
         "parameters": "character"
       },
       {
-        "line": "10903",
+        "line": "10921",
         "name": "error",
         "owner": "BoydPlatformLogApi",
         "parameters": "text"
       },
       {
-        "line": "10897",
+        "line": "10915",
         "name": "info",
         "owner": "BoydPlatformLogApi",
         "parameters": "text"
       },
       {
-        "line": "10900",
+        "line": "10918",
         "name": "warn",
         "owner": "BoydPlatformLogApi",
         "parameters": "text"
@@ -24408,31 +25010,31 @@
         "parameters": "id"
       },
       {
-        "line": "10553",
+        "line": "10571",
         "name": "forget",
         "owner": "BoydPlatformMartialArtsApi",
         "parameters": "character, id"
       },
       {
-        "line": "10547",
+        "line": "10565",
         "name": "learn",
         "owner": "BoydPlatformMartialArtsApi",
         "parameters": "character, id"
       },
       {
-        "line": "10540",
+        "line": "10558",
         "name": "technique_definition",
         "owner": "BoydPlatformMartialArtsApi",
         "parameters": "id"
       },
       {
-        "line": "10715",
+        "line": "10733",
         "name": "apply",
         "owner": "BoydPlatformMathApi",
         "parameters": "expression, actor, context"
       },
       {
-        "line": "10708",
+        "line": "10726",
         "name": "evaluate",
         "owner": "BoydPlatformMathApi",
         "parameters": "expression, actor, context"
@@ -24456,25 +25058,91 @@
         "parameters": "message, type"
       },
       {
-        "line": "10629",
+        "line": "11044",
+        "name": "add",
+        "owner": "BoydPlatformMod",
+        "parameters": "value"
+      },
+      {
+        "line": "11067",
+        "name": "after",
+        "owner": "BoydPlatformMod",
+        "parameters": "delay, name, fn, payload, options"
+      },
+      {
+        "line": "11059",
+        "name": "event",
+        "owner": "BoydPlatformMod",
+        "parameters": "event_name, fn"
+      },
+      {
+        "line": "11075",
+        "name": "every",
+        "owner": "BoydPlatformMod",
+        "parameters": "interval, name, fn, payload, options"
+      },
+      {
+        "line": "11050",
+        "name": "handler",
+        "owner": "BoydPlatformMod",
+        "parameters": "name, fn, version"
+      },
+      {
+        "line": "11055",
+        "name": "hook",
+        "owner": "BoydPlatformMod",
+        "parameters": "hook_name, fn, options"
+      },
+      {
+        "line": "11089",
+        "name": "message",
+        "owner": "BoydPlatformMod",
+        "parameters": "text"
+      },
+      {
+        "line": "11086",
+        "name": "migrate_task_payload",
+        "owner": "BoydPlatformMod",
+        "parameters": "name, from_version, to_version, fn"
+      },
+      {
+        "line": "11080",
+        "name": "recurring",
+        "owner": "BoydPlatformMod",
+        "parameters": "name, effect_fn, interval_fn"
+      },
+      {
+        "line": "10647",
         "name": "is_loaded",
         "owner": "BoydPlatformModQueries",
         "parameters": "mod_id"
       },
       {
-        "line": "8402",
+        "line": "8420",
         "name": "load_order",
         "owner": "BoydPlatformModQueries",
         "parameters": "id"
       },
       {
-        "line": "10570",
+        "line": "8269",
+        "name": "active",
+        "owner": "BoydPlatformModsApi",
+        "parameters": ""
+      },
+      {
+        "line": "8267",
+        "name": "is_active",
+        "owner": "BoydPlatformModsApi",
+        "parameters": "id"
+      },
+      {
+        "line": "10588",
         "name": "add",
         "owner": "BoydPlatformMoraleApi",
         "parameters": "character, id, bonus, max_bonus, options"
       },
       {
-        "line": "10576",
+        "line": "10594",
         "name": "remove",
         "owner": "BoydPlatformMoraleApi",
         "parameters": "character, id"
@@ -24484,6 +25152,12 @@
         "name": "emit",
         "owner": "BoydPlatformNativeEventsApi",
         "parameters": "type_name, requested_args"
+      },
+      {
+        "line": "8262",
+        "name": "get",
+        "owner": "BoydPlatformOptionsApi",
+        "parameters": "name"
       },
       {
         "line": "6430",
@@ -24516,19 +25190,19 @@
         "parameters": "message"
       },
       {
-        "line": "8426",
+        "line": "8444",
         "name": "notice_any_key",
         "owner": "BoydPlatformPresentation",
         "parameters": "message"
       },
       {
-        "line": "8429",
+        "line": "8447",
         "name": "notice_large",
         "owner": "BoydPlatformPresentation",
         "parameters": "message"
       },
       {
-        "line": "8432",
+        "line": "8450",
         "name": "notice_top",
         "owner": "BoydPlatformPresentation",
         "parameters": "message"
@@ -24540,97 +25214,97 @@
         "parameters": "file, volume"
       },
       {
-        "line": "10589",
+        "line": "10607",
         "name": "chance",
         "owner": "BoydPlatformRandomApi",
         "parameters": "numerator, denominator"
       },
       {
-        "line": "10611",
+        "line": "10629",
         "name": "contested",
         "owner": "BoydPlatformRandomApi",
         "parameters": "check, difficulty, die_size"
       },
       {
-        "line": "10584",
+        "line": "10602",
         "name": "int",
         "owner": "BoydPlatformRandomApi",
         "parameters": "minimum, maximum"
       },
       {
-        "line": "10593",
+        "line": "10611",
         "name": "one_in",
         "owner": "BoydPlatformRandomApi",
         "parameters": "denominator"
       },
       {
-        "line": "10598",
+        "line": "10616",
         "name": "probability",
         "owner": "BoydPlatformRandomApi",
         "parameters": "numerator, denominator"
       },
       {
-        "line": "10605",
+        "line": "10623",
         "name": "sample_integers",
         "owner": "BoydPlatformRandomApi",
         "parameters": "minimum, maximum, count, with_replacement"
       },
       {
-        "line": "10415",
+        "line": "10433",
         "name": "all",
         "owner": "BoydPlatformRecipesApi",
         "parameters": "character, options"
       },
       {
-        "line": "10425",
+        "line": "10443",
         "name": "by_flag",
         "owner": "BoydPlatformRecipesApi",
         "parameters": "flag, character, options"
       },
       {
-        "line": "10420",
+        "line": "10438",
         "name": "by_skill",
         "owner": "BoydPlatformRecipesApi",
         "parameters": "skill, character, options"
       },
       {
-        "line": "10467",
+        "line": "10485",
         "name": "forget",
         "owner": "BoydPlatformRecipesApi",
         "parameters": "character, id"
       },
       {
-        "line": "10484",
+        "line": "10502",
         "name": "forget_category",
         "owner": "BoydPlatformRecipesApi",
         "parameters": "character, category, subcategory"
       },
       {
-        "line": "10430",
+        "line": "10448",
         "name": "get",
         "owner": "BoydPlatformRecipesApi",
         "parameters": "character, id, batch"
       },
       {
-        "line": "10434",
+        "line": "10452",
         "name": "has_flag",
         "owner": "BoydPlatformRecipesApi",
         "parameters": "id, flag"
       },
       {
-        "line": "10455",
+        "line": "10473",
         "name": "knows",
         "owner": "BoydPlatformRecipesApi",
         "parameters": "character, id"
       },
       {
-        "line": "10461",
+        "line": "10479",
         "name": "learn",
         "owner": "BoydPlatformRecipesApi",
         "parameters": "character, id"
       },
       {
-        "line": "10411",
+        "line": "10429",
         "name": "list",
         "owner": "BoydPlatformRecipesApi",
         "parameters": "character, options"
@@ -24672,121 +25346,127 @@
         "parameters": "event_name, handler_id"
       },
       {
-        "line": "10882",
+        "line": "8273",
+        "name": "snapshot",
+        "owner": "BoydPlatformSafetyApi",
+        "parameters": ""
+      },
+      {
+        "line": "10900",
         "name": "activity_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, limit"
       },
       {
-        "line": "10872",
+        "line": "10890",
         "name": "bionics_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, limit"
       },
       {
-        "line": "10819",
+        "line": "10837",
         "name": "character_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character"
       },
       {
-        "line": "10862",
+        "line": "10880",
         "name": "current_tile_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, field_limit"
       },
       {
-        "line": "10840",
+        "line": "10858",
         "name": "effects_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, limit"
       },
       {
-        "line": "10850",
+        "line": "10868",
         "name": "equipment_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, limit"
       },
       {
-        "line": "10795",
+        "line": "10813",
         "name": "format",
         "owner": "BoydPlatformServices",
         "parameters": "text, arguments"
       },
       {
-        "line": "10835",
+        "line": "10853",
         "name": "inventory_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, limit"
       },
       {
-        "line": "10857",
+        "line": "10875",
         "name": "item_contents_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, item_handle, offset, limit"
       },
       {
-        "line": "10787",
+        "line": "10805",
         "name": "message",
         "owner": "BoydPlatformServices",
         "parameters": "text"
       },
       {
-        "line": "10877",
+        "line": "10895",
         "name": "missions_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, limit"
       },
       {
-        "line": "10823",
+        "line": "10841",
         "name": "movement_modes_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character"
       },
       {
-        "line": "10867",
+        "line": "10885",
         "name": "mutations_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, limit"
       },
       {
-        "line": "10888",
+        "line": "10906",
         "name": "nearby_creatures_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, radius, limit"
       },
       {
-        "line": "10845",
+        "line": "10863",
         "name": "skills_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": "character, limit"
       },
       {
-        "line": "10826",
+        "line": "10844",
         "name": "time_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": ""
       },
       {
-        "line": "10802",
+        "line": "10820",
         "name": "translate",
         "owner": "BoydPlatformServices",
         "parameters": "text, context"
       },
       {
-        "line": "10812",
+        "line": "10830",
         "name": "translate_plural",
         "owner": "BoydPlatformServices",
         "parameters": "singular, plural, count, context"
       },
       {
-        "line": "10815",
+        "line": "10833",
         "name": "turn",
         "owner": "BoydPlatformServices",
         "parameters": ""
       },
       {
-        "line": "10829",
+        "line": "10847",
         "name": "weather_snapshot",
         "owner": "BoydPlatformServices",
         "parameters": ""
@@ -24858,13 +25538,13 @@
         "parameters": "key, value"
       },
       {
-        "line": "10622",
+        "line": "10640",
         "name": "all_equal",
         "owner": "BoydPlatformStringPredicates",
         "parameters": "values"
       },
       {
-        "line": "10618",
+        "line": "10636",
         "name": "any_equal",
         "owner": "BoydPlatformStringPredicates",
         "parameters": "values"
@@ -24882,25 +25562,25 @@
         "parameters": "task_id"
       },
       {
-        "line": "8411",
+        "line": "8429",
         "name": "every",
         "owner": "BoydPlatformTasks",
         "parameters": "interval_turns, handler_id, payload, payload_version, scope, actor, participants"
       },
       {
-        "line": "8414",
+        "line": "8432",
         "name": "get",
         "owner": "BoydPlatformTasks",
         "parameters": "id"
       },
       {
-        "line": "8419",
+        "line": "8437",
         "name": "list",
         "owner": "BoydPlatformTasks",
         "parameters": "handler_id, scope, requested_limit"
       },
       {
-        "line": "8423",
+        "line": "8441",
         "name": "next",
         "owner": "BoydPlatformTasks",
         "parameters": "handler_id, scope"
@@ -24924,31 +25604,31 @@
         "parameters": "descriptor"
       },
       {
-        "line": "9982",
+        "line": "10000",
         "name": "add",
         "owner": "BoydPlatformWoundsApi",
         "parameters": "character, body_part, wound"
       },
       {
-        "line": "9991",
+        "line": "10009",
         "name": "remove",
         "owner": "BoydPlatformWoundsApi",
         "parameters": "character, body_part, wound"
       },
       {
-        "line": "9970",
+        "line": "9988",
         "name": "snapshot",
         "owner": "BoydPlatformWoundsApi",
         "parameters": "character, body_part"
       },
       {
-        "line": "10953",
+        "line": "11140",
         "name": "list",
         "owner": "BoydRegistryApi",
         "parameters": "kind, options"
       },
       {
-        "line": "10945",
+        "line": "11132",
         "name": "list",
         "owner": "BoydRegistryDefinitionsApi",
         "parameters": "kind, options"
@@ -24966,265 +25646,265 @@
         "parameters": "avatar, target, options"
       },
       {
-        "line": "10449",
+        "line": "10467",
         "name": "for_recipe",
         "owner": "BoydRequirementsApi",
         "parameters": "character, id, batch"
       },
       {
-        "line": "10444",
+        "line": "10462",
         "name": "get",
         "owner": "BoydRequirementsApi",
         "parameters": "character, id, batch"
       },
       {
-        "line": "10439",
+        "line": "10457",
         "name": "list",
         "owner": "BoydRequirementsApi",
         "parameters": "character, options"
       },
       {
-        "line": "10022",
+        "line": "10040",
         "name": "offered",
         "owner": "BoydSkillsApi",
         "parameters": "teacher, student"
       },
       {
-        "line": "10962",
+        "line": "11149",
         "name": "monster",
         "owner": "BoydSpawnsApi",
         "parameters": "monster_type, position, radius, upgrade"
       },
       {
-        "line": "9879",
+        "line": "9897",
         "name": "commit",
         "owner": "BoydTradeApi",
         "parameters": "token, settlement"
       },
       {
-        "line": "9874",
+        "line": "9892",
         "name": "get",
         "owner": "BoydTradeApi",
         "parameters": "token"
       },
       {
-        "line": "9834",
+        "line": "9852",
         "name": "open",
         "owner": "BoydTradeApi",
         "parameters": "seller, buyer, cost, title, use_delegate"
       },
       {
-        "line": "9849",
+        "line": "9867",
         "name": "order_price",
         "owner": "BoydTradeApi",
         "parameters": "seller, buyer, item_type, count"
       },
       {
-        "line": "9841",
+        "line": "9859",
         "name": "pay",
         "owner": "BoydTradeApi",
         "parameters": "seller, buyer, cost"
       },
       {
-        "line": "9870",
+        "line": "9888",
         "name": "quote",
         "owner": "BoydTradeApi",
         "parameters": "seller, buyer, lines, options"
       },
       {
-        "line": "9862",
+        "line": "9880",
         "name": "selling_offers",
         "owner": "BoydTradeApi",
         "parameters": "seller"
       },
       {
-        "line": "10080",
+        "line": "10098",
         "name": "id",
         "owner": "BoydTypesApi",
         "parameters": "kind, value"
       },
       {
-        "line": "10083",
+        "line": "10101",
         "name": "id_kinds",
         "owner": "BoydTypesApi",
         "parameters": ""
       },
       {
-        "line": "10110",
+        "line": "10128",
         "name": "copy",
         "owner": "BoydVariablesApi",
         "parameters": "source_owner, source_key, destination_owner, destination_key"
       },
       {
-        "line": "10115",
+        "line": "10133",
         "name": "get",
         "owner": "BoydVariablesApi",
         "parameters": "character, key"
       },
       {
-        "line": "10132",
+        "line": "10150",
         "name": "get_global",
         "owner": "BoydVariablesApi",
         "parameters": "key"
       },
       {
-        "line": "10128",
+        "line": "10146",
         "name": "remove",
         "owner": "BoydVariablesApi",
         "parameters": "character, key"
       },
       {
-        "line": "10141",
+        "line": "10159",
         "name": "remove_global",
         "owner": "BoydVariablesApi",
         "parameters": "key"
       },
       {
-        "line": "10152",
+        "line": "10170",
         "name": "resolve",
         "owner": "BoydVariablesApi",
         "parameters": "context, actor, scope, key, participants"
       },
       {
-        "line": "10123",
+        "line": "10141",
         "name": "set",
         "owner": "BoydVariablesApi",
         "parameters": "character, key, value"
       },
       {
-        "line": "10137",
+        "line": "10155",
         "name": "set_global",
         "owner": "BoydVariablesApi",
         "parameters": "key, value"
       },
       {
-        "line": "10163",
+        "line": "10181",
         "name": "set_resolved",
         "owner": "BoydVariablesApi",
         "parameters": "context, actor, scope, key, value, participants"
       },
       {
-        "line": "8508",
+        "line": "8526",
         "name": "definition",
         "owner": "BoydVehiclesApi",
         "parameters": "id"
       },
       {
-        "line": "8505",
+        "line": "8523",
         "name": "definitions",
         "owner": "BoydVehiclesApi",
         "parameters": "options"
       },
       {
-        "line": "8563",
+        "line": "8581",
         "name": "destroy",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle"
       },
       {
-        "line": "8518",
+        "line": "8536",
         "name": "fuels",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle"
       },
       {
-        "line": "8511",
+        "line": "8529",
         "name": "get",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle"
       },
       {
-        "line": "8555",
+        "line": "8573",
         "name": "has_part_flag",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, flag, enabled"
       },
       {
-        "line": "8550",
+        "line": "8568",
         "name": "is_player_controlling",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle"
       },
       {
-        "line": "8594",
+        "line": "8612",
         "name": "open_part_service",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, mechanic, repair_multiplier, install_multiplier"
       },
       {
-        "line": "8515",
+        "line": "8533",
         "name": "parts",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, options"
       },
       {
-        "line": "8543",
+        "line": "8561",
         "name": "prototype_value",
         "owner": "BoydVehiclesApi",
         "parameters": "id, post_cataclysm"
       },
       {
-        "line": "8572",
+        "line": "8590",
         "name": "quote_full_repair",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, mechanic, repair_multiplier"
       },
       {
-        "line": "8522",
+        "line": "8540",
         "name": "rename",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, name"
       },
       {
-        "line": "8526",
+        "line": "8544",
         "name": "set_cruise_velocity",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, velocity"
       },
       {
-        "line": "8567",
+        "line": "8585",
         "name": "set_owner",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, owner"
       },
       {
-        "line": "8539",
+        "line": "8557",
         "name": "set_part_enabled",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, part, enabled"
       },
       {
-        "line": "8534",
+        "line": "8552",
         "name": "set_tracking",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, enabled"
       },
       {
-        "line": "8560",
+        "line": "8578",
         "name": "spawn",
         "owner": "BoydVehiclesApi",
         "parameters": "prototype, position, options"
       },
       {
-        "line": "8577",
+        "line": "8595",
         "name": "start_full_repair",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, mechanic, repair_multiplier"
       },
       {
-        "line": "8530",
+        "line": "8548",
         "name": "stop",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, options"
       },
       {
-        "line": "8547",
+        "line": "8565",
         "name": "value",
         "owner": "BoydVehiclesApi",
         "parameters": "vehicle, options"
       },
       {
-        "line": "10931",
+        "line": "11118",
         "name": "definitions",
         "owner": "BoydVitaminsApi",
         "parameters": "options"
@@ -31032,47 +31712,52 @@
   "public_root": {
     "fields": [
       {
-        "line": 10907,
+        "line": 11093,
         "name": "ModDefinition",
         "type": "fun(options:"
       },
       {
-        "line": 10908,
+        "line": 11094,
         "name": "content",
         "type": "BoydPlatformContent"
       },
       {
-        "line": 10910,
+        "line": 11096,
         "name": "dialogue",
         "type": "BoydPlatformDialogueApi"
       },
       {
-        "line": 10906,
+        "line": 11101,
+        "name": "mod",
+        "type": "fun(definition:"
+      },
+      {
+        "line": 11092,
         "name": "platform_version",
         "type": "1"
       },
       {
-        "line": 10913,
+        "line": 11099,
         "name": "presentation",
         "type": "BoydPlatformPresentation"
       },
       {
-        "line": 10909,
+        "line": 11095,
         "name": "runtime",
         "type": "BoydPlatformRuntime"
       },
       {
-        "line": 10914,
+        "line": 11100,
         "name": "services",
         "type": "BoydPlatformServices"
       },
       {
-        "line": 10911,
+        "line": 11097,
         "name": "state",
         "type": "BoydPlatformState"
       },
       {
-        "line": 10912,
+        "line": 11098,
         "name": "tasks",
         "type": "BoydPlatformTasks"
       }

@@ -491,11 +491,16 @@ compatibility and advanced use; prefer functions.
 
 ## 6. Delayed and recurring tasks
 
-Tasks are persisted and survive save/load. Scheduling uses a **required explicit
-name** so the handler can be resolved later.
+Tasks are persisted and survive save/load, so the handler needs a stable name.
+`mod:after` / `mod:every` can derive one from the callback's source location, or
+you can pass an explicit name for full control.
 
 ```lua
--- one-shot, fires after 10 turns
+-- one-shot, fires after 10 turns; name derived from the function's location
+local id = mod:after(10, handler_fn, { amount = 3 },
+    { version = 1, scope = "character", actor = some_handle })
+
+-- equivalent, with an explicit name
 local id = mod:after(10, "my_tick", handler_fn, { amount = 3 },
     { version = 1, scope = "character", actor = some_handle })
 
@@ -852,10 +857,12 @@ end of the entry.
   `mod:<builder>()` (deferred) to avoid this entirely.
 - **Persisted handlers must be registered at load.** Use `mod:handler(name, fn)`
   from `configure()`. Otherwise saved tasks are discarded on load.
-- **Function vs name.** Non-persisted callbacks take functions; persisted
-  callbacks (tasks, recurring, migrations) require explicit names.
-- **Main thread only.** Lua is not reentrant; worker-thread hook dispatch is
-  ignored. Keep callbacks fast.
+- **Function vs name.** Non-persisted callbacks take functions; `mod:after` /
+  `mod:every` can derive a stable name, while `mod:recurring` and
+  `mod:migrate_task_payload` require explicit names.
+- **Main thread only.** Lua is not reentrant. Off the main thread, observe
+  hooks are queued and replayed on the next turn, while intercept hooks are
+  skipped with a warning. Keep callbacks fast.
 - **Recursion depth 16** for callbacks and events.
 - **State limits** as listed in §9; values must be finite and JSON-encodable.
 - **Snapshots are copies.** Mutating a snapshot does not change the game; use the

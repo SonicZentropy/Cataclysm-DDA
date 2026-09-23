@@ -8256,6 +8256,22 @@ function BoydHordesApi.update_legacy_group(token, options) end
 ---@return BoydResult result `value` is a BoydHordeLegacyGroupRemoveResult; the token is stale after commit.
 function BoydHordesApi.remove_legacy_group(token) end
 
+---@class BoydPlatformOptionsApi
+---@param name string
+---@return any
+function BoydPlatformOptionsApi.get(name) end
+
+---@class BoydPlatformModsApi
+---@param id string
+---@return boolean
+function BoydPlatformModsApi.is_active(id) end
+---@return string[]
+function BoydPlatformModsApi.active() end
+
+---@class BoydPlatformSafetyApi
+---@return any
+function BoydPlatformSafetyApi.snapshot() end
+
 ---@class BoydPlatformServices
 ---@field log BoydPlatformLogApi Mod-authored diagnostics written to the native debug log.
 ---@field lore BoydPlatformLoreApi
@@ -8271,7 +8287,6 @@ function BoydHordesApi.remove_legacy_group(token) end
 ---@field characters BoydCharactersApi
 ---@field constants BoydConstantsApi
 ---@field coords BoydCoordsApi
----@field crafting BoydCraftingApi
 ---@field creatures BoydCreaturesApi
 ---@field effects BoydEffectsApi
 ---@field enums BoydEnumsApi
@@ -8320,6 +8335,9 @@ function BoydHordesApi.remove_legacy_group(token) end
 ---@field zones BoydZonesApi
 ---@field gameplay BoydPlatformGameplayApi
 ---@field equipment BoydEquipmentApi
+---@field options BoydPlatformOptionsApi Native option values by name.
+---@field mods BoydPlatformModsApi
+---@field safety BoydPlatformSafetyApi
 local BoydPlatformServices = {}
 ---@param handle GameHandle
 ---@param job string Native NPC job. find_mount returns no_match when no mount is available and restores the NPC if it was performing a player activity.
@@ -10902,6 +10920,174 @@ function BoydPlatformLogApi.warn(text) end
 ---@param text string Message text; must not contain NUL.
 function BoydPlatformLogApi.error(text) end
 
+---@class BoydPlatformModDefinition
+---@field id? string
+---@field name? string
+---@field version? string
+---@field dependencies? string[]
+---@field authors? string[]
+---@field description? string
+---@field category? string
+---@field entry? string
+---@field core? boolean
+local BoydPlatformModDefinition = {}
+
+---@class BoydPlatformMod
+---@field id? string
+---@field name? string
+---@field version? string
+---@field dependencies string[]
+---@field state BoydPlatformState
+---@field content BoydPlatformContent
+---@field item fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field recipe fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field requirement fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field tool_quality fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field proficiency fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field proficiency_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field monster fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field species fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field monster_attack fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field monster_faction fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field item_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field harvest fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field behavior fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field mutation_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field mutation_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field character_modifier fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field magic_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field emission fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field faction fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field terrain fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field furniture fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field trap fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field damage_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field ammo_effect fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field end_screen fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field activity_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field weather_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field widget fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field spell fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field technique fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field martial_art fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field mission fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field scenario fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field profession fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field addiction_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field field_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field effect_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field overmap_terrain fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field overmap_special fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field vehicle fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field vehicle_part fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field zone_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field vitamin fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field material fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field skill fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field start_location fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field region_settings fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field map_extra fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field construction fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field json_flag fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field body_part fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field anatomy fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field weakpoint_set fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field morale_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field disease_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field wound fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field connect_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field npc_class fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field option_slider fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field snippet_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field sound_effect fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field playlist fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field score fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field achievement fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field help_topic fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field item_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field recipe_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field recipe_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field ammunition_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field fault fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field fault_fix fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field fault_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field harvest_drop_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field item_action fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field monster_flag fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field monster_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field movement_mode fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field mutation fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field plant_lifecycle fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field relic_procgen fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field scent_type fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field speed_description fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field sub_body_part fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field terrain_transform fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field weapon_category fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field city fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field climbing_aid fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field dream fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field event_statistic fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field event_transformation fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field gate fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field math_function fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field overlay_order fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field post_process_generator fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field profession_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field speech_pool fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field trait_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
+---@field vehicle_group fun(self: BoydPlatformMod, options: BoydLuaValue): any
+local BoydPlatformMod = {}
+
+---@param value any
+---@return any
+function BoydPlatformMod:add(value) end
+
+---@param name string
+---@param fn function
+---@param version? integer
+---@return string
+function BoydPlatformMod:handler(name, fn, version) end
+
+---@param hook_name string
+---@param fn function
+---@param options? BoydLuaValue
+function BoydPlatformMod:hook(hook_name, fn, options) end
+
+---@param event_name string
+---@param fn function
+function BoydPlatformMod:event(event_name, fn) end
+
+---@param delay BoydLuaValue
+---@param name BoydLuaValue
+---@param fn? function
+---@param payload? BoydLuaValue
+---@param options? BoydLuaValue
+---@return any
+function BoydPlatformMod:after(delay, name, fn, payload, options) end
+
+---@param interval BoydLuaValue
+---@param name BoydLuaValue
+---@param fn? function
+---@param payload? BoydLuaValue
+---@param options? BoydLuaValue
+---@return any
+function BoydPlatformMod:every(interval, name, fn, payload, options) end
+
+---@param name string
+---@param effect_fn function
+---@param interval_fn function
+function BoydPlatformMod:recurring(name, effect_fn, interval_fn) end
+
+---@param name string
+---@param from_version integer
+---@param to_version integer
+---@param fn function
+function BoydPlatformMod:migrate_task_payload(name, from_version, to_version, fn) end
+
+---@param text string
+function BoydPlatformMod:message(text) end
+
 ---@class BoydPlatformV1
 ---@field platform_version 1
 ---@field ModDefinition fun(options: ModDefinitionOptions): ModDefinition
@@ -10912,6 +11098,7 @@ function BoydPlatformLogApi.error(text) end
 ---@field tasks BoydPlatformTasks
 ---@field presentation BoydPlatformPresentation
 ---@field services BoydPlatformServices
+---@field mod fun(definition: BoydPlatformModDefinition): BoydPlatformMod
 local boyd = {}
 
 return boyd
