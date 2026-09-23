@@ -708,7 +708,7 @@
         "namespace": "boyd",
         "source": {
           "path": "src/lua_platform_runtime_hooks.cpp",
-          "line": 1387
+          "line": 1385
         },
         "direct_roots": []
       },

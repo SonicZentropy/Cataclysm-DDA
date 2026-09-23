@@ -1029,6 +1029,9 @@ void after_save( bool success, std::string_view error )
 void on_turn()
 {
     runtime_process_tasks();
+    // Emit one aggregated dispatch summary per turn instead of one log line per
+    // firing, so LUA_PLATFORM_DEBUG stays useful without per-call I/O.
+    debug_dispatch_flush();
 }
 
 } // namespace cata::lua_platform

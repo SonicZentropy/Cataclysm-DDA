@@ -1709,15 +1709,17 @@ void Character::process_bionic( bionic &bio )
         dialogue d( get_talker_for( *this ), nullptr );
         eoc->activate_activation_only( d, "a bionic process", "bionic being activated", "bionic" );
     }
-    cata::lua_platform::dispatch_native_hook( "on_bionic_processed", {
-        { "character", this },
-        { "bionic", cata::lua_platform::native_callback_id{ "bionic", bio.id.str() } },
-        { "bionic_uid", static_cast<std::int64_t>( bio.get_uid() ) },
-        {
-            "over_time_energy_millijoules",
-            units::to_millijoule( bio.info().power_over_time )
-        }
-    } );
+    if( cata::lua_platform::has_native_hook( "on_bionic_processed" ) ) {
+        cata::lua_platform::dispatch_native_hook( "on_bionic_processed", {
+            { "character", this },
+            { "bionic", cata::lua_platform::native_callback_id{ "bionic", bio.id.str() } },
+            { "bionic_uid", static_cast<std::int64_t>( bio.get_uid() ) },
+            {
+                "over_time_energy_millijoules",
+                units::to_millijoule( bio.info().power_over_time )
+            }
+        } );
+    }
 
     // Bionic effects on every turn they are active go here.
     if( bio.id == bio_remote ) {

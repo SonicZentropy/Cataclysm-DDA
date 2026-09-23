@@ -9168,6 +9168,7 @@ void game::on_options_changed()
     on_tiles_options_changed();
 #endif
     refresh_mouse_config();
+    cata::lua_platform::invalidate_debug_dispatch_cache();
 }
 
 void game::water_affect_items( Character &ch ) const

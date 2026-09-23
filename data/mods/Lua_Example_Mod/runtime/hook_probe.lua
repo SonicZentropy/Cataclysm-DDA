@@ -13,7 +13,7 @@ local counts = {}
 -- Observe hooks: the return value is ignored by the engine.
 local OBSERVE_HOOKS = {
     -- Turn and control
-    "on_creature_do_turn", "on_monster_do_turn", "on_npc_do_turn", "on_control_npc",
+    "on_monster_do_turn", "on_npc_do_turn", "on_control_npc",
     -- Effects
     "on_character_effect", "on_character_effect_added", "on_character_effect_removed",
     "on_mon_effect", "on_mon_effect_added", "on_mon_effect_removed",
@@ -68,8 +68,20 @@ local function subscribe(mod, names, return_allow)
 end
 
 function probe.configure(mod)
-    subscribe(mod, OBSERVE_HOOKS, false)
-    subscribe(mod, INTERCEPT_HOOKS, true)
+    -- Subscribe only when the dedicated probe option is enabled.  Options are
+    -- not available at load time, so read the option from a world_ready handler.
+    mod:event("world_ready", function()
+        local ok, value = pcall(function()
+            return boyd.services.options.get("LUA_PLATFORM_HOOK_PROBE")
+        end)
+        if not ok then
+            return
+        end
+        if value == true or value == "true" then
+            subscribe(mod, OBSERVE_HOOKS, false)
+            subscribe(mod, INTERCEPT_HOOKS, true)
+        end
+    end)
 end
 
 function probe.toggle()

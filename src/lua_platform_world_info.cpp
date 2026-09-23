@@ -191,7 +191,7 @@ bool random_chance(
                static_cast<double>( denominator ) );
 }
 
-std::string option_string( const std::string &name )
+sol::object option_value( sol::state_view lua, const std::string &name )
 {
     if( name.empty() || name.size() > 128 ||
         name.find( '\0' ) != std::string::npos ||
@@ -199,7 +199,20 @@ std::string option_string( const std::string &name )
         throw std::invalid_argument(
             "services.options.get requires an existing option name within 128 bytes" );
     }
-    return get_option<std::string>( name );
+    // Return the option's native Lua type instead of always a string, so bool
+    // and numeric options are usable without a type mismatch.
+    options_manager::cOpt &option = get_options().get_option( name );
+    const std::string type = option.getType();
+    if( type == "bool" ) {
+        return sol::make_object( lua, option.value_as<bool>() );
+    }
+    if( type == "int" ) {
+        return sol::make_object( lua, option.value_as<int>() );
+    }
+    if( type == "float" ) {
+        return sol::make_object( lua, static_cast<double>( option.value_as<float>() ) );
+    }
+    return sol::make_object( lua, option.value_as<std::string>() );
 }
 
 double random_real( const double minimum, const double maximum )
@@ -392,9 +405,9 @@ void install_world_info_api(
     sol::table options = state.create_table();
     options.set_function(
         "get",
-    [require_read]( const std::string & name ) {
+    [state, require_read]( const std::string & name ) {
         require_read();
-        return option_string( name );
+        return option_value( state, name );
     } );
     services["options"] = std::move( options );
 

@@ -581,16 +581,17 @@ Hooks let you observe or intercept engine actions. Subscribe with
 
 This example ships a permanent probe (`runtime/hook_probe.lua`) that subscribes
 to every wired native hook, counts firings, and returns `true` so interceptable
-hooks keep native behaviour. Read the counters from the codex **Live State
-Inspector**, and toggle per-firing notices from the **Sandbox → Toggle hook
-probe verbose mode** entry.
+hooks keep native behaviour. It subscribes only when
+`LUA_PLATFORM_HOOK_PROBE` is enabled (Options → Debug). Read the counters from
+the codex **Live State Inspector**, and toggle per-firing notices from the
+**Sandbox → Toggle hook probe verbose mode** entry.
 
-Observe hooks (46):
+Observe hooks (45):
 
 `on_bionic_activated, on_bionic_deactivated, on_bionic_processed,
 on_character_death, on_character_effect, on_character_effect_added,
 on_character_effect_removed, on_character_reset_stats, on_control_npc,
-on_craft_result, on_creature_blocked, on_creature_do_turn, on_creature_dodged,
+on_craft_result, on_creature_blocked, on_creature_dodged,
 on_creature_loaded, on_creature_melee_attacked, on_creature_performed_technique,
 on_creature_spawn, on_dialogue_end, on_explosion_start, on_game_load,
 on_game_save, on_game_started, on_mapgen_postprocess, on_mission_end,
@@ -820,16 +821,21 @@ end of the entry.
 ## 14. Debugging
 
 - Enable **Options → Debug → “Log Lua platform hook and handler dispatches”**
-  (`LUA_PLATFORM_DEBUG`). `debug.log` then records:
-  - `Lua-first Platform active Mods: N` and the mod ids,
-  - `Lua-first native hook dispatched: <name>`,
-  - `Lua-first event dispatched: <mod>:<event> -> <handler>`,
-  - `Lua-first task scheduled/dispatched: <mod>:<handler>`,
-  - `Lua-first anonymous handler registered: <mod>:auto:N`,
-  - errors from callbacks (`Lua-first Platform callback … failed`).
+  (`LUA_PLATFORM_DEBUG`). Dispatches are aggregated and written to `debug.log`
+  **once per turn** as `Lua-first dispatch summary: <category> <name> x<count>
+  (<µs>)`, where category is `hook`, `event`, `item_use`, `monster_attack`,
+  `task_scheduled`, `task_dispatched`, etc. This avoids per-firing log I/O while
+  still showing which hooks fired and how often. Startup still logs
+  `Lua-first Platform active Mods: N` and `Lua-first anonymous handler
+  registered: <mod>:auto:N`; callback errors (`Lua-first Platform callback … failed`)
+  are logged as they happen.
+- **Options → Debug → “Enable the example native hook probe”**
+  (`LUA_PLATFORM_HOOK_PROBE`) makes the bundled example subscribe to every native
+  hook and count firings. It is off by default because the per-turn and per-move
+  hooks would otherwise add overhead; enable it only while debugging.
 - The bundled example ships a **Lua Modding Codex** item with a Live State
-  Inspector (shows persisted character/world values) and Self-Diagnostics (runs
-  API assertions).
+  Inspector (shows persisted character/world values and, when the probe is
+  enabled, per-hook firing counts) and Self-Diagnostics (runs API assertions).
 - Platform errors during load are reported as
   `Error loading/applying/finalizing Lua-first …`; a rejected metadata file logs
   `Rejected Lua-first Mod at …`.

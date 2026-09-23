@@ -1198,10 +1198,7 @@ void detail::install_runtime_state_task_api(
         task.id = owner->next_task_id++;
         owner->tasks.push_back( task );
         if( debug_dispatch_enabled() ) {
-            DebugLog( D_INFO, D_MAIN ) << "Lua-first task scheduled: " << owner->mod_id
-                                       << ':' << task.handler_id << " (id " << task.id
-                                       << ", scope " << task.owner << ", due " << task.due_turn
-                                       << ", interval " << task.interval_turns << ')';
+            debug_dispatch_count( "task_scheduled", owner->mod_id + ':' + task.handler_id );
         }
         return static_cast<std::int64_t>( task.id );
     };
@@ -2015,11 +2012,7 @@ void runtime_process_tasks()
             payload["payload_version"] = task.payload_version;
             payload["payload"] = persistent_table( *owner->lua, task.payload );
             if( debug_dispatch_enabled() ) {
-                DebugLog( D_INFO, D_MAIN ) << "Lua-first task dispatched: " << owner->mod_id
-                                           << ':' << task.handler_id << " (id " << task.id
-                                           << ", scope " << task.owner << ", due " << task.due_turn
-                                           << ", actor " << ( actor_handle.has_value() ? "yes" : "no" )
-                                           << ')';
+                debug_dispatch_count( "task_dispatched", owner->mod_id + ':' + task.handler_id );
             }
             sol::protected_function callback = handler->second.callback;
             callback_scope scope( *owner );

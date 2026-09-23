@@ -9,6 +9,7 @@
 #include <item_uid.h>
 #include <safe_reference.h>
 #include <algorithm>
+#include <chrono>
 #include <exception>
 #include <ostream>
 #include <stdexcept>
@@ -232,11 +233,17 @@ native_hook_result dispatch_native_hook_result(
     if( is_pool_worker_thread() ) {
         return {};
     }
-    if( debug_dispatch_enabled() ) {
-        DebugLog( D_INFO, D_MAIN ) << "Lua-first native hook dispatched: " << std::string( name );
-    }
+    const bool debug = debug_dispatch_enabled();
+    const std::chrono::steady_clock::time_point start =
+        debug ? std::chrono::steady_clock::now() : std::chrono::steady_clock::time_point{};
     try {
-        return dispatch_runtime_hook( name, arguments, {} );
+        native_hook_result result = dispatch_runtime_hook( name, arguments, {} );
+        if( debug ) {
+            const std::int64_t micros = std::chrono::duration_cast<std::chrono::microseconds>(
+                                            std::chrono::steady_clock::now() - start ).count();
+            debug_dispatch_count( "hook", name, static_cast<std::uint64_t>( micros ) );
+        }
+        return result;
     } catch( const std::exception &exception ) {
         DebugLog( D_ERROR, D_MAIN ) << "Lua-first Platform native hook '"
                                     << name << "' failed: " << exception.what();
@@ -587,10 +594,6 @@ const std::vector<script_hook_spec> &script_hook_specs()
         {
             "on_creature_blocked", script_hook_mode::observe,
             { "creature", "source", "damage_blocked" }
-        },
-        {
-            "on_creature_do_turn", script_hook_mode::observe,
-            { "creature" }
         },
         {
             "on_creature_dodged", script_hook_mode::observe,

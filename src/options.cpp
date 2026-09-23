@@ -3086,9 +3086,18 @@ void options_manager::add_options_debug() {
 
     add("LUA_PLATFORM_DEBUG", "debug",
         to_translation("Log Lua platform hook and handler dispatches"),
-        to_translation("When enabled, every Lua-first Platform native hook, game event, and named "
-                       "handler invocation is written to debug.log.  Useful for checking whether a "
-                       "Lua Mod's hooks are firing."),
+        to_translation("When enabled, the Lua-first Platform writes one aggregated dispatch "
+                       "summary per turn to debug.log, listing each native hook, game event and "
+                       "named handler that fired with its call count.  Useful for checking whether "
+                       "a Lua Mod's hooks are firing without per-call log spam."),
+        false
+    );
+
+    add("LUA_PLATFORM_HOOK_PROBE", "debug",
+        to_translation("Enable the example native hook probe"),
+        to_translation("When enabled, the bundled example Mod subscribes to every native hook to "
+                       "count firings (see the codex Live State Inspector).  Leave disabled for "
+                       "normal play; the probe adds overhead on per-turn and per-move hooks."),
         false
     );
 

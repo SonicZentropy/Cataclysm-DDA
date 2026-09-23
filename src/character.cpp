@@ -1904,12 +1904,14 @@ void Character::on_dodge( Creature *source, float difficulty, float training_lev
             }
         }
     }
-    cata::lua_platform::dispatch_native_hook(
-    "on_creature_dodged", {
-        { "creature", static_cast<const Character *>( this ) },
-        { "source", static_cast<const Creature *>( source ) },
-        { "difficulty", static_cast<double>( difficulty ) }
-    } );
+    if( cata::lua_platform::has_native_hook( "on_creature_dodged" ) ) {
+        cata::lua_platform::dispatch_native_hook(
+        "on_creature_dodged", {
+            { "creature", static_cast<const Character *>( this ) },
+            { "source", static_cast<const Creature *>( source ) },
+            { "difficulty", static_cast<double>( difficulty ) }
+        } );
+    }
 }
 
 float Character::get_melee() const
@@ -3121,13 +3123,34 @@ void Character::reset_stats()
 
     if( cata::lua_platform::has_native_hook(
             "on_character_reset_stats" ) ) {
-        cata::lua_platform::dispatch_native_hook(
-        "on_character_reset_stats", {
-            {
-                "character",
-                static_cast<const Character *>( this )
-            }
-        } );
+        // Fire only when a derived stat actually changed: reset_stats() runs
+        // every creature turn, so an unconditional dispatch is mostly noise.
+        std::uint64_t fingerprint = 1469598103934665603ULL;
+        const auto mix = [&fingerprint]( const int value ) {
+            fingerprint ^= static_cast<std::uint64_t>( value );
+            fingerprint *= 1099511628211ULL;
+        };
+        mix( get_str() );
+        mix( get_dex() );
+        mix( get_int() );
+        mix( get_per() );
+        mix( get_speed() );
+        mix( static_cast<int>( get_dodge_bonus() ) );
+        mix( get_hp_max() );
+        mix( get_stamina_max() );
+        mix( get_num_blocks() );
+        mix( get_num_dodges() );
+        if( !reset_stats_fingerprint_valid || fingerprint != reset_stats_fingerprint ) {
+            reset_stats_fingerprint = fingerprint;
+            reset_stats_fingerprint_valid = true;
+            cata::lua_platform::dispatch_native_hook(
+            "on_character_reset_stats", {
+                {
+                    "character",
+                    static_cast<const Character *>( this )
+                }
+            } );
+        }
     }
 }
 

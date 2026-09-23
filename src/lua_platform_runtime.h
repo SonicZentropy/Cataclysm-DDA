@@ -238,6 +238,19 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
 /** Whether LUA_PLATFORM_DEBUG dispatch logging is enabled. */
 bool debug_dispatch_enabled();
 
+/** Invalidate the cached LUA_PLATFORM_DEBUG value (call when options change). */
+void invalidate_debug_dispatch_cache();
+
+/**
+ * Accumulate one dispatch for the per-turn debug summary.  A no-op unless
+ * LUA_PLATFORM_DEBUG is enabled, so it is safe to call on hot paths.
+ */
+void debug_dispatch_count( std::string_view category, std::string_view detail,
+                           std::uint64_t micros = 0 );
+
+/** Write and clear the accumulated per-turn dispatch summary. */
+void debug_dispatch_flush();
+
 #if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
 /**
  * Resolve a callback reference supplied by a Mod.

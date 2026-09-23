@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
+#include <functional>
 #include <limits>
 #include <map>
 #include <memory>
@@ -185,8 +186,10 @@ class runtime : public std::enable_shared_from_this<runtime>
         std::uint64_t next_anonymous_handler_id = 1;
         std::unordered_map<std::string, std::map<int, task_payload_migration>>
                 task_migrations;
-        std::unordered_map<std::string, std::vector<std::string>> subscriptions;
-        std::unordered_map<std::string, std::vector<hook_subscription>> hooks;
+        // std::less<> enables allocation-free heterogeneous lookup by
+        // string_view, which matters on per-turn/per-move hook checks.
+        std::map<std::string, std::vector<std::string>, std::less<>> subscriptions;
+        std::map<std::string, std::vector<hook_subscription>, std::less<>> hooks;
         std::vector<character_recurring_registration> character_recurring_handlers;
         std::set<std::string> reported_character_recurring_failures;
         std::map<std::string, std::string> dialogue_topics;

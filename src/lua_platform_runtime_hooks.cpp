@@ -329,8 +329,7 @@ static void dispatch_event_handler( runtime &owner, const std::string &name,
         return;
     }
     if( debug_dispatch_enabled() ) {
-        DebugLog( D_INFO, D_MAIN ) << "Lua-first event dispatched: " << owner.mod_id
-                                   << ':' << name << " -> " << handler_id;
+        debug_dispatch_count( "event", owner.mod_id + ':' + std::string( name ) );
     }
     sol::protected_function callback = handler->second.callback;
     callback_scope scope( owner );
@@ -570,10 +569,9 @@ sol::table platform_callback_payload(
         throw std::invalid_argument( "Platform native hook payload exceeds 64 fields" );
     }
     sol::table result = owner.lua->create_table();
-    std::set<std::string> names;
     for( const cata::lua_platform::native_callback_argument &argument : arguments ) {
-        if( argument.name.empty() || argument.name.size() > 128 ||
-            !names.insert( argument.name ).second ) {
+        // Field names come from fixed engine call sites; only bound the length.
+        if( argument.name.empty() || argument.name.size() > 128 ) {
             throw std::invalid_argument( "Platform native hook payload has an invalid field name" );
         }
         result[argument.name] = platform_callback_value_to_lua( owner, argument.value );
@@ -1721,7 +1719,7 @@ bool has_runtime_hook( const std::string_view name )
         if( !owner || !owner->world_is_ready ) {
             return false;
         }
-        const auto found = owner->hooks.find( std::string( name ) );
+        const auto found = owner->hooks.find( name );
         return found != owner->hooks.end() && !found->second.empty();
     } );
 }
@@ -1740,11 +1738,11 @@ cata::lua_platform::native_hook_result dispatch_runtime_hook(
         if( !owner || !owner->world_is_ready ) {
             continue;
         }
-        const auto subscription = owner->hooks.find( std::string( name ) );
+        const auto subscription = owner->hooks.find( name );
         if( subscription == owner->hooks.end() ) {
             continue;
         }
-        const std::vector<hook_subscription> hook_subscriptions = subscription->second;
+        const std::vector<hook_subscription> &hook_subscriptions = subscription->second;
         sol::object previous = sol::make_object( *owner->lua, sol::lua_nil );
         for( const hook_subscription &hook_entry : hook_subscriptions ) {
             const std::string &handler_id = hook_entry.handler_id;
@@ -1886,8 +1884,7 @@ std::optional<int> invoke_platform_item_use_handler(
             return std::nullopt;
         }
         if( debug_dispatch_enabled() ) {
-            DebugLog( D_INFO, D_MAIN ) << "Lua-first item use handler: " << owner->mod_id
-                                       << ':' << handler_id << " for " << used_item.typeId().str();
+            debug_dispatch_count( "item_use", owner->mod_id + ':' + std::string( handler_id ) );
         }
         return invoke_use_handler(
                    owner->mod_id, handler_id, character, used_item, here,
@@ -2755,8 +2752,8 @@ void invoke_monster_attack_result_handler(
         return;
     }
     if( debug_dispatch_enabled() ) {
-        DebugLog( D_INFO, D_MAIN ) << "Lua-first monster attack handler: " << mod_id
-                                   << ':' << handler_id << " (" << monster_type_id << '/' << attack_id << ')';
+        debug_dispatch_count( "monster_attack",
+                              std::string( mod_id ) + ':' + std::string( handler_id ) );
     }
     sol::table payload = owner->lua->create_table();
     payload["monster_type_id"] = std::string( monster_type_id );
@@ -3051,8 +3048,7 @@ std::optional<bool> invoke_addiction_type_handler(
             return false;
         }
         if( debug_dispatch_enabled() ) {
-            DebugLog( D_INFO, D_MAIN ) << "Lua-first addiction handler: " << owner->mod_id
-                                       << ':' << handler_id << " (" << addiction_type_id << ')';
+            debug_dispatch_count( "addiction", owner->mod_id + ':' + std::string( handler_id ) );
         }
         sol::table payload = owner->lua->create_table();
         payload["addiction_type_id"] = std::string( addiction_type_id );
@@ -3101,8 +3097,8 @@ std::optional<double> invoke_character_modifier_handler(
              return 0.0;
          }
          if( debug_dispatch_enabled() ) {
-             DebugLog( D_INFO, D_MAIN ) << "Lua-first character-modifier handler: " << owner->mod_id
-                                        << ':' << handler_id << " (" << modifier_id << ')';
+             debug_dispatch_count( "character_modifier",
+                                   owner->mod_id + ':' + std::string( handler_id ) );
          }
          sol::table payload = owner->lua->create_table();
          payload["modifier_id"] = std::string( modifier_id );
@@ -3436,8 +3432,7 @@ std::optional<double> invoke_magic_type_number_handler(
             return std::nullopt;
         }
         if( debug_dispatch_enabled() ) {
-            DebugLog( D_INFO, D_MAIN ) << "Lua-first magic-type handler: " << owner->mod_id
-                                       << ':' << handler_id << " (" << magic_type_id << '/' << phase << ')';
+            debug_dispatch_count( "magic_type", owner->mod_id + ':' + std::string( handler_id ) );
         }
         sol::table payload = owner->lua->create_table();
         payload["magic_type_id"] = std::string( magic_type_id );
@@ -3522,8 +3517,8 @@ void invoke_magic_type_failure_handler( const std::string_view magic_type_id,
             return;
         }
         if( debug_dispatch_enabled() ) {
-            DebugLog( D_INFO, D_MAIN ) << "Lua-first magic-type failure handler: " << owner->mod_id
-                                       << ':' << handler_id << " (" << magic_type_id << ')';
+            debug_dispatch_count( "magic_type_failure",
+                                  owner->mod_id + ':' + std::string( handler_id ) );
         }
         sol::table payload = owner->lua->create_table();
         payload["magic_type_id"] = std::string( magic_type_id );
@@ -3565,8 +3560,8 @@ std::optional<emission_profile> invoke_emission_profile_handler(
             return std::nullopt;
         }
         if( debug_dispatch_enabled() ) {
-            DebugLog( D_INFO, D_MAIN ) << "Lua-first emission profile handler: " << owner->mod_id
-                                       << ':' << handler_id << " (" << emission_id << ')';
+            debug_dispatch_count( "emission_profile",
+                                  owner->mod_id + ':' + std::string( handler_id ) );
         }
 
         sol::table payload = owner->lua->create_table();

@@ -984,13 +984,15 @@ bool Character::melee_attack_abstract( Creature &t, bool allow_special,
         dealt_projectile_attack dp = dealt_projectile_attack();
         t.as_character()->on_hit( &here, this, bodypart_str_id::NULL_ID().id(), 0.0f, &dp );
     }
-    cata::lua_platform::dispatch_native_hook(
-    "on_creature_melee_attacked", {
-        { "attacker", static_cast<const Character *>( this ) },
-        { "target", static_cast<const Creature *>( &t ) },
-        { "weapon", static_cast<const item *>( &cur_weap ) },
-        { "success", hits }
-    } );
+    if( cata::lua_platform::has_native_hook( "on_creature_melee_attacked" ) ) {
+        cata::lua_platform::dispatch_native_hook(
+        "on_creature_melee_attacked", {
+            { "attacker", static_cast<const Character *>( this ) },
+            { "target", static_cast<const Creature *>( &t ) },
+            { "weapon", static_cast<const item *>( &cur_weap ) },
+            { "success", hits }
+        } );
+    }
     return true;
 }
 
@@ -1973,22 +1975,24 @@ void Character::perform_technique( const ma_technique &technique, Creature &t,
         moves = temp_moves;
         set_stamina( temp_stamina );
     }
-    cata::lua_platform::dispatch_native_hook(
-    "on_creature_performed_technique", {
-        { "creature", static_cast<const Character *>( this ) },
-        { "target", static_cast<const Creature *>( &t ) },
-        {
-            "technique", cata::lua_platform::native_callback_id {
-                "martial_art_technique", technique.id.str()
-            }
-        },
-        {
-            "weapon", cur_weapon ?
-            static_cast<const item *>( cur_weapon.get_item() ) : nullptr
-        },
-        { "damage", static_cast<double>( di.total_damage() ) },
-        { "move_cost", std::int64_t { move_cost } }
-    } );
+    if( cata::lua_platform::has_native_hook( "on_creature_performed_technique" ) ) {
+        cata::lua_platform::dispatch_native_hook(
+        "on_creature_performed_technique", {
+            { "creature", static_cast<const Character *>( this ) },
+            { "target", static_cast<const Creature *>( &t ) },
+            {
+                "technique", cata::lua_platform::native_callback_id {
+                    "martial_art_technique", technique.id.str()
+                }
+            },
+            {
+                "weapon", cur_weapon ?
+                static_cast<const item *>( cur_weapon.get_item() ) : nullptr
+            },
+            { "damage", static_cast<double>( di.total_damage() ) },
+            { "move_cost", std::int64_t { move_cost } }
+        } );
+    }
 }
 
 int melee::blocking_ability( const item &shield )
@@ -2230,12 +2234,14 @@ bool Character::block_hit( Creature *source, bodypart_id &bp_hit, damage_instanc
 
     // fire martial arts block-triggered effects
     martial_arts_data->ma_onblock_effects( *this );
-    cata::lua_platform::dispatch_native_hook(
-    "on_creature_blocked", {
-        { "creature", static_cast<const Character *>( this ) },
-        { "source", static_cast<const Creature *>( source ) },
-        { "damage_blocked", static_cast<double>( damage_blocked ) }
-    } );
+    if( cata::lua_platform::has_native_hook( "on_creature_blocked" ) ) {
+        cata::lua_platform::dispatch_native_hook(
+        "on_creature_blocked", {
+            { "creature", static_cast<const Character *>( this ) },
+            { "source", static_cast<const Creature *>( source ) },
+            { "damage_blocked", static_cast<double>( damage_blocked ) }
+        } );
+    }
 
     // Check if we have any block counters
     matec_id tec = std::get<0>( pick_technique( *source, shield, false, false, true ) );

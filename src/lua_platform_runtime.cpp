@@ -11786,9 +11786,56 @@ bool validate_runtime( const std::shared_ptr<runtime> &value,
     return value->content.validate( *value, check_engine_state, error );
 }
 
+namespace
+{
+bool g_debug_dispatch_cached = false;
+bool g_debug_dispatch_initialized = false;
+std::map<std::string, std::pair<std::uint64_t, std::uint64_t>> g_debug_dispatch_stats;
+} // namespace
+
 bool debug_dispatch_enabled()
 {
-    return has_option( "LUA_PLATFORM_DEBUG" ) && get_option<bool>( "LUA_PLATFORM_DEBUG" );
+    if( !g_debug_dispatch_initialized ) {
+        static const std::string option_name = "LUA_PLATFORM_DEBUG";
+        g_debug_dispatch_cached = has_option( option_name ) && get_option<bool>( option_name );
+        g_debug_dispatch_initialized = true;
+    }
+    return g_debug_dispatch_cached;
+}
+
+void invalidate_debug_dispatch_cache()
+{
+    g_debug_dispatch_initialized = false;
+}
+
+void debug_dispatch_count( const std::string_view category, const std::string_view detail,
+                           const std::uint64_t micros )
+{
+    if( !debug_dispatch_enabled() ) {
+        return;
+    }
+    std::string key( category );
+    key += ' ';
+    key += detail;
+    std::pair<std::uint64_t, std::uint64_t> &entry = g_debug_dispatch_stats[key];
+    entry.first += 1;
+    entry.second += micros;
+}
+
+void debug_dispatch_flush()
+{
+    if( g_debug_dispatch_stats.empty() ) {
+        return;
+    }
+    for( const auto &[key, entry] : g_debug_dispatch_stats ) {
+        std::string message = "Lua-first dispatch summary: " + key +
+                              " x" + std::to_string( entry.first );
+        if( entry.second > 0 ) {
+            message += " (" + std::to_string( entry.second ) + " us)";
+        }
+        DebugLog( D_INFO, D_MAIN ) << message;
+    }
+    g_debug_dispatch_stats.clear();
 }
 
 } // namespace cata::lua_platform
@@ -12134,6 +12181,18 @@ std::optional<emission_profile> invoke_emission_profile_handler(
 bool debug_dispatch_enabled()
 {
     return false;
+}
+
+void invalidate_debug_dispatch_cache()
+{
+}
+
+void debug_dispatch_count( std::string_view, std::string_view, std::uint64_t )
+{
+}
+
+void debug_dispatch_flush()
+{
 }
 
 bool has_platform_item_use_handler( std::string_view )

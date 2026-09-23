@@ -1014,6 +1014,12 @@ class Character : public Creature, public visitable
         void reset_stats() override;
         /** Handles stat and bonus reset. */
         void reset() override;
+        /**
+         * Cached fingerprint of derived stats for on_character_reset_stats
+         * change detection.  Only updated while that hook is subscribed.
+         */
+        std::uint64_t reset_stats_fingerprint = 0;
+        bool reset_stats_fingerprint_valid = false;
 
         /** Returns ENC provided by armor, etc. */
         int encumb( const bodypart_id &bp ) const;
