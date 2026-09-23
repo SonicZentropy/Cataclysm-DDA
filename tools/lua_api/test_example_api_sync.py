@@ -15,12 +15,15 @@ from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 DECLARATIONS = REPOSITORY_ROOT / "data/lua/types/boyd_platform_v1.d.lua"
+SDK_HEADER = REPOSITORY_ROOT / "src/lua_platform_sdk.h"
 EXAMPLE_ROOTS = (
     REPOSITORY_ROOT / "data/mods/Lua_Example_Mod",
     REPOSITORY_ROOT / "data/lua/templates",
 )
 
 FIELD_PATTERN = re.compile(r"^---@field\s+(\w+)", re.MULTILINE)
+SDK_BUILDER_PATTERN = re.compile(r"(\w+)\s*=\s*\"\w+\"")
+SDK_METHOD_PATTERN = re.compile(r"function mod:(\w+)\s*\(")
 
 
 def class_block(text: str, name: str) -> str:
@@ -102,6 +105,30 @@ class ExampleApiSyncTest(unittest.TestCase):
             sorted(used - fields),
             [],
             "example/template Lua uses undeclared boyd fields",
+        )
+
+    def test_boyd_mod_declaration_matches_sdk(self) -> None:
+        sdk = SDK_HEADER.read_text(encoding="utf-8")
+        builders = re.search(r"local builders = \{(.*?)\n\}", sdk, re.DOTALL)
+        self.assertIsNotNone(builders, "SDK builders table is missing")
+        builder_names = set(SDK_BUILDER_PATTERN.findall(builders.group(1)))
+        method_names = set(SDK_METHOD_PATTERN.findall(sdk))
+        self.assertGreater(len(builder_names), 0)
+        self.assertGreater(len(method_names), 0)
+
+        block = class_block(self.declarations, "BoydPlatformMod")
+        fields = set(FIELD_PATTERN.findall(block))
+        methods = set(re.findall(r"^function BoydPlatformMod:(\w+)", block, re.MULTILINE))
+
+        self.assertEqual(
+            sorted(builder_names - fields),
+            [],
+            "SDK mod:<builder>() shorthands missing from BoydPlatformMod",
+        )
+        self.assertEqual(
+            sorted(method_names - methods),
+            [],
+            "SDK mod:<method>() methods missing from BoydPlatformMod",
         )
 
 
