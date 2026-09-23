@@ -53,6 +53,37 @@ def render_template_file(source: Path, destination: Path, mod_id: str) -> None:
         shutil.copyfile(source, destination)
 
 
+def render_mod_definition(
+    mod_id: str,
+    *,
+    name: str | None = None,
+    version: str | None = None,
+    authors: list[str] | None = None,
+    description: str | None = None,
+    dependencies: list[str] | None = None,
+) -> str:
+    """Render the optional root mod.lua metadata module for a scaffolded Mod."""
+    lines = [
+        'local boyd = require("boyd")',
+        "",
+        "return boyd.ModDefinition {",
+        f"    id = {lua_quote(mod_id)},",
+        f"    name = {lua_quote(name or mod_id)},",
+    ]
+    if version:
+        lines.append(f"    version = {lua_quote(version)},")
+    if authors:
+        joined = ", ".join(lua_quote(author) for author in authors)
+        lines.append(f"    authors = {{ {joined} }},")
+    if description:
+        lines.append(f"    description = {lua_quote(description)},")
+    if dependencies:
+        joined = ", ".join(lua_quote(dependency) for dependency in dependencies)
+        lines.append(f"    dependencies = {{ {joined} }},")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
 def _install_staged_directory(staging: Path, target: Path) -> None:
     staging.replace(target)
 
@@ -60,6 +91,12 @@ def _install_staged_directory(staging: Path, target: Path) -> None:
 def create_mod(
     target: Path, template: str, *, editor: bool = True,
     declarations: Path = DEFAULT_DECLARATIONS,
+    metadata: bool = True,
+    name: str | None = None,
+    version: str | None = None,
+    authors: list[str] | None = None,
+    description: str | None = None,
+    dependencies: list[str] | None = None,
 ) -> None:
     source = TEMPLATE_ROOT / template
     if not source.is_dir():
@@ -92,6 +129,20 @@ def create_mod(
                 render_template_file(entry, destination, mod_id)
             else:
                 raise ValueError(f"unsupported template entry: {entry}")
+        if metadata and not (staging / "mod.lua").exists():
+            (staging / "mod.lua").write_text(
+                render_mod_definition(
+                    mod_id,
+                    name=name,
+                    version=version,
+                    authors=authors,
+                    description=description,
+                    dependencies=(
+                        dependencies if dependencies is not None else ["dda"]
+                    ),
+                ),
+                encoding="utf-8",
+            )
         if editor:
             write_editor_files(staging, declarations)
         removed_empty_target = False
@@ -146,10 +197,37 @@ def main() -> int:
         "--declarations", type=Path, default=DEFAULT_DECLARATIONS,
         help="LuaLS declaration file from the target BOYD checkout or release",
     )
+    parser.add_argument(
+        "--no-metadata", action="store_true",
+        help="do not emit the optional root mod.lua metadata module",
+    )
+    parser.add_argument(
+        "--name", default=None,
+        help="Mod display name (default: the target directory name)",
+    )
+    parser.add_argument("--version", default=None, help="Mod version string")
+    parser.add_argument(
+        "--author", action="append", dest="authors", default=None,
+        help="Mod author; repeat for multiple authors",
+    )
+    parser.add_argument("--description", default=None, help="Mod description")
+    parser.add_argument(
+        "--dependency", action="append", dest="dependencies", default=None,
+        help="Mod dependency id; repeat for multiple (default: dda)",
+    )
     args = parser.parse_args()
     try:
-        create_mod(args.target, args.template, editor=not args.no_editor,
-                   declarations=args.declarations)
+        create_mod(
+            args.target, args.template,
+            editor=not args.no_editor,
+            declarations=args.declarations,
+            metadata=not args.no_metadata,
+            name=args.name,
+            version=args.version,
+            authors=args.authors,
+            description=args.description,
+            dependencies=args.dependencies,
+        )
     except (FileExistsError, OSError, ValueError) as error:
         parser.error(str(error))
     return 0

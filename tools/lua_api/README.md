@@ -42,6 +42,12 @@ global `game.*` surface is part of the Platform workflow.
 python3 tools/create_lua_mod.py /path/MyMod --template complete
 ```
 
+On Windows without a `python3` shim, use `python` or `py -3`. The scaffolder
+emits a root `mod.lua` (`boyd.ModDefinition`) so the Mod has a display name,
+version and dependency list without a JSON manifest; set them with `--name`,
+`--version`, `--author`, `--description` and `--dependency`, or omit the file
+with `--no-metadata`.
+
 Open the generated directory as a workspace in a LuaLS-enabled editor. The
 scaffolder adds `.luarc.json` and `.boyd-sdk/boyd.lua` automatically. The SDK file
 is a byte-for-byte snapshot of the selected release/checkout's LuaLS declaration;

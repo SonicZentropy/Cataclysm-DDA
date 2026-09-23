@@ -155,5 +155,43 @@ class CreateLuaModTest(unittest.TestCase):
             self.assertEqual(list(target.iterdir()), [])
 
 
+    def test_scaffolder_emits_mod_definition_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "meta_mod"
+            create_mod(
+                target,
+                "minimal",
+                name="Metadata Mod",
+                version="1.2.3",
+                authors=["Ada", 'Grace "Hopper"'],
+                description="A described Mod.",
+                dependencies=["dda", "magiclysm"],
+            )
+            contents = (target / "mod.lua").read_text(encoding="utf-8")
+            self.assertIn("boyd.ModDefinition", contents)
+            self.assertIn('id = "meta_mod"', contents)
+            self.assertIn('name = "Metadata Mod"', contents)
+            self.assertIn('version = "1.2.3"', contents)
+            self.assertIn('authors = { "Ada", "Grace \\"Hopper\\"" }', contents)
+            self.assertIn('description = "A described Mod."', contents)
+            self.assertIn(
+                'dependencies = { "dda", "magiclysm" }', contents
+            )
+
+    def test_default_metadata_uses_directory_name_and_dda(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "plain_mod"
+            create_mod(target, "minimal")
+            contents = (target / "mod.lua").read_text(encoding="utf-8")
+            self.assertIn('name = "plain_mod"', contents)
+            self.assertIn('dependencies = { "dda" }', contents)
+
+    def test_no_metadata_omits_mod_definition(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "bare_mod"
+            create_mod(target, "minimal", metadata=False)
+            self.assertFalse((target / "mod.lua").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
