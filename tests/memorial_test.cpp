@@ -181,10 +181,10 @@ TEST_CASE( "memorials", "[memorial]" )
         m,  "Became one with the Mycus.", ch );
 
     check_memorial<event_type::dermatik_eggs_hatch>(
-        m, b, "Dermatik eggs hatched.", ch );
+        m,  "Dermatik eggs hatched.", ch );
 
     check_memorial<event_type::dermatik_eggs_injected>(
-        m, b, "Injected with dermatik eggs.", ch );
+        m,  "Injected with dermatik eggs.", ch );
 
     check_memorial<event_type::destroys_triffid_grove>(
         m,  "Destroyed a triffid grove." );
