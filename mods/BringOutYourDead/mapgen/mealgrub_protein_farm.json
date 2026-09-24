@@ -1,7 +1,7 @@
 [
   {
     "type": "palette",
-    "id": "fcl_mealgrub_protein_farm",
+    "id": "mealgrub_protein_farm",
     "terrain": {
       " ": "t_region_groundcover_urban",
       "-": "t_wall_metal",
@@ -29,7 +29,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "fcl_mealgrub_protein_farm_n1" ],
+    "om_terrain": [ "mealgrub_protein_farm_n1" ],
     "object": {
       "fill_ter": "t_strconc_floor",
       "rows": [
@@ -58,17 +58,17 @@
         "    ------------------  ",
         "                        "
       ],
-      "palettes": [ "fcl_mealgrub_protein_farm" ],
+      "palettes": [ "mealgrub_protein_farm" ],
       "terrain": { ".": "t_strconc_floor", ",": "t_sidewalk" },
       "furniture": { "0": "f_fvat_empty", "E": "f_machinery_electronic" },
       "items": {
-        "G": { "item": "fcl_mealgrub_precursor", "chance": 80, "repeat": [ 1, 3 ] },
+        "G": { "item": "mealgrub_precursor", "chance": 80, "repeat": [ 1, 3 ] },
         "d": { "item": "SUS_office_desk", "chance": 60 },
         "W": { "item": "oa_ig_sb_water" },
         "t": [
           { "item": "SUS_office_desk", "chance": 60 },
           { "item": "tools_science", "chance": 20, "repeat": [ 1, 2 ] },
-          { "item": "fcl_mealgrub_procesing", "chance": 60, "repeat": [ 1, 3 ] }
+          { "item": "mealgrub_procesing", "chance": 60, "repeat": [ 1, 3 ] }
         ]
       },
       "monster": { "ö": { "monster": "mon_skitterbot" } }
@@ -76,7 +76,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "fcl_mealgrub_protein_farm_n2" ],
+    "om_terrain": [ "mealgrub_protein_farm_n2" ],
     "object": {
       "fill_ter": "t_strconc_floor",
       "rows": [
@@ -105,7 +105,7 @@
         "    ----------,,,,,,,,  ",
         "                        "
       ],
-      "palettes": [ "fcl_mealgrub_protein_farm" ],
+      "palettes": [ "mealgrub_protein_farm" ],
       "terrain": { " ": "t_open_air", ",": "t_flat_roof", "1": "t_metal_floor_no_roof", "E": "t_metal_floor_no_roof" },
       "furniture": {
         "U": "f_air_conditioner",
@@ -117,22 +117,22 @@
         "Ó": "f_console"
       },
       "items": {
-        "G": { "item": "fcl_mealgrub_precursor", "chance": 80, "repeat": [ 1, 3 ] },
+        "G": { "item": "mealgrub_precursor", "chance": 80, "repeat": [ 1, 3 ] },
         "d": { "item": "SUS_office_desk", "chance": 60 },
         "f": { "item": "SUS_office_filing_cabinet", "chance": 90 },
-        "l": { "item": "fcl_mealgrub_farm_locker", "chance": 100, "repeat": [ 1, 3 ] },
+        "l": { "item": "mealgrub_farm_locker", "chance": 100, "repeat": [ 1, 3 ] },
         "t": [
           { "item": "SUS_office_desk", "chance": 60 },
           { "item": "tools_science", "chance": 20, "repeat": [ 1, 2 ] },
-          { "item": "fcl_mealgrub_procesing", "chance": 60, "repeat": [ 1, 3 ] }
+          { "item": "mealgrub_procesing", "chance": 60, "repeat": [ 1, 3 ] }
         ]
       },
-      "item": { "d": { "item": "fcl_bugbrew_book" } }
+      "item": { "d": { "item": "bugbrew_book" } }
     }
   },
   {
     "type": "mapgen",
-    "om_terrain": "fcl_mealgrub_protein_farm_n3",
+    "om_terrain": "mealgrub_protein_farm_n3",
     "object": {
       "fill_ter": "t_flat_roof",
       "rows": [

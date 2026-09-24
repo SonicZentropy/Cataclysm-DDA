@@ -1,7 +1,7 @@
 [
   {
     "type": "ITEM",
-    "id": "fcl_control_station",
+    "id": "control_station",
     "name": { "str": "control station" },
     "looks_like": "vehicle_dashboard",
     "description": "A large and complex piloting station from a military vehicle, including a camera station, steering tools, and electronics controls.",
@@ -17,7 +17,7 @@
   },
   {
     "type": "ITEM",
-    "id": "fcl_smart_omnicamera",
+    "id": "smart_omnicamera",
     "name": { "str": "smart security camera" },
     "copy-from": "omnicamera",
     "looks_like": "omnicamera",
@@ -30,7 +30,7 @@
   },
   {
     "type": "ITEM",
-    "id": "fcl_smart_omnicamera_reinforced",
+    "id": "smart_omnicamera_reinforced",
     "copy-from": "omnicamera",
     "looks_like": "omnicamera",
     "name": { "str": "reinforced smart security camera" },

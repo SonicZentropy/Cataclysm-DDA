@@ -10,7 +10,7 @@
     "color": "red",
     "ammo_type": "h_projectile",
     "range": 10,
-    "effects": [ "NEVER_MISFIRES", "COOKOFF" ]
+    "effects": [ "COOKOFF" ]
   },
   {
     "id": "canbomb",
@@ -104,7 +104,7 @@
     "stack_size": 2,
     "ammo_type": "h_projectile",
     "damage": { "damage_type": "bullet", "amount": 14 },
-    "effects": [ "MININUKE_MOD", "NEVER_MISFIRES" ]
+    "effects": [ "MININUKE_MOD" ]
   },
   {
     "id": "harpoon",
@@ -122,7 +122,7 @@
     "count": 10,
     "ammo_type": "harpoon",
     "damage": { "damage_type": "bullet", "amount": 40, "armor_penetration": 10 },
-    "effects": [ "RECOVER_3", "NEVER_MISFIRES" ]
+    "effects": [ "RECOVER_3" ]
   },
   {
     "abstract": "hbolt_generic",
@@ -138,7 +138,7 @@
     "stack_size": 1,
     "ammo_type": "hbolt",
     "damage": { "damage_type": "bullet", "amount": 14 },
-    "effects": [ "NEVER_MISFIRES", "COOKOFF" ]
+    "effects": [ "COOKOFF" ]
   },
   {
     "id": "hbolt_boom",
@@ -231,7 +231,7 @@
     "stack_size": 2,
     "ammo_type": "hbolt",
     "damage": { "damage_type": "bullet", "amount": 14 },
-    "effects": [ "MININUKE_MOD", "NEVER_MISFIRES" ]
+    "effects": [ "MININUKE_MOD" ]
   },
   {
     "id": "hbolt_wood",
@@ -289,7 +289,7 @@
     "ammo_type": "ripdisk",
     "range": 6,
     "damage": { "damage_type": "bullet", "amount": 25, "armor_penetration": 5 },
-    "effects": [ "RECOVER_3", "NEVER_MISFIRES" ]
+    "effects": [ "RECOVER_3" ]
   },
   {
     "id": "shards",

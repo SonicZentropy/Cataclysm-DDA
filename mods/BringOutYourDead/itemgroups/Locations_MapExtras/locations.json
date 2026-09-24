@@ -3,7 +3,7 @@
     "type": "item_group",
     "id": "energy_weapon_armory",
     "copy-from": "energy_weapon_armory",
-    "extend": { "items": [ { "group": "fcl_fusion_pellet", "prob": 2 } ] }
+    "extend": { "items": [ { "group": "fusion_pellet", "prob": 2 } ] }
   },
   {
     "id": "hospital_bed",
@@ -62,7 +62,7 @@
         { "item": "bio_time_freeze", "prob": 4 },
         { "item": "bio_teleport", "prob": 4 },
         { "item": "bio_probability_travel", "prob": 4 },
-        { "item": "fcl_ftk93", "prob": 1 }
+        { "item": "ftk93", "prob": 1 }
       ]
     }
   }

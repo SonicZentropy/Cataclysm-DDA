@@ -31,12 +31,12 @@
   },
   {
     "type": "construction_group",
-    "id": "fcl_build_hydroponics",
+    "id": "build_hydroponics",
     "name": "Build hydroponics unit"
   },
   {
     "type": "construction_group",
-    "id": "fcl_build_hydroponics_heater",
+    "id": "build_hydroponics_heater",
     "name": "Build hydroponics heater"
   }
 ]

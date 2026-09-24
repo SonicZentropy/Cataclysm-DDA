@@ -5,13 +5,13 @@
     "override": false,
     "auto_total": true,
     "monsters": [
-      { "group": "GROUP_SECRO_SWARMERS", "weight": 750 },
+      { "group": "GROUP_SECRO_SWARMERS", "weight": 750, "starts": "14 days" },
       { "monster": "mon_secrozombie_potent", "weight": 100, "pack_size": [ 2, 4 ], "ends": "120 days" },
       { "monster": "mon_secrozombie_potent", "weight": 300, "pack_size": [ 2, 4 ], "starts": "120 days" },
-      { "group": "GROUP_SECROZEDS", "weight": 500, "ends": "12 days" },
-      { "group": "GROUP_SECROZEDS", "weight": 750, "starts": "12 days", "ends": "28 days" },
-      { "group": "GROUP_SECROZEDS", "weight": 1000, "starts": "28 days", "ends": "56 days" },
-      { "group": "GROUP_SECROZEDS", "weight": 1250, "starts": "56 days", "ends": "120 days" },
+      { "group": "GROUP_SECROZEDS", "weight": 500, "starts": "18 days", "ends": "21 days" },
+      { "group": "GROUP_SECROZEDS", "weight": 750, "starts": "21 days", "ends": "56 days" },
+      { "group": "GROUP_SECROZEDS", "weight": 1000, "starts": "56 days", "ends": "112 days" },
+      { "group": "GROUP_SECROZEDS", "weight": 1250, "starts": "112 days", "ends": "120 days" },
       { "group": "GROUP_SECROZEDS", "weight": 1500, "pack_size": [ 1, 2 ], "starts": "120 days" }
     ]
   },
@@ -19,20 +19,19 @@
     "id": "GROUP_SECROZEDS",
     "type": "monstergroup",
     "monsters": [
-      { "monster": "mon_zombie_spoder", "weight": 500 },
-      { "monster": "mon_zombie_tendrils", "weight": 480 },
-      { "monster": "mon_zombie_blade", "weight": 450 },
-      { "monster": "mon_zombie_mouth", "weight": 250 },
-      { "monster": "mon_zombie_scourge", "weight": 225 },
-      { "monster": "mon_zombie_charger", "weight": 90, "cost_multiplier": 7 },
-      { "monster": "mon_zombie_grubby", "weight": 120, "cost_multiplier": 5 },
-      { "monster": "mon_zombie_WALKINGPOTATO", "weight": 5, "cost_multiplier": 3 },
-      { "monster": "mon_zombieworm_noxeater", "weight": 4, "cost_multiplier": 10 },
-      { "monster": "mon_zombie_revenant", "weight": 60, "cost_multiplier": 5, "ends": "56 days" },
-      { "monster": "mon_zombie_bootlegsmoker", "weight": 10, "cost_multiplier": 7, "starts": "28 days" },
-      { "monster": "mon_zombie_revenant", "weight": 120, "cost_multiplier": 5, "starts": "56 days" },
-      { "monster": "mon_zombie_lick", "weight": 10, "cost_multiplier": 6, "starts": "56 days" },
-      { "monster": "mon_zombie_bone", "weight": 1, "cost_multiplier": 22, "starts": "56 days" },
+      { "monster": "mon_zombie_spoder", "weight": 500, "starts": "31 days" },
+      { "monster": "mon_zombie_tendrils", "weight": 480, "starts": "31 days" },
+      { "monster": "mon_zombie_blade", "weight": 450, "starts": "31 days" },
+      { "monster": "mon_zombie_scourge", "weight": 225, "starts": "31 days" },
+      { "monster": "mon_zombie_charger", "weight": 90, "cost_multiplier": 7, "starts": "31 days" },
+      { "monster": "mon_zombie_grubby", "weight": 120, "cost_multiplier": 5, "starts": "31 days" },
+      { "monster": "mon_zombie_WALKINGPOTATO", "weight": 5, "cost_multiplier": 3, "starts": "31 days" },
+      { "monster": "mon_zombieworm_noxeater", "weight": 4, "cost_multiplier": 10, "starts": "31 days" },
+      { "monster": "mon_zombie_revenant", "weight": 60, "cost_multiplier": 5, "starts": "112 days" },
+      { "monster": "mon_zombie_bootlegsmoker", "weight": 10, "cost_multiplier": 7, "starts": "56 days" },
+      { "monster": "mon_zombie_revenant", "weight": 120, "cost_multiplier": 5, "starts": "112 days" },
+      { "monster": "mon_zombie_lick", "weight": 10, "cost_multiplier": 6, "starts": "112 days" },
+      { "monster": "mon_zombie_bone", "weight": 1, "cost_multiplier": 22, "starts": "112 days" },
       { "monster": "mon_zombie_fleshmonger", "weight": 1, "cost_multiplier": 40, "starts": "120 days" },
       {
         "monster": "mon_zombie_nocturne",
@@ -42,43 +41,43 @@
         "conditions": [ "DUSK", "NIGHT" ]
       },
       { "monster": "mon_zombie_nix", "weight": 1, "cost_multiplier": 25, "starts": "240 days" },
-      { "monster": "mon_zombie_gorepit", "weight": 1, "cost_multiplier": 65, "starts": "720 days" },
-      { "monster": "mon_zombie_cordev", "weight": 1, "cost_multiplier": 55, "starts": "720 days" },
-      { "monster": "mon_zombie_fleshysnaky", "weight": 1, "cost_multiplier": 125, "starts": "2920 days" },
-      { "monster": "mon_zombie_akin", "weight": 1, "cost_multiplier": 30, "starts": "2920 days" },
-      { "monster": "mon_zombie_equinox", "weight": 1, "cost_multiplier": 80, "starts": "2920 days" }
+      { "monster": "mon_zombie_gorepit", "weight": 1, "cost_multiplier": 65, "starts": "360 days" },
+      { "monster": "mon_zombie_cordev", "weight": 1, "cost_multiplier": 55, "starts": "360 days" },
+      { "monster": "mon_zombie_fleshysnaky", "weight": 1, "cost_multiplier": 125, "starts": "720 days" },
+      { "monster": "mon_zombie_akin", "weight": 1, "cost_multiplier": 30, "starts": "720 days" },
+      { "monster": "mon_zombie_equinox", "weight": 1, "cost_multiplier": 80, "starts": "720 days" }
     ]
   },
   {
     "id": "GROUP_SECRO_SWARMERS",
     "type": "monstergroup",
     "monsters": [
-      { "monster": "mon_zombie_swarmer_weak", "weight": 100, "pack_size": [ 6, 15 ], "ends": "96 hours" },
+      { "monster": "mon_zombie_swarmer_weak", "weight": 100, "pack_size": [ 2, 5 ], "ends": "96 hours" },
       {
         "monster": "mon_zombie_swarmer_weak",
         "weight": 100,
-        "pack_size": [ 10, 20 ],
+        "pack_size": [ 5, 10 ],
         "starts": "96 hours",
         "ends": "192 hours"
       },
       {
         "monster": "mon_zombie_swarmer_weak",
         "weight": 100,
-        "pack_size": [ 14, 25 ],
+        "pack_size": [ 7, 11 ],
         "starts": "192 hours",
         "ends": "384 hours"
       },
       {
         "monster": "mon_zombie_swarmer_weak",
         "weight": 100,
-        "pack_size": [ 18, 30 ],
+        "pack_size": [ 10, 15 ],
         "starts": "384 hours",
         "ends": "768 hours"
       },
       {
         "monster": "mon_zombie_swarmer_weak",
         "weight": 100,
-        "pack_size": [ 22, 35 ],
+        "pack_size": [ 12, 25 ],
         "starts": "768 hours",
         "ends": "1536 hours"
       },
@@ -95,14 +94,14 @@
   {
     "id": "GROUP_MALL",
     "type": "monstergroup",
-    "monsters": [ { "monster": "mon_zombie_disser", "weight": 1, "cost_multiplier": 8 } ]
+    "monsters": [ { "monster": "mon_zombie_disser", "weight": 1, "cost_multiplier": 8, "starts": "31 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_SMALL_STATION",
     "override": false,
     "auto_total": true,
-    "monsters": [ { "monster": "mon_zombie_jolt", "weight": 30, "cost_multiplier": 7, "starts": "28 days" } ]
+    "monsters": [ { "monster": "mon_zombie_jolt", "weight": 30, "cost_multiplier": 7, "starts": "56 days" } ]
   },
   {
     "type": "monstergroup",
@@ -116,7 +115,7 @@
     "id": "GROUP_ELECTRO",
     "override": false,
     "auto_total": true,
-    "monsters": [ { "monster": "mon_zombie_jolt", "weight": 3, "cost_multiplier": 14, "starts": "28 days" } ]
+    "monsters": [ { "monster": "mon_zombie_jolt", "weight": 3, "cost_multiplier": 14, "starts": "56 days" } ]
   },
   {
     "type": "monstergroup",
@@ -124,16 +123,16 @@
     "override": false,
     "auto_total": true,
     "monsters": [
-      { "monster": "mon_zombie_fake_ichorus", "weight": 1, "cost_multiplier": 35 },
-      { "monster": "mon_zombie_fake_psyrus", "weight": 1, "cost_multiplier": 35 }
+      { "monster": "mon_zombie_fake_ichorus", "weight": 1, "cost_multiplier": 35, "starts": "7 days" },
+      { "monster": "mon_zombie_fake_psyrus", "weight": 1, "cost_multiplier": 35, "starts": "7 days" }
     ]
   },
   {
     "id": "GROUP_PANICROOM",
     "type": "monstergroup",
     "monsters": [
-      { "monster": "mon_zombie_fake_ichorus", "weight": 1, "cost_multiplier": 35 },
-      { "monster": "mon_zombie_fake_psyrus", "weight": 1, "cost_multiplier": 35 }
+      { "monster": "mon_zombie_fake_ichorus", "weight": 1, "cost_multiplier": 35, "starts": "7 days" },
+      { "monster": "mon_zombie_fake_psyrus", "weight": 1, "cost_multiplier": 35, "starts": "7 days" }
     ]
   },
   {
@@ -142,8 +141,8 @@
     "override": false,
     "auto_total": true,
     "monsters": [
-      { "monster": "mon_zombie_fake_ichorus", "weight": 1, "cost_multiplier": 35 },
-      { "monster": "mon_zombie_fake_psyrus", "weight": 1, "cost_multiplier": 35 }
+      { "monster": "mon_zombie_fake_ichorus", "weight": 1, "cost_multiplier": 35, "starts": "7 days" },
+      { "monster": "mon_zombie_fake_psyrus", "weight": 1, "cost_multiplier": 35, "starts": "7 days" }
     ]
   },
   {
@@ -151,7 +150,7 @@
     "id": "GROUP_CHURCH_ZOMBIE",
     "override": false,
     "auto_total": true,
-    "monsters": [ { "monster": "mon_zombie_uruxis", "weight": 1, "cost_multiplier": 25 } ]
+    "monsters": [ { "monster": "mon_zombie_uruxis", "weight": 1, "cost_multiplier": 25, "starts": "7 days" } ]
   },
   {
     "type": "monstergroup",
@@ -166,7 +165,7 @@
     "override": false,
     "auto_total": true,
     "monsters": [
-      { "monster": "mon_sflesh_fleshling_tiny", "weight": 166, "pack_size": [ 4, 8 ], "ends": "12 days" },
+      { "monster": "mon_sflesh_fleshling_tiny", "weight": 166, "pack_size": [ 1, 2 ], "ends": "12 days" },
       {
         "monster": "mon_sflesh_fleshling_smol",
         "weight": 166,
@@ -250,10 +249,10 @@
     "override": false,
     "auto_total": true,
     "monsters": [
-      { "monster": "mon_ayenel", "weight": 1, "cost_multiplier": 60 },
-      { "monster": "mon_maneater", "weight": 1, "cost_multiplier": 50 },
-      { "monster": "mon_shifter_zombie", "weight": 1, "cost_multiplier": 90 },
-      { "monster": "mon_shifter_zombie_rot", "weight": 1, "cost_multiplier": 90 }
+      { "monster": "mon_ayenel", "weight": 1, "cost_multiplier": 60, "starts": "7 days" },
+      { "monster": "mon_maneater", "weight": 1, "cost_multiplier": 50, "starts": "7 days" },
+      { "monster": "mon_shifter_zombie", "weight": 1, "cost_multiplier": 90, "starts": "7 days" },
+      { "monster": "mon_shifter_zombie_rot", "weight": 1, "cost_multiplier": 90, "starts": "7 days" }
     ]
   },
   {
@@ -262,41 +261,41 @@
     "override": false,
     "auto_total": true,
     "monsters": [
-      { "monster": "mon_ayenel", "weight": 1, "cost_multiplier": 60 },
-      { "monster": "mon_maneater", "weight": 1, "cost_multiplier": 50 },
-      { "monster": "mon_shifter_zombie", "weight": 1, "cost_multiplier": 90 },
-      { "monster": "mon_shifter_zombie_rot", "weight": 1, "cost_multiplier": 90 }
+      { "monster": "mon_ayenel", "weight": 1, "cost_multiplier": 60, "starts": "7 days" },
+      { "monster": "mon_maneater", "weight": 1, "cost_multiplier": 50, "starts": "7 days" },
+      { "monster": "mon_shifter_zombie", "weight": 1, "cost_multiplier": 90, "starts": "7 days" },
+      { "monster": "mon_shifter_zombie_rot", "weight": 1, "cost_multiplier": 90, "starts": "7 days" }
     ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_CARRIONS",
     "monsters": [
-      { "monster": "mon_carrion_dismantler", "weight": 65, "cost_multiplier": 0 },
-      { "monster": "mon_carrion_orifice", "weight": 80, "cost_multiplier": 0 },
-      { "monster": "mon_carrion", "weight": 855 }
+      { "monster": "mon_carrion_dismantler", "weight": 65, "cost_multiplier": 0, "starts": "7 days" },
+      { "monster": "mon_carrion_orifice", "weight": 80, "cost_multiplier": 0, "starts": "7 days" },
+      { "monster": "mon_carrion", "weight": 855, "starts": "7 days" }
     ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_VECTORS",
     "monsters": [
-      { "monster": "mon_vector_sprig", "weight": 100, "cost_multiplier": 0 },
-      { "monster": "mon_vector_sprout", "weight": 70, "cost_multiplier": 0 },
-      { "monster": "mon_vector_seedler", "weight": 35, "cost_multiplier": 0 },
-      { "monster": "mon_vector_stinger", "weight": 25, "cost_multiplier": 0 },
-      { "monster": "mon_vector", "weight": 770 }
+      { "monster": "mon_vector_sprig", "weight": 100, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_vector_sprout", "weight": 70, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_vector_seedler", "weight": 35, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_vector_stinger", "weight": 25, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_vector", "weight": 770, "starts": "14 days" }
     ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_VECTOR_BIOME",
     "monsters": [
-      { "monster": "mon_vector_sprig", "weight": 30, "cost_multiplier": 0 },
-      { "monster": "mon_vector_sprout", "weight": 80, "cost_multiplier": 0 },
-      { "monster": "mon_vector_seedler", "weight": 80, "cost_multiplier": 2 },
-      { "monster": "mon_vector_stinger", "weight": 70, "cost_multiplier": 3 },
-      { "monster": "mon_vector", "weight": 740 }
+      { "monster": "mon_vector_sprig", "weight": 30, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_vector_sprout", "weight": 80, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_vector_seedler", "weight": 80, "cost_multiplier": 2, "starts": "14 days" },
+      { "monster": "mon_vector_stinger", "weight": 70, "cost_multiplier": 3, "starts": "14 days" },
+      { "monster": "mon_vector", "weight": 740, "starts": "14 days" }
     ]
   },
   {
@@ -310,21 +309,21 @@
   {
     "type": "monstergroup",
     "id": "GROUP_JOLT_BOLTS",
-    "monsters": [ { "monster": "mon_zombie_jolt_bolt_big", "weight": 300 }, { "monster": "mon_zombie_jolt_bolt_smol", "weight": 700 } ]
+    "monsters": [ { "monster": "mon_zombie_jolt_bolt_big", "weight": 300, "starts": "14 days" }, { "monster": "mon_zombie_jolt_bolt_smol", "weight": 700, "starts": "14 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_GORE_TENT",
-    "monsters": [ { "monster": "mon_zombie_gorepit_tent" } ]
+    "monsters": [ { "monster": "mon_zombie_gorepit_tent", "starts": "14 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_EQUINOX_CRAWLIES",
     "monsters": [
-      { "monster": "mon_zombie_equinox_necros_stab", "weight": 25, "cost_multiplier": 1 },
-      { "monster": "mon_zombie_equinox_necros_cut", "weight": 25, "cost_multiplier": 1 },
-      { "monster": "mon_zombie_equinox_necros_emit", "weight": 10, "cost_multiplier": 2 },
-      { "monster": "mon_zombie_equinox_necros", "weight": 940 }
+      { "monster": "mon_zombie_equinox_necros_stab", "weight": 25, "cost_multiplier": 1, "starts": "14 days" },
+      { "monster": "mon_zombie_equinox_necros_cut", "weight": 25, "cost_multiplier": 1, "starts": "14 days" },
+      { "monster": "mon_zombie_equinox_necros_emit", "weight": 10, "cost_multiplier": 2, "starts": "14 days" },
+      { "monster": "mon_zombie_equinox_necros", "weight": 940, "starts": "14 days" }
     ]
   },
   {
@@ -382,220 +381,220 @@
   {
     "type": "monstergroup",
     "id": "GROUP_RELINQUISH_REVIVE",
-    "monsters": [ { "monster": "mon_zombie_relinquish_revived" } ]
+    "monsters": [ { "monster": "mon_zombie_relinquish_revived", "starts": "14 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FLESH_TENTCLUS",
-    "monsters": [ { "monster": "mon_sflesh_vrumbler", "weight": 500 }, { "monster": "mon_sflesh_vbeast", "weight": 500 } ]
+    "monsters": [ { "monster": "mon_sflesh_vrumbler", "weight": 500, "starts": "14 days" }, { "monster": "mon_sflesh_vbeast", "weight": 500, "starts": "14 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FF_SURFACE",
     "monsters": [
-      { "monster": "mon_sflesh_bear", "weight": 10, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_bear_cub", "weight": 8, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_rat", "weight": 50, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_cougar", "weight": 15, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_moose", "weight": 5, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_boar_wild_piglet", "weight": 11, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_boar_wild", "weight": 15, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_chipmunk", "weight": 45, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_coyote", "weight": 15, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_coyote", "weight": 5, "cost_multiplier": 0, "pack_size": [ 2, 4 ] },
-      { "monster": "mon_sflesh_deer_fawn", "weight": 8, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_deer", "weight": 12, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_dog", "weight": 25, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_dog", "weight": 10, "cost_multiplier": 0, "pack_size": [ 2, 3 ] },
-      { "monster": "mon_sflesh_dog_pup", "weight": 20, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_fox", "weight": 10, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_groundhog", "weight": 35, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_opossum", "weight": 30, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_rabbit", "weight": 40, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_raccoon", "weight": 30, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_squirrel", "weight": 40, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_weasel", "weight": 30, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_wolf", "weight": 15, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_wolf", "weight": 5, "cost_multiplier": 0, "pack_size": [ 2, 4 ] },
-      { "monster": "mon_sflesh_sack", "weight": 511 }
+      { "monster": "mon_sflesh_bear", "weight": 10, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_bear_cub", "weight": 8, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_rat", "weight": 50, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_cougar", "weight": 15, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_moose", "weight": 5, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_boar_wild_piglet", "weight": 11, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_boar_wild", "weight": 15, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_chipmunk", "weight": 45, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_coyote", "weight": 15, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_coyote", "weight": 5, "cost_multiplier": 0, "pack_size": [ 2, 4 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_deer_fawn", "weight": 8, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_deer", "weight": 12, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_dog", "weight": 25, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_dog", "weight": 10, "cost_multiplier": 0, "pack_size": [ 2, 3 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_dog_pup", "weight": 20, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_fox", "weight": 10, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_groundhog", "weight": 35, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_opossum", "weight": 30, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_rabbit", "weight": 40, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_raccoon", "weight": 30, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_squirrel", "weight": 40, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_weasel", "weight": 30, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_wolf", "weight": 15, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_wolf", "weight": 5, "cost_multiplier": 0, "pack_size": [ 2, 4 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_sack", "weight": 511, "starts": "14 days" }
     ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FF_SHORE",
     "monsters": [
-      { "monster": "mon_sflesh_beaver", "weight": 20, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_lemming", "weight": 35, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_mink", "weight": 25, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_otter", "weight": 25, "cost_multiplier": 1 },
-      { "monster": "mon_sflesh_muskrat", "weight": 895 }
+      { "monster": "mon_sflesh_beaver", "weight": 20, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_lemming", "weight": 35, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_mink", "weight": 25, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_otter", "weight": 25, "cost_multiplier": 1, "starts": "14 days" },
+      { "monster": "mon_sflesh_muskrat", "weight": 895, "starts": "14 days" }
     ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FF_INSIDE",
-    "monsters": [ { "monster": "mon_sflesh" } ]
+    "monsters": [ { "monster": "mon_sflesh", "starts": "14 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FLESH",
     "monsters": [
-      { "monster": "mon_sflesh_bear", "weight": 10, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_bear_cub", "weight": 8, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_rat", "weight": 50, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_cougar", "weight": 15, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_moose", "weight": 5, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_beaver", "weight": 20, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_boar_wild_piglet", "weight": 11, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_boar_wild", "weight": 15, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_chipmunk", "weight": 45, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_coyote", "weight": 15, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_coyote", "weight": 5, "cost_multiplier": 0, "pack_size": [ 2, 4 ] },
-      { "monster": "mon_sflesh_deer_fawn", "weight": 8, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_deer", "weight": 12, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_dog", "weight": 25, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_dog", "weight": 10, "cost_multiplier": 0, "pack_size": [ 2, 3 ] },
-      { "monster": "mon_sflesh_dog_pup", "weight": 20, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_fox", "weight": 10, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_groundhog", "weight": 35, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_lemming", "weight": 35, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_mink", "weight": 25, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_muskrat", "weight": 35, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_opossum", "weight": 30, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_otter", "weight": 25, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_rabbit", "weight": 40, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_raccoon", "weight": 30, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_squirrel", "weight": 40, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_weasel", "weight": 30, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_wolf", "weight": 15, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_wolf", "weight": 5, "cost_multiplier": 0, "pack_size": [ 2, 4 ] },
-      { "monster": "mon_sflesh_zombie", "weight": 371 }
+      { "monster": "mon_sflesh_bear", "weight": 10, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_bear_cub", "weight": 8, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_rat", "weight": 50, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_cougar", "weight": 15, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_moose", "weight": 5, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_beaver", "weight": 20, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_boar_wild_piglet", "weight": 11, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_boar_wild", "weight": 15, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_chipmunk", "weight": 45, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_coyote", "weight": 15, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_coyote", "weight": 5, "cost_multiplier": 0, "pack_size": [ 2, 4 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_deer_fawn", "weight": 8, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_deer", "weight": 12, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_dog", "weight": 25, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_dog", "weight": 10, "cost_multiplier": 0, "pack_size": [ 2, 3 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_dog_pup", "weight": 20, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_fox", "weight": 10, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_groundhog", "weight": 35, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_lemming", "weight": 35, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_mink", "weight": 25, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_muskrat", "weight": 35, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_opossum", "weight": 30, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_otter", "weight": 25, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_rabbit", "weight": 40, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_raccoon", "weight": 30, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_squirrel", "weight": 40, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_weasel", "weight": 30, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_wolf", "weight": 15, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_wolf", "weight": 5, "cost_multiplier": 0, "pack_size": [ 2, 4 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie", "weight": 371, "starts": "14 days" }
     ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FLESH_WALL",
-    "monsters": [ { "monster": "mon_sflesh_flesh_wall" } ]
+    "monsters": [ { "monster": "mon_sflesh_flesh_wall", "starts": "14 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FLESH_CITY",
     "monsters": [
-      { "monster": "mon_sflesh_zombie_turret", "weight": 10, "cost_multiplier": 5 },
-      { "monster": "mon_sflesh_zombie", "weight": 1, "cost_multiplier": 7, "pack_size": [ 5, 20 ] },
-      { "monster": "mon_sflesh_zombie", "weight": 1, "cost_multiplier": 13, "pack_size": [ 15, 40 ] },
-      { "monster": "mon_sflesh_zombie", "weight": 1, "cost_multiplier": 20, "pack_size": [ 25, 60 ] },
-      { "monster": "mon_sflesh_zombie", "weight": 75, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_zombie_fat", "weight": 75, "cost_multiplier": 2 },
-      { "monster": "mon_sflesh_zombie_fat", "weight": 3, "cost_multiplier": 7, "pack_size": [ 3, 5 ] },
-      { "monster": "mon_sflesh_zombie_tough", "weight": 75, "cost_multiplier": 3 },
-      { "monster": "mon_sflesh_zombie_child", "weight": 75, "cost_multiplier": 1 },
-      { "monster": "mon_sflesh_zombie_crawler", "weight": 25, "cost_multiplier": 3 },
-      { "monster": "mon_sflesh_zombie_dog", "weight": 20, "cost_multiplier": 2 },
-      { "monster": "mon_sflesh_zombie_dog", "weight": 1, "cost_multiplier": 4, "pack_size": [ 3, 5 ] },
-      { "monster": "mon_sflesh_zombie_dog", "weight": 1, "cost_multiplier": 16, "pack_size": [ 5, 8 ] },
-      { "monster": "mon_sflesh_zombie_dog", "weight": 1, "cost_multiplier": 24, "pack_size": [ 8, 12 ] },
-      { "monster": "mon_sflesh_dog_zombie_cop", "weight": 5, "cost_multiplier": 4 },
-      { "monster": "mon_sflesh_dog_zombie_rot", "weight": 5, "cost_multiplier": 5 },
-      { "monster": "mon_sflesh_zombie_soldier", "weight": 10, "cost_multiplier": 2 },
-      { "monster": "mon_sflesh_zombie_static", "weight": 10, "cost_multiplier": 5 },
-      { "monster": "mon_sflesh_zombie_survivor", "weight": 1, "cost_multiplier": 25 },
+      { "monster": "mon_sflesh_zombie_turret", "weight": 10, "cost_multiplier": 5, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie", "weight": 1, "cost_multiplier": 7, "pack_size": [ 5, 20 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie", "weight": 1, "cost_multiplier": 13, "pack_size": [ 15, 40 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie", "weight": 1, "cost_multiplier": 20, "pack_size": [ 25, 60 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie", "weight": 75, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_fat", "weight": 75, "cost_multiplier": 2, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_fat", "weight": 3, "cost_multiplier": 7, "pack_size": [ 3, 5 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_tough", "weight": 75, "cost_multiplier": 3, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_child", "weight": 75, "cost_multiplier": 1, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_crawler", "weight": 25, "cost_multiplier": 3, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_dog", "weight": 20, "cost_multiplier": 2, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_dog", "weight": 1, "cost_multiplier": 4, "pack_size": [ 3, 5 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_dog", "weight": 1, "cost_multiplier": 16, "pack_size": [ 5, 8 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_dog", "weight": 1, "cost_multiplier": 24, "pack_size": [ 8, 12 ], "starts": "14 days" },
+      { "monster": "mon_sflesh_dog_zombie_cop", "weight": 5, "cost_multiplier": 4, "starts": "14 days" },
+      { "monster": "mon_sflesh_dog_zombie_rot", "weight": 5, "cost_multiplier": 5, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_soldier", "weight": 10, "cost_multiplier": 2, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_static", "weight": 10, "cost_multiplier": 5, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_survivor", "weight": 1, "cost_multiplier": 25, "starts": "14 days" },
       { "monster": "mon_sflesh_zombie_survivor_elite", "weight": 1, "cost_multiplier": 25, "starts": "5760 hours" },
       { "monster": "mon_sflesh_zombie_brainless", "weight": 65, "cost_multiplier": 1 },
-      { "monster": "mon_sflesh_skeleton", "weight": 10, "cost_multiplier": 5 },
-      { "monster": "mon_sflesh_zombie_spitter", "weight": 1, "cost_multiplier": 20 },
-      { "monster": "mon_sflesh_skeleton_brute", "weight": 5, "cost_multiplier": 15 },
-      { "monster": "mon_sflesh_skeleton_hulk", "weight": 1, "cost_multiplier": 35 },
-      { "monster": "mon_sflesh_zombie_biter", "weight": 2, "cost_multiplier": 6 },
-      { "monster": "mon_sflesh_zombie_ears", "weight": 40, "cost_multiplier": 8 },
-      { "monster": "mon_sflesh_zombie_skull", "weight": 25, "cost_multiplier": 25 },
-      { "monster": "mon_sflesh_zombie_brute", "weight": 2, "cost_multiplier": 18 },
-      { "monster": "mon_sflesh_zombie_brute_grappler", "weight": 1, "cost_multiplier": 30 },
-      { "monster": "mon_sflesh_zombie_brute_ninja", "weight": 1, "cost_multiplier": 31 },
-      { "monster": "mon_sflesh_zombie_grappler", "weight": 2, "cost_multiplier": 25 },
-      { "monster": "mon_sflesh_zombie_hollow", "weight": 5, "cost_multiplier": 20 },
-      { "monster": "mon_sflesh_zombie_hulk", "weight": 1, "cost_multiplier": 35 },
-      { "monster": "mon_sflesh_zombie_hunter", "weight": 10, "cost_multiplier": 7 },
-      { "monster": "mon_sflesh_zombie_mancroc", "weight": 5, "cost_multiplier": 18 },
-      { "monster": "mon_sflesh_zombie_master", "weight": 1, "cost_multiplier": 50 },
-      { "monster": "mon_sflesh_zombie_necro", "weight": 2, "cost_multiplier": 50 },
-      { "monster": "mon_sflesh_zombie_predator", "weight": 1, "cost_multiplier": 30 },
-      { "monster": "mon_sflesh_zombie_screecher", "weight": 5, "cost_multiplier": 22 },
-      { "monster": "mon_sflesh_zombie_thorny", "weight": 15, "cost_multiplier": 7 },
-      { "monster": "mon_sflesh_zombie_smoker", "weight": 10, "cost_multiplier": 10 },
-      { "monster": "mon_sflesh_zombie_anklebiter", "weight": 20, "cost_multiplier": 4 },
-      { "monster": "mon_sflesh_zombie_creepy", "weight": 10, "cost_multiplier": 4 },
-      { "monster": "mon_sflesh_zombie_shriekling", "weight": 25, "cost_multiplier": 4 },
-      { "monster": "mon_sflesh_zombie_snotgobbler", "weight": 15, "cost_multiplier": 4 },
-      { "monster": "mon_sflesh_zombie_sproglodyte", "weight": 20, "cost_multiplier": 4 },
-      { "monster": "mon_sflesh_zombie_waif", "weight": 5, "cost_multiplier": 4 },
-      { "monster": "mon_sflesh_zombie_brute_shocker", "weight": 2, "cost_multiplier": 25 },
-      { "monster": "mon_sflesh_zombie_electric", "weight": 6, "cost_multiplier": 10 },
-      { "monster": "mon_sflesh_zombie_nullfield", "weight": 4, "cost_multiplier": 21 },
-      { "monster": "mon_sflesh_zombie_static", "weight": 10, "cost_multiplier": 5 },
-      { "monster": "mon_sflesh_boomer", "weight": 30, "cost_multiplier": 5 },
-      { "monster": "mon_sflesh_boomer_huge", "weight": 15, "cost_multiplier": 16 },
-      { "monster": "mon_sflesh_zombie_gasbag", "weight": 20, "cost_multiplier": 6 },
-      { "monster": "mon_sflesh_zombie_acidic", "weight": 5, "cost_multiplier": 7 },
-      { "monster": "mon_sflesh_zombie_corrosive", "weight": 1, "cost_multiplier": 28 },
-      { "monster": "mon_sflesh_zombie", "weight": 206 }
+      { "monster": "mon_sflesh_skeleton", "weight": 10, "cost_multiplier": 5 , "starts": "14 days"},
+      { "monster": "mon_sflesh_zombie_spitter", "weight": 1, "cost_multiplier": 20, "starts": "14 days" },
+      { "monster": "mon_sflesh_skeleton_brute", "weight": 5, "cost_multiplier": 15, "starts": "14 days" },
+      { "monster": "mon_sflesh_skeleton_hulk", "weight": 1, "cost_multiplier": 35, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_biter", "weight": 2, "cost_multiplier": 6, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_ears", "weight": 40, "cost_multiplier": 8, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_skull", "weight": 25, "cost_multiplier": 25, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_brute", "weight": 2, "cost_multiplier": 18, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_brute_grappler", "weight": 1, "cost_multiplier": 30, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_brute_ninja", "weight": 1, "cost_multiplier": 31, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_grappler", "weight": 2, "cost_multiplier": 25, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_hollow", "weight": 5, "cost_multiplier": 20, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_hulk", "weight": 1, "cost_multiplier": 35, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_hunter", "weight": 10, "cost_multiplier": 7, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_mancroc", "weight": 5, "cost_multiplier": 18, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_master", "weight": 1, "cost_multiplier": 50, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_necro", "weight": 2, "cost_multiplier": 50, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_predator", "weight": 1, "cost_multiplier": 30, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_screecher", "weight": 5, "cost_multiplier": 22, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_thorny", "weight": 15, "cost_multiplier": 7, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_smoker", "weight": 10, "cost_multiplier": 10, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_anklebiter", "weight": 20, "cost_multiplier": 4, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_creepy", "weight": 10, "cost_multiplier": 4, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_shriekling", "weight": 25, "cost_multiplier": 4, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_snotgobbler", "weight": 15, "cost_multiplier": 4, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_sproglodyte", "weight": 20, "cost_multiplier": 4, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_waif", "weight": 5, "cost_multiplier": 4, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_brute_shocker", "weight": 2, "cost_multiplier": 25, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_electric", "weight": 6, "cost_multiplier": 10, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_nullfield", "weight": 4, "cost_multiplier": 21, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_static", "weight": 10, "cost_multiplier": 5, "starts": "14 days" },
+      { "monster": "mon_sflesh_boomer", "weight": 30, "cost_multiplier": 5, "starts": "14 days" },
+      { "monster": "mon_sflesh_boomer_huge", "weight": 15, "cost_multiplier": 16, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_gasbag", "weight": 20, "cost_multiplier": 6, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_acidic", "weight": 5, "cost_multiplier": 7, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie_corrosive", "weight": 1, "cost_multiplier": 28, "starts": "14 days" },
+      { "monster": "mon_sflesh_zombie", "weight": 206, "starts": "14 days" }
     ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FLESH_HEAP",
-    "monsters": [ { "monster": "mon_sflesh_zombie" } ]
+    "monsters": [ { "monster": "mon_sflesh_zombie", "starts": "14 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_SHIFTER",
-    "monsters": [ { "monster": "mon_shifter" } ]
+    "monsters": [ { "monster": "mon_shifter", "starts": "14 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_VEINSTALK",
-    "monsters": [ { "monster": "mon_sflesh_veinstalk" } ]
+    "monsters": [ { "monster": "mon_sflesh_veinstalk", "starts": "14 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FLESHLING",
-    "monsters": [ { "monster": "mon_sflesh_fleshling_tiny" } ]
+    "monsters": [ { "monster": "mon_sflesh_fleshling_tiny", "starts": "14 days" } ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FLESHLING_CHILDREN",
     "monsters": [
-      { "monster": "mon_sflesh_fleshling_ravagy", "weight": 90, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_fleshling_scavengy", "weight": 120, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_fleshling_stingy", "weight": 790 }
+      { "monster": "mon_sflesh_fleshling_ravagy", "weight": 90, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_fleshling_scavengy", "weight": 120, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_fleshling_stingy", "weight": 790, "starts": "14 days" }
     ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FLESHLING_SCAVENGY_FORMS",
     "monsters": [
-      { "monster": "mon_sflesh_fleshling_scavengy_explosive", "weight": 85, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_fleshling_scavengy_tent", "weight": 100, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_fleshling_scavengy_sticky", "weight": 815 }
+      { "monster": "mon_sflesh_fleshling_scavengy_explosive", "weight": 85, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_fleshling_scavengy_tent", "weight": 100, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_fleshling_scavengy_sticky", "weight": 815, "starts": "14 days" }
     ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_FLESHHEAP_DEATH",
     "monsters": [
-      { "monster": "mon_sflesh_fleshling_med", "weight": 50, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_fleshling_smol", "weight": 250, "cost_multiplier": 0 },
-      { "monster": "mon_sflesh_fleshling_tiny", "weight": 700 }
+      { "monster": "mon_sflesh_fleshling_med", "weight": 50, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_fleshling_smol", "weight": 250, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_sflesh_fleshling_tiny", "weight": 700, "starts": "14 days" }
     ]
   },
   {
     "type": "monstergroup",
     "id": "GROUP_GRUBBYWORMZ",
     "monsters": [
-      { "monster": "mon_insect_parasiteworm_int", "weight": 250, "cost_multiplier": 0 },
-      { "monster": "mon_insect_parasiteworm_move", "weight": 250, "cost_multiplier": 0 },
-      { "monster": "mon_insect_parasiteworm_weaken", "weight": 250, "cost_multiplier": 0 },
-      { "monster": "mon_insect_parasiteworm_pain", "weight": 250 }
+      { "monster": "mon_insect_parasiteworm_int", "weight": 250, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_insect_parasiteworm_move", "weight": 250, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_insect_parasiteworm_weaken", "weight": 250, "cost_multiplier": 0, "starts": "14 days" },
+      { "monster": "mon_insect_parasiteworm_pain", "weight": 250, "starts": "14 days" }
     ]
   },
   {

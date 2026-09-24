@@ -65,15 +65,18 @@
         "group": "GROUP_FOREST_SPIRIT",
         "weight": 15,
         "conditions": [ "SUMMER", "AUTUMN" ],
-        "cost_multiplier": 3
+        "cost_multiplier": 3,
+        "starts": "31 days"
       },
       {
         "group": "GROUP_FOREST_SPIRIT",
         "weight": 20,
         "conditions": [ "SUMMER", "AUTUMN", "DAY" ],
-        "cost_multiplier": 3
+        "cost_multiplier": 3,
+        "starts": "31 days"
+        
       },
-      { "group": "GROUP_EARTH_SPIRIT", "weight": 5, "cost_multiplier": 3, "starts": "21 days" }
+      { "group": "GROUP_EARTH_SPIRIT", "weight": 5, "cost_multiplier": 3, "starts": "31 days" }
     ]
   },
   {

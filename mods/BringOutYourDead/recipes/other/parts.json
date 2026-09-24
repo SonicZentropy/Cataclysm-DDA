@@ -2,7 +2,7 @@
   {
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
-    "result": "fcl_smart_omnicamera",
+    "result": "smart_omnicamera",
     "category": "CC_ELECTRONIC",
     "subcategory": "CSC_ELECTRONIC_PARTS",
     "skill_used": "electronics",
@@ -24,7 +24,7 @@
   {
     "type": "recipe",
     "activity_level": "ACTIVE_EXERCISE",
-    "result": "fcl_smart_omnicamera_reinforced",
+    "result": "smart_omnicamera_reinforced",
     "category": "CC_ELECTRONIC",
     "subcategory": "CSC_ELECTRONIC_PARTS",
     "skill_used": "fabrication",
@@ -35,6 +35,6 @@
     "//": "20cm weld",
     "proficiencies": [ { "proficiency": "prof_metalworking" }, { "proficiency": "prof_welding_basic" }, { "proficiency": "prof_welding" } ],
     "qualities": [ { "id": "SAW_M", "level": 1 } ],
-    "components": [ [ [ "fcl_smart_omnicamera", 1 ] ], [ [ "mc_wire", 4 ], [ "hc_wire", 4 ], [ "ch_wire", 4 ], [ "qt_wire", 4 ] ] ]
+    "components": [ [ [ "smart_omnicamera", 1 ] ], [ [ "mc_wire", 4 ], [ "hc_wire", 4 ], [ "ch_wire", 4 ], [ "qt_wire", 4 ] ] ]
   }
 ]

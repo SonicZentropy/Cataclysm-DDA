@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_needlegun",
+    "id": "needlegun",
     "copy-from": "gun_base_9mm_semi_rifle",
     "looks_like": "hk_mp5",
     "type": "ITEM",
@@ -17,7 +17,7 @@
     "material": [ "superalloy", "ceramic" ],
     "symbol": "(",
     "color": "dark_gray",
-    "ammo": [ "fcl_5x50" ],
+    "ammo": [ "5x50" ],
     "skill": "smg",
     "range": 10,
     "ranged_damage": { "damage_type": "bullet", "amount": 10 },
@@ -42,11 +42,11 @@
       [ "underbarrel", 1 ]
     ],
     "extend": { "flags": [ "WATERPROOF_GUN", "NEVER_JAMS" ] },
-    "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "fcl_5x50_100_mag", "fcl_5x50_50_mag" ] } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "5x50_100_mag", "5x50_50_mag" ] } ],
     "min_cycle_recoil": 280
   },
   {
-    "id": "fcl_needlepistol",
+    "id": "needlepistol",
     "copy-from": "gun_base_9mm_semi_pistol",
     "looks_like": "glock_17",
     "type": "ITEM",
@@ -62,7 +62,7 @@
     "material": [ "superalloy", "ceramic" ],
     "symbol": "(",
     "color": "dark_gray",
-    "ammo": [ "fcl_5x50" ],
+    "ammo": [ "5x50" ],
     "skill": "pistol",
     "dispersion": 280,
     "durability": 9,
@@ -82,7 +82,7 @@
     ],
     "extend": { "flags": [ "WATERPROOF_GUN", "NEVER_JAMS" ] },
     "weapon_category": [ "AUTOMATIC_PISTOLS" ],
-    "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "fcl_5x50_50_mag", "fcl_5x50_100_mag" ] } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "5x50_50_mag", "5x50_100_mag" ] } ],
     "min_cycle_recoil": 280
   }
 ]

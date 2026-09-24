@@ -2,7 +2,7 @@
   {
     "type": "item_group",
     "subtype": "collection",
-    "id": "fcl_vending_medicine",
+    "id": "vending_medicine",
     "entries": [
       { "group": "drugs_pharmacy", "count": [ 5, 20 ] },
       { "group": "drugs_soldier", "prob": 40, "count": [ 5, 25 ] },

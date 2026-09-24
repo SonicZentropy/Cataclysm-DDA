@@ -19,7 +19,7 @@
     "stack_size": 200,
     "loudness": 15,
     "recoil": 26,
-    "effects": [ "NOGIB", "NEVER_MISFIRES" ]
+    "effects": [ "NOGIB" ]
   },
   {
     "id": "dhp_pellet_recreated",

@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_bio_neurosoft_aeronautics",
+    "id": "bio_neurosoft_aeronautics",
     "copy-from": "bionic_general",
     "type": "ITEM",
     "subtypes": [ "BIONIC_ITEM" ],
@@ -11,7 +11,7 @@
     "difficulty": 8
   },
   {
-    "id": "fcl_bio_neurosoft_aircraft_mechanic",
+    "id": "bio_neurosoft_aircraft_mechanic",
     "copy-from": "bionic_general",
     "type": "ITEM",
     "subtypes": [ "BIONIC_ITEM" ],

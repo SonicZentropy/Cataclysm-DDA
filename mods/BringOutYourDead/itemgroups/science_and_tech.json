@@ -25,7 +25,7 @@
         [ "schematics_copbot", 50 ],
         [ "schematics_eyebot", 50 ],
         [ "schematics_riotbot", 50 ],
-        [ "fcl_schematics_molebot", 20 ]
+        [ "schematics_molebot", 20 ]
       ]
     }
   },

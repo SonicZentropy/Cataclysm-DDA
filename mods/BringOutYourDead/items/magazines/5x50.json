@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_5x50_100_mag",
+    "id": "5x50_100_mag",
     "copy-from": "stanag30",
     "looks_like": "mp5mag",
     "type": "ITEM",
@@ -13,13 +13,13 @@
     "price_postapoc": "7 USD 50 cent",
     "material": [ "superalloy", "plastic" ],
     "color": "dark_gray",
-    "ammo_type": [ "fcl_5x50" ],
+    "ammo_type": [ "5x50" ],
     "reload_time": 60,
-    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "fcl_5x50": 100 } } ]
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "5x50": 100 } } ]
   },
   {
-    "id": "fcl_5x50_50_mag",
-    "copy-from": "fcl_5x50_100_mag",
+    "id": "5x50_50_mag",
+    "copy-from": "5x50_100_mag",
     "type": "ITEM",
     "subtypes": [ "MAGAZINE" ],
     "name": { "str": "5x50mm 50-round magazine" },
@@ -29,6 +29,6 @@
     "price": "125 USD",
     "price_postapoc": "5 USD",
     "reload_time": 50,
-    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "fcl_5x50": 50 } } ]
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "5x50": 50 } } ]
   }
 ]

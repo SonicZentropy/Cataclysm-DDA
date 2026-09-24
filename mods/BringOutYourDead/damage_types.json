@@ -219,7 +219,7 @@
     "ablative_info": { "order": 999900, "show_type": false }
   },
   {
-    "id": "fcl_laser",
+    "id": "laser",
     "type": "damage_type",
     "physical": true,
     "magic_color": "red",
@@ -228,7 +228,7 @@
     "derived_from": [ "heat", 0.8 ]
   },
   {
-    "id": "fcl_laser",
+    "id": "laser",
     "type": "damage_info_order",
     "info_display": "basic",
     "verb": { "ctxt": "damage_type", "str": "melting" },

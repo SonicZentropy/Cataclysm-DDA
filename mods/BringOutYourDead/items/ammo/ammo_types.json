@@ -1,9 +1,9 @@
 [
   {
     "type": "ammunition_type",
-    "id": "fcl_5x50",
+    "id": "5x50",
     "name": "5x50mm flechette",
-    "default": "fcl_5x50dart"
+    "default": "5x50dart"
   },
   {
     "type": "ammunition_type",
@@ -13,8 +13,8 @@
   },
   {
     "type": "ammunition_type",
-    "id": "fcl_fusion_pellet",
+    "id": "fusion_pellet",
     "name": "fusion pellet",
-    "default": "fcl_fusion_pellet"
+    "default": "fusion_pellet"
   }
 ]

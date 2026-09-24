@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_plating_alloy_aapc-gl",
+    "id": "plating_alloy_aapc-gl",
     "type": "vehicle",
     "name": "Mechanized Infantry Carrier",
     "//": "grenade launcher version",
@@ -29,11 +29,11 @@
       {
         "x": 3,
         "y": -1,
-        "parts": [ "hdframe#vertical_2", "hdroof", "fcl_control_station", "integrated_heater_small", "dashboard" ]
+        "parts": [ "hdframe#vertical_2", "hdroof", "control_station", "integrated_heater_small", "dashboard" ]
       },
       { "x": 3, "y": -2, "parts": [ "hdframe#vertical_left", "hdboard#vertical_left" ] },
       { "x": 3, "y": -2, "parts": [ "plating_superalloy", "wheel_mount_heavy_steerable" ] },
-      { "x": 3, "y": -2, "parts": [ "wheel_armor", "fcl_smart_omnicamera" ] },
+      { "x": 3, "y": -2, "parts": [ "wheel_armor", "smart_omnicamera" ] },
       { "x": 3, "y": -1, "parts": [ "cam_control", "seat" ] },
       { "x": 3, "y": -1, "parts": [ "seatbelt_heavyduty" ] },
       { "x": 3, "y": 0, "parts": [ "hdframe#vertical_2", "stowboard#vertical", "hdroof" ] },
@@ -50,7 +50,7 @@
       { "x": 3, "y": 1, "parts": [ "seat", "seatbelt_heavyduty" ] },
       { "x": 3, "y": 2, "parts": [ "hdframe#vertical_right", "hdboard#vertical_right" ] },
       { "x": 3, "y": 2, "parts": [ "plating_superalloy", "wheel_mount_heavy_steerable" ] },
-      { "x": 3, "y": 2, "parts": [ "wheel_armor", "fcl_smart_omnicamera" ] },
+      { "x": 3, "y": 2, "parts": [ "wheel_armor", "smart_omnicamera" ] },
       { "x": 4, "y": -1, "parts": [ "hdframe#horizontal_2", "plating_superalloy" ] },
       { "x": 4, "y": -2, "parts": [ "hdframe#vertical_T_left", "hdboard#nw" ] },
       { "x": 4, "y": -2, "parts": [ "plating_superalloy" ] },
@@ -80,7 +80,7 @@
       { "x": -2, "y": -1, "parts": [ "hdframe#horizontal_rear", "hdboard#horizontal_rear" ] },
       { "x": -2, "y": -1, "parts": [ "plating_superalloy" ] },
       { "x": -2, "y": -2, "parts": [ "hdframe#sw", "hdboard#sw", "muffler", "plating_superalloy" ] },
-      { "x": -2, "y": 0, "parts": [ "hdframe#horizontal_rear", "hddoor_opaque#rear", "fcl_smart_omnicamera" ] },
+      { "x": -2, "y": 0, "parts": [ "hdframe#horizontal_rear", "hddoor_opaque#rear", "smart_omnicamera" ] },
       { "x": -2, "y": 0, "parts": [ "plating_superalloy" ] },
       { "x": -2, "y": 1, "parts": [ "hdframe#horizontal_rear", "hdboard#horizontal_rear" ] },
       { "x": -2, "y": 1, "parts": [ "plating_superalloy" ] },
@@ -107,7 +107,7 @@
     ]
   },
   {
-    "id": "fcl_plating_alloy_aapc-mg",
+    "id": "plating_alloy_aapc-mg",
     "type": "vehicle",
     "name": "Mechanized Infantry Carrier",
     "parts": [
@@ -135,11 +135,11 @@
       {
         "x": 3,
         "y": -1,
-        "parts": [ "hdframe#vertical_2", "hdroof", "fcl_control_station", "integrated_heater_small", "dashboard" ]
+        "parts": [ "hdframe#vertical_2", "hdroof", "control_station", "integrated_heater_small", "dashboard" ]
       },
       { "x": 3, "y": -2, "parts": [ "hdframe#vertical_left", "hdboard#vertical_left" ] },
       { "x": 3, "y": -2, "parts": [ "plating_superalloy", "wheel_mount_heavy_steerable" ] },
-      { "x": 3, "y": -2, "parts": [ "wheel_armor", "fcl_smart_omnicamera" ] },
+      { "x": 3, "y": -2, "parts": [ "wheel_armor", "smart_omnicamera" ] },
       { "x": 3, "y": -1, "parts": [ "cam_control", "seat" ] },
       { "x": 3, "y": -1, "parts": [ "seatbelt_heavyduty" ] },
       { "x": 3, "y": 0, "parts": [ "hdframe#vertical_2", "stowboard#vertical", "hdroof" ] },
@@ -152,7 +152,7 @@
       { "x": 3, "y": 1, "parts": [ "seat", "seatbelt_heavyduty" ] },
       { "x": 3, "y": 2, "parts": [ "hdframe#vertical_right", "hdboard#vertical_right" ] },
       { "x": 3, "y": 2, "parts": [ "plating_superalloy", "wheel_mount_heavy_steerable" ] },
-      { "x": 3, "y": 2, "parts": [ "wheel_armor", "fcl_smart_omnicamera" ] },
+      { "x": 3, "y": 2, "parts": [ "wheel_armor", "smart_omnicamera" ] },
       { "x": 4, "y": -1, "parts": [ "hdframe#horizontal_2", "plating_superalloy" ] },
       { "x": 4, "y": -2, "parts": [ "hdframe#vertical_T_left", "hdboard#nw" ] },
       { "x": 4, "y": -2, "parts": [ "plating_superalloy" ] },
@@ -182,7 +182,7 @@
       { "x": -2, "y": -1, "parts": [ "hdframe#horizontal_rear", "hdboard#horizontal_rear" ] },
       { "x": -2, "y": -1, "parts": [ "plating_superalloy" ] },
       { "x": -2, "y": -2, "parts": [ "hdframe#sw", "hdboard#sw", "muffler", "plating_superalloy" ] },
-      { "x": -2, "y": 0, "parts": [ "hdframe#horizontal_rear", "hddoor_opaque#rear", "fcl_smart_omnicamera" ] },
+      { "x": -2, "y": 0, "parts": [ "hdframe#horizontal_rear", "hddoor_opaque#rear", "smart_omnicamera" ] },
       { "x": -2, "y": 0, "parts": [ "plating_superalloy" ] },
       { "x": -2, "y": 1, "parts": [ "hdframe#horizontal_rear", "hdboard#horizontal_rear" ] },
       { "x": -2, "y": 1, "parts": [ "plating_superalloy" ] },
@@ -209,7 +209,7 @@
     ]
   },
   {
-    "id": "fcl_plating_alloy_apc",
+    "id": "plating_alloy_apc",
     "type": "vehicle",
     "name": "Armored Personnel Carrier",
     "parts": [
@@ -237,11 +237,11 @@
       {
         "x": 3,
         "y": -1,
-        "parts": [ "hdframe#vertical_2", "hdroof", "fcl_control_station", "integrated_heater_small", "dashboard" ]
+        "parts": [ "hdframe#vertical_2", "hdroof", "control_station", "integrated_heater_small", "dashboard" ]
       },
       { "x": 3, "y": -2, "parts": [ "hdframe#vertical_left", "hdboard#vertical_left" ] },
       { "x": 3, "y": -2, "parts": [ "plating_superalloy", "wheel_mount_heavy_steerable" ] },
-      { "x": 3, "y": -2, "parts": [ "wheel_armor", "fcl_smart_omnicamera" ] },
+      { "x": 3, "y": -2, "parts": [ "wheel_armor", "smart_omnicamera" ] },
       { "x": 3, "y": -1, "parts": [ "cam_control", "seat" ] },
       { "x": 3, "y": -1, "parts": [ "seatbelt_heavyduty" ] },
       { "x": 3, "y": 0, "parts": [ "hdframe#vertical_2", "stowboard#vertical", "hdroof" ] },
@@ -254,7 +254,7 @@
       { "x": 3, "y": 1, "parts": [ "seat", "seatbelt_heavyduty" ] },
       { "x": 3, "y": 2, "parts": [ "hdframe#vertical_right", "hdboard#vertical_right" ] },
       { "x": 3, "y": 2, "parts": [ "plating_superalloy", "wheel_mount_heavy_steerable" ] },
-      { "x": 3, "y": 2, "parts": [ "wheel_armor", "fcl_smart_omnicamera" ] },
+      { "x": 3, "y": 2, "parts": [ "wheel_armor", "smart_omnicamera" ] },
       { "x": 4, "y": -1, "parts": [ "hdframe#horizontal_2", "plating_superalloy" ] },
       { "x": 4, "y": -2, "parts": [ "hdframe#vertical_T_left", "hdboard#nw" ] },
       { "x": 4, "y": -2, "parts": [ "plating_superalloy" ] },
@@ -284,7 +284,7 @@
       { "x": -2, "y": -1, "parts": [ "hdframe#horizontal_rear", "hdboard#horizontal_rear" ] },
       { "x": -2, "y": -1, "parts": [ "plating_superalloy" ] },
       { "x": -2, "y": -2, "parts": [ "hdframe#sw", "hdboard#sw", "muffler", "plating_superalloy" ] },
-      { "x": -2, "y": 0, "parts": [ "hdframe#horizontal_rear", "hddoor_opaque#rear", "fcl_smart_omnicamera" ] },
+      { "x": -2, "y": 0, "parts": [ "hdframe#horizontal_rear", "hddoor_opaque#rear", "smart_omnicamera" ] },
       { "x": -2, "y": 0, "parts": [ "plating_superalloy" ] },
       { "x": -2, "y": 1, "parts": [ "hdframe#horizontal_rear", "hdboard#horizontal_rear" ] },
       { "x": -2, "y": 1, "parts": [ "plating_superalloy" ] },
@@ -295,7 +295,7 @@
     "items": [ { "y": -1, "x": 3, "chance": 2, "items": [ "id_military" ] } ]
   },
   {
-    "id": "fcl_plating_alloy_apc-gl",
+    "id": "plating_alloy_apc-gl",
     "type": "vehicle",
     "name": "Armored Personnel Carrier",
     "//": "grenade launcher version",
@@ -325,11 +325,11 @@
       {
         "x": 3,
         "y": -1,
-        "parts": [ "hdframe#vertical_2", "hdroof", "fcl_control_station", "integrated_heater_small", "dashboard" ]
+        "parts": [ "hdframe#vertical_2", "hdroof", "control_station", "integrated_heater_small", "dashboard" ]
       },
       { "x": 3, "y": -2, "parts": [ "hdframe#vertical_left", "hdboard#vertical_left" ] },
       { "x": 3, "y": -2, "parts": [ "plating_superalloy", "wheel_mount_heavy_steerable" ] },
-      { "x": 3, "y": -2, "parts": [ "wheel_armor", "fcl_smart_omnicamera" ] },
+      { "x": 3, "y": -2, "parts": [ "wheel_armor", "smart_omnicamera" ] },
       { "x": 3, "y": -1, "parts": [ "cam_control", "seat" ] },
       { "x": 3, "y": -1, "parts": [ "seatbelt_heavyduty" ] },
       { "x": 3, "y": 0, "parts": [ "hdframe#vertical_2", "stowboard#vertical", "hdroof" ] },
@@ -346,7 +346,7 @@
       { "x": 3, "y": 1, "parts": [ "seat", "seatbelt_heavyduty" ] },
       { "x": 3, "y": 2, "parts": [ "hdframe#vertical_right", "hdboard#vertical_right" ] },
       { "x": 3, "y": 2, "parts": [ "plating_superalloy", "wheel_mount_heavy_steerable" ] },
-      { "x": 3, "y": 2, "parts": [ "wheel_armor", "fcl_smart_omnicamera" ] },
+      { "x": 3, "y": 2, "parts": [ "wheel_armor", "smart_omnicamera" ] },
       { "x": 4, "y": -1, "parts": [ "hdframe#horizontal_2", "plating_superalloy" ] },
       { "x": 4, "y": -2, "parts": [ "hdframe#vertical_T_left", "hdboard#nw" ] },
       { "x": 4, "y": -2, "parts": [ "plating_superalloy" ] },
@@ -376,7 +376,7 @@
       { "x": -2, "y": -1, "parts": [ "hdframe#horizontal_rear", "hdboard#horizontal_rear" ] },
       { "x": -2, "y": -2, "parts": [ "hdframe#sw", "hdboard#sw", "muffler", "plating_superalloy" ] },
       { "x": -2, "y": -1, "parts": [ "plating_superalloy" ] },
-      { "x": -2, "y": 0, "parts": [ "hdframe#horizontal_rear", "hddoor_opaque#rear", "fcl_smart_omnicamera" ] },
+      { "x": -2, "y": 0, "parts": [ "hdframe#horizontal_rear", "hddoor_opaque#rear", "smart_omnicamera" ] },
       { "x": -2, "y": 0, "parts": [ "plating_superalloy" ] },
       { "x": -2, "y": 1, "parts": [ "hdframe#horizontal_rear", "hdboard#horizontal_rear" ] },
       { "x": -2, "y": 1, "parts": [ "plating_superalloy" ] },
@@ -386,7 +386,7 @@
     ]
   },
   {
-    "id": "fcl_plating_alloy_humvee",
+    "id": "plating_alloy_humvee",
     "type": "vehicle",
     "name": "Humvee",
     "blueprint": [
@@ -401,7 +401,7 @@
       {
         "x": 0,
         "y": 0,
-        "parts": [ { "part": "tank", "fuel": "jp8" }, "fcl_control_station", "integrated_heater_small", "dashboard" ]
+        "parts": [ { "part": "tank", "fuel": "jp8" }, "control_station", "integrated_heater_small", "dashboard" ]
       },
       { "x": 0, "y": 0, "parts": [ "horn_big", "seat", "seatbelt" ] },
       { "x": 0, "y": -1, "parts": [ "hdframe#vertical_left", "hddoor#left" ] },
@@ -472,7 +472,7 @@
     ]
   },
   {
-    "id": "fcl_plating_alloy_humvee_gl",
+    "id": "plating_alloy_humvee_gl",
     "type": "vehicle",
     "name": "Humvee",
     "blueprint": [
@@ -487,7 +487,7 @@
       {
         "x": 0,
         "y": 0,
-        "parts": [ { "part": "tank", "fuel": "jp8" }, "fcl_control_station", "integrated_heater_small", "dashboard" ]
+        "parts": [ { "part": "tank", "fuel": "jp8" }, "control_station", "integrated_heater_small", "dashboard" ]
       },
       { "x": 0, "y": 0, "parts": [ "horn_big", "seat", "seatbelt" ] },
       { "x": 0, "y": -1, "parts": [ "hdframe#vertical_left", "hddoor#left" ] },
@@ -557,7 +557,7 @@
     ]
   },
   {
-    "id": "fcl_plating_alloy_humvee_tow",
+    "id": "plating_alloy_humvee_tow",
     "type": "vehicle",
     "name": "Humvee",
     "blueprint": [
@@ -572,7 +572,7 @@
       {
         "x": 0,
         "y": 0,
-        "parts": [ { "part": "tank", "fuel": "jp8" }, "fcl_control_station", "integrated_heater_small", "dashboard" ]
+        "parts": [ { "part": "tank", "fuel": "jp8" }, "control_station", "integrated_heater_small", "dashboard" ]
       },
       { "x": 0, "y": 0, "parts": [ "horn_big", "seat", "seatbelt" ] },
       { "x": 0, "y": -1, "parts": [ "hdframe#vertical_left", "hddoor#left" ] },
@@ -645,7 +645,7 @@
     ]
   },
   {
-    "id": "fcl_plating_alloy_military_cargo_truck",
+    "id": "plating_alloy_military_cargo_truck",
     "type": "vehicle",
     "name": "Military Cargo Truck",
     "blueprint": [
@@ -660,7 +660,7 @@
       {
         "x": 0,
         "y": 0,
-        "parts": [ "hdroof", "seat", "seatbelt", "fcl_control_station", "integrated_heater_small", "dashboard" ]
+        "parts": [ "hdroof", "seat", "seatbelt", "control_station", "integrated_heater_small", "dashboard" ]
       },
       { "x": 0, "y": 0, "parts": [ "horn_big" ] },
       { "x": 0, "y": -1, "parts": [ "hdframe#vertical_left", "hddoor#left" ] },
@@ -747,7 +747,7 @@
     ]
   },
   {
-    "id": "fcl_plating_alloy_military_cargo_truck_b",
+    "id": "plating_alloy_military_cargo_truck_b",
     "type": "vehicle",
     "name": "Military Cargo Truck",
     "blueprint": [
@@ -762,7 +762,7 @@
       {
         "x": 0,
         "y": 0,
-        "parts": [ "hdroof", "seat", "seatbelt", "fcl_control_station", "integrated_heater_small", "dashboard" ]
+        "parts": [ "hdroof", "seat", "seatbelt", "control_station", "integrated_heater_small", "dashboard" ]
       },
       { "x": 0, "y": 0, "parts": [ "horn_big" ] },
       { "x": 0, "y": -1, "parts": [ "hdframe#vertical_left", "hddoor#left" ] },

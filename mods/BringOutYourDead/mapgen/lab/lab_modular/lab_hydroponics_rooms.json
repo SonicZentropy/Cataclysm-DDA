@@ -14,8 +14,8 @@
         "......",
         "HH..HH"
       ],
-      "palettes": [ "lab_common_palette", "fcl_hydroponics_lab_palette" ],
-      "place_loot": [ { "group": "fcl_hydroponics_lab_documents", "x": 2, "y": 1, "chance": 20 } ]
+      "palettes": [ "lab_common_palette", "hydroponics_lab_palette" ],
+      "place_loot": [ { "group": "hydroponics_lab_documents", "x": 2, "y": 1, "chance": 20 } ]
     }
   },
   {
@@ -35,8 +35,8 @@
         ".....|   ",
         "HH.HH|   "
       ],
-      "palettes": [ "lab_common_palette", "fcl_hydroponics_lab_palette" ],
-      "place_loot": [ { "group": "fcl_hydroponics_lab_documents", "x": 0, "y": 1, "chance": 20 } ]
+      "palettes": [ "lab_common_palette", "hydroponics_lab_palette" ],
+      "place_loot": [ { "group": "hydroponics_lab_documents", "x": 0, "y": 1, "chance": 20 } ]
     }
   },
   {
@@ -56,8 +56,8 @@
         "   |.....",
         "   |HH.HH"
       ],
-      "palettes": [ "lab_common_palette", "fcl_hydroponics_lab_palette" ],
-      "place_loot": [ { "group": "fcl_hydroponics_lab_documents", "x": 8, "y": 1, "chance": 20 } ]
+      "palettes": [ "lab_common_palette", "hydroponics_lab_palette" ],
+      "place_loot": [ { "group": "hydroponics_lab_documents", "x": 8, "y": 1, "chance": 20 } ]
     }
   }
 ]

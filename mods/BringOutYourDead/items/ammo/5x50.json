@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_5x50dart",
+    "id": "5x50dart",
     "type": "ITEM",
     "subtypes": [ "AMMO" ],
     "name": { "str": "RA110 5x50mm flechette" },
@@ -14,18 +14,18 @@
     "color": "green",
     "count": 100,
     "stack_size": 45,
-    "ammo_type": "fcl_5x50",
-    "casing": "fcl_5x50_hull",
+    "ammo_type": "5x50",
+    "casing": "5x50_hull",
     "range": 60,
     "damage": { "damage_type": "bullet", "amount": 20, "armor_penetration": 30 },
     "dispersion": 60,
     "recoil": 400,
     "flags": [ "IRREPLACEABLE_CONSUMABLE" ],
-    "effects": [ "COOKOFF", "NEVER_MISFIRES" ]
+    "effects": [ "COOKOFF" ]
   },
   {
-    "id": "fcl_5x50heavy",
-    "copy-from": "fcl_5x50dart",
+    "id": "5x50heavy",
+    "copy-from": "5x50dart",
     "type": "ITEM",
     "subtypes": [ "AMMO" ],
     "name": { "str": "RA119 5x50mm penetrator" },
@@ -37,8 +37,8 @@
     "proportional": { "recoil": 1.1 }
   },
   {
-    "id": "fcl_reloaded_5x50dart",
-    "copy-from": "fcl_5x50dart",
+    "id": "reloaded_5x50dart",
+    "copy-from": "5x50dart",
     "type": "ITEM",
     "subtypes": [ "AMMO" ],
     "name": { "str": "5x50mm flechette, reloaded", "str_pl": "5x50mm flechettes, reloaded" },

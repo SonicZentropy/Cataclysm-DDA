@@ -156,7 +156,7 @@
     "melee_damage": { "bash": 6, "cut": 10 }
   },
   {
-    "id": "fcl_bot_molebot",
+    "id": "bot_molebot",
     "looks_like": "broken_molebot",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],

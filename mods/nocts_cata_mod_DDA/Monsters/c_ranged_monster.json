@@ -85,7 +85,7 @@
     "copy-from": "fake_item",
     "name": { "str": "monster laser gatling" },
     "description": "Used to give Bio-Weapon Apophis a mockup of the laser gatling with a shorter burst size.  This is a bug if you find one of these!",
-    "ammo_effects": [ "NEVER_MISFIRES", "LASER" ],
+    "ammo_effects": [ "LASER" ],
     "flags": [ "NEVER_JAMS" ],
     "skill": "rifle",
     "durability": 10,

@@ -3,25 +3,25 @@
     "type": "monstergroup",
     "id": "GROUP_ZOMBIE_UPGRADE",
     "monsters": [
-      { "monster": "mon_secrozombie_tent", "weight": 8 },
-      { "monster": "mon_secrozombie_blade", "weight": 8 },
-      { "monster": "mon_secrozombie_armored", "weight": 8 },
-      { "monster": "mon_secrozombie_rot", "weight": 8 }
+      { "monster": "mon_secrozombie_tent", "weight": 8, "starts": "28 days" },
+      { "monster": "mon_secrozombie_blade", "weight": 8, "starts": "28 days" },
+      { "monster": "mon_secrozombie_armored", "weight": 8, "starts": "28 days" },
+      { "monster": "mon_secrozombie_rot", "weight": 8, "starts": "28 days" }
     ]
   },
   {
     "id": "GROUP_SWARMERSEGWAY_UPGRADE",
     "type": "monstergroup",
     "monsters": [
-      { "monster": "mon_zombie_mouth", "weight": 75 },
-      { "monster": "mon_zombie_spoder", "weight": 90 },
-      { "monster": "mon_zombie_tendrils", "weight": 100 },
-      { "monster": "mon_zombie_blade", "weight": 85 },
-      { "monster": "mon_zombie_translucent", "weight": 15 },
-      { "monster": "mon_zombie_WALKINGPOTATO", "weight": 25 },
-      { "monster": "mon_zombie_charger", "weight": 25 },
-      { "monster": "mon_zombie_scourge", "weight": 25 },
-      { "monster": "mon_zombie_grubby", "weight": 20 },
+      { "monster": "mon_zombie_mouth", "weight": 75, "starts": "28 days" },
+      { "monster": "mon_zombie_spoder", "weight": 90, "starts": "28 days" },
+      { "monster": "mon_zombie_tendrils", "weight": 100, "starts": "28 days" },
+      { "monster": "mon_zombie_blade", "weight": 85, "starts": "28 days" },
+      { "monster": "mon_zombie_translucent", "weight": 15, "starts": "28 days" },
+      { "monster": "mon_zombie_WALKINGPOTATO", "weight": 25, "starts": "28 days" },
+      { "monster": "mon_zombie_charger", "weight": 25, "starts": "28 days" },
+      { "monster": "mon_zombie_scourge", "weight": 25, "starts": "28 days" },
+      { "monster": "mon_zombie_grubby", "weight": 20, "starts": "28 days" },
       { "monster": "mon_zombie_lick", "weight": 10, "starts": "56 days" },
       { "monster": "mon_zombie_unify", "weight": 10, "starts": "28 days" },
       { "monster": "mon_zombie_bootlegsmoker", "weight": 5, "starts": "28 days" },

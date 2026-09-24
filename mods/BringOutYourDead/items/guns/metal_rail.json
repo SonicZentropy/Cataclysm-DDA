@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_rebar_rifle",
+    "id": "rebar_rifle",
     "looks_like": "hk_g80",
     "type": "ITEM",
     "subtypes": [ "GUN" ],
@@ -34,7 +34,7 @@
     "melee_damage": { "bash": 10 }
   },
   {
-    "id": "fcl_heavy_rail_rifle",
+    "id": "heavy_rail_rifle",
     "looks_like": "hk_g80",
     "type": "ITEM",
     "subtypes": [ "GUN" ],

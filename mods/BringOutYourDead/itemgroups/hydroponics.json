@@ -1,16 +1,16 @@
 [
   {
     "type": "item_group",
-    "id": "fcl_hydroponics_lab_documents",
+    "id": "hydroponics_lab_documents",
     "subtype": "collection",
-    "entries": [ { "item": "fcl_helixwirl_hydroponics_manual" } ]
+    "entries": [ { "item": "helixwirl_hydroponics_manual" } ]
   },
   {
     "type": "item_group",
-    "id": "fcl_hydrop_deconstruct_results",
+    "id": "hydrop_deconstruct_results",
     "subtype": "collection",
     "entries": [
-      { "item": "fcl_hydroponics_core", "count": 1 },
+      { "item": "hydroponics_core", "count": 1 },
       { "item": "pipe", "count": [ 5, 6 ] },
       { "item": "plastic_chunk", "count": 10 },
       { "item": "metal_tank_little", "count": 2 },
@@ -25,10 +25,10 @@
   },
   {
     "type": "item_group",
-    "id": "fcl_hydrop_bash_results",
+    "id": "hydrop_bash_results",
     "subtype": "collection",
     "entries": [
-      { "item": "fcl_hydroponics_core", "count": [ 0, 1 ] },
+      { "item": "hydroponics_core", "count": [ 0, 1 ] },
       { "item": "pipe", "count": [ 2, 4 ] },
       { "item": "plastic_chunk", "count": [ 8, 10 ] },
       { "item": "metal_tank_little", "count": [ 0, 2 ], "damage": [ 1, 3 ] },

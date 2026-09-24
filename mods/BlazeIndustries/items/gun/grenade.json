@@ -19,7 +19,7 @@
     "dispersion": 30,
     "recoil": 225,
     "drop": "40mmEMP_act",
-    "effects": [ "COOKOFF", "NEVER_MISFIRES", "NO_EMBED" ],
+    "effects": [ "COOKOFF", "NO_EMBED" ],
     "melee_damage": { "bash": 5 }
   },
   {

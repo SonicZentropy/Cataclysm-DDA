@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_helixwirl_hydroponics_manual",
+    "id": "helixwirl_hydroponics_manual",
     "type": "ITEM",
     "subtypes": [ "BOOK" ],
     "category": "manuals",

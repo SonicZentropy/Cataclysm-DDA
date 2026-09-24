@@ -1838,9 +1838,12 @@ void Item_factory::finalize_item_blacklist()
 
         // remove any recipes used to craft the migrated item
         // if there's a valid recipe, it will be for the replacement
-        recipe_dictionary::delete_if( [&migrate]( const recipe & r ) {
-            return !r.obsolete && r.result() == migrate.first;
-        } );
+        // but if a mod has reintroduced the migrated item, its recipes are still valid
+        if( !template_list_contains( migrate.first ) ) {
+            recipe_dictionary::delete_if( [&migrate]( const recipe & r ) {
+                return !r.obsolete && r.result() == migrate.first;
+            } );
+        }
 
         // If the default ammo of an ammo_type gets migrated, we migrate all guns using that ammo
         // type to the ammo type of whatever that default ammo was migrated to.

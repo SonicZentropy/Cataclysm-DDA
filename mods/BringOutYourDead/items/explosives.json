@@ -21,7 +21,7 @@
     "damage": { "damage_type": "bash", "amount": 4 },
     "range": 11,
     "dispersion": 14,
-    "effects": ["NEVER_MISFIRES", "NON_FOULING", "ACIDBOMB"],
+    "effects": ["NON_FOULING", "ACIDBOMB"],
     "melee_damage": { "bash": 4 }
   }
 ]

@@ -5,8 +5,30 @@
     "copy-from": "bionics",
     "extend": {
       "items": [
-        { "item": "fcl_bio_neurosoft_aeronautics", "prob": 10 },
-        { "item": "fcl_bio_neurosoft_aircraft_mechanic", "prob": 10 },
+        { "item": "bio_neurosoft_aeronautics", "prob": 10 },
+        { "item": "bio_neurosoft_aircraft_mechanic", "prob": 10 },
+        { "item": "bio_railgun", "prob": 10 }
+      ]
+    }
+  },
+  {
+    "id": "bionics_op",
+    "type": "item_group",
+    "copy-from": "bionics_op",
+    "extend": {
+      "items": [
+     		{ "item": "bio_power_armor_interface", "prob": 10 },            
+      	{ "item": "bio_power_armor_interface_mkII", "prob": 5 },      
+        { "item": "bio_railgun", "prob": 10 }
+      ]
+    }
+  },
+  {
+    "id": "bionics_op2_off",
+    "type": "item_group",
+    "copy-from": "bionics_op2_off",
+    "extend": {
+      "items": [
         { "item": "bio_railgun", "prob": 10 }
       ]
     }
@@ -17,8 +39,8 @@
     "copy-from": "bionics_mil",
     "extend": {
       "items": [
-        { "item": "fcl_bio_neurosoft_aeronautics", "prob": 10 },
-        { "item": "fcl_bio_neurosoft_aircraft_mechanic", "prob": 10 },
+        { "item": "bio_neurosoft_aeronautics", "prob": 10 },
+        { "item": "bio_neurosoft_aircraft_mechanic", "prob": 10 },
         { "item": "bio_railgun", "prob": 10 }
       ]
     }
@@ -51,7 +73,7 @@
     ]
   },
   {
-    "id": "fcl_bionics_power",
+    "id": "bionics_power",
     "type": "item_group",
     "items": [ [ "bio_power_storage_mkII", 1 ], [ "bio_power_storage", 14 ], [ "bio_metabolics", 5 ] ]
   }

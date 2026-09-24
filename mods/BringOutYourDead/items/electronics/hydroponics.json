@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_hydroponics_core",
+    "id": "hydroponics_core",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "hydroponics core" },

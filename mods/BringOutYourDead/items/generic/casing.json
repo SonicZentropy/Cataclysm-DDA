@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_5x50_hull",
+    "id": "5x50_hull",
     "copy-from": "casing",
     "looks_like": "9mm_casing",
     "type": "ITEM",

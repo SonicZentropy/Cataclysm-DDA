@@ -1,7 +1,7 @@
 [
   {
     "type": "effect_type",
-    "id": "fcl_cureall",
+    "id": "cureall",
     "max_duration": "10 s",
     "removes_effects": [
       "bite",

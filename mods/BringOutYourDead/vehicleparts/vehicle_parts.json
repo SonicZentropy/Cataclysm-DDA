@@ -106,7 +106,7 @@
   },
   {
     "type": "vehicle_part",
-    "id": "fcl_control_station",
+    "id": "control_station",
     "name": { "str": "control station" },
     "looks_like": "vehicle_dashboard",
     "categories": [ "operations" ],
@@ -116,7 +116,7 @@
     "durability": 400,
     "description": "A large and complex dashboard mounted with steering controls and several LCD touch screens for controlling vehicle systems.",
     "bonus": 10,
-    "item": "fcl_control_station",
+    "item": "control_station",
     "epower": "-125 W",
     "requirements": {
       "install": { "skills": [ [ "mechanics", 4 ] ], "time": "60 m", "using": [ [ "welding_standard", 5 ] ] },
@@ -146,13 +146,13 @@
   },
   {
     "type": "vehicle_part",
-    "id": "fcl_smart_omnicamera",
+    "id": "smart_omnicamera",
     "copy-from": "omnicam",
     "categories": [ "operations" ],
     "description": "A smart security camera you could connect to a display.  Not only is the field of vision great, but AI technology is also used for image prediction, which greatly improves the clarity of the image.  But its power consumption has also doubled.",
     "durability": 200,
     "bonus": 64,
-    "item": "fcl_smart_omnicamera",
+    "item": "smart_omnicamera",
     "epower": "-20 W",
     "requirements": {
       "install": { "skills": [ [ "mechanics", 4 ] ], "time": "60 m", "using": [ [ "vehicle_screw", 1 ] ] },
@@ -172,12 +172,12 @@
   },
   {
     "type": "vehicle_part",
-    "id": "fcl_smart_omnicamera_reinforced",
-    "copy-from": "fcl_smart_omnicamera",
+    "id": "smart_omnicamera_reinforced",
+    "copy-from": "smart_omnicamera",
     "categories": [ "operations" ],
     "description": "A smart security camera with a cage built around it to protect it from damage without reducing its effectiveness.",
     "durability": 500,
-    "item": "fcl_smart_omnicamera_reinforced",
+    "item": "smart_omnicamera_reinforced",
     "requirements": {
       "install": { "skills": [ [ "mechanics", 4 ] ], "time": "60 m", "using": [ [ "vehicle_screw", 1 ] ] },
       "removal": { "skills": [ [ "mechanics", 2 ] ], "time": "30 m", "using": [ [ "vehicle_screw", 1 ] ] },

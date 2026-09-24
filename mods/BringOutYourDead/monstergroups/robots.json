@@ -9,7 +9,7 @@
   },
   {
     "type": "monstergroup",
-    "id": "FCL_GROUP_ROBOT_CIVIL_SECURITY",
+    "id": "GROUP_ROBOT_CIVIL_SECURITY",
     "default": "mon_copbot",
     "monsters": [
       { "monster": "mon_eyebot", "weight": 40, "cost_multiplier": 40 },

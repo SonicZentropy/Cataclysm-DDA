@@ -72,7 +72,6 @@
 		"price_postapoc": "60 USD",
 		"material": ["flesh", "superalloy"],
 		"ammo_effects": [
-			"NEVER_MISFIRES",
 			"INCENDIARY",
 			"MUZZLE_SMOKE",
 			"PLASMA",
@@ -124,7 +123,6 @@
 		"price_postapoc": "75 USD",
 		"material": ["flesh", "superalloy"],
 		"ammo_effects": [
-			"NEVER_MISFIRES",
 			"INCENDIARY",
 			"MUZZLE_SMOKE",
 			"PLASMA",
@@ -196,7 +194,6 @@
 		"price_postapoc": "75 USD",
 		"material": ["flesh", "superalloy"],
 		"ammo_effects": [
-			"NEVER_MISFIRES",
 			"INCENDIARY",
 			"MUZZLE_SMOKE",
 			"PLASMA",
@@ -266,7 +263,6 @@
 		"price_postapoc": "75 USD",
 		"material": ["flesh", "superalloy"],
 		"ammo_effects": [
-			"NEVER_MISFIRES",
 			"INCENDIARY",
 			"MUZZLE_SMOKE",
 			"PLASMA",
@@ -339,7 +335,6 @@
 		"price_postapoc": "75 USD",
 		"material": ["flesh", "superalloy"],
 		"ammo_effects": [
-			"NEVER_MISFIRES",
 			"INCENDIARY",
 			"MUZZLE_SMOKE",
 			"PLASMA",
@@ -1027,7 +1022,7 @@
 			"DURABLE_MELEE"
 		],
 		"techniques": ["RAPID", "WBLOCK_2", "PRECISE"],
-		"ammo_effects": ["NEVER_MISFIRES"],
+		"ammo_effects": [],
 		"skill": "archery",
 		"min_strength": 7,
 		"ammo": ["arrow"],
@@ -1078,7 +1073,7 @@
 			"WATERPROOF_GUN",
 			"NEVER_JAMS"
 		],
-		"ammo_effects": ["NEVER_MISFIRES"],
+		"ammo_effects": [],
 		"techniques": ["WBLOCK_1"],
 		"skill": "archery",
 		"min_strength": 20,

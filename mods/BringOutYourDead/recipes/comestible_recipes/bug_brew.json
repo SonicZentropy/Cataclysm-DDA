@@ -2,7 +2,7 @@
   {
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
-    "result": "fcl_mealgrub_medium",
+    "result": "mealgrub_medium",
     "id_suffix": "simple",
     "category": "CC_CHEM",
     "subcategory": "CSC_CHEM_CHEMICALS",
@@ -13,7 +13,7 @@
     "autolearn": true,
     "batch_time_factors": [ 80, 4 ],
     "flags": [ "BLIND_HARD", "ALLOW_ROTTEN", "NUTRIENT_OVERRIDE" ],
-    "book_learn": { "fcl_bugbrew_book": { "skill_level": 1 } },
+    "book_learn": { "bugbrew_book": { "skill_level": 1 } },
     "qualities": [ { "id": "BOIL", "level": 1 }, { "id": "CHEM", "level": 2 }, { "id": "CUT", "level": 2 } ],
     "tools": [ [ [ "surface_heat", 10, "LIST" ] ] ],
     "components": [
@@ -36,14 +36,14 @@
     "time": "5 m",
     "autolearn": true,
     "batch_time_factors": [ 80, 4 ],
-    "book_learn": { "fcl_bugbrew_book": { "skill_level": 1 } },
+    "book_learn": { "bugbrew_book": { "skill_level": 1 } },
     "flags": [ "BLIND_HARD" ],
-    "components": [ [ [ "fcl_mealgrub_spores", 1 ] ], [ [ "fcl_mealgrub_medium", 5 ] ] ]
+    "components": [ [ [ "mealgrub_spores", 1 ] ], [ [ "mealgrub_medium", 5 ] ] ]
   },
   {
     "type": "recipe",
     "activity_level": "LIGHT_EXERCISE",
-    "result": "fcl_mealgrubs",
+    "result": "mealgrubs",
     "id_suffix": "simple",
     "category": "CC_CHEM",
     "subcategory": "CSC_CHEM_CHEMICALS",
@@ -53,8 +53,8 @@
     "time": "5 m",
     "autolearn": true,
     "batch_time_factors": [ 80, 4 ],
-    "book_learn": { "fcl_bugbrew_book": { "skill_level": 1 } },
+    "book_learn": { "bugbrew_book": { "skill_level": 1 } },
     "flags": [ "BLIND_HARD" ],
-    "components": [ [ [ "water", 6 ], [ "water_clean", 6 ] ], [ [ "fcl_mealgrub_jelly", 5 ] ] ]
+    "components": [ [ [ "water", 6 ], [ "water_clean", 6 ] ], [ [ "mealgrub_jelly", 5 ] ] ]
   }
 ]

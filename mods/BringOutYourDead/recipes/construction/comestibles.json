@@ -11,7 +11,7 @@
     "use_action": {
       "type": "consume_drug",
       "activation_message": "You feel AMAZING!",
-      "effects": [ { "id": "panacea", "duration": "1 m" }, { "id": "cureall" }, { "id": "fcl_cureall", "duration": "1 m" } ],
+      "effects": [ { "id": "panacea", "duration": "1 m" }, { "id": "cureall" }, { "id": "cureall", "duration": "1 m" } ],
       "damage_over_time": [
         {
           "damage_type": "pure",

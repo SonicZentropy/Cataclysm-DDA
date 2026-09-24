@@ -24,7 +24,7 @@
     "copy-from": "schematics_generic"
   },
   {
-    "id": "fcl_schematics_molebot",
+    "id": "schematics_molebot",
     "type": "ITEM",
     "subtypes": [ "BOOK" ],
     "name": { "str_sp": "miner bot schematics" },

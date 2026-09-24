@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_bugbrew_book",
+    "id": "bugbrew_book",
     "type": "ITEM",
     "subtypes": [ "BOOK" ],
     "category": "manuals",

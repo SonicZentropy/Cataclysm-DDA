@@ -61,15 +61,15 @@
     "type": "vehicle_group",
     "id": "military_vehicles",
     "vehicles": [
-      [ "fcl_plating_alloy_military_cargo_truck", 100 ],
-      [ "fcl_plating_alloy_military_cargo_truck_b", 100 ],
-      [ "fcl_plating_alloy_humvee", 50 ],
-      [ "fcl_plating_alloy_humvee_gl", 25 ],
-      [ "fcl_plating_alloy_humvee_tow", 12 ],
-      [ "fcl_plating_alloy_apc", 50 ],
-      [ "fcl_plating_alloy_apc-gl", 25 ],
-      [ "fcl_plating_alloy_aapc-mg", 25 ],
-      [ "fcl_plating_alloy_aapc-gl", 12 ]
+      [ "plating_alloy_military_cargo_truck", 100 ],
+      [ "plating_alloy_military_cargo_truck_b", 100 ],
+      [ "plating_alloy_humvee", 50 ],
+      [ "plating_alloy_humvee_gl", 25 ],
+      [ "plating_alloy_humvee_tow", 12 ],
+      [ "plating_alloy_apc", 50 ],
+      [ "plating_alloy_apc-gl", 25 ],
+      [ "plating_alloy_aapc-mg", 25 ],
+      [ "plating_alloy_aapc-gl", 12 ]
     ]
   }
 ]

@@ -1,6 +1,6 @@
 [
   {
-    "id": "fcl_rm298",
+    "id": "rm298",
     "type": "ITEM",
     "subtypes": [ "GUN" ],
     "reload_noise_volume": 10,
@@ -36,10 +36,10 @@
       [ "stock accessory", 1 ]
     ],
     "flags": [ "WATERPROOF_GUN", "NEVER_JAMS" ],
-    "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "fcl_8x40_500_mag", "fcl_8x40_250_mag" ] } ]
+    "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "8x40_500_mag", "8x40_250_mag" ] } ]
   },
   {
-    "id": "fcl_rm614_lmg",
+    "id": "rm614_lmg",
     "type": "ITEM",
     "subtypes": [ "GUN" ],
     "reload_noise_volume": 10,
@@ -80,7 +80,7 @@
       [ "stock accessory", 1 ],
       [ "underbarrel", 1 ]
     ],
-    "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "fcl_8x40_250_mag", "fcl_8x40_500_mag" ] } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE_WELL", "item_restriction": [ "8x40_250_mag", "8x40_500_mag" ] } ],
     "melee_damage": { "bash": 12 }
   }
 ]
