@@ -452,11 +452,19 @@ bool trade_holder_contains_item( const Character &character, const item &entry,
     if( slot == "worn" ) {
         return character.is_worn( entry );
     }
+    const std::vector<item *> parents = character.parents( entry );
     if( slot == "contained" ) {
-        return !character.parents( entry ).empty();
+        return !parents.empty();
     }
-    return !character.is_wielding( entry ) && !character.is_worn( entry ) &&
-           character.parents( entry ).empty();
+    // Character::inv was removed upstream; carried Items now live inside pockets
+    // of worn/wielded Items, so a top level inventory Item is a direct pocket
+    // member of a worn or wielded Item.
+    if( character.is_wielding( entry ) || character.is_worn( entry ) ||
+        parents.empty() ) {
+        return false;
+    }
+    return character.is_worn( *parents.front() ) ||
+           character.is_wielding( *parents.front() );
 }
 
 bool same_trade_locator( const game_handle_locator &lhs,

@@ -458,6 +458,53 @@ std::optional<item_location> exact_character_item_location(
     return result;
 }
 
+// Character::inv was removed upstream; carried Items now live inside pockets of
+// worn/wielded Items.  A "top level" inventory Item is therefore a direct pocket
+// member of a worn or wielded Item.
+bool is_character_inventory_item( Character &character, const item &target )
+{
+    if( character.is_worn( target ) || character.is_wielding( target ) ) {
+        return false;
+    }
+    const std::vector<item *> parents = character.parents( target );
+    if( parents.empty() ) {
+        return false;
+    }
+    return character.is_worn( *parents.front() ) ||
+           character.is_wielding( *parents.front() );
+}
+
+// Replacement for the removed inventory::add_item( ..., false, false, false )
+// contract.  Inserts directly into a Character pocket without restacking so the
+// exact transferred Item identity (UID) is preserved even when a compatible
+// stack already exists.  Returns an invalid location when no pocket accepts it;
+// on success the source is consumed to match the old move contract, and on
+// failure the source is left untouched so callers can roll back safely.
+item_location insert_character_inventory_item( Character &character, item &it,
+        const item *avoid = nullptr )
+{
+    if( it.is_null() ) {
+        return item_location::nowhere;
+    }
+    character.invalidate_inventory_validity_cache();
+    character.invalidate_leak_level_cache();
+    std::pair<item_location, item_pocket *> pocket =
+        character.best_pocket( it, avoid, false );
+    if( pocket.second == nullptr ) {
+        return item_location::nowhere;
+    }
+    // best_pocket already validated containment; move the Item in directly so its
+    // UID survives (copying an item generates a fresh UID).  This also avoids the
+    // restacking that item_pocket::add would perform, preserving the exact Item.
+    std::list<item> &contents = pocket.second->edit_contents();
+    contents.push_front( std::move( it ) );
+    item *inserted = &contents.front();
+    pocket.first.on_contents_changed();
+    pocket.second->on_contents_changed();
+    character.invalidate_crafting_inventory();
+    return item_location( pocket.first, inserted );
+}
+
 std::optional<game_handle_error> resolve_item_holder(
     const item_holder_descriptor &descriptor,
     const game_handle_runtime &runtime_generation,
@@ -490,9 +537,7 @@ std::optional<game_handle_error> resolve_item_holder(
                 ( descriptor.slot == "worn" &&
                   result.character->is_worn( *target ) ) ||
                 ( descriptor.slot == "inventory" &&
-                  !result.character->is_wielding( *target ) &&
-                  !result.character->is_worn( *target ) &&
-                  result.character->parents( *target ).empty() );
+                  is_character_inventory_item( *result.character, *target ) );
             if( !slot_matches ) {
                 return game_handle_error{
                     "wrong_holder",
@@ -688,22 +733,18 @@ std::optional<game_handle_error> build_item_query_root(
                 }
             }
         } else {
-            for( std::list<item> *stack : character.inv->slice() ) {
-                if( stack == nullptr ) {
+            for( item_location location : character.all_items_loc() ) {
+                item *entry = location.get_item();
+                if( entry == nullptr || entry->is_null() ) {
                     return game_handle_error{
                         "traversal_invalid",
-                        "Character inventory returned a null item stack"
+                        "Character inventory returned a null Item"
                     };
                 }
-                for( item &entry : *stack ) {
-                    if( entry.is_null() ) {
-                        return game_handle_error{
-                            "traversal_invalid",
-                            "Character inventory returned a null Item"
-                        };
-                    }
-                    result.roots.push_back( &entry );
+                if( !is_character_inventory_item( character, *entry ) ) {
+                    continue;
                 }
+                result.roots.push_back( entry );
             }
         }
     } else if( descriptor.kind == item_holder_kind::map_tile ) {
@@ -5118,10 +5159,20 @@ std::optional<game_handle_error> insert_equipment_item_into_inventory(
             "The equipment destination cannot accept the complete Item"
         };
     }
-    item &result = destination.inv->add_item(
-                       std::move( value ), false, false, false );
-    result.on_pickup( destination );
-    inserted = &result;
+    item_location location = insert_character_inventory_item(
+                                 destination, value );
+    item *result = location.get_item();
+    if( result == nullptr || result->is_null() ) {
+        if( location ) {
+            location.remove_item();
+        }
+        return game_handle_error{
+            "destination_rejected",
+            "The equipment destination cannot accept the complete Item"
+        };
+    }
+    result->on_pickup( destination );
+    inserted = result;
     return std::nullopt;
 }
 
@@ -5873,14 +5924,14 @@ std::optional<game_handle_error> insert_owned_trade_item(
     }
 
     Character &character = *destination.character;
-    // add_item(..., should_stack=false) preserves the exact transferred UID even
-    // when compatible stacks already exist. They are not capacity failures.
+    // The pocket insert preserves the exact transferred UID even when compatible
+    // stacks already exist. They are not capacity failures.
     const std::int64_t expected_uid = value.uid().get_value();
-    item &result = character.inv->add_item(
-                       std::move( value ), false, false, false );
-    item_location location( character, &result );
-    if( !location || result.is_null() ||
-        result.uid().get_value() != expected_uid ) {
+    item_location location = insert_character_inventory_item(
+                                 character, value );
+    item *result = location.get_item();
+    if( !location || result == nullptr || result->is_null() ||
+        result->uid().get_value() != expected_uid ) {
         if( location ) {
             location.remove_item();
         }
@@ -5890,10 +5941,10 @@ std::optional<game_handle_error> insert_owned_trade_item(
         };
     }
     if( notify_pickup ) {
-        result.on_pickup( character );
+        result->on_pickup( character );
     }
     inserted.character = &character;
-    inserted.value = &result;
+    inserted.value = result;
     inserted.location = location;
     return std::nullopt;
 }
@@ -6658,9 +6709,11 @@ std::optional<game_handle_error> stage_platform_recipe_items(
                 }
                 continue;
             }
-            item &restored_item = it->character->inv->add_item(
-                                      std::move( it->extracted ), false, false, false );
-            restored = restored && !restored_item.is_null();
+            item_location restored_item = insert_character_inventory_item(
+                                              *it->character, it->extracted );
+            restored = restored && restored_item &&
+                       restored_item.get_item() != nullptr &&
+                       !restored_item.get_item()->is_null();
         }
         return restored;
     };
@@ -6721,9 +6774,11 @@ std::optional<game_handle_error> stage_platform_recipe_items(
                 }
                 continue;
             }
-            item &restored_item = it->character->inv->add_item(
-                                      std::move( it->extracted ), false, false, false );
-            restored = restored && !restored_item.is_null();
+            item_location restored_item = insert_character_inventory_item(
+                                              *it->character, it->extracted );
+            restored = restored && restored_item &&
+                       restored_item.get_item() != nullptr &&
+                       !restored_item.get_item()->is_null();
         }
         bump_item_query_mutation_epoch();
         return restored;
@@ -6764,9 +6819,8 @@ std::optional<game_handle_error> restore_platform_recipe_item(
         };
     }
     const std::int64_t expected_uid = restored.uid().get_value();
-    item &inserted = character->inv->add_item(
-                         std::move( restored ), false, false, false );
-    item_location location( *character, &inserted );
+    item_location location = insert_character_inventory_item(
+                                 *character, restored );
     if( !location || location.get_item() == nullptr ||
         location.get_item()->uid().get_value() != expected_uid ) {
         if( location ) {
@@ -6875,9 +6929,8 @@ std::optional<game_handle_error> insert_platform_recipe_outputs(
     locations.reserve( outputs.size() );
     for( item &output : outputs ) {
         const std::int64_t expected_uid = output.uid().get_value();
-        item &inserted = character->inv->add_item(
-                             std::move( output ), false, false, false );
-        item_location location( *character, &inserted );
+        item_location location = insert_character_inventory_item(
+                                     *character, output );
         if( !location || location.get_item() == nullptr ||
             location.get_item()->uid().get_value() != expected_uid ) {
             if( location ) {
