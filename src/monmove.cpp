@@ -1911,7 +1911,7 @@ int monster::calc_movecost( const map &here, const tripoint_bub_ms &from,
                          terrain.has_flag( ter_furn_flag::TFLAG_DIFFICULT_Z ) ) ) {
                 if( climbs() || force ) {
                     cost += furniture.movecost * get_climb_mod();
-                } else if( where == to ) {
+                } else if( where == from || where == to ) {
                     cost += furniture.movecost;
                 } else {
                     debugmsg( "%s cannot climb over %s. monster::calc_movecost expects to "

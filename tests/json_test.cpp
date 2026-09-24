@@ -191,7 +191,7 @@ TEST_CASE( "serialize_set", "[json]" )
 }
 
 template<typename Matcher>
-static void test_translation_text_style_check( Matcher &&matcher, const std::string &json )
+static void test_translation_plural_check( Matcher &&matcher, const std::string &json )
 {
     JsonValue jsin = json_loader::from_string( json );
     translation trans;
@@ -202,7 +202,7 @@ static void test_translation_text_style_check( Matcher &&matcher, const std::str
 }
 
 template<typename Matcher>
-static void test_pl_translation_text_style_check( Matcher &&matcher, const std::string &json )
+static void test_pl_translation_plural_check( Matcher &&matcher, const std::string &json )
 {
     JsonValue jsin = json_loader::from_string( json );
     translation trans( translation::plural_tag {} );
@@ -212,10 +212,9 @@ static void test_pl_translation_text_style_check( Matcher &&matcher, const std::
     CHECK_THAT( dmsg, matcher );
 }
 
-TEST_CASE( "translation_text_style_check", "[json][translation]" )
+TEST_CASE( "translation_plural_form_check", "[json][translation]" )
 {
-    // this test case is mainly for checking the format of debug messages.
-    // the text style check itself is tested in the lit test of clang-tidy.
+    // this test case checks the format of debug messages for plural form checks.
     restore_on_out_of_scope restore_error_log_format( error_log_format );
     restore_on_out_of_scope restore_check_plural( check_plural );
     restore_on_out_of_scope error_colors( json_error_output_colors );
@@ -224,87 +223,8 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
     json_error_output_colors = json_error_output_colors_t::no_colors;
 
     // NOLINTBEGIN(cata-text-style)
-    // string, ascii
-    test_translation_text_style_check(
-        Catch::Matchers::Equals(
-            R"((json-error))" "\n"
-            R"(Json error: file <unknown source file>, at line 1, character 5:)" "\n"
-            R"(insufficient spaces at this location.  2 required, but only 1 found.)"
-            "\n"
-            R"(    Suggested fix: insert " ")" "\n"
-            R"(    At the following position (marked with caret))" "\n"
-            R"()" "\n"
-            R"("foo. bar.")" "\n"
-            R"(   ▲▲▲)" "\n" ),
-        R"("foo. bar.")" );
-    // string, unicode
-    test_translation_text_style_check(
-        Catch::Matchers::Equals(
-            R"((json-error))" "\n"
-            R"(Json error: file <unknown source file>, at line 1, character 8:)" "\n"
-            R"(insufficient spaces at this location.  2 required, but only 1 found.)"
-            "\n"
-            R"(    Suggested fix: insert " ")" "\n"
-            R"(    At the following position (marked with caret))" "\n"
-            R"()" "\n"
-            R"("…foo. bar.")" "\n"
-            R"(    ▲▲▲)" "\n" ),
-        R"("…foo. bar.")" );
-    // string, escape sequence
-    test_translation_text_style_check(
-        Catch::Matchers::Equals(
-            R"((json-error))" "\n"
-            R"(Json error: file <unknown source file>, at line 1, character 11:)" "\n"
-            R"(insufficient spaces at this location.  2 required, but only 1 found.)"
-            "\n"
-            R"(    Suggested fix: insert " ")" "\n"
-            R"(    At the following position (marked with caret))" "\n"
-            R"()" "\n"
-            R"("\u2026foo. bar.")" "\n"
-            R"(         ▲▲▲)" "\n" ),
-        R"("\u2026foo. bar.")" );
-    // object, ascii
-    test_translation_text_style_check(
-        Catch::Matchers::Equals(
-            R"((json-error))" "\n"
-            R"(Json error: file <unknown source file>, at line 1, character 13:)" "\n"
-            R"(insufficient spaces at this location.  2 required, but only 1 found.)"
-            "\n"
-            R"(    Suggested fix: insert " ")" "\n"
-            R"(    At the following position (marked with caret))" "\n"
-            R"()" "\n"
-            R"({"str": "foo. bar."})" "\n"
-            R"(           ▲▲▲)" "\n" ),
-        R"({"str": "foo. bar."})" );
-    // object, unicode
-    test_translation_text_style_check(
-        Catch::Matchers::Equals(
-            R"((json-error))" "\n"
-            R"(Json error: file <unknown source file>, at line 1, character 16:)" "\n"
-            R"(insufficient spaces at this location.  2 required, but only 1 found.)"
-            "\n"
-            R"(    Suggested fix: insert " ")" "\n"
-            R"(    At the following position (marked with caret))" "\n"
-            R"()" "\n"
-            R"({"str": "…foo. bar."})" "\n"
-            R"(            ▲▲▲)" "\n" ),
-        R"({"str": "…foo. bar."})" );
-    // object, escape sequence
-    test_translation_text_style_check(
-        Catch::Matchers::Equals(
-            R"((json-error))" "\n"
-            R"(Json error: file <unknown source file>, at line 1, character 19:)" "\n"
-            R"(insufficient spaces at this location.  2 required, but only 1 found.)"
-            "\n"
-            R"(    Suggested fix: insert " ")" "\n"
-            R"(    At the following position (marked with caret))" "\n"
-            R"()" "\n"
-            R"({"str": "\u2026foo. bar."})" "\n"
-            R"(                 ▲▲▲)" "\n" ),
-        R"({"str": "\u2026foo. bar."})" );
-
     // test unexpected plural forms
-    test_translation_text_style_check(
+    test_translation_plural_check(
         Catch::Matchers::Equals(
             R"((json-error))" "\n"
             R"(Json error: file <unknown source file>, at line 1, character 11:)" "\n"
@@ -313,7 +233,7 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
             R"({"str_sp": "foo"})" "\n"
             R"(         ▲▲▲)" "\n" ),
         R"({"str_sp": "foo"})" );
-    test_translation_text_style_check(
+    test_translation_plural_check(
         Catch::Matchers::Equals(
             R"((json-error))" "\n"
             R"(Json error: file <unknown source file>, at line 1, character 25:)" "\n"
@@ -324,17 +244,17 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
         R"({"str": "foo", "str_pl": "foo"})" );
 
     // test plural forms
-    test_translation_text_style_check(
+    test_translation_plural_check(
         Catch::Matchers::Equals( "" ),
         R"("box")" );
-    test_translation_text_style_check(
+    test_translation_plural_check(
         Catch::Matchers::Equals( "" ),
         R"({"str": "box"})" );
 
-    test_pl_translation_text_style_check(
+    test_pl_translation_plural_check(
         Catch::Matchers::Equals( "" ),
         R"("bar")" );
-    test_pl_translation_text_style_check(
+    test_pl_translation_plural_check(
         Catch::Matchers::Equals(
             R"((json-error))" "\n"
             R"(Json error: <unknown source file>:EOF:)" "\n"
@@ -343,10 +263,10 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
             R"('str_pl', or 'str_sp' if the singular and plural forms are the same.)" ),
         R"("box")" );
 
-    test_pl_translation_text_style_check(
+    test_pl_translation_plural_check(
         Catch::Matchers::Equals( "" ),
         R"({"str": "bar"})" );
-    test_pl_translation_text_style_check(
+    test_pl_translation_plural_check(
         Catch::Matchers::Equals(
             R"((json-error))" "\n"
             R"(Json error: file <unknown source file>, at line 1, character 8:)" "\n"
@@ -358,14 +278,14 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
             R"({"str": "box"})" "\n"
             R"(      ▲▲▲)" "\n" ),
         R"({"str": "box"})" );
-    test_pl_translation_text_style_check(
+    test_pl_translation_plural_check(
         Catch::Matchers::Equals( "" ),
         R"({"str_sp": "bar"})" );
-    test_pl_translation_text_style_check(
+    test_pl_translation_plural_check(
         Catch::Matchers::Equals( "" ),
         R"({"str_sp": "box"})" );
 
-    test_pl_translation_text_style_check(
+    test_pl_translation_plural_check(
         Catch::Matchers::Equals(
             R"((json-error))" "\n"
             R"(Json error: file <unknown source file>, at line 1, character 25:)" "\n"
@@ -375,7 +295,7 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
             R"({"str": "bar", "str_pl": "bars"})" "\n"
             R"(                       ▲▲▲)" "\n" ),
         R"({"str": "bar", "str_pl": "bars"})" );
-    test_pl_translation_text_style_check(
+    test_pl_translation_plural_check(
         Catch::Matchers::Equals(
             R"((json-error))" "\n"
             R"(Json error: file <unknown source file>, at line 1, character 25:)" "\n"
@@ -385,37 +305,23 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
             R"({"str": "bar", "str_pl": "bar"})" "\n"
             R"(                       ▲▲▲)" "\n" ),
         R"({"str": "bar", "str_pl": "bar"})" );
-    test_pl_translation_text_style_check(
+    test_pl_translation_plural_check(
         Catch::Matchers::Equals( "" ),
         R"({"str": "box", "str_pl": "boxs"})" );
-    test_pl_translation_text_style_check(
+    test_pl_translation_plural_check(
         Catch::Matchers::Equals( "" ),
         R"({"str": "box", "str_pl": "boxes"})" );
-
-    // ensure nolint member suppresses text style check
-    test_translation_text_style_check(
-        Catch::Matchers::Equals( "" ),
-        R"~({"str": "foo. bar", "//NOLINT(cata-text-style)": "blah"})~" );
-    test_pl_translation_text_style_check(
-        Catch::Matchers::Equals( "" ),
-        R"~({"str": "box", "//NOLINT(cata-text-style)": "blah"})~" );
-    test_pl_translation_text_style_check(
-        Catch::Matchers::Equals( "" ),
-        R"~({"str": "bar", "str_pl": "bars", "//NOLINT(cata-text-style)": "blah"})~" );
-    test_pl_translation_text_style_check(
-        Catch::Matchers::Equals( "" ),
-        R"~({"str": "bar", "str_pl": "bar", "//NOLINT(cata-text-style)": "blah"})~" );
 
     {
         restore_on_out_of_scope restore_check_plural_2( check_plural );
         check_plural = check_plural_t::none;
-        test_pl_translation_text_style_check(
+        test_pl_translation_plural_check(
             Catch::Matchers::Equals( "" ),
             R"("box")" );
-        test_pl_translation_text_style_check(
+        test_pl_translation_plural_check(
             Catch::Matchers::Equals( "" ),
             R"({"str": "box"})" );
-        test_pl_translation_text_style_check(
+        test_pl_translation_plural_check(
             Catch::Matchers::Equals(
                 R"((json-error))" "\n"
                 R"(Json error: file <unknown source file>, at line 1, character 25:)" "\n"
@@ -424,7 +330,7 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
                 R"({"str": "bar", "str_pl": "bars"})" "\n"
                 R"(                       ▲▲▲)" "\n" ),
             R"({"str": "bar", "str_pl": "bars"})" );
-        test_pl_translation_text_style_check(
+        test_pl_translation_plural_check(
             Catch::Matchers::Equals(
                 R"((json-error))" "\n"
                 R"(Json error: file <unknown source file>, at line 1, character 25:)" "\n"
@@ -434,7 +340,7 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
                 R"({"str": "bar", "str_pl": "bar"})" "\n"
                 R"(                       ▲▲▲)" "\n" ),
             R"({"str": "bar", "str_pl": "bar"})" );
-        test_translation_text_style_check(
+        test_translation_plural_check(
             Catch::Matchers::Equals(
                 R"((json-error))" "\n"
                 R"(Json error: file <unknown source file>, at line 1, character 11:)" "\n"
@@ -443,7 +349,7 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
                 R"({"str_sp": "foo"})" "\n"
                 R"(         ▲▲▲)" "\n" ),
             R"({"str_sp": "foo"})" );
-        test_translation_text_style_check(
+        test_translation_plural_check(
             Catch::Matchers::Equals(
                 R"((json-error))" "\n"
                 R"(Json error: file <unknown source file>, at line 1, character 25:)" "\n"
@@ -452,101 +358,6 @@ TEST_CASE( "translation_text_style_check", "[json][translation]" )
                 R"({"str": "foo", "str_pl": "foo"})" "\n"
                 R"(                       ▲▲▲)" "\n" ),
             R"({"str": "foo", "str_pl": "foo"})" );
-        test_translation_text_style_check(
-            Catch::Matchers::Equals(
-                R"((json-error))" "\n"
-                R"(Json error: file <unknown source file>, at line 1, character 5:)" "\n"
-                R"(insufficient spaces at this location.  2 required, but only 1 found.)"
-                "\n"
-                R"(    Suggested fix: insert " ")" "\n"
-                R"(    At the following position (marked with caret))" "\n"
-                R"()" "\n"
-                R"("foo. bar.")" "\n"
-                R"(   ▲▲▲)" "\n" ),
-            R"("foo. bar.")" );
-    }
-
-    // ensure sentence text style check is disabled when plural form is enabled
-    test_pl_translation_text_style_check(
-        Catch::Matchers::Equals( "" ),
-        R"("foo. bar")" );
-    test_pl_translation_text_style_check(
-        Catch::Matchers::Equals( "" ),
-        R"({"str": "foo. bar"})" );
-    test_pl_translation_text_style_check(
-        Catch::Matchers::Equals( "" ),
-        R"({"str": "foo. bar", "str_pl": "foo. baz"})" );
-    test_pl_translation_text_style_check(
-        Catch::Matchers::Equals( "" ),
-        R"({"str_sp": "foo. bar"})" );
-    // NOLINTEND(cata-text-style)
-}
-
-TEST_CASE( "translation_text_style_check_error_recovery", "[json][translation]" )
-{
-    restore_on_out_of_scope restore_error_log_format( error_log_format );
-    restore_on_out_of_scope error_colors( json_error_output_colors );
-    error_log_format = error_log_format_t::human_readable;
-    json_error_output_colors = json_error_output_colors_t::no_colors;
-
-    // NOLINTBEGIN(cata-text-style)
-    SECTION( "string" ) {
-        const std::string json =
-            R"([)" "\n"
-            R"(  "foo. bar.",)" "\n"
-            R"(  "foobar")" "\n"
-            R"(])" "\n";
-        JsonArray ja = json_loader::from_string( json );
-        translation trans;
-        const std::string dmsg = capture_debugmsg_during( [&]() {
-            ja.read_next( trans );
-        } );
-        // check that the correct debug message is shown
-        CHECK_THAT(
-            dmsg,
-            Catch::Matchers::Equals(
-                R"((json-error))" "\n"
-                R"(Json error: file <unknown source file>, at line 2, character 7:)" "\n"
-                R"(insufficient spaces at this location.  2 required, but only 1 found.)"
-                "\n"
-                R"(    Suggested fix: insert " ")" "\n"
-                R"(    At the following position (marked with caret))" "\n"
-                R"()" "\n"
-                R"([)" "\n"
-                R"(  "foo. bar.",)" "\n"
-                R"(     ▲▲▲)" "\n"
-                R"(  "foobar")" "\n"
-                R"(])" "\n\n" ) );
-    }
-
-    SECTION( "object" ) {
-        const std::string json =
-            R"([)" "\n"
-            R"(  { "str": "foo. bar." },)" "\n"
-            R"(  "foobar")" "\n"
-            R"(])" "\n";
-        JsonArray ja = json_loader::from_string( json );
-        JsonValue jv = ja.next_value();
-        translation trans;
-        const std::string dmsg = capture_debugmsg_during( [&]() {
-            jv.read( trans );
-        } );
-        // check that the correct debug message is shown
-        CHECK_THAT(
-            dmsg,
-            Catch::Matchers::Equals(
-                R"((json-error))" "\n"
-                R"(Json error: file <unknown source file>, at line 2, character 16:)" "\n"
-                R"(insufficient spaces at this location.  2 required, but only 1 found.)"
-                "\n"
-                R"(    Suggested fix: insert " ")" "\n"
-                R"(    At the following position (marked with caret))" "\n"
-                R"()" "\n"
-                R"([)" "\n"
-                R"(  { "str": "foo. bar." },)" "\n"
-                R"(              ▲▲▲)" "\n"
-                R"(  "foobar")" "\n"
-                R"(])" "\n\n" ) );
     }
     // NOLINTEND(cata-text-style)
 }

@@ -130,26 +130,13 @@ void translation::deserialize( const JsonValue &jsin )
         cached_translation = nullptr;
 
         ctxt = nullptr;
-#ifndef CATA_IN_TOOL
-        const bool check_style = test_mode;
-#else
-        const bool check_style = false;
-#endif
-        if( raw_pl || !check_style ) {
-            // strings with plural forms are currently only simple names, and
-            // need no text style check.
-            raw = jsin.get_string();
-        } else {
-            // We know it's a string, we need to save the offset after the string.
-            raw = text_style_check_reader( text_style_check_reader::allow_object::no )
-                  .get_next( jsin );
-        }
+        raw = jsin.get_string();
         // if plural form is enabled
         if( raw_pl ) {
             const std::pair<bool, std::string> suggested_pl = possible_plural_of( raw );
             raw_pl = cata::make_value<std::string>( suggested_pl.second );
 #ifndef CATA_IN_TOOL
-            if( !suggested_pl.first && check_style ) {
+            if( !suggested_pl.first ) {
                 try {
                     jsin.throw_error_after( "Cannot autogenerate plural form.  "
                                             "Please specify the plural form explicitly using "
@@ -197,21 +184,15 @@ void translation::deserialize( const JsonObject &jsobj )
     } else {
         ctxt = nullptr;
     }
-#ifndef CATA_IN_TOOL
-    const bool check_style = test_mode && !jsobj.has_member( "//NOLINT(cata-text-style)" );
-#else
-    const bool check_style = false;
-#endif
     if( jsobj.has_member( "str_sp" ) ) {
         // same singular and plural forms
-        // strings with plural forms are currently only simple names, and
-        // need no text style check.
+        // strings with plural forms are currently only simple names.
         raw = jsobj.get_string( "str_sp" );
         // if plural form is enabled
         if( raw_pl ) {
             raw_pl = cata::make_value<std::string>( raw );
 #ifndef CATA_IN_TOOL
-            if( check_style ) {
+            if( test_mode ) {
                 try {
                     const std::pair<bool, std::string> suggested_pl = possible_plural_of( raw );
                     if( suggested_pl.first && *raw_pl == suggested_pl.second ) {
@@ -233,20 +214,14 @@ void translation::deserialize( const JsonObject &jsobj )
             }
         }
     } else {
-        if( raw_pl || !check_style ) {
-            // strings with plural forms are currently only simple names, and
-            // need no text style check.
-            raw = jsobj.get_string( "str" );
-        } else {
-            raw = text_style_check_reader( text_style_check_reader::allow_object::no )
-                  .get_next( jsobj.get_member( "str" ) );
-        }
+        // strings with plural forms are currently only simple names.
+        raw = jsobj.get_string( "str" );
         // if plural form is enabled
         if( raw_pl ) {
             if( jsobj.has_member( "str_pl" ) ) {
                 raw_pl = cata::make_value<std::string>( jsobj.get_string( "str_pl" ) );
 #ifndef CATA_IN_TOOL
-                if( check_style ) {
+                if( test_mode ) {
                     try {
                         const std::pair<bool, std::string> suggested_pl = possible_plural_of( raw );
                         if( suggested_pl.first && *raw_pl == suggested_pl.second ) {
@@ -269,7 +244,7 @@ void translation::deserialize( const JsonObject &jsobj )
                 const std::pair<bool, std::string> suggested_pl = possible_plural_of( raw );
                 raw_pl = cata::make_value<std::string>( suggested_pl.second );
 #ifndef CATA_IN_TOOL
-                if( !suggested_pl.first && check_style ) {
+                if( !suggested_pl.first ) {
                     try {
                         jsobj.throw_error_at(
                             "str",
