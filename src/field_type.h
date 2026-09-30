@@ -258,6 +258,9 @@ struct field_type {
         inline bool is_transparent() const {
             return transparent;
         }
+        // Whether the field blocks sight at the given intensity (clamped to the
+        // valid range; intensity <= 0 means the field is absent and thus transparent).
+        bool is_transparent_at( int intensity ) const;
         inline int get_max_intensity() const {
             return intensity_levels.size();
         }

@@ -500,8 +500,13 @@ void map::process_fields_in_submap( submap *const current_submap,
                 // Don't process "newborn" fields. This gives the player time to run if they need to.
                 if( cur.get_field_age() == 0_turns ) {
                     cur.do_decay();
-                    if( !cur.is_field_alive() || cur.get_field_intensity() != prev_intensity ) {
+                    if( !cur.is_field_alive() ) {
                         on_field_modified( p, *pd.cur_fd_type );
+                    } else if( cur.get_field_intensity() != prev_intensity ) {
+                        const int new_intensity = cur.get_field_intensity();
+                        on_field_modified( p, *pd.cur_fd_type,
+                                           pd.cur_fd_type->is_transparent_at( prev_intensity ) !=
+                                           pd.cur_fd_type->is_transparent_at( new_intensity ) );
                     }
                     ++it;
                     continue;
@@ -512,8 +517,13 @@ void map::process_fields_in_submap( submap *const current_submap,
                 }
 
                 cur.do_decay();
-                if( !cur.is_field_alive() || cur.get_field_intensity() != prev_intensity ) {
+                if( !cur.is_field_alive() ) {
                     on_field_modified( p, *pd.cur_fd_type );
+                } else if( cur.get_field_intensity() != prev_intensity ) {
+                    const int new_intensity = cur.get_field_intensity();
+                    on_field_modified( p, *pd.cur_fd_type,
+                                       pd.cur_fd_type->is_transparent_at( prev_intensity ) !=
+                                       pd.cur_fd_type->is_transparent_at( new_intensity ) );
                 }
                 ++it;
             }

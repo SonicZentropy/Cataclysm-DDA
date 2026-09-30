@@ -1551,11 +1551,28 @@ std::set<tripoint_bub_ms> map::get_moving_vehicle_targets( const Creature &z, in
     const tripoint_bub_ms zpos( z.pos_bub() );
     std::set<tripoint_bub_ms> priority;
     std::set<tripoint_bub_ms> visible;
-    for( wrapped_vehicle &v : get_vehicles() ) {
-        ai_profile::count( "map::get_moving_vehicle_targets.vehicles" );
-        if( !v.v->is_moving() ) {
-            continue;
+
+    // Enumerating every vehicle walks the whole reality bubble, while the set of
+    // *moving* vehicles only changes when the map advances a turn (vehmove).  Cache
+    // the moving subset for the current turn so the very frequent per-monster calls
+    // do not each re-scan every submap.
+    static const map *cached_map = nullptr;
+    static time_point cached_turn = calendar::turn_zero;
+    static std::vector<wrapped_vehicle> cached_moving;
+    if( cached_map != this || cached_turn != calendar::turn ) {
+        cached_map = this;
+        cached_turn = calendar::turn;
+        cached_moving.clear();
+        ai_profile::count( "map::get_moving_vehicle_targets.vehicle_list_builds" );
+        for( wrapped_vehicle &v : get_vehicles() ) {
+            if( v.v->is_moving() ) {
+                cached_moving.push_back( v );
+            }
         }
+    }
+
+    for( const wrapped_vehicle &v : cached_moving ) {
+        ai_profile::count( "map::get_moving_vehicle_targets.vehicles" );
         if( v.v->get_driver( *this ) != nullptr &&
             z.attitude_to( *v.v->get_driver( *this ) ) != Creature::Attitude::HOSTILE ) {
             continue;
@@ -7355,9 +7372,12 @@ int map::set_field_intensity( const tripoint_bub_ms &p, const field_type_id &typ
 {
     field_entry *field_ptr = get_field( p, type );
     if( field_ptr != nullptr ) {
-        int adj = ( isoffset && field_ptr->is_field_alive() ?
-                    field_ptr->get_field_intensity() : 0 ) + new_intensity;
-        on_field_modified( p, *type );
+        const int prev_intensity = field_ptr->is_field_alive() ?
+                                   field_ptr->get_field_intensity() : 0;
+        int adj = ( isoffset ? prev_intensity : 0 ) + new_intensity;
+        on_field_modified( p, *type,
+                           type->is_transparent_at( prev_intensity ) !=
+                           type->is_transparent_at( adj ) );
         field_ptr->set_field_intensity( adj );
         return adj;
     } else if( new_intensity > 0 ) {
@@ -7576,7 +7596,8 @@ void map::clear_fields( const tripoint_bub_ms &p )
     set_transparency_cache_dirty( p, true );
 }
 
-void map::on_field_modified( const tripoint_bub_ms &p, const field_type &fd_type )
+void map::on_field_modified( const tripoint_bub_ms &p, const field_type &fd_type,
+                             bool transparency_changed )
 {
     invalidate_max_populated_zlev( p.z() );
     set_lightmap_cache_dirty( p.z() );
@@ -7584,8 +7605,10 @@ void map::on_field_modified( const tripoint_bub_ms &p, const field_type &fd_type
     get_cache( p.z() ).field_cache.set(
         static_cast<size_t>( p.x() / SEEX ) + ( ( p.y() / SEEX ) * MAPSIZE ) );
 
-    // Dirty the transparency cache now that field processing doesn't always do it
-    if( fd_type.dirty_transparency_cache || !fd_type.is_transparent() ) {
+    // Dirty the transparency cache now that field processing doesn't always do it.
+    // Opaque fields that merely change intensity do not alter what can be seen, so
+    // avoid invalidating (and thus rebuilding) the seen cache for them.
+    if( fd_type.dirty_transparency_cache || ( !fd_type.is_transparent() && transparency_changed ) ) {
         set_transparency_cache_dirty( p, true );
         set_seen_cache_dirty( p );
     }

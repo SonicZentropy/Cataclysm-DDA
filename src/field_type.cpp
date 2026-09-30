@@ -177,6 +177,14 @@ const field_intensity_level &field_type::get_intensity_level( int level ) const
     return intensity_levels[level];
 }
 
+bool field_type::is_transparent_at( int intensity ) const
+{
+    if( intensity <= 0 ) {
+        return true;
+    }
+    return get_intensity_level( std::min( intensity, get_max_intensity() ) - 1 ).transparent;
+}
+
 void field_effect::deserialize( const JsonObject &jo )
 {
     mandatory( jo, false, "effect_id", id );

@@ -3430,6 +3430,12 @@ bool mattack::parrot_at_danger( monster *parrot )
         AI_PROF_SCOPE( "mattack::parrot_at_danger.find_reachable" );
         other = get_creature_tracker().find_reachable( *parrot, [parrot,
         &here]( Creature * creature ) {
+            // Cheap distance prefilter: the parrot can never see past its vision
+            // range, so skip the RNG and LoS work for distant creatures.  This is
+            // the hot path for every civilian/feral with PARROT_AT_DANGER.
+            if( rl_dist( parrot->pos_bub(), creature->pos_bub() ) > parrot->type->vision_day ) {
+                return false;
+            }
             if( !creature->is_hallucination() && one_in( 20 ) ) {
                 if( creature->is_avatar() || creature->is_npc() ) {
                     Character *character = creature->as_character();

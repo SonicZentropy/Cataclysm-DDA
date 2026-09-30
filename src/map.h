@@ -1713,8 +1713,12 @@ class map
 
     private:
         // Is called when field intensity is changed.
-        // Invalidates relevan map caches, such as transparency cache.
-        void on_field_modified( const tripoint_bub_ms &p, const field_type &fd_type );
+        // Invalidates relevant map caches, such as transparency cache.
+        // Set transparency_changed to false when the field's effect on sight is
+        // unchanged (e.g. an already-opaque field merely decaying), so the expensive
+        // seen-cache rebuild is not triggered every turn.
+        void on_field_modified( const tripoint_bub_ms &p, const field_type &fd_type,
+                                bool transparency_changed = true );
 
         template<typename Map>
         static cata::copy_const<Map, field_entry> *get_field_helper(

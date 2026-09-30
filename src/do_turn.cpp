@@ -745,10 +745,10 @@ bool game::do_turn()
                 start = now;
             }
 
-            if( !get_option<bool>( "DISABLE_NPC_PROCESSING" ) )
-            {
-                mon_info_update();
-            }
+            // The monster/creature visibility snapshot is refreshed unconditionally
+            // after monmove() later this turn, so recomputing it here for a blocking
+            // activity is redundant.  This halves mon_info_update()'s per-turn cost
+            // during long waits/crafts.
             // If player is performing a task, a monster is dangerously close,
             // and monster can reach to the player or it has some sort of a ranged attack,
             // warn them regardless of previous safemode warnings
