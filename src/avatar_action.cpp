@@ -603,7 +603,14 @@ bool avatar_action::move( avatar &you, map &m, const tripoint_rel_ms &d )
         }
         return true;
     }
-
+    if( g->phasing_move_enchant( dest_loc, you.calculate_by_enchantment( 0,
+                                 enchant_vals::mod::PHASE_DISTANCE ) ) ) {
+        return true;
+    }
+    if( g->phasing_move( dest_loc ) ) {
+        return true;
+    }
+    //TODO: use open_tile_activity_actor
     if( veh_closed_door ) {
         if( !veh1->handle_potential_theft( you ) ) {
             return true;
@@ -638,14 +645,6 @@ bool avatar_action::move( avatar &you, map &m, const tripoint_rel_ms &d )
         if( you.is_auto_moving() ) {
             you.defer_move( dest_loc );
         }
-        return true;
-    }
-
-    if( g->phasing_move_enchant( dest_loc, you.calculate_by_enchantment( 0,
-                                     enchant_vals::mod::PHASE_DISTANCE ) ) ) {
-        return true;
-    }
-    if( g->phasing_move( dest_loc ) ) {
         return true;
     }
 
