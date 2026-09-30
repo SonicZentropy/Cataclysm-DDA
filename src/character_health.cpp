@@ -1287,7 +1287,6 @@ void Character::update_health()
 
 int Character::weariness() const
 {
-    //ZEN: Remove weariness, it's pointless when sleep is already forced
     if ( get_option<bool>("DISABLE_WEARINESS") ||  has_flag( json_flag_CANNOT_GAIN_WEARINESS ) ) {
         return 0;
     }
@@ -1333,7 +1332,7 @@ std::pair<int, int> Character::weariness_transition_progress() const
 int Character::weariness_level() const
 {
     if (get_option<bool>("DISABLE_WEARINESS")) {
-        return 0; // ZEN: Remove weariness, dumb concept
+        return 0;
     }
     int amount = weariness();
     int threshold = weary_threshold();

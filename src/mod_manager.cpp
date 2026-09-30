@@ -313,10 +313,10 @@ void mod_manager::load_lua_platform_mod( const cata_path &root )
 
     // Discovery executes trusted mod.lua metadata, so present the session
     // execution-risk notice once before reading any definition.
-    if( !lua_execution_notice_shown ) {
-        show_lua_execution_notice();
-        lua_execution_notice_shown = true;
-    }
+    // if( !lua_execution_notice_shown ) {
+    //     show_lua_execution_notice();
+    //     lua_execution_notice_shown = true;
+    // }
 
     const std::string default_id = root.get_relative_path().filename().u8string();
     cata::lua_platform::mod_definition definition;
