@@ -2288,11 +2288,14 @@ void Character::process_turn()
         add_temporary_load_items();
     }
 
-    for( bionic &i : *my_bionics ) {
-        if( i.incapacitated_time > 0_turns ) {
-            i.incapacitated_time -= 1_turns;
-            if( i.incapacitated_time == 0_turns ) {
-                add_msg_if_player( m_bad, _( "Your %s bionic comes back online." ), i.info().name );
+    {
+        AI_PROF_SCOPE( "char::bionic_incap" );
+        for( bionic &i : *my_bionics ) {
+            if( i.incapacitated_time > 0_turns ) {
+                i.incapacitated_time -= 1_turns;
+                if( i.incapacitated_time == 0_turns ) {
+                    add_msg_if_player( m_bad, _( "Your %s bionic comes back online." ), i.info().name );
+                }
             }
         }
     }
@@ -2313,16 +2316,21 @@ void Character::process_turn()
     // If we're actively handling something we can't just drop it on the ground
     // in the middle of handling it
     if( activity.targets.empty() && activity.do_drop_invalid_inventory() ) {
+        AI_PROF_SCOPE( "char::drop_invalid_inventory" );
         drop_invalid_inventory();
     }
     if( leak_level_dirty ) {
+        AI_PROF_SCOPE( "char::calculate_leak_level" );
         calculate_leak_level();
     }
     {
         AI_PROF_SCOPE( "char::process_items" );
         process_items( &here );
     }
-    leak_items();
+    {
+        AI_PROF_SCOPE( "char::leak_items" );
+        leak_items();
+    }
     // Didn't just pick something up
     last_item = itype_id::NULL_ID();
 
@@ -2405,12 +2413,15 @@ void Character::process_turn()
     // SkillLevel::readBook (has no connection to the skill or the player),
     // player::read, player::practice, ...
     // Check for spontaneous discovery of martial art styles
-    for( auto &style : autolearn_martialart_types() ) {
-        const matype_id &ma( style );
+    {
+        AI_PROF_SCOPE( "char::autolearn_martialarts" );
+        for( auto &style : autolearn_martialart_types() ) {
+            const matype_id &ma( style );
 
-        if( !martial_arts_data->has_martialart( ma ) && can_autolearn( ma ) ) {
-            martial_arts_data->add_martialart( ma );
-            add_msg_if_player( m_info, _( "You have learned a new style: %s!" ), ma.obj().name );
+            if( !martial_arts_data->has_martialart( ma ) && can_autolearn( ma ) ) {
+                martial_arts_data->add_martialart( ma );
+                add_msg_if_player( m_info, _( "You have learned a new style: %s!" ), ma.obj().name );
+            }
         }
     }
 
@@ -2465,9 +2476,15 @@ void Character::process_turn()
             ++it;
         }
     }
-    effect_on_conditions::process_effect_on_conditions( *this );
+    {
+        AI_PROF_SCOPE( "char::process_eocs" );
+        effect_on_conditions::process_effect_on_conditions( *this );
+    }
 #if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
-    cata::lua_platform::runtime_process_character_recurring( *this );
+    {
+        AI_PROF_SCOPE( "char::lua_recurring" );
+        cata::lua_platform::runtime_process_character_recurring( *this );
+    }
 #endif
 }
 
