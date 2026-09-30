@@ -5,6 +5,7 @@
 #endif
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <map>
 #include <memory>
@@ -666,8 +667,30 @@ bool game::do_turn()
     }
 
     reset_light_level();
-    for( int z = -OVERMAP_DEPTH; z <= OVERMAP_HEIGHT; z++ ) {
-        m.set_lightmap_cache_dirty( z );
+    // The lightmap bakes natural (sun/moon/weather/artifact) light, which drifts a
+    // tiny amount every turn.  Rebuilding it every turn is wasteful, so only
+    // invalidate it when the quantized light level actually changes.  Weather and
+    // artifact light changes are folded into natural_light_level(), so they are
+    // covered here too, and explicit light sources already dirty the cache on their
+    // own when they change.
+    {
+        static std::array<unsigned char, OVERMAP_LAYERS> prev_lightlevels{};
+        static bool have_prev_lightlevels = false;
+        bool light_level_changed = !have_prev_lightlevels;
+        for( int z = -OVERMAP_DEPTH; z <= OVERMAP_HEIGHT; z++ ) {
+            const unsigned char lev = light_level( z );
+            unsigned char &prev = prev_lightlevels[z + OVERMAP_DEPTH];
+            if( lev != prev ) {
+                prev = lev;
+                light_level_changed = true;
+            }
+        }
+        have_prev_lightlevels = true;
+        if( light_level_changed ) {
+            for( int z = -OVERMAP_DEPTH; z <= OVERMAP_HEIGHT; z++ ) {
+                m.set_lightmap_cache_dirty( z );
+            }
+        }
     }
 
     if( !get_option<bool>( "DISABLE_NPC_PROCESSING" ) )
