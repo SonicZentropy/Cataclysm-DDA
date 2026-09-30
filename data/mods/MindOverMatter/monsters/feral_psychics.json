@@ -137,7 +137,7 @@
     "zombify_into": "mon_zombie_survivor",
     "extend": {
       "special_attacks": [
-        [ "PARROT_AT_DANGER", 10 ],
+        [ "PARROT_AT_DANGER", 100 ],
         {
           "id": "smash",
           "attack_upper": true,
@@ -581,7 +581,7 @@
     "upgrades": { "half_life": 180, "into": "mon_feral_human_photokin3" },
     "extend": {
       "special_attacks": [
-        [ "PARROT_AT_DANGER", 10 ],
+        [ "PARROT_AT_DANGER", 100 ],
         {
           "id": "psi_photokin2_lightdodge",
           "type": "spell",
@@ -644,7 +644,7 @@
     "luminance": 200,
     "extend": {
       "special_attacks": [
-        [ "PARROT_AT_DANGER", 10 ],
+        [ "PARROT_AT_DANGER", 100 ],
         {
           "id": "psi_photokin3_lightdodge",
           "type": "spell",
@@ -754,7 +754,7 @@
     "upgrades": { "half_life": 180, "into": "mon_feral_human_pyrokin3" },
     "extend": {
       "special_attacks": [
-        [ "PARROT_AT_DANGER", 10 ],
+        [ "PARROT_AT_DANGER", 100 ],
         {
           "type": "monster_attack",
           "attack_type": "melee",
@@ -817,7 +817,7 @@
     "luminance": 200,
     "extend": {
       "special_attacks": [
-        [ "PARROT_AT_DANGER", 10 ],
+        [ "PARROT_AT_DANGER", 100 ],
         {
           "type": "monster_attack",
           "attack_type": "melee",
@@ -1219,7 +1219,7 @@
     "upgrades": { "half_life": 180, "into": "mon_feral_human_teep3" },
     "extend": {
       "special_attacks": [
-        [ "PARROT_AT_DANGER", 10 ],
+        [ "PARROT_AT_DANGER", 100 ],
         {
           "id": "psi_telepath2_scream",
           "type": "spell",
@@ -1266,7 +1266,7 @@
     "upgrades": { "half_life": 180, "into": "mon_feral_human_teep3" },
     "extend": {
       "special_attacks": [
-        [ "PARROT_AT_DANGER", 10 ],
+        [ "PARROT_AT_DANGER", 100 ],
         {
           "id": "psi_telepath3_scream",
           "type": "spell",
@@ -1479,7 +1479,7 @@
     "//": "No wielded pipe on this one because they're too dimensionally unstable for it.",
     "extend": {
       "special_attacks": [
-        [ "PARROT_AT_DANGER", 10 ],
+        [ "PARROT_AT_DANGER", 100 ],
         {
           "type": "monster_attack",
           "attack_type": "melee",

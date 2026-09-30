@@ -28,7 +28,7 @@
     "grab_strength": 20,
     "special_attacks": [
       [ "PARROT", 400 ],
-      [ "PARROT_AT_DANGER", 0 ],
+      [ "PARROT_AT_DANGER", 100 ],
       { "id": "grab", "cooldown": 10 },
       { "id": "bite_humanoid", "cooldown": 5 },
       { "id": "scratch_humanoid" }

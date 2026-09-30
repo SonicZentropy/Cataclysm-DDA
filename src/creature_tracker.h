@@ -2,6 +2,7 @@
 #ifndef CATA_SRC_CREATURE_TRACKER_H
 #define CATA_SRC_CREATURE_TRACKER_H
 
+#include <climits>
 #include <cstddef>
 #include <list>
 #include <memory>
@@ -13,6 +14,7 @@
 #include "ai_profile.h"
 #include "coordinates.h"
 #include "creature.h"
+#include "line.h"
 #include "memory_fast.h"
 #include "type_id.h"
 
@@ -58,6 +60,17 @@ class creature_tracker
          */
         template <typename FactionPredicateFn, typename CreaturePredicateFn>
         Creature *find_reachable( const Creature &origin, FactionPredicateFn &&faction_fn,
+                                  CreaturePredicateFn &&creature_fn );
+
+        /**
+         * Same as above, but ignores reachable creatures farther than @p max_range
+         * tiles (Chebyshev / rl_dist) from @p origin without invoking the predicate.
+         */
+        template <typename PredicateFn>
+        Creature *find_reachable( const Creature &origin, int max_range, PredicateFn &&predicate_fn );
+
+        template <typename FactionPredicateFn, typename CreaturePredicateFn>
+        Creature *find_reachable( const Creature &origin, int max_range, FactionPredicateFn &&faction_fn,
                                   CreaturePredicateFn &&creature_fn );
         /**
          * Visits all reachable creatures using the given functor.
@@ -181,7 +194,16 @@ creature_tracker &get_creature_tracker();
 template <typename PredicateFn>
 Creature *creature_tracker::find_reachable( const Creature &origin, PredicateFn &&predicate_fn )
 {
-    return find_reachable( origin, []( const mfaction_id & ) {
+    return find_reachable( origin, INT_MAX, []( const mfaction_id & ) {
+        return true;
+    }, std::forward<PredicateFn>( predicate_fn ) );
+}
+
+template <typename PredicateFn>
+Creature *creature_tracker::find_reachable( const Creature &origin, int max_range,
+        PredicateFn &&predicate_fn )
+{
+    return find_reachable( origin, max_range, []( const mfaction_id & ) {
         return true;
     }, std::forward<PredicateFn>( predicate_fn ) );
 }
@@ -189,6 +211,14 @@ Creature *creature_tracker::find_reachable( const Creature &origin, PredicateFn 
 template <typename FactionPredicateFn, typename CreaturePredicateFn>
 Creature *creature_tracker::find_reachable( const Creature &origin, FactionPredicateFn &&faction_fn,
         CreaturePredicateFn &&creature_fn )
+{
+    return find_reachable( origin, INT_MAX, std::forward<FactionPredicateFn>( faction_fn ),
+                           std::forward<CreaturePredicateFn>( creature_fn ) );
+}
+
+template <typename FactionPredicateFn, typename CreaturePredicateFn>
+Creature *creature_tracker::find_reachable( const Creature &origin, int max_range,
+        FactionPredicateFn &&faction_fn, CreaturePredicateFn &&creature_fn )
 {
     AI_PROF_SCOPE( "creature_tracker::find_reachable" );
     ai_profile::counting_accumulator visited( "creature_tracker::find_reachable.visited" );
@@ -202,6 +232,13 @@ Creature *creature_tracker::find_reachable( const Creature &origin, FactionPredi
             }
             for( std::size_t i = 0; i < creatures.size(); ) {
                 if( Creature *other = creatures[i].get(); is_present( other ) ) {
+                    // Distance prefilter: skip out-of-range creatures entirely,
+                    // avoiding both the hash lookup cost's payoff and the predicate.
+                    if( max_range != INT_MAX &&
+                        rl_dist( origin.pos_bub().raw(), other->pos_bub().raw() ) > max_range ) {
+                        ++i;
+                        continue;
+                    }
                     ++visited;
                     if( creature_fn( other ) ) {
                         return other;

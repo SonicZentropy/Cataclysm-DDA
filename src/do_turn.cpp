@@ -595,8 +595,14 @@ bool game::do_turn()
     }
 
     timed_event_manager &timed_events = get_timed_events();
-    timed_events.process();
-    get_item_wakeups().process( calendar::turn );
+    {
+        AI_PROF_SCOPE( "game::timed_events" );
+        timed_events.process();
+    }
+    {
+        AI_PROF_SCOPE( "game::item_wakeups" );
+        get_item_wakeups().process( calendar::turn );
+    }
     if( calendar::once_every( 1_hours ) ) {
         get_craft_reservations().sweep_expired_records();
     }
@@ -628,6 +634,7 @@ bool game::do_turn()
     // Move hordes every turn, move_hordes has its own rate limiting
     if( !get_option<bool>( "DISABLE_NPC_PROCESSING" ) )
     {
+        AI_PROF_SCOPE( "game::move_hordes" );
         overmap_buffer.move_hordes();
     }
     if( calendar::once_every( time_duration::from_minutes( 2.5 ) ) ) {
@@ -641,7 +648,10 @@ bool game::do_turn()
         ai_profile::dump_and_reset();
     }
 
-    u.update_body();
+    {
+        AI_PROF_SCOPE( "game::update_body" );
+        u.update_body();
+    }
 
     // Auto-save if autosave is enabled
     if( get_option<bool>( "AUTOSAVE" ) &&
@@ -650,7 +660,10 @@ bool game::do_turn()
         autosave();
     }
 
-    weather.update_weather();
+    {
+        AI_PROF_SCOPE( "game::update_weather" );
+        weather.update_weather();
+    }
 
     reset_light_level();
     for( int z = -OVERMAP_DEPTH; z <= OVERMAP_HEIGHT; z++ ) {
@@ -663,7 +676,10 @@ bool game::do_turn()
     }
 
     // process avatar activities (ignoring user input)
-    u.process_activity();
+    {
+        AI_PROF_SCOPE( "game::process_activity" );
+        u.process_activity();
+    }
 
     // Process NPC sound events before they move or they hear themselves talking
     if( !get_option<bool>( "DISABLE_NPC_PROCESSING" ) )
@@ -729,7 +745,10 @@ bool game::do_turn()
                 }
 
                 // avatar processes moves for activities started by handle_action()
-                u.process_activity();
+                {
+                    AI_PROF_SCOPE( "game::process_activity (input)" );
+                    u.process_activity();
+                }
             }
             // Reset displayed sound markers now that the turn is over.
             // We only want this to happen if the player had a chance to examine the sounds.
@@ -779,25 +798,60 @@ bool game::do_turn()
             scent.set( u.pos_bub(), u.scent, u.get_type_of_scent() );
             overmap_buffer.set_scent( u.pos_abs_omt(),  u.scent );
         }
-        scent.update( u.pos_bub(), m );
+        {
+            AI_PROF_SCOPE( "game::scent_update" );
+            scent.update( u.pos_bub(), m );
+        }
     }
 
     // We need floor cache before checking falling 'n stuff
-    m.build_floor_caches();
+    {
+        AI_PROF_SCOPE( "game::build_floor_caches" );
+        m.build_floor_caches();
+    }
 
-    m.process_falling();
-    m.vehmove();
-    m.process_fields();
-    m.process_items();
-    explosion_handler::process_explosions();
-    m.creature_in_field( u );
+    {
+        AI_PROF_SCOPE( "game::process_falling" );
+        m.process_falling();
+    }
+    {
+        AI_PROF_SCOPE( "game::vehmove" );
+        m.vehmove();
+    }
+    {
+        AI_PROF_SCOPE( "game::process_fields" );
+        m.process_fields();
+    }
+    {
+        AI_PROF_SCOPE( "game::process_items" );
+        m.process_items();
+    }
+    {
+        AI_PROF_SCOPE( "game::process_explosions" );
+        explosion_handler::process_explosions();
+    }
+    {
+        AI_PROF_SCOPE( "game::creature_in_field" );
+        m.creature_in_field( u );
+    }
 
     // Apply sounds from previous turn to monster and NPC AI.
-    sounds::process_sounds();
+    {
+        AI_PROF_SCOPE( "game::process_sounds" );
+        sounds::process_sounds();
+    }
     const int levz = m.get_abs_sub().z();
     // Update vision caches for monsters. If this turns out to be expensive,
     // consider a stripped down cache just for monsters.
-    m.build_map_cache( levz, true );
+    // While a long activity runs, defer the (expensive) avatar FoV rebuild; nothing
+    // needs it until the activity completes.
+    {
+        const bool defer_fov = get_option<bool>( "LAZY_ACTIVITY_FOV" ) &&
+                               static_cast<bool>( u.activity );
+        AI_PROF_SCOPE( defer_fov ? "game::build_map_cache (fov deferred)"
+                                 : "game::build_map_cache" );
+        m.build_map_cache( levz, true, defer_fov );
+    }
 
     // Monster and NPC processing are gated independently so each can be disabled
     // for performance testing without affecting the other.
@@ -813,14 +867,20 @@ bool game::do_turn()
             overmap_npc_move();
         }
     }
-    m.furniture_terrain_emit_fields();
+    {
+        AI_PROF_SCOPE( "game::furniture_terrain_emit_fields" );
+        m.furniture_terrain_emit_fields();
+    }
     {
         AI_PROF_SCOPE( "game::mon_info_update" );
         // required after monsters move and fields emit
         mon_info_update();
     }
     // replenish avatar moves
-    u.process_turn();
+    {
+        AI_PROF_SCOPE( "game::process_turn" );
+        u.process_turn();
+    }
 
     if( u.get_moves() < 0 && get_option<bool>( "FORCE_REDRAW" ) ) {
         ui_manager::redraw();
@@ -831,11 +891,17 @@ bool game::do_turn()
         handle_weather_effects( weather.weather_id );
     }
 
-    handle_progress_ui();
+    {
+        AI_PROF_SCOPE( "game::handle_progress_ui" );
+        handle_progress_ui();
+    }
 
     m.invalidate_visibility_cache();
 
-    u.update_bodytemp();
+    {
+        AI_PROF_SCOPE( "game::update_bodytemp" );
+        u.update_bodytemp();
+    }
     u.update_body_wetness( *weather.weather_precise );
     u.apply_wetness_morale( weather.temperature );
 

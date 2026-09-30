@@ -400,7 +400,7 @@
     "anger_triggers": [ "HURT", "FRIEND_ATTACKED", "FRIEND_DIED", "PLAYER_CLOSE" ],
     "special_attacks": [
       [ "EAT_FOOD", 100 ],
-      [ "PARROT_AT_DANGER", 0 ],
+      [ "PARROT_AT_DANGER", 100 ],
       {
         "type": "bite",
         "attack_upper": false,
@@ -469,7 +469,7 @@
     "anger_triggers": [  ],
     "special_attacks": [
       [ "EAT_FOOD", 100 ],
-      [ "PARROT_AT_DANGER", 0 ],
+      [ "PARROT_AT_DANGER", 100 ],
       {
         "type": "bite",
         "attack_upper": false,

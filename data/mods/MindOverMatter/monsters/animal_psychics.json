@@ -475,7 +475,7 @@
     "//": "FIXME: For some reason, extending special attacks does not work",
     "special_attacks": [
       [ "EAT_FOOD", 100 ],
-      [ "PARROT_AT_DANGER", 0 ],
+      [ "PARROT_AT_DANGER", 100 ],
       {
         "id": "psi_hellhound_breathe_fire",
         "type": "spell",

@@ -2852,6 +2852,15 @@ void options_manager::add_options_performance() {
                          "after changing." ),
          0, 64, 0
        );
+
+    add( "LAZY_ACTIVITY_FOV", "performance",
+         to_translation( "Defer field-of-view updates during activities" ),
+         to_translation( "Skip rebuilding the avatar's field-of-view cache while a long "
+                         "activity (sleeping, waiting, crafting, reading, ...) is in progress, "
+                         "instead of every turn.  The cache is rebuilt once the activity ends.  "
+                         "Large speed-up while waiting; the view can be briefly stale while busy." ),
+         true
+       );
 }
 
 void options_manager::add_options_world_default() {

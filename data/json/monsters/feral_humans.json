@@ -48,7 +48,7 @@
       { "id": "feral_weapon_pipe" },
       [ "BROWSE", 100 ],
       [ "EAT_FOOD", 100 ],
-      [ "PARROT_AT_DANGER", 0 ]
+      [ "PARROT_AT_DANGER", 100 ]
     ],
     "death_drops": "feral_humans_death_drops_pipe",
     "upgrades": { "half_life": 360, "into_group": "GROUP_ZOMBIE_UPGRADE" },
@@ -77,7 +77,7 @@
     "description": "This feral human's eyes look more focused, and its movements steadier, than others of their kind.  They're carrying a crude spear, and have assembled some basic armor from scavenged clothing and bits of riot armor, though you can see several gaps.  Despite these signs of greater intelligence, this creature is still only a few steps away from being a zombie themselves.",
     "copy-from": "mon_feral_human_pipe",
     "dodge": 3,
-    "special_attacks": [ [ "PARROT_AT_DANGER", 0 ], { "id": "feral_weapon_spear_knife" } ],
+    "special_attacks": [ [ "PARROT_AT_DANGER", 100 ], { "id": "feral_weapon_spear_knife" } ],
     "vision_day": 50,
     "death_drops": "feral_sapien_death_drops_spear",
     "zombify_into": "mon_zombie_survivor",
@@ -108,7 +108,7 @@
     "special_attacks": [
       { "id": "scratch", "min_mul": 0.5, "cooldown": 10 },
       { "type": "bite", "min_mul": 0.7, "cooldown": 15 },
-      [ "PARROT_AT_DANGER", 0 ]
+      [ "PARROT_AT_DANGER", 100 ]
     ],
     "death_drops": "default_zombie_death_drops",
     "dissect": "dissect_troglobite_sample_small",
@@ -136,7 +136,7 @@
         "description": "The feral human throws a rock!"
       },
       { "id": "feral_weapon_crowbar" },
-      [ "PARROT_AT_DANGER", 0 ]
+      [ "PARROT_AT_DANGER", 100 ]
     ],
     "death_drops": "feral_humans_death_drops_crowbar",
     "fungalize_into": "mon_feral_human_crowbar_fungal_infected"
@@ -147,7 +147,7 @@
     "name": "axe murderer",
     "description": "They stumble along dragging a large bloodstained axe.  Their face is twisted into a sadistic grin, and they walk among the dead as though already one of them.",
     "copy-from": "mon_feral_human_pipe",
-    "special_attacks": [ { "id": "feral_weapon_axe" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_axe" }, [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "feral_humans_death_drops_axe",
     "fungalize_into": "mon_feral_human_axe_fungal_infected"
   },
@@ -173,7 +173,7 @@
         "description": "The feral human throws a rock!"
       },
       { "id": "feral_weapon_hammer" },
-      [ "PARROT_AT_DANGER", 0 ]
+      [ "PARROT_AT_DANGER", 100 ]
     ],
     "death_drops": "feral_humans_death_drops_tool"
   },
@@ -270,7 +270,7 @@
     "type": "MONSTER",
     "copy-from": "mon_feral_labsecurity_9mm",
     "description": "At first glance, this disheveled figure could almost pass for a survivor, but the bloodshot eyes give them away as one of the humans who have gone feral and joined the undead without dying.  Their uniform suggests that this was at some point a security guard, and they still carry a stun gun and a heavy-duty flashlight that looks like it could easily double as a club.",
-    "special_attacks": [ [ "TAZER", 10 ], { "id": "feral_weapon_heavy_flashlight" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ [ "TAZER", 10 ], { "id": "feral_weapon_heavy_flashlight" }, [ "PARROT_AT_DANGER", 100 ] ],
     "luminance": 500,
     "death_drops": "feral_security_death_drops_flashlight"
   },
@@ -282,7 +282,7 @@
     "description": "Once a fancy servant of some rich family, this maniac walks around with a broom in hand, searching for a victim to sweep off this mortal coil.",
     "copy-from": "mon_feral_human_pipe",
     "melee_skill": 2,
-    "special_attacks": [ { "id": "feral_weapon_broom" }, [ "BROWSE", 100 ], [ "EAT_FOOD", 100 ], [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_broom" }, [ "BROWSE", 100 ], [ "EAT_FOOD", 100 ], [ "PARROT_AT_DANGER", 100 ] ],
     "delete": { "flags": [ "BASHES", "GROUP_BASH" ] },
     "death_drops": "feral_maids_death_drops_broom"
   },
@@ -292,7 +292,7 @@
     "copy-from": "mon_feral_maid_broom",
     "name": { "str": "feral servant" },
     "description": "Once a fancy servant of some rich family, this maniac walks around with a candlestick in hand, ready to snuff out your life.",
-    "special_attacks": [ { "id": "feral_weapon_candlestick" }, [ "BROWSE", 100 ], [ "EAT_FOOD", 100 ], [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_candlestick" }, [ "BROWSE", 100 ], [ "EAT_FOOD", 100 ], [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "feral_maids_death_drops_candlestick"
   },
   {
@@ -302,7 +302,7 @@
     "name": { "str": "feral servant" },
     "description": "Once a fancy servant of some rich family, this maniac walks around with a knife in hand, searching for some victims to butcher.",
     "melee_skill": 3,
-    "special_attacks": [ { "id": "feral_weapon_knife_chef" }, [ "BROWSE", 100 ], [ "EAT_FOOD", 100 ], [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_knife_chef" }, [ "BROWSE", 100 ], [ "EAT_FOOD", 100 ], [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "feral_maids_death_drops_knife"
   },
   {
@@ -362,7 +362,7 @@
     "aggression": 75,
     "dodge": 3,
     "vision_day": 50,
-    "special_attacks": [ { "id": "feral_weapon_mace_pipe" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_mace_pipe" }, [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "mon_feral_prepper_mace_death_drops",
     "zombify_into": "mon_zombie_survivor",
     "extend": { "weakpoint_sets": [ "wps_humanoid_light_armor" ], "families": [ "prof_wp_syn_armored" ] },
@@ -374,7 +374,7 @@
     "copy-from": "mon_feral_prepper_mace",
     "name": { "str": "feral prepper" },
     "description": "A quick glance at this person would suggest that they have prepared well enough for the apocalypse, with their armor equipped and some military-grade knife in their hands.  Unfortunately, their bloodshot eyes, and the excluding treatment by the undead, shows that they have turned feral.",
-    "special_attacks": [ { "id": "feral_weapon_knife_combat_low_skill" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_knife_combat_low_skill" }, [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "mon_feral_prepper_knife_death_drops"
   },
   {
@@ -393,7 +393,7 @@
     "vision_day": 50,
     "luminance": 500,
     "death_drops": "mon_feral_survivalist_death_drops",
-    "special_attacks": [ { "id": "feral_weapon_makeshift_machete" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_makeshift_machete" }, [ "PARROT_AT_DANGER", 100 ] ],
     "zombify_into": "mon_zombie_survivor",
     "delete": { "anger_triggers": [ "HURT" ] },
     "extend": {
@@ -417,7 +417,7 @@
     "dodge": 3,
     "vision_day": 50,
     "luminance": 500,
-    "special_attacks": [ { "id": "feral_weapon_feral_militia_gun" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_feral_militia_gun" }, [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "mon_feral_militia_death_drops",
     "zombify_into": "mon_zombie_milbase_personnel",
     "delete": { "anger_triggers": [ "HURT" ] },
@@ -440,7 +440,7 @@
     "dodge": 4,
     "vision_night": 5,
     "death_drops": "mon_feral_soldier_death_drops",
-    "special_attacks": [ { "id": "feral_weapon_knife_combat" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_knife_combat" }, [ "PARROT_AT_DANGER", 100 ] ],
     "zombify_into": "mon_zombie_soldier",
     "extend": { "weakpoint_sets": [ "wps_humanoid_body_armor", "wps_humanoid_open_helmet" ], "families": [ "prof_wp_syn_armored" ] },
     "armor": { "bash": 4, "cut": 9, "bullet": 7, "electric": 3 }
@@ -464,7 +464,7 @@
     "description": "Clad in swimwear and with a stick in hand, this once normal person is now a bloodthirsty maniac.",
     "copy-from": "mon_feral_human_pipe",
     "color": "light_blue",
-    "special_attacks": [ { "id": "feral_weapon_stick" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_stick" }, [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "feral_swimmer_death_drops_kickboard",
     "zombify_into": "mon_zombie_swimmer_base"
   },
@@ -478,7 +478,7 @@
     "aggression": 40,
     "dodge": 2,
     "death_drops": "mon_feral_sailor_death_drops",
-    "special_attacks": [ { "id": "feral_weapon_wrench_large" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_wrench_large" }, [ "PARROT_AT_DANGER", 100 ] ],
     "zombify_into": "mon_zombie_sailor",
     "armor": { "bash": 2, "cut": 2, "bullet": 2, "electric": 2 }
   },
@@ -487,7 +487,7 @@
     "type": "MONSTER",
     "copy-from": "mon_feral_sailor_wrench",
     "description": "Spattered from head to toe in large swaths of dried viscera, the deep blue of this person's tattered naval uniform has been stained the color of rust.  Having seemingly had enough presence of mind to consider arming itself, this former crewman carries a crash axe in its shaking hands.  The veins on the back of their neck are visibly bulging, their eyes bloodshot, and a mass of crisscrossing blackened veins stand out against the pale skin of their face as they regard the area around them for perceived threats.",
-    "special_attacks": [ { "id": "feral_weapon_crash_axe" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_crash_axe" }, [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "mon_feral_sailor_axe_death_drops"
   },
   {
@@ -495,7 +495,7 @@
     "type": "MONSTER",
     "copy-from": "mon_feral_sailor_wrench",
     "description": "Clutching a stout mop in their quivering hands, this crewman was presumably assigned to basic deck sweeping in their final moments, before the Cataclysm struck and stripped them of their humanity.  Dressed in basic naval fatigues, you'd be forgiven for believing them to be another survivor.  However, their bloodshot eyes, blackened veins, and spastic twitching tell a far different story.",
-    "special_attacks": [ { "id": "feral_weapon_mop_folded" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_mop_folded" }, [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "mon_feral_sailor_mop_death_drops"
   },
   {
@@ -503,7 +503,7 @@
     "type": "MONSTER",
     "copy-from": "mon_feral_sailor_wrench",
     "description": "Still dressed in a grease spattered uniform, this crewman appears to have once been a naval engineer.  With tangled hair, oil stained working attire, and a lug wrench clenched in their fist, you assume that they were either assigned to shipside maintenance or responsible for servicing onboard aircraft.  Now all that's left of the crewman that this person once was is a madly twitching, psychopathic monster.",
-    "special_attacks": [ { "id": "feral_weapon_lug_wrench" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_lug_wrench" }, [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "mon_feral_sailor_lug_wrench_death_drops"
   },
   {
@@ -516,7 +516,7 @@
     "aggression": 50,
     "melee_skill": 4,
     "dodge": 2,
-    "special_attacks": [ [ "PARROT_AT_DANGER", 0 ], { "id": "feral_weapon_feral_m4_carbine_bayonet" } ],
+    "special_attacks": [ [ "PARROT_AT_DANGER", 100 ], { "id": "feral_weapon_feral_m4_carbine_bayonet" } ],
     "death_drops": "mon_feral_marine_death_drops",
     "zombify_into": "mon_zombie_marine",
     "extend": {
@@ -537,7 +537,7 @@
     "color": "light_blue",
     "dodge": 3,
     "diff": 4,
-    "special_attacks": [ { "id": "feral_weapon_m18" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_m18" }, [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "mon_feral_officer_death_drops",
     "zombify_into": "mon_zombie_officer"
   },
@@ -553,7 +553,7 @@
     "aggression": 100,
     "melee_skill": 6,
     "dodge": 3,
-    "special_attacks": [ [ "PARROT", 200 ], [ "BLOW_WHISTLE", 25 ], { "id": "feral_weapon_PR24" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ [ "PARROT", 200 ], [ "BLOW_WHISTLE", 25 ], { "id": "feral_weapon_PR24" }, [ "PARROT_AT_DANGER", 100 ] ],
     "death_drops": "mon_feral_cop_death_drops",
     "fungalize_into": "mon_feral_cop_fungal_infected",
     "zombify_into": "mon_zombie_cop",
@@ -581,7 +581,7 @@
     "melee_skill": 5,
     "dodge": 3,
     "death_drops": "feral_prisoner_death_drops",
-    "special_attacks": [ { "id": "feral_weapon_shiv" }, [ "PARROT_AT_DANGER", 0 ] ],
+    "special_attacks": [ { "id": "feral_weapon_shiv" }, [ "PARROT_AT_DANGER", 100 ] ],
     "zombify_into": "mon_zombie_prisoner"
   },
   {
@@ -628,7 +628,7 @@
       },
       [ "BROWSE", 100 ],
       [ "EAT_FOOD", 100 ],
-      [ "PARROT_AT_DANGER", 0 ]
+      [ "PARROT_AT_DANGER", 100 ]
     ],
     "death_drops": {
       "subtype": "collection",
@@ -696,7 +696,7 @@
       },
       [ "BROWSE", 100 ],
       [ "EAT_FOOD", 100 ],
-      [ "PARROT_AT_DANGER", 0 ],
+      [ "PARROT_AT_DANGER", 100 ],
       { "id": "feral_weapon_pipe", "move_cost": 55 }
     ],
     "death_drops": {
@@ -712,7 +712,7 @@
     "description": "Despite their bloodshot eyes, this feral exhibits a level of awareness not seen among most of their fellows.  Their eyes purposefully scan their surroundings for danger, they carry a homemade spear, and they wear a set of armor they've cobbled together from bits of riot armor and lab supplies.  The remnants of an orange jumpsuit are visible under their improvised armor.",
     "dodge": 3,
     "vision_day": 50,
-    "special_attacks": [ [ "PARROT_AT_DANGER", 0 ], { "id": "feral_weapon_spear_knife" } ],
+    "special_attacks": [ [ "PARROT_AT_DANGER", 100 ], { "id": "feral_weapon_spear_knife" } ],
     "zombify_into": "mon_zombie_survivor",
     "extend": {
       "flags": [ "PRIORITIZE_TARGETS" ],

@@ -51,7 +51,7 @@
     "weakpoint_sets": [ "wps_humanoid_body", "wps_vital_organs", "wps_eyes", "wps_humanoid_child_body" ],
     "special_attacks": [
       [ "PARROT", 400 ],
-      [ "PARROT_AT_DANGER", 0 ],
+      [ "PARROT_AT_DANGER", 100 ],
       { "id": "grab" },
       { "id": "bite_humanoid", "cooldown": 5, "attack_upper": false },
       {
@@ -137,7 +137,7 @@
     "//": "No grab--they have multiple natural weapons so they just attack",
     "special_attacks": [
       [ "PARROT", 400 ],
-      [ "PARROT_AT_DANGER", 0 ],
+      [ "PARROT_AT_DANGER", 100 ],
       {
         "id": "scratch",
         "attack_upper": true,

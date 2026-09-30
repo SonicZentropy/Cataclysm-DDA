@@ -107,7 +107,7 @@
         "cooldown": 1
       },
       { "id": "grab", "cooldown": 7 },
-      [ "PARROT_AT_DANGER", 30 ]
+      [ "PARROT_AT_DANGER", 100 ]
     ],
     "death_drops": "sevenoclock_death_drops",
     "flags": [ "SEES", "HEARS", "SMELLS", "HAS_MIND", "GRABS", "WARM", "BASHES", "PUSH_MON" ],

@@ -11,7 +11,7 @@
     "extend": { "armor": { "poison": 14, "nether": 10, "psionic": 14 } },
     "special_attacks": [
       [ "PARROT", 400 ],
-      [ "PARROT_AT_DANGER", 0 ],
+      [ "PARROT_AT_DANGER", 100 ],
       { "id": "grab", "eoc": [ "EOC_THAUMIC_ZOMBIE_MANA_DRAIN" ] },
       { "id": "bite_humanoid", "cooldown": 5, "eoc": [ "EOC_THAUMIC_ZOMBIE_MANA_DRAIN_BITE" ] },
       {
@@ -56,7 +56,7 @@
     "melee_damage": [ { "damage_type": "nether", "amount": 5 } ],
     "emit_fields": [ { "emit_id": "emit_glimmer_thaumic", "delay": "10 s" } ],
     "relative": { "armor": { "nether": 6 } },
-    "special_attacks": [ [ "PARROT", 400 ], [ "PARROT_AT_DANGER", 0 ], { "id": "grab" }, { "id": "bite_humanoid", "cooldown": 5 } ],
+    "special_attacks": [ [ "PARROT", 400 ], [ "PARROT_AT_DANGER", 100 ], { "id": "grab" }, { "id": "bite_humanoid", "cooldown": 5 } ],
     "luminance": 10,
     "upgrades": { "half_life": 120, "into": "mon_zombie_levinbolt" }
   },
@@ -71,7 +71,7 @@
     "relative": { "armor": { "nether": 15 } },
     "special_attacks": [
       [ "PARROT", 400 ],
-      [ "PARROT_AT_DANGER", 0 ],
+      [ "PARROT_AT_DANGER", 100 ],
       { "id": "grab" },
       { "id": "bite_humanoid", "cooldown": 5 },
       {
@@ -97,7 +97,7 @@
     "relative": { "armor": { "nether": 25, "necrotic": 15 } },
     "special_attacks": [
       [ "PARROT", 400 ],
-      [ "PARROT_AT_DANGER", 0 ],
+      [ "PARROT_AT_DANGER", 100 ],
       { "id": "grab" },
       { "id": "bite_humanoid", "cooldown": 5 },
       {

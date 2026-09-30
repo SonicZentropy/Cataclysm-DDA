@@ -10830,7 +10830,7 @@ void map::do_vehicle_caching( int z )
     }
 }
 
-void map::build_map_cache( const int zlev, bool skip_lightmap )
+void map::build_map_cache( const int zlev, bool skip_lightmap, bool skip_seen_cache )
 {
     AI_PROF_SCOPE( "map::build_map_cache" );
     const int minz = zlevels ? -OVERMAP_DEPTH : zlev;
@@ -10884,21 +10884,30 @@ void map::build_map_cache( const int zlev, bool skip_lightmap )
     }
     seen_cache_dirty |= player_moved || camera_cache_dirty;
     if( seen_cache_dirty ) {
-        ai_profile::count( "map::build_map_cache.seen_cache_rebuilt" );
-        if( inbounds( p ) ) {
-            build_seen_cache( get_bub( p ), zlev, sr );
-        }
-        player_prev_pos = p;
-        player_prev_range = sr;
-        camera_cache_dirty = true;
+        if( skip_seen_cache ) {
+            // The avatar's field of view is stale, but rebuilding it is pointless while a
+            // long activity is running.  Keep the per-z dirty flags set so it is rebuilt
+            // on the first turn the activity is over (or a redraw needs it).
+            for( int z = minz; z <= maxz; z++ ) {
+                get_cache( z ).seen_cache_dirty = true;
+            }
+        } else {
+            ai_profile::count( "map::build_map_cache.seen_cache_rebuilt" );
+            if( inbounds( p ) ) {
+                build_seen_cache( get_bub( p ), zlev, sr );
+            }
+            player_prev_pos = p;
+            player_prev_range = sr;
+            camera_cache_dirty = true;
 #if defined(TILES)
-        if( !test_mode ) {
-            // Mark cata_tiles draw caches as dirty
-            tilecontext->set_draw_cache_dirty();
-        }
+            if( !test_mode ) {
+                // Mark cata_tiles draw caches as dirty
+                tilecontext->set_draw_cache_dirty();
+            }
 #endif
+        }
     }
-    if( camera_cache_dirty ) {
+    if( camera_cache_dirty && !skip_seen_cache ) {
         u.moncam_cache = mcache;
         bool cumulative = seen_cache_dirty;
         for( Character::cached_moncam const &mon : u.moncam_cache ) {
