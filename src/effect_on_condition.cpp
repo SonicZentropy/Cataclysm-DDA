@@ -10,6 +10,7 @@
 #include <ostream>
 #include <queue>
 
+#include "ai_profile.h"
 #include "avatar.h"
 #include "calendar.h"
 #include "cata_scope_helpers.h"
@@ -293,7 +294,16 @@ static void process_eocs( queued_eocs &eoc_queue, std::vector<effect_on_conditio
         for( const auto &val : top.context ) {
             nested_d.set_value( val.first, val.second );
         }
-        bool activated = top.eoc->activate( nested_d );
+        bool activated;
+        if( ai_profile::enabled() ) {
+            ai_profile::count( "eoc.processed" );
+            // Attribute the activation cost to the specific EOC id, so the hourly
+            // dump shows which EOCs dominate the per-turn processing.
+            ai_profile::timer eoc_timer( top.eoc->id.str() );
+            activated = top.eoc->activate( nested_d );
+        } else {
+            activated = top.eoc->activate( nested_d );
+        }
         if( top.eoc->type == eoc_type::RECURRING ) {
             if( activated ) { // It worked so add it back
                 it->time = calendar::turn + next_recurrence( top.eoc, d );
