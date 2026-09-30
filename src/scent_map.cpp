@@ -12,8 +12,10 @@
 #include "generic_factory.h"
 #include "lua_platform_content.h"
 #include "map.h"
+#include "options.h"
 #include "output.h"
 #include "point.h"
+#include "thread_pool.h"
 
 static constexpr int SCENT_RADIUS = 40;
 
@@ -209,7 +211,10 @@ void scent_map::update( const tripoint_bub_ms &center, map &m )
     // note: this method needs an array that is one square larger on each side in the x direction
     // than the final scent matrix. I think this is fine since SCENT_RADIUS is less than
     // MAPSIZE_X, but if that changes, this may need tweaking.
-    for( int x = scentmap_minx - 1; x <= scentmap_maxx + 1; ++x ) {
+    // Each x column is independent within a pass (the write indices differ), so both
+    // passes can be parallelized across x with a barrier in between.  parallel_for
+    // itself falls back to a serial loop when the worker pool is disabled.
+    const auto sum_pass = [&]( int x ) {
         for( int y = scentmap_miny; y <= scentmap_maxy; ++y ) {
             // remember the sum of the scent val for the 3 neighboring squares that can defuse into
             sum_3_scent_y[y][x] = 0;
@@ -227,10 +232,10 @@ void scent_map::update( const tripoint_bub_ms &center, map &m )
                 }
             }
         }
-    }
+    };
 
     // Rest of the scent map
-    for( int x = scentmap_minx; x <= scentmap_maxx; ++x ) {
+    const auto diffuse_pass = [&]( int x ) {
         for( int y = scentmap_miny; y <= scentmap_maxy; ++y ) {
             int &scent_here = grscent[x][y];
             if( !blocks_scent[x][y] ) {
@@ -263,6 +268,18 @@ void scent_map::update( const tripoint_bub_ms &center, map &m )
                 // this cell blocks scent via NO_SCENT (in json)
                 scent_here = 0;
             }
+        }
+    };
+
+    if( get_option<bool>( "PARALLEL_SCENT_UPDATE" ) ) {
+        parallel_for( scentmap_minx - 1, scentmap_maxx + 2, sum_pass );
+        parallel_for( scentmap_minx, scentmap_maxx + 1, diffuse_pass );
+    } else {
+        for( int x = scentmap_minx - 1; x <= scentmap_maxx + 1; ++x ) {
+            sum_pass( x );
+        }
+        for( int x = scentmap_minx; x <= scentmap_maxx; ++x ) {
+            diffuse_pass( x );
         }
     }
 }

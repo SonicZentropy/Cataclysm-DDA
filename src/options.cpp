@@ -2861,6 +2861,14 @@ void options_manager::add_options_performance() {
                          "Large speed-up while waiting; the view can be briefly stale while busy." ),
          true
        );
+
+    add( "PARALLEL_SCENT_UPDATE", "performance",
+         to_translation( "Parallel scent diffusion" ),
+         to_translation( "Runs the per-turn scent diffusion passes across the worker thread "
+                         "pool when multithreading is enabled.  Produces identical results to "
+                         "the serial version.  Requires a restart after changing." ),
+         true
+       );
 }
 
 void options_manager::add_options_world_default() {
