@@ -2869,6 +2869,14 @@ void options_manager::add_options_performance() {
                          "the serial version.  Requires a restart after changing." ),
          true
        );
+
+    add( "PARALLEL_SHADOWCASTING", "performance",
+         to_translation( "Parallel shadowcasting" ),
+         to_translation( "Runs the field-of-view / lightmap shadowcasting octants across the "
+                         "worker thread pool when multithreading is enabled.  Uses an atomic "
+                         "max for the cache writes.  Requires a restart after changing." ),
+         true
+       );
 }
 
 void options_manager::add_options_world_default() {

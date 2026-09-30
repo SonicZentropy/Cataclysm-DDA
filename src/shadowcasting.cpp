@@ -1,15 +1,88 @@
 #include "shadowcasting.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <iterator>
+#include <type_traits>
+
+#if defined(_MSC_VER)
+#include <intrin.h>
+#endif
 
 #include "coordinates.h"
 #include "cuboid_rectangle.h"
 #include "fragment_cloud.h" // IWYU pragma: keep
 #include "line.h"
 #include "list.h"
+#include "options.h"
 #include "point.h"
+#include "thread_pool.h"
+
+namespace
+{
+// Set while the shadowcasting octants run on worker threads; cell writes must then
+// be atomic.  Only ever toggled on the main thread, and only around a blocking
+// parallel_for, so worker reads are ordered by the pool's mutex.
+bool g_parallel_shadowcasting = false;
+
+// Atomic max for the non-negative float light/visibility values used by the seen,
+// camera and light caches.  For non-negative floats the IEEE-754 bit pattern is
+// monotonic, so a 32-bit integer compare-exchange is a valid float compare-exchange.
+inline void atomic_float_max( float &target, float value )
+{
+#if defined(_MSC_VER)
+    volatile long *p = reinterpret_cast<volatile long *>( &target );
+    long old = *p;
+    for( ;; ) {
+        float old_f;
+        std::memcpy( &old_f, &old, sizeof( old_f ) );
+        if( old_f >= value ) {
+            return;
+        }
+        long desired;
+        std::memcpy( &desired, &value, sizeof( desired ) );
+        const long prev = _InterlockedCompareExchange( p, desired, old );
+        if( prev == old ) {
+            return;
+        }
+        old = prev;
+    }
+#else
+    uint32_t *p = reinterpret_cast<uint32_t *>( &target );
+    uint32_t old = __atomic_load_n( p, __ATOMIC_RELAXED );
+    for( ;; ) {
+        float old_f;
+        std::memcpy( &old_f, &old, sizeof( old_f ) );
+        if( old_f >= value ) {
+            return;
+        }
+        uint32_t desired;
+        std::memcpy( &desired, &value, sizeof( desired ) );
+        if( __atomic_compare_exchange_n( p, &old, desired, true, __ATOMIC_RELAXED,
+                                         __ATOMIC_RELAXED ) ) {
+            return;
+        }
+    }
+#endif
+}
+
+inline void shadowcast_update( float &cell, const float &value )
+{
+    if( g_parallel_shadowcasting ) {
+        atomic_float_max( cell, value );
+    } else if( cell < value ) {
+        cell = value;
+    }
+}
+
+template<typename T>
+inline void shadowcast_update( T &cell, const T &value )
+{
+    cell = std::max( cell, value );
+}
+} // namespace
 
 // historically 8 bits is enough for rise and run, as a shadowcasting radius of 60
 // readily fits within that space. larger shadowcasting volumes may require larger
@@ -306,8 +379,8 @@ static void cast_horizontal_zlight_segment(
                     last_intensity = calc( numerator, this_span->cumulative_value, dist );
 
                     if( !floor_block ) {
-                        ( *output_caches[z_index] )[current.x()][current.y()] =
-                            std::max( ( *output_caches[z_index] )[current.x()][current.y()], last_intensity );
+                        shadowcast_update( ( *output_caches[z_index] )[current.x()][current.y()],
+                                           last_intensity );
                     }
 
                     if( !started_span ) {
@@ -478,8 +551,8 @@ static void cast_vertical_zlight_segment(
                     last_intensity = calc( numerator, this_span->cumulative_value, dist );
 
                     if( !floor_block ) {
-                        ( *output_caches[z_index] )[current.x()][current.y()] =
-                            std::max( ( *output_caches[z_index] )[current.x()][current.y()], last_intensity );
+                        shadowcast_update( ( *output_caches[z_index] )[current.x()][current.y()],
+                                           last_intensity );
                     }
 
                     if( !started_span ) {
@@ -540,7 +613,7 @@ void cast_zlight(
     const tripoint_bub_ms &origin, const int offset_distance, const T numerator,
     vertical_direction dir )
 {
-    if( dir == vertical_direction::DOWN || dir == vertical_direction::BOTH ) {
+    auto down_lateral_a = [&]() {
         // Down lateral
         // @..
         //  ..
@@ -562,6 +635,9 @@ void cast_zlight(
         // @
         cast_horizontal_zlight_segment < -1, 0, 0, 1, -1, T, calc, is_transparent, accumulate > (
             output_caches, input_arrays, floor_caches, origin, offset_distance, numerator );
+    };
+
+    auto down_lateral_b = [&]() {
         // ..@
         // ..
         // .
@@ -582,7 +658,9 @@ void cast_zlight(
         //   @
         cast_horizontal_zlight_segment < -1, 0, 0, -1, -1, T, calc, is_transparent, accumulate > (
             output_caches, input_arrays, floor_caches, origin, offset_distance, numerator );
+    };
 
+    auto down_vertical = [&]() {
         // Straight down
         // @.
         // ..
@@ -600,9 +678,9 @@ void cast_zlight(
         // .@
         cast_vertical_zlight_segment < -1, -1, -1, T, calc, is_transparent, accumulate > (
             output_caches, input_arrays, floor_caches, origin, offset_distance, numerator );
-    }
+    };
 
-    if( dir == vertical_direction::UP || dir == vertical_direction::BOTH ) {
+    auto up_lateral_a = [&]() {
         // Up lateral
         // @..
         //  ..
@@ -624,6 +702,9 @@ void cast_zlight(
         // ...
         cast_horizontal_zlight_segment < -1, 0, 0, 1, 1, T, calc, is_transparent, accumulate > (
             output_caches, input_arrays, floor_caches, origin, offset_distance, numerator );
+    };
+
+    auto up_lateral_b = [&]() {
         //   .
         //  ..
         // @..
@@ -644,7 +725,9 @@ void cast_zlight(
         //   @
         cast_horizontal_zlight_segment < -1, 0, 0, -1, 1, T, calc, is_transparent, accumulate > (
             output_caches, input_arrays, floor_caches, origin, offset_distance, numerator );
+    };
 
+    auto up_vertical = [&]() {
         // Straight up
         // @.
         // ..
@@ -662,6 +745,52 @@ void cast_zlight(
         // .@
         cast_vertical_zlight_segment < -1, -1, 1, T, calc, is_transparent, accumulate > (
             output_caches, input_arrays, floor_caches, origin, offset_distance, numerator );
+    };
+
+    // The octant groups only read the input/floor caches and write the output
+    // caches, so they can run concurrently as long as those writes are atomic for
+    // the simple float cache case (fragment_cloud outputs stay serial).
+    const bool parallel_ok = std::is_same_v<T, float> &&
+                             has_option( "PARALLEL_SHADOWCASTING" ) &&
+                             get_option<bool>( "PARALLEL_SHADOWCASTING" ) &&
+                             get_thread_pool().num_workers() > 0 &&
+                             !is_pool_worker_thread();
+    if( parallel_ok && dir == vertical_direction::BOTH ) {
+        g_parallel_shadowcasting = true;
+        parallel_for( 0, 6, [&]( int group ) {
+            switch( group ) {
+                case 0:
+                    down_lateral_a();
+                    break;
+                case 1:
+                    down_lateral_b();
+                    break;
+                case 2:
+                    down_vertical();
+                    break;
+                case 3:
+                    up_lateral_a();
+                    break;
+                case 4:
+                    up_lateral_b();
+                    break;
+                default:
+                    up_vertical();
+                    break;
+            }
+        } );
+        g_parallel_shadowcasting = false;
+    } else {
+        if( dir == vertical_direction::DOWN || dir == vertical_direction::BOTH ) {
+            down_lateral_a();
+            down_lateral_b();
+            down_vertical();
+        }
+        if( dir == vertical_direction::UP || dir == vertical_direction::BOTH ) {
+            up_lateral_a();
+            up_lateral_b();
+            up_vertical();
+        }
     }
 }
 
