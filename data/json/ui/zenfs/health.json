@@ -12,21 +12,21 @@
     "type": "widget",
     "style": "layout",
     "arrange": "minimum_columns",
-    "widgets": [ "zenfs_weary_malus", "zenfs_malus_trans_bar" ]
+    "widgets": [ "zenfs_weariness_desc", "zenfs_weary_malus" ]
   },
   {
     "id": "zenfs_weariness_trans_malus_alt",
     "type": "widget",
     "style": "layout",
     "arrange": "minimum_columns",
-    "widgets": [ "zenfs_weary_malus", "zenfs_malus_trans_bar_alt" ]
+    "widgets": [ "zenfs_weariness_desc", "zenfs_weary_malus" ]
   },
   {
     "id": "zenfs_weariness_trans_malus_num",
     "type": "widget",
     "style": "layout",
     "arrange": "minimum_columns",
-    "widgets": [ "zenfs_weary_malus_trunc", "zenfs_malus_trans_num" ],
+    "widgets": [ "zenfs_weariness_desc_6", "zenfs_weary_malus_trunc" ],
     "padding": 0
   },
   {
@@ -34,7 +34,7 @@
     "type": "widget",
     "style": "layout",
     "arrange": "minimum_columns",
-    "widgets": [ "zenfs_weary_malus", "zenfs_malus_trans_num" ],
+    "widgets": [ "zenfs_weariness_desc_6", "zenfs_weary_malus_trunc" ],
     "padding": 0
   },
   {
@@ -166,6 +166,49 @@
     "type": "widget",
     "copy-from": "zenfs_weariness_bar_10",
     "width": 11
+  },
+  {
+    "id": "zenfs_weariness_transition_graph",
+    "type": "widget",
+    "label": "Weariness",
+    "var": "weary_transition_level",
+    "style": "graph",
+    "width": 10,
+    "symbols": ".\\|",
+    "colors": [ "c_red", "c_light_red", "c_yellow", "c_light_green", "c_green" ]
+  },
+  {
+    "id": "zenfs_weariness_transition_graph_11",
+    "type": "widget",
+    "copy-from": "zenfs_weariness_transition_graph",
+    "width": 11
+  },
+  {
+    "id": "zenfs_weariness_transition_num",
+    "type": "widget",
+    "label": "Weary",
+    "var": "weary_transition_level",
+    "style": "number",
+    "width": 6,
+    "text_align": "right",
+    "colors": [ "c_red", "c_light_red", "c_yellow", "c_light_green", "c_green" ],
+    "padding": 0
+  },
+  {
+    "id": "zenfs_weariness_desc",
+    "type": "widget",
+    "label": "Weary",
+    "style": "text",
+    "var": "weariness_text",
+    "width": 8,
+    "flags": [ "W_LABEL_NONE" ],
+    "padding": 0
+  },
+  {
+    "id": "zenfs_weariness_desc_6",
+    "type": "widget",
+    "copy-from": "zenfs_weariness_desc",
+    "width": 6
   },
   {
     "id": "zenfs_weariness_num",
@@ -332,7 +375,8 @@
     "label": "Malus",
     "style": "text",
     "var": "weary_malus_text",
-    "width": 11
+    "width": 11,
+    "flags": [ "W_LABEL_NONE" ]
   },
   {
     "id": "zenfs_weary_malus_trunc",

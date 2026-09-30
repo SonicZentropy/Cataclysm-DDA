@@ -175,7 +175,7 @@
     "widgets": [
       "zenfs_stamina_bar_12",
       "zenfs_pain_bar_15",
-      "zenfs_weariness_bar_10",
+      "zenfs_weariness_transition_graph",
       "zenfs_weariness_trans_malus",
       "zenfs_activity_desc",
       "zenfs_sleepiness_desc"
@@ -190,7 +190,7 @@
     "widgets": [
       "zenfs_stamina_num",
       "zenfs_pain_num",
-      "zenfs_weariness_num",
+      "zenfs_weariness_transition_num",
       "zenfs_weariness_trans_malus_num",
       "zenfs_activity_desc_A",
       "zenfs_sleepiness_desc_F"
@@ -243,7 +243,7 @@
     "style": "layout",
     "arrange": "rows",
     "width": 21,
-    "widgets": [ "zenfs_weariness_bar_11", "zenfs_weariness_trans_malus_alt", "zenfs_bionic_bar_15_with_balance" ]
+    "widgets": [ "zenfs_weariness_transition_graph_11", "zenfs_weariness_trans_malus_alt", "zenfs_bionic_bar_15_with_balance" ]
   },
   {
     "id": "zenfs_stamina_pain_mana",
@@ -267,7 +267,7 @@
     "style": "layout",
     "arrange": "rows",
     "width": 16,
-    "widgets": [ "zenfs_weariness_num", "zenfs_weariness_trans_malus_num_alt", "zenfs_bionic_num_with_balance" ]
+    "widgets": [ "zenfs_weariness_transition_num", "zenfs_weariness_trans_malus_num_alt", "zenfs_bionic_num_with_balance" ]
   },
   {
     "id": "zenfs_num_stamina_pain_mana",
