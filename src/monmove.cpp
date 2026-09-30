@@ -1076,6 +1076,9 @@ void monster::move()
         }
     }
 
+    // Everything below is movement / action execution rather than choosing a special
+    // attack; measure it separately from the attack attempts above.
+    AI_PROF_SCOPE( "monster::move.after_attacks" );
     // Check if they're dragging a foe and find their hapless victim
     Character *dragged_foe = find_dragged_foe();
 

@@ -3930,7 +3930,12 @@ void game::mon_info_update( )
     const time_duration sm_ignored_turns =
         time_duration::from_turns( get_option<int>( "SAFEMODEIGNORETURNS" ) );
 
-    for( Creature *c : u.get_visible_creatures( MAPSIZE_X ) ) {
+    std::vector<Creature *> visible_creatures;
+    {
+        AI_PROF_SCOPE( "mon_info.get_visible_creatures" );
+        visible_creatures = u.get_visible_creatures( MAPSIZE_X );
+    }
+    for( Creature *c : visible_creatures ) {
         monster *m = dynamic_cast<monster *>( c );
         npc *p = dynamic_cast<npc *>( c );
         const tripoint_bub_ms c_pos = c->pos_bub( here );

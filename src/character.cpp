@@ -18,6 +18,7 @@
 #include "activity_actor_definitions.h"
 #include "activity_handlers.h"
 #include "addiction.h"
+#include "ai_profile.h"
 #include "anatomy.h"
 #include "avatar.h"
 #include "avatar_action.h"
@@ -2277,11 +2278,15 @@ void Character::stash_temporary_load_item( const item &it )
 
 void Character::process_turn()
 {
+    AI_PROF_SCOPE( "character::process_turn" );
     map &here = get_map();
     // Has to happen before reset_stats
     clear_miss_reasons();
 
-    add_temporary_load_items();
+    {
+        AI_PROF_SCOPE( "char::add_temporary_load_items" );
+        add_temporary_load_items();
+    }
 
     for( bionic &i : *my_bionics ) {
         if( i.incapacitated_time > 0_turns ) {
@@ -2292,12 +2297,18 @@ void Character::process_turn()
         }
     }
 
-    for( const trait_id &mut : get_functioning_mutations() ) {
-        mutation_reflex_trigger( mut );
+    {
+        AI_PROF_SCOPE( "char::mutation_reflex_triggers" );
+        for( const trait_id &mut : get_functioning_mutations() ) {
+            mutation_reflex_trigger( mut );
+        }
     }
 
     //Creature::process_turn() cannot be used directly here because Character::speed has not yet been calculated
-    Creature::process_turn_no_moves();
+    {
+        AI_PROF_SCOPE( "char::process_turn_no_moves" );
+        Creature::process_turn_no_moves();
+    }
 
     // If we're actively handling something we can't just drop it on the ground
     // in the middle of handling it
@@ -2307,17 +2318,29 @@ void Character::process_turn()
     if( leak_level_dirty ) {
         calculate_leak_level();
     }
-    process_items( &here );
+    {
+        AI_PROF_SCOPE( "char::process_items" );
+        process_items( &here );
+    }
     leak_items();
     // Didn't just pick something up
     last_item = itype_id::NULL_ID();
 
-    cache_visit_items_with( "is_relic", &item::is_relic, [this]( item_location & it ) {
-        it->process_relic( this, pos_bub() );
-    } );
+    {
+        AI_PROF_SCOPE( "char::process_relics" );
+        cache_visit_items_with( "is_relic", &item::is_relic, [this]( item_location & it ) {
+            it->process_relic( this, pos_bub() );
+        } );
+    }
 
-    suffer();
-    recalc_speed_bonus();
+    {
+        AI_PROF_SCOPE( "char::suffer" );
+        suffer();
+    }
+    {
+        AI_PROF_SCOPE( "char::recalc_speed_bonus" );
+        recalc_speed_bonus();
+    }
     //
     if( !has_effect( effect_ridden ) ) {
         moves += get_speed();
@@ -2362,7 +2385,10 @@ void Character::process_turn()
         }
     }
 
-    update_wounds( 1_turns );
+    {
+        AI_PROF_SCOPE( "char::update_wounds" );
+        update_wounds( 1_turns );
+    }
 
     // We can dodge again! Assuming we can actually move...
     if( in_sleep_state() ) {
