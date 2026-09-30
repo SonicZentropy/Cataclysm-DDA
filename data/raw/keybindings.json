@@ -7,6 +7,12 @@
   },
   {
     "type": "keybinding",
+    "id": "toggle_monster_processing",
+    "category": "DEFAULTMODE",
+    "name": "Toggle monster processing"
+  },
+  {
+    "type": "keybinding",
     "id": "UILIST.UP",
     "name": "Pan up",
     "bindings": [

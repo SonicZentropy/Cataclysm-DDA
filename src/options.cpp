@@ -1514,6 +1514,16 @@ void options_manager::add_options_general() {
         to_translation("Completely disables NPC AI updates for performance testing. NPCs will not move, think, or act."),
         false, COPT_NO_HIDE);
 
+    add("DISABLE_MONSTER_PROCESSING", "debug",
+        to_translation("Disable monster processing"),
+        to_translation("Completely disables monster AI updates for performance testing. Monsters will not move, think, or act."),
+        false, COPT_NO_HIDE);
+
+    add("AI_PROFILE_TIMERS", "debug",
+        to_translation("AI performance profiler"),
+        to_translation("Collects aggregated AI, creature tracker, and map processing timings and writes them to config/debug.log once per in-game hour.  Diagnostic only; enabling it has a small performance cost."),
+        false, COPT_NO_HIDE);
+
     add_empty_line();
     add_option_group("general", Group("auto_pick_opts", to_translation("Auto pickup options"),
                                       to_translation("Options regarding auto pickup.")),

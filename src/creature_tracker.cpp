@@ -7,6 +7,7 @@
 #include <type_traits>
 #include <utility>
 
+#include "ai_profile.h"
 #include "avatar.h"
 #include "cata_assert.h"
 #include "debug.h"
@@ -375,6 +376,8 @@ T *creature_tracker::creature_at( const tripoint_abs_ms &p, bool allow_hallucina
  */
 void creature_tracker::flood_fill_zone( const Creature &origin )
 {
+    AI_PROF_SCOPE( "creature_tracker::flood_fill_zone" );
+    ai_profile::count( "creature_tracker::flood_fill_zone.calls" );
     if( dirty_ ) {
         creatures_by_zone_and_faction_.clear();
         zone_tick_ = zone_tick_ > 0 ? -1 : 1;
@@ -391,6 +394,7 @@ void creature_tracker::flood_fill_zone( const Creature &origin )
     if( old_zone * zone_tick_ > 0 ) {
         return;
     }
+    ai_profile::count( "creature_tracker::flood_fill_zone.fills" );
 
     map &here = get_map();
     ff::flood_fill_visit_10_connected( origin.pos_bub(),

@@ -235,6 +235,7 @@ enum action_id : int {
     /** Toggle permanent attitude to stealing */
     ACTION_TOGGLE_THIEF_MODE,
     ACTION_TOGGLE_NPC_PROCESSING,
+    ACTION_TOGGLE_MONSTER_PROCESSING,
     /** Switch current language to English and back */
     ACTION_TOGGLE_LANGUAGE_TO_EN,
     /** Ignore the enemy that triggered safemode */

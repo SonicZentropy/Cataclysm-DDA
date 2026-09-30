@@ -14,6 +14,7 @@
 #include <utility>
 
 #include "active_item_cache.h"
+#include "ai_profile.h"
 #include "ammo.h"
 #include "ammo_effect.h"
 #include "avatar.h"
@@ -1545,10 +1546,13 @@ bool map::deregister_vehicle_zone( zone_data &zone ) const
 
 std::set<tripoint_bub_ms> map::get_moving_vehicle_targets( const Creature &z, int max_range )
 {
+    AI_PROF_SCOPE( "map::get_moving_vehicle_targets" );
+    ai_profile::count( "map::get_moving_vehicle_targets.calls" );
     const tripoint_bub_ms zpos( z.pos_bub() );
     std::set<tripoint_bub_ms> priority;
     std::set<tripoint_bub_ms> visible;
     for( wrapped_vehicle &v : get_vehicles() ) {
+        ai_profile::count( "map::get_moving_vehicle_targets.vehicles" );
         if( !v.v->is_moving() ) {
             continue;
         }
@@ -1563,6 +1567,7 @@ std::set<tripoint_bub_ms> map::get_moving_vehicle_targets( const Creature &z, in
             continue; // coarse distance filter, 40 = ~24 * sqrt(2) - rough max diameter of a vehicle
         }
         for( const vpart_reference &vpr : v.v->get_all_parts() ) {
+            ai_profile::count( "map::get_moving_vehicle_targets.parts" );
             const tripoint_bub_ms vppos = vpr.pos_bub( *this );
             if( rl_dist( zpos, vppos ) > max_range ) {
                 continue;
@@ -10804,6 +10809,7 @@ void map::do_vehicle_caching( int z )
 
 void map::build_map_cache( const int zlev, bool skip_lightmap )
 {
+    AI_PROF_SCOPE( "map::build_map_cache" );
     const int minz = zlevels ? -OVERMAP_DEPTH : zlev;
     const int maxz = zlevels ? OVERMAP_HEIGHT : zlev;
     bool seen_cache_dirty = false;
@@ -10812,7 +10818,13 @@ void map::build_map_cache( const int zlev, bool skip_lightmap )
         build_outside_cache( z );
         build_transparency_cache( z );
         bool floor_cache_was_dirty = build_floor_cache( z );
+        if( floor_cache_was_dirty ) {
+            ai_profile::count( "map::build_map_cache.floor_cache_dirty" );
+        }
         seen_cache_dirty |= floor_cache_was_dirty;
+        if( get_cache( z ).seen_cache_dirty ) {
+            ai_profile::count( "map::build_map_cache.seen_cache_flag_dirty" );
+        }
         seen_cache_dirty |= get_cache( z ).seen_cache_dirty;
     }
     // needs a separate pass as it changes the caches on neighbour z-levels (e.g. floor_cache);
@@ -10821,7 +10833,11 @@ void map::build_map_cache( const int zlev, bool skip_lightmap )
         do_vehicle_caching( z );
     }
     for( int z = minz; z <= maxz; z++ ) {
-        seen_cache_dirty |= build_vision_transparency_cache( z );
+        const bool vision_transparency_dirty = build_vision_transparency_cache( z );
+        if( vision_transparency_dirty ) {
+            ai_profile::count( "map::build_map_cache.vision_transparency_dirty" );
+        }
+        seen_cache_dirty |= vision_transparency_dirty;
     }
 
     if( seen_cache_dirty ) {
@@ -10839,8 +10855,13 @@ void map::build_map_cache( const int zlev, bool skip_lightmap )
     int const sr = u.unimpaired_range();
     static tripoint_abs_ms player_prev_pos;
     static int player_prev_range( 0 );
-    seen_cache_dirty |= player_prev_pos != p || sr != player_prev_range || camera_cache_dirty;
+    const bool player_moved = player_prev_pos != p || sr != player_prev_range;
+    if( player_moved ) {
+        ai_profile::count( "map::build_map_cache.player_moved" );
+    }
+    seen_cache_dirty |= player_moved || camera_cache_dirty;
     if( seen_cache_dirty ) {
+        ai_profile::count( "map::build_map_cache.seen_cache_rebuilt" );
         if( inbounds( p ) ) {
             build_seen_cache( get_bub( p ), zlev, sr );
         }

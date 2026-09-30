@@ -11,3 +11,8 @@ std::vector<cata_timer::timers_map::iterator> &cata_timer::timer_stack()
     static std::vector<cata_timer::timers_map::iterator> stack;
     return stack;
 }
+
+void cata_timer::reset()
+{
+    top_level_timer_map().clear();
+}

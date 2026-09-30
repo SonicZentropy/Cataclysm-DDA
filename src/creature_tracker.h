@@ -10,6 +10,7 @@
 #include <utility>
 #include <vector>
 
+#include "ai_profile.h"
 #include "coordinates.h"
 #include "creature.h"
 #include "memory_fast.h"
@@ -189,6 +190,8 @@ template <typename FactionPredicateFn, typename CreaturePredicateFn>
 Creature *creature_tracker::find_reachable( const Creature &origin, FactionPredicateFn &&faction_fn,
         CreaturePredicateFn &&creature_fn )
 {
+    AI_PROF_SCOPE( "creature_tracker::find_reachable" );
+    ai_profile::counting_accumulator visited( "creature_tracker::find_reachable.visited" );
     flood_fill_zone( origin );
 
     const auto map_iter = creatures_by_zone_and_faction_.find( origin.get_reachable_zone() );
@@ -199,6 +202,7 @@ Creature *creature_tracker::find_reachable( const Creature &origin, FactionPredi
             }
             for( std::size_t i = 0; i < creatures.size(); ) {
                 if( Creature *other = creatures[i].get(); is_present( other ) ) {
+                    ++visited;
                     if( creature_fn( other ) ) {
                         return other;
                     }

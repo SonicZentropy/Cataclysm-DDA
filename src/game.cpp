@@ -42,6 +42,7 @@
 #include "action.h"
 #include "activity_actor_definitions.h"
 #include "activity_handlers.h"
+#include "ai_profile.h"
 #include "activity_item_handling.h"
 #include "activity_type.h"
 #include "ascii_art.h"
@@ -2724,6 +2725,7 @@ input_context get_default_mode_input_context()
         ctxt.register_action( "toggle_auto_pickup" );
         ctxt.register_action( "toggle_thief_mode" );
     ctxt.register_action( "toggle_npc_processing" );
+    ctxt.register_action( "toggle_monster_processing" );
         ctxt.register_action( "toggle_prevent_occlusion" );
         ctxt.register_action( "diary" );
         ctxt.register_action( "action_menu" );
@@ -3893,6 +3895,8 @@ std::vector<monster *> game::get_fishable_monsters( std::unordered_set<tripoint_
 
 void game::mon_info_update( )
 {
+    AI_PROF_SCOPE( "game::mon_info_update" );
+    ai_profile::count( "game::mon_info_update.calls" );
     const map &here = get_map();
     const tripoint_bub_ms pos = u.pos_bub( here );
 
@@ -10875,12 +10879,15 @@ bool game::non_dead_range<Creature>::iterator::valid()
 
 game::monster_range::monster_range( game &game_ref )
 {
+    ai_profile::count( "game::all_monsters.calls" );
     const auto &monsters = game_ref.critter_tracker->get_monsters_list();
+    ai_profile::count( "game::all_monsters.items", static_cast<std::int64_t>( monsters.size() ) );
     items.insert( items.end(), monsters.begin(), monsters.end() );
 }
 
 game::Creature_range::Creature_range( game &game_ref ) : u( &game_ref.u, []( Character * ) { } )
 {
+    ai_profile::count( "game::all_creatures.calls" );
     const auto &monsters = game_ref.critter_tracker->get_monsters_list();
     items.insert( items.end(), monsters.begin(), monsters.end() );
     items.insert( items.end(), game_ref.critter_tracker->active_npc.begin(),
@@ -10890,6 +10897,9 @@ game::Creature_range::Creature_range( game &game_ref ) : u( &game_ref.u, []( Cha
 
 game::npc_range::npc_range( game &game_ref )
 {
+    ai_profile::count( "game::all_npcs.calls" );
+    ai_profile::count( "game::all_npcs.items",
+                       static_cast<std::int64_t>( game_ref.critter_tracker->active_npc.size() ) );
     items.insert( items.end(), game_ref.critter_tracker->active_npc.begin(),
                   game_ref.critter_tracker->active_npc.end() );
 }

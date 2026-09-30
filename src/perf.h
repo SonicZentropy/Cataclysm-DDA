@@ -26,9 +26,10 @@ struct cata_timer {
             explicit timer_stats( std::string_view name ) : name{ name } {}
 
             void print_stats_recursively( std::string_view prefix = "" ) const {
+                const uint64_t avg = count == 0 ? 0 : duration / count;
                 DebugLog( DebugLevel::D_WARNING,
                           D_MAIN ) << prefix << name << ": " << std::to_string( duration ) << "us (avg: " << std::to_string(
-                                       duration / count ) << "us) (count: " << count << ")";
+                                       avg ) << "us) (count: " << count << ")";
                 std::string child_prefix;
                 child_prefix.reserve( prefix.length() + 2 );
                 child_prefix += prefix;
@@ -71,6 +72,13 @@ struct cata_timer {
                 timer.print_stats_recursively();
             }
         }
+
+        /**
+         * Drops all accumulated timing data.  Must only be called while no
+         * cata_timer instance is alive (i.e. the timer stack is empty), otherwise
+         * the stored iterators are invalidated.
+         */
+        static void reset();
     private:
         timers_map::iterator timer;
         std::chrono::high_resolution_clock::time_point current_start =

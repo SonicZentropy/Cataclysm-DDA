@@ -15,6 +15,7 @@
 #include <utility>
 #include <vector>
 
+#include "ai_profile.h"
 #include "avatar.h"
 #include "bodypart.h"
 #include "calendar.h"
@@ -164,11 +165,13 @@ int map::burn_body_part( Character &you, field_entry &cur, const bodypart_id &bp
 
 void map::process_fields()
 {
+    AI_PROF_SCOPE( "map::process_fields" );
     for( int z = -OVERMAP_DEPTH; z <= OVERMAP_HEIGHT; z++ ) {
         auto &field_cache = get_cache( z ).field_cache;
         for( int x = 0; x < my_MAPSIZE; x++ ) {
             for( int y = 0; y < my_MAPSIZE; y++ ) {
                 if( field_cache[ x + y * MAPSIZE ] ) {
+                    ai_profile::count( "map::process_fields.submaps" );
                     submap *const current_submap = get_submap_at_grid( tripoint_rel_sm{ x, y, z } );
                     if( current_submap == nullptr ) {
                         debugmsg( "Tried to process field at (%d,%d,%d) but the submap is not loaded", x, y, z );

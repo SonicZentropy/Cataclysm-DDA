@@ -3121,6 +3121,22 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
             break;
     }
 
+    case ACTION_TOGGLE_MONSTER_PROCESSING: {
+            // distinct name of the option in options.json
+            const std::string option_name = "DISABLE_MONSTER_PROCESSING";
+
+            // Toggle the boolean value
+            bool new_val = !get_option<bool>( option_name );
+            get_options().get_option( option_name ).setValue( new_val ? "true" : "false" );
+
+            // Save the change so it persists
+            auto res = get_options().save();
+
+            add_msg( m_info, _("Set Disable Monster Processing to: %s."),
+                     get_option<bool>( option_name ) ? "True" : "False" );
+            break;
+    }
+
         case ACTION_TOGGLE_AUTO_FORAGING:
             // Set Auto Foraging to x
             set_next_option( "AUTO_FORAGING" );

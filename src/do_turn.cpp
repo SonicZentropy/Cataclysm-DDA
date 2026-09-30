@@ -19,6 +19,7 @@
 
 #include "action.h"
 #include "activity_type.h"
+#include "ai_profile.h"
 #include "avatar.h"
 #include "bionics.h"
 #include "cached_options.h"
@@ -286,12 +287,19 @@ void monmove()
     map &m = get_map();
     avatar &u = get_avatar();
 
+    const bool disable_monster_processing = get_option<bool>( "DISABLE_MONSTER_PROCESSING" );
+    const bool disable_npc_processing = get_option<bool>( "DISABLE_NPC_PROCESSING" );
+
     const bool has_monster_do_turn =
         cata::lua_platform::has_native_hook( "on_monster_do_turn" );
     const bool has_npc_do_turn =
         cata::lua_platform::has_native_hook( "on_npc_do_turn" );
 
     for( monster &critter : g->all_monsters() ) {
+        if( disable_monster_processing ) {
+            break;
+        }
+        AI_PROF_SCOPE( "monmove.monster" );
         if( !m.inbounds( critter.pos_abs() ) ) {
             continue;
         }
@@ -324,10 +332,12 @@ void monmove()
 
         if( !critter.is_dead() ) {
             if( has_monster_do_turn ) {
+                AI_PROF_SCOPE( "monmove.lua_monster_do_turn" );
                 cata::lua_platform::dispatch_native_hook( "on_monster_do_turn", {
                     { "monster", static_cast<const Creature *>( &critter ) }
                 } );
             }
+            AI_PROF_SCOPE( "monster::process_turn" );
             critter.process_turn();
         }
 
@@ -340,6 +350,7 @@ void monmove()
             critter.try_reproduce();
         }
         while( critter.get_moves() > 0 && !critter.is_dead() && !critter.has_effect( effect_ridden ) ) {
+            AI_PROF_SCOPE( "monmove.monster_action" );
             critter.made_footstep = false;
             // Controlled critters don't make their own plans
             if( !critter.has_effect( effect_controlled ) ) {
@@ -382,6 +393,10 @@ void monmove()
 
     // Now, do active NPCs.
     for( npc &guy : g->all_npcs() ) {
+        if( disable_npc_processing ) {
+            break;
+        }
+        AI_PROF_SCOPE( "monmove.npc" );
         int turns = 0;
         int real_count = 0;
         const int count_limit = std::max( 10, guy.get_moves() / 64 );
@@ -390,16 +405,19 @@ void monmove()
         }
         m.creature_in_field( guy );
         if( has_npc_do_turn ) {
+            AI_PROF_SCOPE( "monmove.lua_npc_do_turn" );
             cata::lua_platform::dispatch_native_hook( "on_npc_do_turn", {
                 { "npc", static_cast<const Creature *>( &guy ) }
             } );
         }
         if( !guy.has_effect( effect_npc_suspend ) ) {
+            AI_PROF_SCOPE( "npc::process_turn" );
             guy.process_turn();
         }
         while( !guy.is_dead() && ( !guy.in_sleep_state() ||
                                    guy.activity.id() == ACT_OPERATION || guy.activity.id() == ACT_MIGRATION_CANCEL ) &&
                guy.get_moves() > 0 && turns < 10 ) {
+            AI_PROF_SCOPE( "monmove.npc_action" );
             const int moves = guy.get_moves();
             const bool has_destination = guy.has_destination_activity();
             guy.move();
@@ -548,6 +566,8 @@ bool game::do_turn()
 
     drain_renderer_recovery();
 
+    ai_profile::set_enabled( get_option<bool>( "AI_PROFILE_TIMERS" ) );
+
     weather_manager &weather = get_weather();
 
     // Increment game turn
@@ -617,6 +637,9 @@ bool game::do_turn()
     }
 
     debug_hour_timer.print_time();
+    if( ai_profile::enabled() && calendar::once_every( time_duration::from_hours( 1 ) ) ) {
+        ai_profile::dump_and_reset();
+    }
 
     u.update_body();
 
@@ -776,13 +799,23 @@ bool game::do_turn()
     // consider a stripped down cache just for monsters.
     m.build_map_cache( levz, true );
 
-    if( !get_option<bool>( "DISABLE_NPC_PROCESSING" ) ) {
+    // Monster and NPC processing are gated independently so each can be disabled
+    // for performance testing without affecting the other.
+    if( !get_option<bool>( "DISABLE_MONSTER_PROCESSING" ) ||
+        !get_option<bool>( "DISABLE_NPC_PROCESSING" ) ) {
+        AI_PROF_SCOPE( "game::monmove" );
         monmove();
+    }
 
+    if( !get_option<bool>( "DISABLE_NPC_PROCESSING" ) ) {
         if( calendar::once_every( time_between_npc_OM_moves ) ) {
+            AI_PROF_SCOPE( "game::overmap_npc_move" );
             overmap_npc_move();
         }
-        m.furniture_terrain_emit_fields();
+    }
+    m.furniture_terrain_emit_fields();
+    {
+        AI_PROF_SCOPE( "game::mon_info_update" );
         // required after monsters move and fields emit
         mon_info_update();
     }

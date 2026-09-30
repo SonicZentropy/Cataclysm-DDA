@@ -12,6 +12,7 @@
 #include <memory>
 #include <string>
 
+#include "ai_profile.h"
 #include "behavior.h"
 #include "bionics.h"
 #include "cata_assert.h"
@@ -558,6 +559,8 @@ bool monster::mating_angry() const
 
 void monster::plan()
 {
+    AI_PROF_SCOPE( "monster::plan" );
+    ai_profile::count( "monster::plan.calls" );
     monster_plan mon_plan( *this );
 
     map &here = get_map();
@@ -598,6 +601,7 @@ void monster::plan()
         }
         anger_cub_threatened( mon_plan );
     } else if( friendly != 0 && !mon_plan.docile ) {
+        AI_PROF_SCOPE( "monster::plan.friendly_scan" );
         for( monster &tmp : g->all_monsters() ) {
             if( tmp.friendly == 0 && tmp.attitude_to( *this ) == Attitude::HOSTILE &&
                 seen_levels.test( tmp.posz() + OVERMAP_DEPTH ) ) {
@@ -620,6 +624,7 @@ void monster::plan()
 
     int valid_targets = ( mon_plan.target == nullptr ) ? 0 : 1;
     for( npc &who : g->all_npcs() ) {
+        AI_PROF_SCOPE( "monster::plan.npc_scan" );
         mf_attitude faction_att = faction.obj().attitude( who.get_monster_faction() );
         if( faction_att == MFA_NEUTRAL || faction_att == MFA_FRIENDLY ) {
             continue;
@@ -683,6 +688,8 @@ void monster::plan()
     creature_tracker &tracker = get_creature_tracker();
     if( friendly == 0 &&
         ( turns_to_skip == 0 || turns_since_target % turns_to_skip == 0 ) ) {
+        AI_PROF_SCOPE( "monster::plan.for_each_reachable" );
+        ai_profile::count( "monster::plan.for_each_reachable.calls" );
         tracker.for_each_reachable(
             *this,
         [this]( const mfaction_id & other ) {
@@ -727,6 +734,8 @@ void monster::plan()
     }
 
     if( !mon_plan.target ) {
+        AI_PROF_SCOPE( "monster::plan.vehicle_targets" );
+        ai_profile::count( "monster::plan.vehicle_targets.calls" );
         // No other valid targets found, maybe there's a vehicle!
         std::set<tripoint_bub_ms> target_vehicles =
             here.get_moving_vehicle_targets( *this, MAX_VIEW_DISTANCE );
@@ -976,6 +985,7 @@ bool monster::die_if_drowning( const tripoint_bub_ms &at_pos, const int chance )
 // 4) Sound-based tracking
 void monster::move()
 {
+    AI_PROF_SCOPE( "monster::move" );
     map &here = get_map();
 
     add_msg_debug( debugmode::DF_MONMOVE,
@@ -997,7 +1007,11 @@ void monster::move()
     behavior::monster_oracle_t oracle( this );
     behavior::tree goals;
     goals.add( type->get_goals() );
-    std::string action = goals.tick( &oracle );
+    std::string action;
+    {
+        AI_PROF_SCOPE( "monster::move.goals_tick" );
+        action = goals.tick( &oracle );
+    }
     // The monster can consume objects it stands on. Check if there are any.
     // If there are. Consume them.
     //  TODO: Stick this in a map and dispatch to it via the action string.
@@ -1005,9 +1019,12 @@ void monster::move()
     //  chain.
     std::map<std::string, mtype_special_attack>::const_iterator attack =
         type->special_attacks.find( action );
-    if( attack != type->special_attacks.end() && attack->second->call( *this ) ) {
-        if( special_attacks.count( action ) != 0 ) {
-            reset_special( action );
+    if( attack != type->special_attacks.end() ) {
+        AI_PROF_SCOPE( "monster::move.named_attack" );
+        if( attack->second->call( *this ) ) {
+            if( special_attacks.count( action ) != 0 ) {
+                reset_special( action );
+            }
         }
     }
     // record position before moving to put the player there if we're dragging
@@ -1039,6 +1056,10 @@ void monster::move()
             // Cooldowns are decremented in monster::process_turn
 
             if( local_attack_data.cooldown == 0 && !pacified && !is_hallucination() ) {
+                if( ai_profile::enabled() ) {
+                    ai_profile::count( std::string( "mattack.attempt." ) + sp_type.first );
+                }
+                AI_PROF_SCOPE( sp_type.first );
                 if( !sp_type.second->call( *this ) ) {
                     add_msg_debug( debugmode::DF_MATTACK, "Attack failed" );
                     continue;
