@@ -120,6 +120,10 @@ enum class debug_menu_index : int {
     RELOAD_LUA_SCRIPTS,
     RESTORE_STAMINA,
     SHADER_TINT_SELF_TEST,
+    LUA_CONSOLE,
+    LUA_TOGGLE_DEBUG_LOGGING,
+    LUA_TOGGLE_HOOK_PROBE,
+    LUA_LIST_MODS,
     last
 };
 

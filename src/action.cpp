@@ -1126,6 +1126,11 @@ action_id handle_main_menu()
     REGISTER_ACTION( ACTION_ACTIONMENU );
     REGISTER_ACTION( ACTION_QUICKSAVE );
     REGISTER_ACTION( ACTION_SAVE );
+    // Quit without saving, deliberately placed below "Save and quit".  This is
+    // not a keybound action, so it is emplaced manually with a sentinel retval.
+    const int quit_nosave_entry = NUM_ACTIONS + 1;
+    entries.emplace_back( quit_nosave_entry, true, std::nullopt,
+                          _( "Quit without saving" ) );
     if( hotkey_for_action( ACTION_DEBUG, /*maximum_modifier_count=*/1, false ).has_value() ) {
         REGISTER_ACTION( ACTION_DEBUG, 'D' );
     }
@@ -1140,6 +1145,14 @@ action_id handle_main_menu()
     smenu.query();
     int selection = smenu.ret;
 
+    if( selection == quit_nosave_entry ) {
+        if( query_yn(
+                _( "Quit without saving?  This may cause issues such as duplicated or missing items and vehicles!" ) ) ) {
+            get_avatar().set_moves( 0 );
+            g->uquit = QUIT_NOSAVED;
+        }
+        return ACTION_NULL;
+    }
     if( selection < 0 || selection >= NUM_ACTIONS ) {
         return ACTION_NULL;
     } else {

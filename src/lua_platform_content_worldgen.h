@@ -30,6 +30,9 @@ struct worldgen_validation_index {
     std::set<std::string> weather_generator_ids;
     std::set<std::string> item_group_ids;
     std::set<std::string> overmap_connection_ids;
+    // Overmap-terrain ids staged earlier by the same Mod (world transaction),
+    // so a dimension's region settings may reference its own terrain.
+    std::set<std::string> overmap_terrain_ids;
 };
 
 /**

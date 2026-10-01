@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <set>
 #include <string>
 
 #if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
@@ -46,6 +47,10 @@ class world_content_transaction
                                         const std::string &phase,
                                         std::string &handler_id ) const;
         bool defines_overmap_terrain_type( const std::string &id ) const;
+        // Staged overmap-terrain ids from this transaction, for cross-domain
+        // validation (e.g. a Mod-authored dimension region referencing terrain
+        // that the same Mod defines).
+        std::set<std::string> staged_overmap_terrain_ids() const;
         bool apply( std::string &error );
         bool validate_finalized( std::string &error ) const;
         void rollback();

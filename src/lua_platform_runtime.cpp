@@ -7465,6 +7465,8 @@ bool content_transaction::validate( const runtime &owner_runtime,
         worldgen_index.weather_generator_ids = weather_generator_ids;
         worldgen_index.item_group_ids = item_group_ids;
         worldgen_index.overmap_connection_ids = overmap_connection_ids;
+        worldgen_index.overmap_terrain_ids =
+            pimpl_->world.staged_overmap_terrain_ids();
         if( !pimpl_->worldgen.validate(
                 worldgen_index, check_engine_state, error ) ) {
             return false;

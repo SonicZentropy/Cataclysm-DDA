@@ -316,6 +316,10 @@ std::string enum_to_string<debug_menu::debug_menu_index>( debug_menu::debug_menu
         case debug_menu::debug_menu_index::RELOAD_LUA_SCRIPTS: return "RELOAD_LUA_SCRIPTS";
         case debug_menu::debug_menu_index::RESTORE_STAMINA: return "RESTORE_STAMINA";
         case debug_menu::debug_menu_index::SHADER_TINT_SELF_TEST: return "SHADER_TINT_SELF_TEST";
+        case debug_menu::debug_menu_index::LUA_CONSOLE: return "LUA_CONSOLE";
+        case debug_menu::debug_menu_index::LUA_TOGGLE_DEBUG_LOGGING: return "LUA_TOGGLE_DEBUG_LOGGING";
+        case debug_menu::debug_menu_index::LUA_TOGGLE_HOOK_PROBE: return "LUA_TOGGLE_HOOK_PROBE";
+        case debug_menu::debug_menu_index::LUA_LIST_MODS: return "LUA_LIST_MODS";
         // *INDENT-ON*
         case debug_menu::debug_menu_index::last:
             break;
@@ -1152,6 +1156,20 @@ static int dialogue_uilist()
     return uilist( _( "Dialogue…" ), uilist_initializer );
 }
 
+static int lua_uilist()
+{
+    const bool enabled = cata::lua_platform::is_enabled();
+    const std::vector<uilist_entry> uilist_initializer = {
+        { uilist_entry( debug_menu_index::LUA_CONSOLE, enabled, 'c', _( "Open Lua console" ) ) },
+        { uilist_entry( debug_menu_index::RELOAD_LUA_SCRIPTS, enabled, 'r', _( "Reload Lua Mod scripts" ) ) },
+        { uilist_entry( debug_menu_index::LUA_LIST_MODS, enabled, 'l', _( "List active Lua Mods" ) ) },
+        { uilist_entry( debug_menu_index::LUA_TOGGLE_DEBUG_LOGGING, enabled, 'd', _( "Toggle Lua dispatch logging" ) ) },
+        { uilist_entry( debug_menu_index::LUA_TOGGLE_HOOK_PROBE, enabled, 'p', _( "Toggle example native hook probe" ) ) },
+    };
+
+    return uilist( _( "Lua…" ), uilist_initializer );
+}
+
 /**
  * Create the debug menu UI list.
  * @returns The chosen action.
@@ -1159,7 +1177,7 @@ static int dialogue_uilist()
 static std::optional<debug_menu_index> debug_menu_uilist()
 {
     enum {
-        D_CONSOLE, D_INFO, D_GAME, D_SPAWNING, D_PLAYER, D_MONSTER, D_FACTION, D_VEHICLE, D_TELEPORT, D_MAP, D_DIALOGUE, D_QUICK_SETUP
+        D_CONSOLE, D_INFO, D_GAME, D_SPAWNING, D_PLAYER, D_MONSTER, D_FACTION, D_VEHICLE, D_TELEPORT, D_MAP, D_DIALOGUE, D_QUICK_SETUP, D_LUA
     };
 
     const std::vector<uilist_entry> debug_menu = {
@@ -1175,6 +1193,7 @@ static std::optional<debug_menu_index> debug_menu_uilist()
         { uilist_entry( D_VEHICLE,     true, 'v', _( "Vehicle…" ) ) },
         { uilist_entry( D_DIALOGUE,    true, 'd', _( "Dialogue…" ) ) },
         { uilist_entry( D_QUICK_SETUP, true, 'q', _( "Quick setup…" ) ) },
+        { uilist_entry( D_LUA,         true, 'L', _( "Lua…" ) ) },
     };
 
     while( true ) {
@@ -1225,6 +1244,9 @@ static std::optional<debug_menu_index> debug_menu_uilist()
                 break;
             case D_QUICK_SETUP:
                 action = quick_setup_uilist();
+                break;
+            case D_LUA:
+                action = lua_uilist();
                 break;
 
             default:
@@ -5042,7 +5064,7 @@ const std::vector<debug_action_entry> &all_actions()
         },
         {
             debug_menu_index::RELOAD_LUA_SCRIPTS, translate_marker( "Reload Lua Mod scripts" ),
-            "reload lua mod scripts platform", "Game", []()
+            "reload lua mod scripts platform", "Lua", []()
             {
                 if( !cata::lua_platform::is_enabled() ) {
                     popup( _( "This build does not include Lua Platform support." ) );
@@ -5066,6 +5088,71 @@ const std::vector<debug_action_entry> &all_actions()
                 }
                 add_msg( m_info, _( "Replaced Lua script registrations for %zu Mods.  "
                                     "Check the message log for callback errors." ), mods.size() );
+            }
+        },
+        {
+            debug_menu_index::LUA_CONSOLE, translate_marker( "Open Lua console" ),
+            "lua console repl evaluate", "Lua", []()
+            {
+                if( !cata::lua_platform::is_enabled() ) {
+                    popup( _( "This build does not include Lua Platform support." ) );
+                    return;
+                }
+                debug_menu::open_console();
+            }
+        },
+        {
+            debug_menu_index::LUA_LIST_MODS, translate_marker( "List active Lua Mods" ),
+            "lua mods list active loaded", "Lua", []()
+            {
+                if( !cata::lua_platform::is_enabled() ) {
+                    popup( _( "This build does not include Lua Platform support." ) );
+                    return;
+                }
+                const std::vector<std::string> mods = cata::lua_platform::loaded_mod_ids();
+                if( mods.empty() ) {
+                    popup( _( "No Lua Mods are active in this world." ) );
+                    return;
+                }
+                std::string list;
+                for( const std::string &mod : mods ) {
+                    list += "• " + mod + "\n";
+                }
+                popup( _( "Active Lua Mods:\n%s" ), list );
+            }
+        },
+        {
+            debug_menu_index::LUA_TOGGLE_DEBUG_LOGGING,
+            translate_marker( "Toggle Lua dispatch logging" ),
+            "lua dispatch logging debug log", "Lua", []()
+            {
+                if( !cata::lua_platform::is_enabled() ) {
+                    popup( _( "This build does not include Lua Platform support." ) );
+                    return;
+                }
+                const std::string option_name = "LUA_PLATFORM_DEBUG";
+                const bool new_val = !get_option<bool>( option_name );
+                get_options().get_option( option_name ).setValue( new_val ? "true" : "false" );
+                get_options().save();
+                add_msg( m_info, _( "Lua platform dispatch logging: %s." ),
+                         new_val ? _( "on" ) : _( "off" ) );
+            }
+        },
+        {
+            debug_menu_index::LUA_TOGGLE_HOOK_PROBE,
+            translate_marker( "Toggle example native hook probe" ),
+            "lua hook probe example native", "Lua", []()
+            {
+                if( !cata::lua_platform::is_enabled() ) {
+                    popup( _( "This build does not include Lua Platform support." ) );
+                    return;
+                }
+                const std::string option_name = "LUA_PLATFORM_HOOK_PROBE";
+                const bool new_val = !get_option<bool>( option_name );
+                get_options().get_option( option_name ).setValue( new_val ? "true" : "false" );
+                get_options().save();
+                add_msg( m_info, _( "Example native hook probe: %s.  Reload Lua Mod scripts to apply." ),
+                         new_val ? _( "on" ) : _( "off" ) );
             }
         },
         {

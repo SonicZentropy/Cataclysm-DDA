@@ -65,12 +65,13 @@ const std::vector<end_screen> &end_screen::get_all()
     return end_screen_factory.get_all();
 }
 
-void end_screen_data::draw_end_screen_ui( bool actually_dead )
+void end_screen_data::draw_end_screen_ui( bool actually_dead, const std::string &forced_id )
 {
     input_context ctxt;
     ctxt.register_action( "TEXT.CONFIRM" );
     ctxt.set_timeout( 50 );
     end_screen_ui_impl p_impl;
+    p_impl.forced_id = forced_id;
 
     while( true ) {
         ui_manager::redraw_invalidated();
@@ -94,27 +95,36 @@ void end_screen_ui_impl::draw_controls()
     std::string input_label;
     std::vector<std::pair<std::pair<int, int>, std::string>> added_info;
 
-    //Sort end_screens in order of decreasing priority
-    std::vector<end_screen> sorted_screens = end_screen::get_all();
-    std::sort( sorted_screens.begin(), sorted_screens.end(), []( end_screen const & a,
-    end_screen const & b ) {
-        return a.priority > b.priority;
-    } );
+    const end_screen_id forced_screen( forced_id );
+    if( !forced_id.empty() && forced_screen.is_valid() ) {
+        // A Platform caller asked for this specific ending; show it directly.
+        const end_screen &e_screen = forced_screen.obj();
+        art = e_screen.picture_id;
+        added_info = e_screen.added_info;
+        input_label = e_screen.last_words_label;
+    } else {
+        //Sort end_screens in order of decreasing priority
+        std::vector<end_screen> sorted_screens = end_screen::get_all();
+        std::sort( sorted_screens.begin(), sorted_screens.end(), []( end_screen const & a,
+        end_screen const & b ) {
+            return a.priority > b.priority;
+        } );
 
-    for( const end_screen &e_screen : sorted_screens ) {
-        const std::optional<bool> platform_condition =
-            cata::lua_platform::invoke_end_screen_handler( e_screen.id.str(), u );
-        const bool matches = platform_condition ? *platform_condition :
-                             e_screen.condition( d );
-        if( matches ) {
-            art = e_screen.picture_id;
-            if( !e_screen.added_info.empty() ) {
-                added_info = e_screen.added_info;
+        for( const end_screen &e_screen : sorted_screens ) {
+            const std::optional<bool> platform_condition =
+                cata::lua_platform::invoke_end_screen_handler( e_screen.id.str(), u );
+            const bool matches = platform_condition ? *platform_condition :
+                                 e_screen.condition( d );
+            if( matches ) {
+                art = e_screen.picture_id;
+                if( !e_screen.added_info.empty() ) {
+                    added_info = e_screen.added_info;
+                }
+                if( !e_screen.last_words_label.empty() ) {
+                    input_label = e_screen.last_words_label;
+                }
+                break;
             }
-            if( !e_screen.last_words_label.empty() ) {
-                input_label = e_screen.last_words_label;
-            }
-            break;
         }
     }
 

@@ -575,6 +575,10 @@ struct region_settings {
     }
 
     bool was_loaded = false;
+    // True once default_oter has been reversed into the internal lowest-first
+    // order.  generic_factory::finalize() calls this on every entry, including
+    // already-finalized native regions, so the reversal must be idempotent.
+    bool default_oter_normalized = false; // NOLINT(cata-serialize)
     void load( const JsonObject &jo, std::string_view );
     void finalize();
     static void finalize_all();

@@ -1,0 +1,50 @@
+-- Judgment Day: quest instruments.
+--
+-- The tidal anchor is the first usable device; the remaining components become
+-- usable in later milestones.
+
+local ocean = require("runtime.ocean")
+local endings = require("runtime.endings")
+
+local items = {}
+
+local function simple(mod, id, name, description, symbol, mass, volume, price, material)
+    local item = mod:item {
+        id = id,
+        name = name,
+        description = description,
+        symbol = symbol,
+    }
+    item:mass_grams(mass)
+    item:volume_ml(volume)
+    item:price_cents(price)
+    item:material(material, 1)
+    return item
+end
+
+function items.register(mod)
+    simple(mod, "jd_hub_weather_core", "Hub 01 weather core",
+        "A shielded HEW data canister. Its readings match the rift's cadence.",
+        "*", 400, 250, 4000, "steel")
+    simple(mod, "jd_lixa_resonance_map", "LIXA resonance map",
+        "A laser-etched plate recording the resonance of the sister array.",
+        "~", 300, 200, 4000, "glass")
+    simple(mod, "jd_exodii_resonator", "Exodii resonator",
+        "A dusty-pink tuning fork of offworld make. It hums near thin places.",
+        "/", 500, 300, 6000, "steel")
+    simple(mod, "jd_power_governor", "Balthazar power governor",
+        "A heavy regulator pulled from the bunker's solar grid.",
+        "=", 900, 500, 8000, "steel")
+    local anchor = simple(mod, "jd_tidal_anchor", "tidal anchor",
+        "A folding resonator array meant to be deployed over open water.",
+        "&", 2500, 1500, 12000, "steel")
+    anchor:on_use(ocean.deploy, "Deploy tidal anchor")
+
+    local controller = simple(mod, "jd_anchor_controller", "anchor array controller",
+        "A handheld terminal that ties the five anchors together. Use it once they "
+        .. "are aligned to open the rift.",
+        ";", 600, 400, 9000, "steel")
+    controller:on_use(endings.use_controller, "Open the rift")
+end
+
+return items

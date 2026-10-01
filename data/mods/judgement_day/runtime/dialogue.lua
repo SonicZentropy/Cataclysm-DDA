@@ -1,0 +1,303 @@
+-- Judgment Day: Lua-owned dialogue topics and native topic extensions.
+--
+-- We own the "Judgment Day" topics outright and graft an entry point onto
+-- Balthazar's existing intercom conversation.  Lore is always available; the
+-- optional content mods only change flavour.
+
+local boyd = require("boyd")
+local state = require("runtime.state")
+local balthazar = require("runtime.balthazar")
+local hub = require("runtime.hub")
+local exodii = require("runtime.exodii")
+local integration = require("runtime.integration")
+
+local dialogue = {}
+
+-- Responses injected into the native Balthazar intercom conversation.
+local function intercom_responses(_context)
+    if state.act() == state.ACT_INACTIVE then
+        return {}
+    end
+    return {
+        {
+            text = "About those storm readings...",
+            topic = "jd_alignment_brief",
+        },
+    }
+end
+
+-- Responses injected into the native Hub 01 intercom conversation.
+local function hub_responses(_context)
+    if state.act() < state.ACT_ANCHORS then
+        return {}
+    end
+    return {
+        {
+            text = "About the stormfront...",
+            topic = "jd_hub_alignment",
+        },
+    }
+end
+
+-- Responses injected into the native Exodii merchant conversation.
+local function exodii_responses(_context)
+    if state.act() < state.ACT_ANCHORS then
+        return {}
+    end
+    return {
+        {
+            text = "About the rift in the sky...",
+            topic = "jd_exodii_alignment",
+        },
+    }
+end
+
+local function register_topics()
+    boyd.dialogue.register_topic {
+        id = "jd_alignment_brief",
+        dynamic_line = function(_context)
+            if integration.has_psionics() then
+                return "The intercom hums. \"You feel it too, don't you? The "
+                    .. "precognition. XEDRA called it NOBLE HORIZON. Melchior calls "
+                    .. "it a forecast. I call it a countdown.\""
+            end
+            return "The intercom hums. \"You've seen the same data I have. "
+                .. "Five instruments, all measuring the same failure. The "
+                .. "stormfront is not weather. It is a door.\""
+        end,
+        responses = {
+            { text = "What do you want from me?", topic = "jd_balthazar_alignment" },
+            { text = "I should go.", topic = "TALK_DONE" },
+        },
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_balthazar_alignment",
+        dynamic_line = function(_context)
+            if balthazar.has_power_grid() then
+                return "\"You already hold my governor. There is one more thing "
+                    .. "I can give you: a body that will not fail when the rift "
+                    .. "opens. Say the word and it is yours.\""
+            end
+            return "\"There is a governor in my bunker's grid that can bind the "
+                .. "rift. Bring me a reason to trust you with it, and I will show "
+                .. "you what I am building.\""
+        end,
+        responses = function(_context)
+            local out = {}
+            if not balthazar.has_power_grid() then
+                table.insert(out, { text = "Hand over the power governor.",
+                                    topic = "jd_balthazar_grid_offer" })
+            end
+            if balthazar.iron_crown_available() then
+                table.insert(out, { text = "Give me the crown.", topic = "jd_iron_crown_confirm" })
+            end
+            table.insert(out, { text = "Not yet.", topic = "TALK_DONE" })
+            return out
+        end,
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_balthazar_grid_offer",
+        dynamic_line = function(_context)
+            return "\"The governor will bind the grid to your anchor array. The "
+                .. "lights may not forgive me, but I was never fond of them.\""
+        end,
+        responses = {
+            {
+                text = "Take it.",
+                topic = "TALK_DONE",
+                on_select = function(context)
+                    return balthazar.take_grid(context)
+                end,
+            },
+            { text = "Not yet.", topic = "TALK_DONE" },
+        },
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_balthazar_grid_sealed",
+        dynamic_line = function(_context)
+            return "\"There. Four instruments, all singing the same doomed note. "
+                .. "Find the fifth at the sea.\""
+        end,
+        responses = {
+            { text = "Understood.", topic = "TALK_DONE" },
+        },
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_iron_crown_confirm",
+        dynamic_line = function(_context)
+            return "\"This will hurt. Most of you will still be you afterward. "
+                .. "Enough of you, anyway.\""
+        end,
+        responses = {
+            {
+                text = "Do it.",
+                topic = "TALK_DONE",
+                on_select = function(context)
+                    return balthazar.begin_iron_crown(context)
+                end,
+            },
+            { text = "No. Not like this.", topic = "TALK_DONE" },
+        },
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_iron_crown_sealed",
+        dynamic_line = function(_context)
+            return "The intercom is silent, but you can still hear him. You "
+                .. "always will, now."
+        end,
+        responses = {
+            { text = "Leave.", topic = "TALK_DONE" },
+        },
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_iron_crown_declined",
+        dynamic_line = function(_context)
+            return "\"Not yet, then. The door is patient. I am not.\""
+        end,
+        responses = {
+            { text = "Understood.", topic = "TALK_DONE" },
+        },
+    }
+
+    -- Hub 01 -----------------------------------------------------------------
+    boyd.dialogue.register_topic {
+        id = "jd_hub_alignment",
+        dynamic_line = function(_context)
+            return "A voice that is not quite one voice. \"The intercom has been "
+                .. "collecting the same readings. We built the instruments. We "
+                .. "never asked what they were measuring. Take them.\""
+        end,
+        responses = function(_context)
+            local out = {}
+            if not state.has_anchor(state.ANCHOR_HUB) then
+                table.insert(out, { text = "Hand over the HEW weather core.",
+                                    topic = "jd_hub_core_offer" })
+            end
+            if not state.has_anchor(state.ANCHOR_LIXA) then
+                table.insert(out, { text = "And the LIXA resonance map.",
+                                    topic = "jd_lixa_offer" })
+            end
+            table.insert(out, { text = "Not yet.", topic = "TALK_DONE" })
+            return out
+        end,
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_hub_core_offer",
+        dynamic_line = function(_context)
+            return "\"The weather core. Every storm since the Cataclysm is "
+                .. "recorded on it, and every storm points at the same hole in "
+                .. "the world.\""
+        end,
+        responses = {
+            {
+                text = "Take it.",
+                topic = "TALK_DONE",
+                on_select = function(context)
+                    return hub.take_core(context)
+                end,
+            },
+            { text = "Not yet.", topic = "TALK_DONE" },
+        },
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_lixa_offer",
+        dynamic_line = function(_context)
+            return "\"The LIXA array heard the rift before anyone saw it. This "
+                .. "plate is its last recording. We have no further use for it.\""
+        end,
+        responses = {
+            {
+                text = "Take it.",
+                topic = "TALK_DONE",
+                on_select = function(context)
+                    return hub.take_lixa(context)
+                end,
+            },
+            { text = "Not yet.", topic = "TALK_DONE" },
+        },
+    }
+
+    -- Exodii -----------------------------------------------------------------
+    boyd.dialogue.register_topic {
+        id = "jd_exodii_alignment",
+        dynamic_line = function(_context)
+            return "Rubik does not smile. \"Seen this before. Every deadland has "
+                .. "a door at the end of it. You're at the door.\""
+        end,
+        responses = function(_context)
+            local out = {}
+            if not state.has_anchor(state.ANCHOR_EXODII) then
+                table.insert(out, { text = "Lend me the Exodii resonator.",
+                                    topic = "jd_exodii_resonator_offer" })
+            end
+            table.insert(out, { text = "Not yet.", topic = "TALK_DONE" })
+            return out
+        end,
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_exodii_resonator_offer",
+        dynamic_line = function(_context)
+            return "\"Old thing. Hums near thin places. Bring it back, or don't. "
+                .. "Great Grey'll know either way.\""
+        end,
+        responses = {
+            {
+                text = "Take it.",
+                topic = "TALK_DONE",
+                on_select = function(context)
+                    return exodii.take_resonator(context)
+                end,
+            },
+            { text = "Not yet.", topic = "TALK_DONE" },
+        },
+    }
+end
+
+local function extend_native_topics()
+    local descriptor = {
+        id = "TALK_BALTHAZAR_INTERCOM_MAIN",
+        insert_before_standard_exits = true,
+        responses = intercom_responses,
+    }
+    boyd.dialogue.extend_topic(descriptor)
+
+    boyd.dialogue.extend_topic {
+        id = "TALK_BALTHAZAR_INTERCOM",
+        insert_before_standard_exits = true,
+        responses = intercom_responses,
+    }
+
+    boyd.dialogue.extend_topic {
+        id = "TALK_ROBOFAC_INTERCOM",
+        insert_before_standard_exits = true,
+        responses = hub_responses,
+    }
+
+    boyd.dialogue.extend_topic {
+        id = "TALK_EXODII_MERCHANT",
+        insert_before_standard_exits = true,
+        responses = exodii_responses,
+    }
+
+    boyd.dialogue.extend_topic {
+        id = "TALK_EXODII_MERCHANT_Talk",
+        insert_before_standard_exits = true,
+        responses = exodii_responses,
+    }
+end
+
+function dialogue.configure(_mod)
+    register_topics()
+    extend_native_topics()
+end
+
+return dialogue

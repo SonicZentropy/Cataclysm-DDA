@@ -1248,6 +1248,149 @@ sol::table character_faction(
 
 } // namespace
 
+struct faction_epilogue_request {
+    std::string snippet;
+    std::optional<int> power_min;
+    std::optional<int> power_max;
+    std::vector<faction_power_spec> dynamic_conditions;
+};
+
+std::optional<int> read_optional_power( const sol::table &requested,
+                                        const char *key, const std::string &api )
+{
+    const sol::optional<int> value =
+        requested.get<sol::optional<int>>( key );
+    if( !value ) {
+        return std::nullopt;
+    }
+    return std::optional<int>( *value );
+}
+
+faction_epilogue_request read_epilogue_request(
+    const sol::table &requested )
+{
+    const std::string api =
+        "services.factions.add_epilogue";
+    faction_epilogue_request result;
+    for( const auto &pair : requested ) {
+        if( pair.first.get_type() != sol::type::string ) {
+            throw std::invalid_argument(
+                api + " option keys must be strings" );
+        }
+        const std::string key =
+            pair.first.as<std::string>();
+        if( key != "snippet" && key != "power_min" &&
+            key != "power_max" && key != "dynamic" ) {
+            throw std::invalid_argument(
+                api + " received unknown option '" +
+                key + "'" );
+        }
+    }
+    result.snippet = requested.get_or(
+                         "snippet", std::string() );
+    if( result.snippet.empty() ||
+        result.snippet.size() > 256 ||
+        result.snippet.find( '\0' ) != std::string::npos ) {
+        throw std::invalid_argument(
+            api + " requires a 1..256 byte snippet id" );
+    }
+    result.power_min =
+        read_optional_power( requested, "power_min", api );
+    result.power_max =
+        read_optional_power( requested, "power_max", api );
+    if( const sol::optional<sol::table> dynamic =
+            requested.get<sol::optional<sol::table>>( "dynamic" ) ) {
+        for( int index = 1;; ++index ) {
+            const sol::object element =
+                ( *dynamic )[index];
+            if( !element.valid() ||
+                element.get_type() == sol::type::nil ) {
+                break;
+            }
+            if( !element.is<sol::table>() ) {
+                throw std::invalid_argument(
+                    api + " dynamic entries must be tables" );
+            }
+            const sol::table condition =
+                element.as<sol::table>();
+            const std::string target =
+                condition.get_or( "faction", std::string() );
+            if( target.empty() || target.size() > 256 ||
+                target.find( '\0' ) != std::string::npos ) {
+                throw std::invalid_argument(
+                    api + " dynamic entries require a faction id" );
+            }
+            faction_power_spec spec;
+            spec.faction = faction_id( target );
+            spec.power_min =
+                read_optional_power(
+                    condition, "power_min", api );
+            spec.power_max =
+                read_optional_power(
+                    condition, "power_max", api );
+            result.dynamic_conditions.push_back(
+                std::move( spec ) );
+        }
+    }
+    return result;
+}
+
+sol::table add_faction_epilogue(
+    sol::this_state lua, const script_game_id &id,
+    const sol::table &requested )
+{
+    const faction_epilogue_request request =
+        read_epilogue_request( requested );
+    sol::state_view state( lua );
+    if( g == nullptr ) {
+        return make_game_error_result(
+        state, {
+            "unavailable", "No active game is available"
+        } );
+    }
+    faction *entry = resolve_faction( id );
+    if( entry == nullptr ) {
+        return make_game_error_result(
+        state, {
+            "not_found",
+            "The requested faction does not exist"
+        } );
+    }
+    const snippet_id requested_snippet(
+        request.snippet );
+    for( const faction_epilogue_data &existing :
+         entry->epilogue_data ) {
+        if( existing.epilogue == requested_snippet ) {
+            sol::table value = state.create_table();
+            value["changed"] = false;
+            value["snippet"] = request.snippet;
+            value["epilogue_count"] =
+                static_cast<int>(
+                    entry->epilogue_data.size() );
+            return make_game_value_result(
+                       state, sol::make_object(
+                           state, std::move( value ) ) );
+        }
+    }
+    faction_epilogue_data data;
+    data.epilogue = requested_snippet;
+    data.power_min = request.power_min;
+    data.power_max = request.power_max;
+    data.dynamic_conditions =
+        request.dynamic_conditions;
+    entry->epilogue_data.push_back(
+        std::move( data ) );
+    sol::table value = state.create_table();
+    value["changed"] = true;
+    value["snippet"] = request.snippet;
+    value["epilogue_count"] =
+        static_cast<int>(
+            entry->epilogue_data.size() );
+    return make_game_value_result(
+               state, sol::make_object(
+                   state, std::move( value ) ) );
+}
+
 void install_faction_api(
     sol::table &services,
     std::function<game_handle_runtime()> current_runtime_generation,
@@ -1380,6 +1523,15 @@ void install_faction_api(
         require_write();
         return set_faction_relationship(
                    lua_state, id, target, options );
+    } );
+    factions.set_function(
+        "add_epilogue",
+        [require_write]( sol::this_state lua_state,
+                         const script_game_id & id,
+    const sol::table & options ) {
+        require_write();
+        return add_faction_epilogue(
+                   lua_state, id, options );
     } );
     services["factions"] = std::move( factions );
 }

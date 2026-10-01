@@ -3346,6 +3346,15 @@ bool world_content_transaction::defines_overmap_terrain_type( const std::string 
     } );
 }
 
+std::set<std::string> world_content_transaction::staged_overmap_terrain_ids() const
+{
+    std::set<std::string> ids;
+    for( const registration<overmap_terrain_data> &entry : pimpl_->overmap_terrains ) {
+        ids.insert( entry.definition->id );
+    }
+    return ids;
+}
+
 bool world_content_transaction::find_overmap_terrain_handler(
     const std::string &id, const std::string &phase, std::string &handler_id ) const
 {
@@ -4665,6 +4674,11 @@ bool world_content_transaction::validate( const runtime &, bool, std::string &er
 bool world_content_transaction::defines_overmap_terrain_type( const std::string & ) const
 {
     return false;
+}
+
+std::set<std::string> world_content_transaction::staged_overmap_terrain_ids() const
+{
+    return {};
 }
 
 bool world_content_transaction::find_overmap_terrain_handler(

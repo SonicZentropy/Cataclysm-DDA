@@ -46,6 +46,7 @@ extern "C" {
 #include "creature.h"
 #include "debug.h"
 #include "dialogue.h"
+#include "end_screen.h"
 #include "enum_conversions.h"
 #include "event.h"
 #include "event_bus.h"
@@ -3242,6 +3243,71 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
                static_cast<int>( std::distance( order.begin(), found ) );
     } );
     gameplay["mods"] = std::move( mods );
+
+    // Non-lethal ending display: show an end screen (optionally a specific one)
+    // and, on request, retire the run without killing the avatar.
+    gameplay.set_function( "end_run", [require_write](
+    sol::this_state lua_state, const sol::optional<sol::table> &options ) {
+        require_write();
+        if( g == nullptr ) {
+            throw std::runtime_error(
+                "services.gameplay.end_run requires an active game" );
+        }
+        std::string end_screen;
+        bool show_epilogues = true;
+        bool retire_run = false;
+        if( options ) {
+            for( const auto &pair : *options ) {
+                if( pair.first.get_type() != sol::type::string ) {
+                    throw std::invalid_argument(
+                        "services.gameplay.end_run option keys must be strings" );
+                }
+                const std::string key = pair.first.as<std::string>();
+                if( key == "end_screen" ) {
+                    if( !pair.second.is<std::string>() ) {
+                        throw std::invalid_argument(
+                            "services.gameplay.end_run end_screen must be a string" );
+                    }
+                    end_screen = pair.second.as<std::string>();
+                } else if( key == "show_epilogues" ) {
+                    if( !pair.second.is<bool>() ) {
+                        throw std::invalid_argument(
+                            "services.gameplay.end_run show_epilogues must be a boolean" );
+                    }
+                    show_epilogues = pair.second.as<bool>();
+                } else if( key == "end_run" ) {
+                    if( !pair.second.is<bool>() ) {
+                        throw std::invalid_argument(
+                            "services.gameplay.end_run end_run must be a boolean" );
+                    }
+                    retire_run = pair.second.as<bool>();
+                } else {
+                    throw std::invalid_argument(
+                        "services.gameplay.end_run received unknown option '" + key + "'" );
+                }
+            }
+        }
+        if( end_screen.size() > 256 ||
+            end_screen.find( '\0' ) != std::string::npos ) {
+            throw std::invalid_argument(
+                "services.gameplay.end_run end_screen must be a bounded id" );
+        }
+        end_screen_data ending;
+        ending.draw_end_screen_ui( false, end_screen );
+        if( show_epilogues ) {
+            g->show_game_over_sequence();
+        }
+        if( retire_run ) {
+            g->uquit = QUIT_NOSAVED;
+        }
+        sol::state_view state( lua_state );
+        sol::table value = state.create_table();
+        value["shown"] = true;
+        value["end_screen"] = end_screen;
+        value["ended"] = retire_run;
+        return cata::lua_platform::make_game_value_result(
+                   state, sol::make_object( state, std::move( value ) ) );
+    } );
 
     const auto require_option_id = []( std::string_view id ) {
         if( id.empty() || id.size() > 256 ||

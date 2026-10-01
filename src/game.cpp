@@ -2962,6 +2962,11 @@ void game::death_screen()
     display_faction_epilogues();
 }
 
+void game::show_game_over_sequence()
+{
+    death_screen();
+}
+
 // A timestamp that can be used to make unique file names
 // Date format is a somewhat ISO-8601 compliant local time date (except we use '-' instead of ':' probably because of Windows file name rules).
 // XXX: removed the timezone suffix due to an mxe bug

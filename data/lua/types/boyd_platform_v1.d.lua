@@ -147,6 +147,17 @@
 ---@field guard_your_stuff? boolean
 ---@field lets_you_in? boolean
 
+---@class BoydFactionEpilogueCondition
+---@field faction GameId GameId<faction> whose power gates this epilogue.
+---@field power_min? integer Inclusive lower power bound.
+---@field power_max? integer Exclusive upper power bound.
+
+---@class BoydFactionEpilogueOptions
+---@field snippet string Non-empty snippet-category id used as the epilogue text.
+---@field power_min? integer Inclusive lower power bound for this faction.
+---@field power_max? integer Exclusive upper power bound for this faction.
+---@field dynamic? BoydFactionEpilogueCondition[] Cross-faction power conditions.
+
 ---@class BoydInventoryChoiceOptions
 ---@field title? string
 ---@field allow_cancel? boolean
@@ -4337,6 +4348,17 @@ local ItemUseContext = {}
 ---@param text string
 function ItemUseContext:message(text) end
 
+---@class FactionEpilogueDynamicCondition
+---@field faction string Target faction id whose power gates this epilogue.
+---@field power_min? integer Inclusive lower power bound.
+---@field power_max? integer Exclusive upper power bound.
+
+---@class FactionEpilogueDefinition
+---@field id string Snippet-category id used as the epilogue text.
+---@field power_min? integer Inclusive lower power bound for this faction.
+---@field power_max? integer Exclusive upper power bound for this faction.
+---@field dynamic? FactionEpilogueDynamicCondition[] Cross-faction power conditions.
+
 ---@class FactionDefinitionOptions
 ---@field id string Stable faction id.
 ---@field name? string Player-facing name; defaults to id.
@@ -4356,6 +4378,7 @@ function ItemUseContext:message(text) end
 ---@field currency? string Existing item id used as faction currency.
 ---@field monster_faction? string Existing monster-faction id; defaults to human.
 ---@field relations? table<string, string[]> Relation flags keyed by target faction id.
+---@field epilogues? FactionEpilogueDefinition[] Power-gated epilogue snippets shown in the end screen.
 
 ---@class FactionDefinition
 ---@field id string
@@ -7559,6 +7582,34 @@ function BoydRelocationApi.move(entity, target, options) end
 ---@return BoydRelocationMoveResult result `value` is a BoydRelocationMoveValue; failures return the typed error envelope.
 function BoydRelocationApi.travel_to_omt(avatar, target, options) end
 
+---@class BoydRelocationDimensionOptions
+---@field npc_travel_radius? integer Native NPC-travel radius, 0..60.
+---@field npc_travel_filter? 'all'|'follower'|'enemy'|'none' Which nearby NPCs travel with the avatar.
+---@field item_travel_radius? integer Native item-travel radius, -1..60; -1 disables item travel.
+---@field take_vehicle? boolean Whether the avatar's occupied vehicle travels too.
+
+---@class BoydRelocationDimensionValue
+---@field accepted boolean True when the native dimension switch was accepted.
+---@field changed boolean True when the active dimension changed.
+---@field before string Dimension id active before the call.
+---@field after string Dimension id active after the call.
+---@field npc_travellers integer Number of NPCs that travelled.
+---@field items integer Number of items moved.
+---@field vehicle boolean Whether a vehicle was moved.
+
+---@class BoydRelocationDimensionResult: BoydResult
+---@field value? BoydRelocationDimensionValue Present when the switch succeeds.
+---@field error? BoydPlatformResultError Present when the switch is rejected.
+
+---@param dimension string Target dimension id.
+---@param options? BoydRelocationDimensionOptions Optional travel policy.
+---@return BoydRelocationDimensionResult result `value` is a BoydRelocationDimensionValue; failures return the typed error envelope.
+function BoydRelocationApi.travel_to_dimension(dimension, options) end
+
+---@param dimension string Dimension id whose saved data should be discarded.
+---@return BoydResult
+function BoydRelocationApi.clear_dimension(dimension) end
+
 ---@class BoydWeatherTypeIdPage
 ---@field items GameId[] Bounded weather-type ids.
 ---@field total integer Total nested weather-type ids.
@@ -9012,6 +9063,10 @@ function BoydFactionsApi.set_policy(id, options) end
 ---@param options BoydFactionRelationshipOptions Typed relationship flags.
 ---@return BoydResult result
 function BoydFactionsApi.set_relationship(id, target, options) end
+---@param id GameId GameId<faction>
+---@param options BoydFactionEpilogueOptions Epilogue snippet and optional power gates.
+---@return BoydResult result `value` contains `changed`, `snippet`, and `epilogue_count`.
+function BoydFactionsApi.add_epilogue(id, options) end
 
 ---@class BoydItemPageContinuation
 ---@field continuation_id integer Opaque single-use cursor id; do not construct or reuse after consumption.
@@ -10880,6 +10935,19 @@ function BoydPlatformEnvironmentQueries.is_indoor_tile(position) end
 --- direction dangerous (mirrors the legacy u_safe_mode_trigger handler).
 function BoydPlatformEnvironmentQueries.safe_mode_dangerous(direction) end
 
+---@class BoydEndRunOptions
+---@field end_screen? string End-screen id to display directly; empty or unknown keeps the normal priority/condition selection.
+---@field show_epilogues? boolean Show the native scores and epilogue displays; defaults to true.
+---@field end_run? boolean Retire the run and return to the main menu after the ending; defaults to false.
+
+---@class BoydEndRunValue
+---@field shown boolean True once the ending window has been displayed.
+---@field end_screen string The requested end-screen id, or empty for the normal selection.
+---@field ended boolean True when the call also retired the run.
+
+---@class BoydEndRunResult: BoydResult
+---@field value? BoydEndRunValue Present when the ending is displayed.
+
 ---@class BoydPlatformGameplayApi
 ---@field strings BoydPlatformStringPredicates
 ---@field mods BoydPlatformModQueries
@@ -10887,6 +10955,13 @@ function BoydPlatformEnvironmentQueries.safe_mode_dangerous(direction) end
 ---@field environment BoydPlatformEnvironmentQueries
 ---@field options BoydPlatformGameplayOptionsApi
 local BoydPlatformGameplayApi = {}
+
+---Display a non-lethal ending: an end screen (optionally a specific one), the
+---native scores/epilogues, and optionally retire the run without killing the
+---avatar.  Requires a runtime write callback.
+---@param options? BoydEndRunOptions Optional ending policy.
+---@return BoydEndRunResult
+function BoydPlatformGameplayApi.end_run(options) end
 
 ---@class BoydPlatformMathApi
 local BoydPlatformMathApi = {}

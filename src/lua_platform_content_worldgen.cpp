@@ -4338,7 +4338,12 @@ bool worldgen_content_transaction::validate( const worldgen_validation_index &in
             }
             for( const std::string &terrain : definition.default_oter ) {
                 require_valid_id( terrain, "default overmap terrain" );
-                if( check_engine_state && !oter_str_id( terrain ).is_valid() ) {
+                // Native overmap terrain ids are registered at the type level
+                // before concrete directional ids exist, so accept either; the
+                // concrete id is resolved later in apply().
+                if( check_engine_state && !oter_type_str_id( terrain ).is_valid() &&
+                    !oter_str_id( terrain ).is_valid() &&
+                    index.overmap_terrain_ids.count( terrain ) == 0 ) {
                     throw std::runtime_error( "region settings '" + definition.id +
                                               "' references unknown default overmap terrain '" +
                                               terrain + "'" );
@@ -4873,6 +4878,9 @@ bool worldgen_content_transaction::apply( std::string &error )
             ::region_settings native;
             native.id = id;
             if( !entry.definition->default_oter.empty() ) {
+                // Assign in the Lua/JSON highest-first order; the factory
+                // finalize() below reverses every region's default_oter into the
+                // internal lowest-first order (idempotently).
                 for( std::size_t index = 0; index < OVERMAP_LAYERS; ++index ) {
                     native.default_oter[index] = oter_str_id( entry.definition->default_oter[index] );
                 }

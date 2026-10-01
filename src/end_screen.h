@@ -19,13 +19,17 @@ class end_screen_data
 {
         friend class end_screen_ui_impl;
     public:
-        void draw_end_screen_ui( bool actually_dead = true );
+        // Draw the ending window.  When forced_id names a valid end screen it is
+        // shown directly instead of the normal priority/condition selection.
+        void draw_end_screen_ui( bool actually_dead = true,
+                                 const std::string &forced_id = std::string() );
 };
 
 class end_screen_ui_impl : public cataimgui::window
 {
     public:
         std::string text;
+        std::string forced_id;
         explicit end_screen_ui_impl() : cataimgui::window( _( "The End" ) ) {
         }
     protected:

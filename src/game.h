@@ -1078,6 +1078,11 @@ class game
         void despawn_monster( monster &critter );
         // Despawn all monsters not in the reality bubble
         void despawn_nonlocal_monsters();
+        /**
+         * Display the game-over stats and epilogue sequence without ending the
+         * run.  Used by the Lua Platform's non-lethal ending service.
+         */
+        void show_game_over_sequence();
     private:
         // Routine loop functions, approximately in order of execution
         void open_consume_item_menu(); // Custom menu for consuming specific group of items

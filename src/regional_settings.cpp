@@ -707,6 +707,9 @@ void map_extra_collection::load( const JsonObject &jo, std::string_view )
 
 void region_settings::load( const JsonObject &jo, std::string_view )
 {
+    // A freshly (re)loaded definition is in highest-first order and must be
+    // normalized again by finalize().
+    default_oter_normalized = false;
     optional( jo, was_loaded, "default_oter", default_oter );
 
     optional( jo, was_loaded, "default_groundcover", default_groundcover, ter_reader );
@@ -741,8 +744,14 @@ void region_settings::load( const JsonObject &jo, std::string_view )
 
 void region_settings::finalize()
 {
-    // So the data definition goes from z = OVERMAP_HEIGHT to z = OVERMAP_DEPTH
+    // generic_factory::finalize() runs this on every entry each time it is
+    // called, so normalize only once.  The data definition goes from
+    // z = OVERMAP_HEIGHT to z = OVERMAP_DEPTH.
+    if( default_oter_normalized ) {
+        return;
+    }
     std::reverse( default_oter.begin(), default_oter.end() );
+    default_oter_normalized = true;
 }
 
 void region_settings::finalize_all()
