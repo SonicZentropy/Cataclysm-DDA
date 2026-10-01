@@ -1202,7 +1202,9 @@ void monster::move()
         AI_PROF_SCOPE( "monster::move.can_move_scan" );
         for( const tripoint_bub_ms &dest : here.points_in_radius( pos_bub(), 1, 1 ) ) {
             if( dest != pos_bub() ) {
-                if( can_move_to( dest ) && creatures.creature_at( dest, true ) == nullptr ) {
+                // Check occupancy (cheap spatial lookup) before the terrain passability
+                // queries; in a dense crowd most neighbours are occupied and bail out here.
+                if( creatures.creature_at( dest, true ) == nullptr && can_move_to( dest ) ) {
                     try_to_move = true;
                     break;
                 }
@@ -1281,6 +1283,7 @@ void monster::move()
         }
     }
     if( !moved && has_flag( mon_flag_SMELLS ) ) {
+        AI_PROF_SCOPE( "monster::move.scent_move" );
         // No sight... or our plans are invalid (e.g. moving through a transparent,
         // but
         //  solid, square of terrain).  Fall back to smell if we have it.
@@ -1335,7 +1338,11 @@ void monster::move()
         // Thing(tm) in both circular and roguelike distance modes.
         const float distance_to_target = trig_dist( pos_bub(), destination );
         tripoint_bub_ms loc = pos_bub();
-        std::vector<tripoint_bub_ms> options = squares_closer_to( loc, destination );
+        std::vector<tripoint_bub_ms> options;
+        {
+            AI_PROF_SCOPE( "monster::move.squares_closer_to" );
+            options = squares_closer_to( loc, destination );
+        }
         if( destination.z() < loc.z() ) {
             // HACK: Consider moving straight downward (because we might be flying!)
             tripoint_bub_ms directly_below( loc.x(), loc.y(), loc.z() - 1 );
