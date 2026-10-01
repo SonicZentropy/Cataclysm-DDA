@@ -25,7 +25,7 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - Tankmod mod ported and added - Yes, they're not real treads, they're just wheels. So what. It is really fun driving a tank even if it has wheels
 - Blaze Industries mod ported and added
 - BOYD mod added - returning lots of old removed stuff. This is in mod format but it's not optional. At least some small pieces of the base game now depend on things this adds. In hindsight I should've put none of it into a mod, but oh well, live and learn! Has its own README that describes the revivals in more depth
-- Toggle NPC processing - Ever built your base above a lab? Now you can! The perf difference from turning off NPCs is insane. Bind it in-game to some hotkey
+- Toggle NPC processing - Ever built your base above a lab? Now you can! The perf difference from turning off NPCs is insane. Bind it in-game to some hotkey. This disables both NPC and monster AI for benchmarking
 - Survivor stuff brought back - PF There's few enough endgame options even WITH the survivor stuff, plus it's a really fun goal in-game
 - Spears from rooftops are a thing again - PF Of course you can stab a Pike from a rooftop, this is already countered by the fact zombies will rapidly destroy the roof under you. One of those weird changes where CDDA spits in the face of its own realism and takes away a useful and realistic strategy because it benefits the player
 - Gutters climbable PF
@@ -98,3 +98,19 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - Remove killing zombie kids being a moral panic, they're fucking monsters yo. Now it's shocking the first time, kinda bad a few more, then you're good.
 - Put phase immersion suit back in LIXA so there's some reward for all the misery, RM-13 can stay on the hub dude since that's a fun excursion
 - Zed grabs returned to 10s cooldown instead of 2s
+
+## Performance
+
+See `doc/c++/AI_PROFILING.md` for the opt-in in-engine profiler and the full
+findings. Roughly 6x faster per in-game hour in a large horde than before this
+pass.
+
+- Opt-in AI/map profiler (`AI_PROFILE_TIMERS`) writes per-hour timings to `config/debug.log`
+- Bounded `creature_tracker::find_reachable` scans + `PARROT_AT_DANGER` cooldown/data cooldowns - this was the single worst offender
+- Moving-vehicle targets cached once per turn instead of once per monster
+- Seen cache no longer rebuilt every turn from field intensity changes
+- Avatar field-of-view not rebuilt while a long activity runs (`LAZY_ACTIVITY_FOV`)
+- Lightmap only invalidated when the quantized natural light level actually changes
+- Optional parallel scent diffusion and shadowcasting on the worker pool
+- Xedra anathema EOC reordered so it doesn't do ~60 overmap lookups every second
+- Monster neighbour scan checks occupancy before terrain; removed a per-turn error backtrace spam from stuck critters
