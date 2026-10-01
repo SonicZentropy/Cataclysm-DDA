@@ -1059,7 +1059,8 @@ void monster::move()
                 if( ai_profile::enabled() ) {
                     ai_profile::count( std::string( "mattack.attempt." ) + sp_type.first );
                 }
-                AI_PROF_SCOPE( sp_type.first );
+                // Per-attack timers were removed here: constructing a timer for every
+                // attempted attack (~millions/hour) added measurable profiling overhead.
                 if( !sp_type.second->call( *this ) ) {
                     add_msg_debug( debugmode::DF_MATTACK, "Attack failed" );
                     continue;
