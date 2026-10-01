@@ -304,10 +304,10 @@ void monmove()
         if( !critter.is_dead() && ( m.impassable( critter_pos ) &&
                                     !m.get_impassable_field_at( critter_pos ).has_value() ) &&
             !critter.can_move_to( critter_pos ) ) {
-            dbg( D_ERROR ) << "game:monmove: " << critter.name()
-                           << " can't move to its location!  (" << critter_pos.x()
-                           << ":" << critter_pos.y() << ":" << critter_pos.z() << "), "
-                           << m.tername( critter_pos );
+            // This condition is benign and self-correcting (the critter is pushed
+            // aside below), but in a large crowd the same critters trip it every turn.
+            // Log it only through the (filtered, backtrace-free) debug channel instead
+            // of emitting an error-level entry and stack backtrace each turn.
             add_msg_debug( debugmode::DF_MONSTER, "%s can't move to its location!  (%d,%d,%d), %s",
                            critter.name(),
                            critter_pos.x(), critter_pos.y(), critter_pos.z(), m.tername( critter_pos ) );
