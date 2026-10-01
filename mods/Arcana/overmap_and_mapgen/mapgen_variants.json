@@ -223,12 +223,12 @@
       "fill_ter": "t_floor",
       "rows": [
         "                        ",
-        "  wBGBw          wBGBw  ",
-        "  wjttwwwwwGGwwwwwFe1w  ",
-        "  Bj...ywtsssstwth..SB  ",
-        "  w.....+......+....6w  ",
-        "  wK.mHHw.mttm.w.y.>7w  ",
-        "  wwwDwwwwwDDwwwwwDwww  ",
+        "  |BGB|          |BGB|  ",
+        "  |jtt|||||GG|||||Fe0|  ",
+        "  Bj...y|tsssst|th..SB  ",
+        "  |.....+......+....P|  ",
+        "  |K.mHH|.mttm.|.y.>Q|  ",
+        "  |||D|||||DD|||||D|||  ",
         "         x____x         ",
         "         x____x         ",
         "         x____x         ",
@@ -251,7 +251,7 @@
       "terrain": {
         ".": "t_floor",
         "x": "t_rock_wall_half",
-        "w": "t_rock_wall",
+        "|": "t_rock_wall",
         "+": "t_door_locked",
         "D": "t_window_domestic",
         "B": "t_window_stained_blue",
@@ -267,9 +267,9 @@
         "j": "f_bed",
         "h": "f_chair",
         "f": "f_filing_cabinet",
-        "1": "f_cupboard",
-        "6": "f_cupboard",
-        "7": "f_cupboard"
+        "0": "f_cupboard",
+        "P": "f_cupboard",
+        "Q": "f_cupboard"
       },
       "items": {
         "d": { "item": "SUS_office_desk", "chance": 50 },
@@ -282,11 +282,11 @@
         "j": { "item": "bed", "chance": 70, "repeat": [ 2, 4 ] },
         "f": { "item": "office_breakroom", "chance": 70, "repeat": [ 2, 4 ] },
         "F": { "item": "SUS_fridge", "chance": 60, "repeat": [ 2, 4 ] },
-        "1": [ { "item": "SUS_dishes", "chance": 100 }, { "item": "SUS_silverware", "chance": 100 } ],
+        "0": [ { "item": "SUS_dishes", "chance": 100 }, { "item": "SUS_silverware", "chance": 100 } ],
         "t": { "item": "arcana_hunt_random", "chance": 50, "repeat": 2 },
         "m": { "item": "cleansing_flame_casualties", "chance": 100 },
-        "6": { "item": "SUS_cookware", "chance": 100 },
-        "7": [ { "item": "SUS_utensils", "chance": 50 }, { "item": "SUS_knife_drawer", "chance": 50 } ],
+        "P": { "item": "SUS_cookware", "chance": 100 },
+        "Q": [ { "item": "SUS_utensils", "chance": 50 }, { "item": "SUS_knife_drawer", "chance": 50 } ],
         "S": { "item": "SUS_kitchen_sink", "chance": 100 }
       }
     }
