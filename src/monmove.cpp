@@ -1080,20 +1080,29 @@ void monster::move()
     // attack; measure it separately from the attack attempts above.
     AI_PROF_SCOPE( "monster::move.after_attacks" );
     // Check if they're dragging a foe and find their hapless victim
-    Character *dragged_foe = find_dragged_foe();
-
-    // Give nursebots a chance to do surgery.
-    nursebot_operate( dragged_foe );
-
-    // The monster can sometimes hang in air due to last fall being blocked
-    gravity_check();
-    if( is_dead() ) {
-        return;
+    Character *dragged_foe = nullptr;
+    {
+        AI_PROF_SCOPE( "monster::move.find_dragged_foe" );
+        dragged_foe = find_dragged_foe();
     }
 
-    // if the monster is in a deep water tile, it has a chance to drown
-    if( die_if_drowning( pos_bub(), 10 ) ) {
-        return;
+    // Give nursebots a chance to do surgery.
+    {
+        AI_PROF_SCOPE( "monster::move.nursebot" );
+        nursebot_operate( dragged_foe );
+    }
+
+    // The monster can sometimes hang in air due to last fall being blocked
+    {
+        AI_PROF_SCOPE( "monster::move.gravity_drown" );
+        gravity_check();
+        if( is_dead() ) {
+            return;
+        }
+        // if the monster is in a deep water tile, it has a chance to drown
+        if( die_if_drowning( pos_bub(), 10 ) ) {
+            return;
+        }
     }
 
     if( moves < 0 ) {
@@ -1102,9 +1111,12 @@ void monster::move()
 
     // TODO: Move this to attack_at/move_to/etc. functions
     bool attacking = false;
-    if( !move_effects( attacking ) ) {
-        moves = 0;
-        return;
+    {
+        AI_PROF_SCOPE( "monster::move.move_effects" );
+        if( !move_effects( attacking ) ) {
+            moves = 0;
+            return;
+        }
     }
     if( has_flag( mon_flag_IMMOBILE ) || has_flag( mon_flag_RIDEABLE_MECH ) ||
         has_flag( json_flag_CANNOT_MOVE ) ) {
@@ -1142,7 +1154,11 @@ void monster::move()
         }
     }
     // Set attitude to attitude to our current target
-    monster_attitude current_attitude = attitude( nullptr );
+    monster_attitude current_attitude = MATT_NULL;
+    {
+        AI_PROF_SCOPE( "monster::move.attitude" );
+        current_attitude = attitude( nullptr );
+    }
     if( !is_wandering() ) {
         if( get_dest() == player_character.pos_abs() ) {
             current_attitude = attitude( &player_character );
@@ -1182,11 +1198,14 @@ void monster::move()
     creature_tracker &creatures = get_creature_tracker();
 
     // Check z-level neighbors too so creatures on stairs aren't falsely stuck
-    for( const tripoint_bub_ms &dest : here.points_in_radius( pos_bub(), 1, 1 ) ) {
-        if( dest != pos_bub() ) {
-            if( can_move_to( dest ) && creatures.creature_at( dest, true ) == nullptr ) {
-                try_to_move = true;
-                break;
+    {
+        AI_PROF_SCOPE( "monster::move.can_move_scan" );
+        for( const tripoint_bub_ms &dest : here.points_in_radius( pos_bub(), 1, 1 ) ) {
+            if( dest != pos_bub() ) {
+                if( can_move_to( dest ) && creatures.creature_at( dest, true ) == nullptr ) {
+                    try_to_move = true;
+                    break;
+                }
             }
         }
     }
