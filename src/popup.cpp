@@ -68,7 +68,15 @@ void query_popup_impl::draw_controls()
                 ImGui::SameLine();
             }
             ImGui::SetCursorPosX( float( parent->buttons[ind].pos.x ) );
-            ImGui::Button( remove_color_tags( parent->buttons[ind].text ).c_str() );
+            // Use action_button so a click queues the option's action.  ImGui owns
+            // the mouse while this window is shown, so a plain ImGui::Button click
+            // never reaches input_context as a SELECT action (see
+            // cataimgui::client::want_capture_mouse); query_once consumes the queued
+            // action instead.
+            const std::string button_text = remove_color_tags( parent->buttons[ind].text );
+            const std::string button_action = ind < parent->options.size()
+                                              ? parent->options[ind].action : std::string();
+            action_button( button_action, button_text );
             if( ImGui::IsItemHovered() ) {
                 mouse_selected_option = ind;
             }
@@ -321,26 +329,48 @@ query_popup::result query_popup::query_once()
     result res;
     // Assign outside construction of `res` to ensure execution order
     res.wait_input = !anykey;
+    bool button_clicked = false;
     do {
         ui_manager::redraw();
-        res.action = ctxt.handle_input( 50 );
-        res.evt = ctxt.get_raw_input();
 
-        // If we're tracking mouse movement
-        if( !options.empty() && res.action == "SELECT" && impl->get_mouse_selected_option() != -1 ) {
-            // Left-click to confirm selection
+        button_clicked = impl->has_button_action();
+        if( button_clicked ) {
+            // ImGui owns the mouse while this popup is shown, so a click on one of
+            // the buttons is consumed by ImGui and never arrives as a SELECT action.
+            // The buttons queue their action via action_button; resolve it here as a
+            // confirmation (bypassing the keyboard filter, like a mouse click).
+            const std::string button_action = impl->get_button_action();
             res.action = "CONFIRM";
-            cur = size_t( impl->get_mouse_selected_option() );
-        } else if( res.action == "CONFIRM" && impl->keyboard_selected_option != -1 ) {
-            cur = size_t( impl->keyboard_selected_option );
+            res.evt = ctxt.get_raw_input();
+            for( size_t ind = 0; ind < options.size(); ++ind ) {
+                if( options[ind].action == button_action ) {
+                    cur = ind;
+                    break;
+                }
+            }
+        } else {
+            res.action = ctxt.handle_input( 50 );
+            res.evt = ctxt.get_raw_input();
+
+            // If we're tracking mouse movement
+            if( !options.empty() && res.action == "SELECT" && impl->get_mouse_selected_option() != -1 ) {
+                // Left-click to confirm selection
+                res.action = "CONFIRM";
+                cur = size_t( impl->get_mouse_selected_option() );
+            } else if( res.action == "CONFIRM" && impl->keyboard_selected_option != -1 ) {
+                cur = size_t( impl->keyboard_selected_option );
+            }
         }
     } while(
-        // Always ignore mouse movement
-        ( res.evt.type == input_event_t::mouse &&
-          res.evt.get_first_input() == static_cast<int>( MouseInput::Move ) ) ||
-        // Ignore window losing focus in SDL
-        ( res.evt.type == input_event_t::keyboard_char && res.evt.sequence.empty() ) ||
-        res.evt.type == input_event_t::timeout
+        !button_clicked &&
+        (
+            // Always ignore mouse movement
+            ( res.evt.type == input_event_t::mouse &&
+              res.evt.get_first_input() == static_cast<int>( MouseInput::Move ) ) ||
+            // Ignore window losing focus in SDL
+            ( res.evt.type == input_event_t::keyboard_char && res.evt.sequence.empty() ) ||
+            res.evt.type == input_event_t::timeout
+        )
     );
 
     if( cancel && res.action == "QUIT" ) {
