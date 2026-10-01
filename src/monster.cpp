@@ -2503,6 +2503,16 @@ void monster::deal_damage_handle_type( const effect_source &source, const damage
     Creature::deal_damage_handle_type( source, du,  bp, damage, pain );
 }
 
+void monster::on_damage_of_type( const effect_source &/*source*/, int adjusted_damage,
+                                 const damage_type_id &dt, const bodypart_id &/*bp*/ )
+{
+    // Remember the type of the most recent damaging blow so environmental kills
+    // (e.g. burning buildings) can be told apart from direct kills at death.
+    if( adjusted_damage > 0 ) {
+        last_damage_type = dt;
+    }
+}
+
 int monster::heal( const int delta_hp, bool overheal )
 {
     const int maxhp = type->hp;
@@ -3145,8 +3155,11 @@ void monster::die( map *here, Creature *nkiller )
             ch = get_killer()->get_summoner()->as_character();
         }
         if( !is_hallucination() && ch != nullptr ) {
-            // Revived creatures never grant any kill xp.
-            const int kill_xp = has_effect( effect_revived_marker ) ? 0 : compute_kill_xp( type->id );
+            // Revived creatures never grant any kill xp, and neither do kills caused by
+            // fire (burning buildings, standing in a fire, dying to the onfire effect).
+            const bool fire_kill = has_effect( effect_onfire ) || last_damage_type == damage_heat;
+            const int kill_xp = ( has_effect( effect_revived_marker ) || fire_kill ) ?
+                                0 : compute_kill_xp( type->id );
             cata::event e = cata::event::make<event_type::character_kills_monster>( ch->getID(), type->id,
                             kill_xp );
             get_event_bus().send_with_talker( ch, this, e );

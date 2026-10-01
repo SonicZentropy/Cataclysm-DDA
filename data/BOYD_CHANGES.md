@@ -57,6 +57,7 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - No riot fires - I don't like them in general + with Hordes 2.0 and the reversion of fires attracting zombies, you end up with empty towns fast
 - No wheel/tire damage - I'd rather watch paint dry. This is the worst crime against humanity that CDDA has ever inflicted upon the masses. Words cannot express how much I loathe this.
 - Fire fucks up zombies again - It's fire, man.
+- No experience from fire kills - Kills caused by fire (burning buildings, standing in fire, the onfire effect) no longer award XP, so perk/progression mods don't spiral out of control when a horde burns. Direct kills still grant XP as normal.
 - Misc QoL item changes (h2o pouch can hold a 2.5L Canteen now, etc)
 - Superalloy is now actually super
 - Lard.
