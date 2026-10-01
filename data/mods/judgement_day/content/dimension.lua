@@ -42,7 +42,21 @@ function dimension.register(mod)
 
     mod:region_settings {
         id = BREACH_REGION,
+        -- Non-optional native references must be valid ids, even though this
+        -- region places no cities, forests, or roads.
         cities = "no_cities",
+        forest_composition = "no_forests",
+        map_extras = "no_map_extras",
+        terrain_furniture = "default",
+        weather = "default",
+        connections = {
+            intra_city_road_connection = "local_road",
+            inter_city_road_connection = "local_road",
+            trail_connection = "forest_trail",
+            sewer_connection = "sewer_tunnel",
+            subway_connection = "subway_tunnel",
+            rail_connection = "local_railroad",
+        },
         place_roads = false,
         place_swamps = false,
         place_specials = false,

@@ -876,11 +876,14 @@ bool reload_active_mods( std::string &error )
         return false;
     }
 
-    // Re-run engine-state validation (unknown fill terrain, overmap terrain,
-    // tileset image escapes) for the reload candidate.  Content is unchanged,
-    // but this keeps reloads subject to the same gate as a fresh load.
+    // Structural validation already ran in prepare_mods.  Engine-state
+    // validation must NOT run here: the fingerprint above proves the static
+    // content is byte-identical to the active generation, whose engine-state
+    // gate already passed, and the previous generation's definitions are still
+    // applied, so a fresh engine-state pass would falsely report every `add`
+    // as "would overwrite existing".
     for( const runtime_state &state : prepared_states ) {
-        if( !validate_runtime( state.platform, true, error ) ) {
+        if( !validate_runtime( state.platform, false, error ) ) {
             discard_prepared_mods();
             return false;
         }

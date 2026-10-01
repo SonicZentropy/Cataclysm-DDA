@@ -6,6 +6,37 @@ Mash button, type words
 
 ---
 
+## Contents
+
+- Judgment Day fix log (newest first)
+- Judgment Day walkthrough (player guide in `data/mods/judgement_day/README.md`)
+- UI changes
+- Judgment Day plan (decisions, milestones, story spine, platform changes)
+- Status log
+
+---
+
+# Fix (2026-10-01, fifth)
+
+- Entering the breach produced `invalid overmap connection id ""`. The Lua
+  breach region omitted the non-optional native `connections` (and other
+  non-optional references), so `obj()` ran on an empty id during generation.
+  `content/dimension.lua` now sets `forest_composition = "no_forests"`,
+  `map_extras = "no_map_extras"`, `terrain_furniture = "default"`,
+  `weather = "default"`, and a `connections` block mirroring the default region,
+  alongside `cities = "no_cities"`. Mod-only; no rebuild.
+
+# Fix (2026-10-01, fourth)
+
+- "Reload Lua Mod scripts" failed with "add would overwrite existing ...".
+  `reload_active_mods` re-ran `validate_runtime(..., check_engine_state=true)`
+  after the static-content fingerprint check, but the previous generation's
+  definitions are still applied, so every `add` was reported as a conflict.
+  The reload candidate is now validated structurally only
+  (`check_engine_state=false`); the fingerprint equality already proves the
+  static content is identical to the engine-validated active generation.
+  Build-required. (A full game restart is unaffected and loads fresh.)
+
 # Fix (2026-10-01, third)
 
 - Mutable special (anthill) "unresolved joins ... existing terrain was open_air"
@@ -68,10 +99,10 @@ four endings; Balthazar first, the other three locked initially.
 ## Locked decisions
 
 - Mod id/name: `judgement_day` / "Judgment Day"; directory
-  `data/mods/Judgement_Day/`.
+  `data/mods/judgement_day/`.
 - Dependencies: `["dda"]` only. MoM/Xedra are **soft** (runtime
-  `services.mods.is_active`); their lore is always present, their content gates on
-  presence.
+  `services.gameplay.mods.is_loaded`); only a psionic dialogue variant depends on
+  MindOverMatter today.
 - Endings: one of each delivery style.
   - **The Iron Crown** (Balthazar) — non-lethal conversion, play continues; custom
     end screen on eventual death.
@@ -83,20 +114,26 @@ four endings; Balthazar first, the other three locked initially.
 - Finale is a **new Lua dimension** (not the portal-storm dimension).
 - `EndScreen.picture` deferred; do not block on it.
 - Epilogues are written onto existing factions (`robofac`, `exodii`,
-  `balthazar_fac`) via new native `content.edit_faction` support.
-- New non-death ending service approved; placement left to us.
+  `balthazar_fac`) through the native runtime service
+  `services.factions.add_epilogue` (the content transaction only edits
+  Mod-owned definitions, so `content.edit_faction` was not viable).
+- New non-death ending service approved and implemented as
+  `services.gameplay.end_run`.
 
 ## Milestones
 
-0. **Platform** — declare already-native functions in `boyd_platform_v1.d.lua`;
-   add `services.gameplay.end_run` and `content.edit_faction`; missing option
-   classes; regenerate reference JSONs; contract suite + LuaLS clean.
+0. **Platform** — added `relocation.travel_to_dimension/clear_dimension`,
+   `services.gameplay.end_run`, and `services.factions.add_epilogue`; added the
+   `FactionDefinitionOptions.epilogues` field and the `BoydEndRun*` /
+   `BoydFactionEpilogue*` option classes; regenerated reference JSONs; contract
+   suite + LuaLS clean.
 1. **Spine + Iron Crown** — state machine, Rift Index clock, anchor framework,
    Act I contact, Balthazar anchor + spy-thriller, Lua breach dimension,
    Balthazar ending only; other three visibly locked. Playable start->finish,
    save/load safe.
-2. **Lore layer** — MoM/Xedra soft hooks: matrix crystals, NOBLE HORIZON visions,
-   XEDRA remnant faction, portal-storm "future you" beat.
+2. **Lore layer (not implemented)** — MoM/Xedra soft hooks (matrix crystals,
+   NOBLE HORIZON visions, XEDRA remnant faction, portal-storm "future you"
+   beat). Only the psionic dialogue variant ships today.
 3. **Act III–IV** — ocean anchor + boat/offshore deploy; full breach dimension;
    finale choice hub.
 4. **Other endings** — Melchior, Exodus, Quiet Coast; epilogues onto existing
@@ -117,32 +154,32 @@ resonator, (4) Balthazar power grid, (5) new tidal anchor deployed offshore on
 `ocean_surface` from a player-built boat. A world-scoped **Rift Index** (0–100)
 escalates weather/hordes/messages across acts.
 
-## Native platform workstream
+## Native platform changes made
 
-**P0 — declarations only (already implemented in `src/lua_platform_*.cpp`):**
-`overmap.search/closest/closest_city/random/matches/limits/is_in_city/is_safe/is_camp/is_camp_start`,
-`relocation.travel_to_dimension/clear_dimension/local_at/item_at`,
-`spawns.npc/monster_configured/monster_from_group/group_members/choose_monster_from_group/hallucination`,
-full `services.bionics.*`, `services.achievements.*`,
-`services.characters.set_hp/set_hp_group/heal`,
-`content.Faction.epilogues`, `content.Mission.goal/destination` + `place_when`
-payload, missing `BoydCharacterDieOptions`/`BoydCharacterAttackOptions`,
-`mods.active` return type, guide fix `is_city` -> `is_in_city`.
+Declarations (`data/lua/types/boyd_platform_v1.d.lua`):
+- `relocation.travel_to_dimension` / `clear_dimension` (native-existing).
+- `services.gameplay.end_run`; `services.factions.add_epilogue`.
+- `FactionDefinitionOptions.epilogues` plus the `BoydEndRun*` and
+  `BoydFactionEpilogue*` option classes.
 
-**P1 — new behaviour:**
-1. `services.gameplay.end_run(options)` — non-lethal ending display; optionally
-   forces an end-screen id, shows native scores/epilogues, and can retire the run
-   without killing the avatar (`options.end_run`). Implemented via a new
-   `forced_id` path in `end_screen_data::draw_end_screen_ui`.
-2. `services.factions.add_epilogue(id, options)` — appends a power-gated epilogue
-   snippet to a runtime faction, so ending epilogues can be written onto
-   `robofac`, `exodii`, and `balthazar_fac`. (Replaces the proposed
-   `content.edit_faction`: the content transaction only edits Mod-owned
-   definitions, so native factions are extended at runtime instead. Idempotent by
-   snippet id; runtime `epilogue_data` is not serialized, so the Mod re-applies
-   it on each load.)
-3. Optional `services.vehicles.place_at_omt(...)` — not used for now (player
-   builds their own boat).
+New behaviour:
+- `services.gameplay.end_run(options)` — non-lethal ending display; optionally
+  forces an end-screen id, shows native scores/epilogues, and can retire the run
+  without killing the avatar (`options.end_run`). Backed by a `forced_id` path in
+  `end_screen_data::draw_end_screen_ui` and the public
+  `game::show_game_over_sequence()`.
+- `services.factions.add_epilogue(id, options)` — appends a power-gated epilogue
+  snippet to a runtime faction; idempotent by snippet id. Runtime `epilogue_data`
+  is not serialized, so the Mod re-applies it on each load.
+
+Integration fixes (details in the fix log below): region-settings validation now
+accepts staged/type-level overmap-terrain ids; `region_settings::finalize()` is
+idempotent so it cannot disturb native regions; and the Lua Mod script reload
+gate no longer re-runs engine-state validation against still-applied content.
+
+Still future/optional: broader `boyd_platform_v1` declaration work (overmap
+search, spawns, full bionics, etc.), breach monsters, and the milestone-2 lore
+hooks.
 
 ## Risks / gotchas
 

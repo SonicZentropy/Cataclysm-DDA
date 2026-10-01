@@ -27,20 +27,6 @@ local function grant(item_id)
     end
 end
 
-function balthazar.alignment_seen()
-    return state.get("balthazar_alignment_seen", false) == true
-end
-
-function balthazar.note_alignment()
-    if balthazar.alignment_seen() then
-        return
-    end
-    state.set("balthazar_alignment_seen", true)
-    state.add_rift(2)
-    boyd.services.message(
-        "Judgment Day: Balthazar's tone changes. \"You've seen the readings too.\"")
-end
-
 function balthazar.has_power_grid()
     return state.has_anchor(state.ANCHOR_BALTHAZAR)
 end
@@ -68,10 +54,6 @@ function balthazar.take_grid(_context)
     return "jd_balthazar_grid_sealed"
 end
 
-function balthazar.installed_already()
-    return state.ending() == state.ENDING_IRON_CROWN
-end
-
 -- Commit the Iron Crown ending.  Runs inside a dialogue callback, so native
 -- service writes are permitted.  Returns the follow-up flavour topic.
 function balthazar.begin_iron_crown(_context)
@@ -96,8 +78,9 @@ function balthazar.begin_iron_crown(_context)
     return "jd_iron_crown_sealed"
 end
 
-function balthazar.configure(mod)
-    mod:handler("jd_balthazar_iron_crown", balthazar.begin_iron_crown, 1)
+function balthazar.configure(_mod)
+    -- Claiming and the Iron Crown ending are dialogue-driven; no persisted
+    -- handlers are required.
 end
 
 return balthazar

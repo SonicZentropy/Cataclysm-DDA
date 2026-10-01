@@ -7,7 +7,8 @@ manifest or EOC is required.
 - **Mod id:** `judgement_day`
 - **Dependencies:** `dda` only
 - **Optional (soft):** `mindovermatter`, `xedra_evolved` — the quest is fully
-  playable without them; their lore just changes some flavour.
+  playable with or without them. MindOverMatter only changes one dialogue line
+  (a psionic flavour variant); either can be loaded safely.
 
 ## Enabling it
 
@@ -102,12 +103,17 @@ below **Save and quit**.
 Open **Debug menu → Console → Lua** and run (it executes in this Mod's state):
 
 ```lua
+local boyd = require("boyd")
 local state = require("runtime.state")
-state.set_act(2)          -- ACT_ANCHORS
-state.set("anchors", 31)  -- all five anchors
+state.set("anchors", 31)              -- all five anchors
 state.set("in_breach", false)
+state.set_act(state.ACT_BREACH)      -- 3: the controller needs Act IV, not Act II
 boyd.services.message("anchors primed")
 ```
+
+The Act value matters: `state.ACT_ALIGNMENT = 1`, `ACT_ANCHORS = 2`,
+`ACT_BREACH = 3`, `ACT_RESOLVED = 4`. Setting the anchor bits alone does not
+advance the act (in normal play `anchors.claim`/`check_complete` does).
 
 Then spawn `jd_anchor_controller` (Debug → spawn item) and use it twice: once to
 open the breach, once to pick an ending.
@@ -117,6 +123,7 @@ open the breach, once to pick an ending.
 The ending functions take a context with `:message`, so build a shim:
 
 ```lua
+local boyd = require("boyd")
 local ctx = { message = function(_, t) boyd.services.message(t) end }
 local endings = require("runtime.endings")
 

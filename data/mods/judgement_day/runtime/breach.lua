@@ -11,12 +11,6 @@ local breach = {}
 
 local DIMENSION = "judgement_day_breach"
 
-function breach.available()
-    return state.act() == state.ACT_BREACH
-        and state.ending() == state.ENDING_NONE
-        and state.get("in_breach", false) ~= true
-end
-
 function breach.enter(context)
     if state.ending() ~= state.ENDING_NONE then
         context:message("The rift is already resolved.")
@@ -27,13 +21,15 @@ function breach.enter(context)
         return nil
     end
 
-    local result = boyd.services.relocation.travel_to_dimension(
-        DIMENSION, {
-            npc_travel_filter = "follower",
-            take_vehicle = true,
-        })
+    -- Do not require a vehicle here: the player uses the controller on foot or
+    -- in a boat, and take_vehicle errors when there is no vehicle.
+    local result = boyd.services.relocation.travel_to_dimension(DIMENSION)
     if result == nil or result.error ~= nil then
-        context:message("The rift refuses to open. The breach is not yet reachable.")
+        local detail = ""
+        if result ~= nil and result.error ~= nil and result.error.message ~= nil then
+            detail = " (" .. tostring(result.error.message) .. ")"
+        end
+        context:message("The rift refuses to open." .. detail)
         return nil
     end
 
