@@ -1510,13 +1510,8 @@ void options_manager::add_options_general() {
     );
 
     add("DISABLE_NPC_PROCESSING", "debug",
-        to_translation("Disable NPC processing"),
-        to_translation("Completely disables NPC AI updates for performance testing. NPCs will not move, think, or act."),
-        false, COPT_NO_HIDE);
-
-    add("DISABLE_MONSTER_PROCESSING", "debug",
-        to_translation("Disable monster processing"),
-        to_translation("Completely disables monster AI updates for performance testing. Monsters will not move, think, or act."),
+        to_translation("Disable NPC and monster processing"),
+        to_translation("Completely disables NPC and monster AI updates for performance testing. NPCs and monsters will not move, think, or act."),
         false, COPT_NO_HIDE);
 
     add("AI_PROFILE_TIMERS", "debug",

@@ -301,8 +301,6 @@ std::string action_ident( action_id act )
             return "toggle_thief_mode";
         case ACTION_TOGGLE_NPC_PROCESSING:
             return "toggle_npc_processing";
-        case ACTION_TOGGLE_MONSTER_PROCESSING:
-            return "toggle_monster_processing";
         case ACTION_TOGGLE_LANGUAGE_TO_EN:
             return "toggle_language_to_en";
         case ACTION_IGNORE_ENEMY:
@@ -1050,7 +1048,6 @@ action_id handle_action_menu( map &here )
             REGISTER_ACTION( ACTION_ITEMACTION );
             REGISTER_ACTION( ACTION_TOGGLE_THIEF_MODE );
             REGISTER_ACTION( ACTION_TOGGLE_NPC_PROCESSING );
-            REGISTER_ACTION( ACTION_TOGGLE_MONSTER_PROCESSING );
             REGISTER_ACTION( ACTION_TOGGLE_AUTO_PICKUP );
 #if defined(TILES)
             if( use_tiles ) {

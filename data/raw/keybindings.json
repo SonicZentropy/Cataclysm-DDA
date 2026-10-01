@@ -3,13 +3,7 @@
     "type": "keybinding",
     "id": "toggle_npc_processing",
     "category": "DEFAULTMODE",
-    "name": "Toggle NPC processing"
-  },
-  {
-    "type": "keybinding",
-    "id": "toggle_monster_processing",
-    "category": "DEFAULTMODE",
-    "name": "Toggle monster processing"
+    "name": "Toggle NPC and monster processing"
   },
   {
     "type": "keybinding",

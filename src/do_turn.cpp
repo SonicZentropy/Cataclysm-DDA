@@ -288,18 +288,12 @@ void monmove()
     map &m = get_map();
     avatar &u = get_avatar();
 
-    const bool disable_monster_processing = get_option<bool>( "DISABLE_MONSTER_PROCESSING" );
-    const bool disable_npc_processing = get_option<bool>( "DISABLE_NPC_PROCESSING" );
-
     const bool has_monster_do_turn =
         cata::lua_platform::has_native_hook( "on_monster_do_turn" );
     const bool has_npc_do_turn =
         cata::lua_platform::has_native_hook( "on_npc_do_turn" );
 
     for( monster &critter : g->all_monsters() ) {
-        if( disable_monster_processing ) {
-            break;
-        }
         AI_PROF_SCOPE( "monmove.monster" );
         if( !m.inbounds( critter.pos_abs() ) ) {
             continue;
@@ -394,9 +388,6 @@ void monmove()
 
     // Now, do active NPCs.
     for( npc &guy : g->all_npcs() ) {
-        if( disable_npc_processing ) {
-            break;
-        }
         AI_PROF_SCOPE( "monmove.npc" );
         int turns = 0;
         int real_count = 0;
@@ -876,10 +867,7 @@ bool game::do_turn()
         m.build_map_cache( levz, true, defer_fov );
     }
 
-    // Monster and NPC processing are gated independently so each can be disabled
-    // for performance testing without affecting the other.
-    if( !get_option<bool>( "DISABLE_MONSTER_PROCESSING" ) ||
-        !get_option<bool>( "DISABLE_NPC_PROCESSING" ) ) {
+    if( !get_option<bool>( "DISABLE_NPC_PROCESSING" ) ) {
         AI_PROF_SCOPE( "game::monmove" );
         monmove();
     }

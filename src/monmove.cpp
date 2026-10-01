@@ -1229,6 +1229,7 @@ void monster::move()
                 ( path.empty() || rl_dist( pos_bub(), path.front() ) >= 2 ||
                   path.back() != local_dest ) ) {
                 // We need a new path
+                AI_PROF_SCOPE( "monster::move.route" );
                 if( can_pathfind() ) {
                     path = here.route( *this, pathfinding_target::point( local_dest ) );
                     if( path.empty() ) {
@@ -1322,6 +1323,7 @@ void monster::move()
             // EXTRA SUPER DUPER HACK: Put it at the front so it's checked first.
             options.insert( options.begin(), directly_below );
         }
+        AI_PROF_SCOPE( "monster::move.choose_step" );
         for( tripoint_bub_ms &candidate : options ) {
             // rare scenario when monster is on the border of the map and it's goal is
             // outside of the map
@@ -1489,6 +1491,7 @@ void monster::move()
     // Finished logic section.  By this point, we should have chosen a square to
     //  move to (moved = true).
     if( moved ) { // Actual effects of moving to the square we've chosen
+        AI_PROF_SCOPE( "monster::move.apply" );
         const tripoint_bub_ms local_next_step = here.get_bub( next_step );
         const bool did_something =
             ( !pacified && attack_at( local_next_step ) ) ||
