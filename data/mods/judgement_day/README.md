@@ -6,9 +6,11 @@ manifest or EOC is required.
 
 - **Mod id:** `judgement_day`
 - **Dependencies:** `dda` only
-- **Optional (soft):** `mindovermatter`, `xedra_evolved` — the quest is fully
-  playable with or without them. MindOverMatter only changes one dialogue line
-  (a psionic flavour variant); either can be loaded safely.
+- **Optional (soft):** `xedra_evolved`, `mindovermatter`, `magiclysm`, `Arcana`
+  — the quest is fully playable with or without them. Each loaded Mod sources
+  its matching quest item from that Mod's content; see
+  [Mod-sourced items](#mod-sourced-items-optional). MindOverMatter also changes
+  one dialogue line (a psionic flavour variant).
 
 ## Enabling it
 
@@ -68,6 +70,28 @@ flavour messages as it climbs.
 
 > Note: the Hub/Exodii claims only appear once Act II has started (after the
 > first anchor is claimed from Balthazar).
+
+---
+
+## Mod-sourced items (optional)
+
+When one of these Mods is loaded, the matching quest item is no longer handed
+over by the faction claim: it must be recovered from that Mod's content (or
+traded by its quest NPC) and then **brought to the faction**. The claim consumes
+it. With none of these Mods loaded, the claims grant the items exactly as
+described in the play path above. NPC trades are repeatable if the item is lost.
+
+| Quest item | Mod | Boss | Where to find it | NPC alternative |
+|---|---|---|---|---|
+| Hub 01 weather core | Xedra Evolved | the **Vampiric Anathema** (`mon_vampire_anathema`) | XEDRA field office, evidence locker (locked; computer "Evidence Locker Access") | Vampire-hunter leader: take his task and he **draws the Anathema out** for you to kill |
+| LIXA resonance map | MindOverMatter | **"mathematician A57"** (`mon_transcendant_alpha_psion`) | PHAVIAN biokinesis microlab (locked; boss guards the map) | — |
+| Exodii resonator | Magiclysm | a **black dragon** | Forge of Wonders vault (locked doors and a sealed wall) | Forge Lord (Valzain): kill a black dragon |
+| Balthazar power governor | Arcana | an **archon** (`mon_archon`) | the Hermit's cabin, locked safe | the Hermit: kill an archon and bring a vial of essence |
+
+Every Mod's branch includes a boss: Xedra and Magiclysm via the NPC hunt,
+Arcana via both the Hermit and the temple, and MindOverMatter via the boss
+guarding the map. Nothing is placed and no NPC branch appears unless the
+governing Mod is loaded, so a vanilla-only game is unaffected.
 
 ---
 

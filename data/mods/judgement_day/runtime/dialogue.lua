@@ -9,6 +9,7 @@ local state = require("runtime.state")
 local balthazar = require("runtime.balthazar")
 local hub = require("runtime.hub")
 local exodii = require("runtime.exodii")
+local sources = require("runtime.sources")
 local integration = require("runtime.integration")
 
 local dialogue = {}
@@ -260,6 +261,84 @@ local function register_topics()
             { text = "Not yet.", topic = "TALK_DONE" },
         },
     }
+
+    -- Mod-sourced item NPC paths.  These only become reachable when the
+    -- governing Mod defines the native topic they are grafted onto.
+    local function npc_turn_in(context, bit)
+        if sources.task_complete(bit) then
+            boyd.services.message("Judgment Day: the trade is made.")
+        else
+            boyd.services.message("Judgment Day: you have not met the price yet.")
+        end
+        return "TALK_DONE"
+    end
+
+    local function task_responses(bit)
+        return function(_context)
+            local out = {}
+            if sources.task_ready(bit) then
+                table.insert(out, {
+                    text = "I have what you asked for.",
+                    topic = "TALK_DONE",
+                    on_select = function(context)
+                        return npc_turn_in(context, bit)
+                    end,
+                })
+            elseif sources.task_can_spawn(bit) then
+                table.insert(out, {
+                    text = "Draw it out.",
+                    topic = "TALK_DONE",
+                    on_select = function(_context)
+                        if sources.spawn_task_boss(bit) then
+                            boyd.services.message(
+                                "Judgment Day: something ancient answers the call.")
+                        else
+                            boyd.services.message(
+                                "Judgment Day: the call goes unanswered.")
+                        end
+                        return "TALK_DONE"
+                    end,
+                })
+            end
+            table.insert(out, { text = "Not yet.", topic = "TALK_DONE" })
+            return out
+        end
+    end
+
+    boyd.dialogue.register_topic {
+        id = "jd_src_xedra_npc",
+        dynamic_line = function(_context)
+            return "\"We pulled a XEDRA instrument out of a containment cell. "
+                .. "It is yours if you help me put down the thing that has been "
+                .. "hunting my people: the Anathema. I can call it out.\""
+        end,
+        responses = task_responses(state.ANCHOR_HUB),
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_src_magiclysm_npc",
+        dynamic_line = function(_context)
+            return "\"The resonator? The vault is sealed, and I do not open it for "
+                .. "strangers. Put down a black dragon and I will make an "
+                .. "exception.\""
+        end,
+        responses = task_responses(state.ANCHOR_EXODII),
+    }
+
+    boyd.dialogue.register_topic {
+        id = "jd_src_arcana_npc",
+        dynamic_line = function(_context)
+            return "\"My safe holds something you want. Kill the archon that walks "
+                .. "the temple and bring me a vial of its essence.\""
+        end,
+        responses = task_responses(state.ANCHOR_BALTHAZAR),
+    }
+end
+
+local function mod_npc_response(text, topic)
+    return function(_context)
+        return { { text = text, topic = topic } }
+    end
 end
 
 local function extend_native_topics()
@@ -292,6 +371,29 @@ local function extend_native_topics()
         id = "TALK_EXODII_MERCHANT_Talk",
         insert_before_standard_exits = true,
         responses = exodii_responses,
+    }
+
+    -- Optional Mod NPC alternative paths.  Extending a topic that does not
+    -- exist is inert, so these are safe when the Mod is not loaded.
+    boyd.dialogue.extend_topic {
+        id = "TALK_VAMPIRE_HUNTER_LEADER",
+        insert_before_standard_exits = true,
+        responses = mod_npc_response("About that XEDRA instrument…",
+                                     "jd_src_xedra_npc"),
+    }
+
+    boyd.dialogue.extend_topic {
+        id = "TALK_FORGE_LORD",
+        insert_before_standard_exits = true,
+        responses = mod_npc_response("About the resonator in your vault…",
+                                     "jd_src_magiclysm_npc"),
+    }
+
+    boyd.dialogue.extend_topic {
+        id = "TALK_HERMIT",
+        insert_before_standard_exits = true,
+        responses = mod_npc_response("About the thing in your safe…",
+                                     "jd_src_arcana_npc"),
     }
 end
 

@@ -6,6 +6,7 @@
 local boyd = require("boyd")
 local state = require("runtime.state")
 local anchors = require("runtime.anchors")
+local sources = require("runtime.sources")
 
 local exodii = {}
 
@@ -19,9 +20,17 @@ end
 
 function exodii.take_resonator(_context)
     if not state.has_anchor(state.ANCHOR_EXODII) then
-        if anchors.claim(state.ANCHOR_EXODII) then
+        local owned = sources.claim(state.ANCHOR_EXODII)
+        if owned == false then
+            boyd.services.message(
+                "Rubik shakes his head. \"No resonator, no deal. Look in "
+                .. sources.hint(state.ANCHOR_EXODII) .. ".\"")
+            return "jd_exodii_alignment"
+        end
+        if owned == nil then
             grant("jd_exodii_resonator")
         end
+        anchors.claim(state.ANCHOR_EXODII)
     end
     anchors.check_complete()
     return "jd_exodii_alignment"

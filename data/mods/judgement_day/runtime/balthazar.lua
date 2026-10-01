@@ -8,6 +8,7 @@
 local boyd = require("boyd")
 local state = require("runtime.state")
 local anchors = require("runtime.anchors")
+local sources = require("runtime.sources")
 
 local balthazar = {}
 
@@ -35,7 +36,6 @@ function balthazar.claim_power_grid()
     if not anchors.claim(state.ANCHOR_BALTHAZAR) then
         return false
     end
-    grant("jd_power_governor")
     anchors.check_complete()
     return true
 end
@@ -49,6 +49,16 @@ end
 function balthazar.take_grid(_context)
     if balthazar.has_power_grid() then
         return "jd_balthazar_alignment"
+    end
+    local owned = sources.claim(state.ANCHOR_BALTHAZAR)
+    if owned == false then
+        boyd.services.message(
+            "\"The governor is not here. Bring it from "
+            .. sources.hint(state.ANCHOR_BALTHAZAR) .. ".\"")
+        return "jd_balthazar_alignment"
+    end
+    if owned == nil then
+        grant("jd_power_governor")
     end
     balthazar.claim_power_grid()
     return "jd_balthazar_grid_sealed"

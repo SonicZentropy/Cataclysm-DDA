@@ -6,6 +6,7 @@ assert(boyd.platform_version == 1,
 
 local state = require("runtime.state")
 local integration = require("runtime.integration")
+local sources = require("runtime.sources")
 local rift_clock = require("runtime.rift_clock")
 local anchors = require("runtime.anchors")
 local balthazar = require("runtime.balthazar")
@@ -30,6 +31,7 @@ local mod = boyd.mod {
 -- Persisted callbacks are registered by stable name at load time.
 state.configure(mod)
 integration.configure(mod)
+sources.configure(mod)
 anchors.configure(mod)
 balthazar.configure(mod)
 hub.configure(mod)
@@ -53,5 +55,6 @@ dimension.configure(mod)
 -- schedule the Rift Index clock, and re-apply ending epilogues on every load.
 mod:event("world_ready", state.world_ready)
 mod:event("world_ready", dimension.on_world_ready)
+mod:event("world_ready", sources.on_world_ready)
 mod:event("world_ready", rift_clock.on_world_ready)
 mod:event("world_ready", endings.on_world_ready)

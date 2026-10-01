@@ -16,6 +16,31 @@ Mash button, type words
 
 ---
 
+# Feature (2026-10-01, sixth): mod-sourced quest items
+
+When one of `xedra_evolved`, `mindovermatter`, `magiclysm`, or `Arcana` is
+loaded, the matching quest item is no longer granted by the faction claim. It is
+placed in that Mod's content (locked location) and/or traded by that Mod's quest
+NPC, and the claim requires and consumes it.
+
+- `runtime/integration.lua`: detects all four Mods.
+- `runtime/sources.lua` (new): per-anchor source descriptors, item-group
+  placement via `services.mapgen.on_postprocess`, `game:character_kills_monster`
+  kill tracking, claim resolver, and repeatable NPC-task turn-ins.
+- Placement: Xedra -> `field_office_5` evidence rack; MoM ->
+  `mom_texopapalotl_crew_shed`; Magiclysm -> `forge_x1y1z0` vault floor; Arcana ->
+  `arcana_hermitage_2` safe. Items placed into container furniture via
+  `place_item_group`, otherwise on the floor via `place_item`.
+- NPC paths: vampire-hunter leader (Xedra, draws out `mon_vampire_anathema` for
+  the player via `spawns.monster` and trades for the kill); Forge Lord
+  (Magiclysm, kill a black dragon); the Hermit (Arcana, kill `mon_archon` and
+  bring `essence_blood`). MoM is location-only and its map is guarded by
+  `mon_transcendant_alpha_psion` ("mathematician A57"), spawned via mapgen
+  `place_monster` alongside the item.
+- `runtime/{hub,exodii,balthazar}.lua` gate their claims on `sources.claim`.
+- Dialogue extensions for the Mod NPC topics are inert when the Mod is absent.
+- Docs: README "Mod-sourced items" section.
+
 # Fix (2026-10-01, fifth)
 
 - Entering the breach produced `invalid overmap connection id ""`. The Lua
