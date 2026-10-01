@@ -11398,6 +11398,28 @@ local BoydSpawnsApi = {}
 ---@return BoydResult result Value contains handle, monster, position and hallucination; blocked when no position exists.
 function BoydSpawnsApi.monster(monster_type, position, radius, upgrade) end
 
+---@class BoydMonsterSpawnOptions
+---@field min_radius? integer Minimum spawn radius, 0..60; defaults to 0.
+---@field max_radius? integer Maximum spawn radius, 0..60; defaults to 0.
+---@field outdoor_only? boolean Place only outdoors.
+---@field indoor_only? boolean Place only indoors.
+---@field open_air_allowed? boolean Allow placement on open-air tiles.
+---@field friendly? boolean True sets permanent friendliness.
+---@field pet? boolean Mark the spawned monster as a pet.
+---@field pacified? boolean Spawn with the pacified disposition.
+---@field hallucination? boolean Spawn as a hallucination.
+---@field temporary_drop_items? boolean Temporary drop-items behaviour.
+---@field upgrade? boolean Apply native monster upgrade after placement; defaults to true.
+---@field name? string Optional unique name, at most 256 bytes.
+---@field lifespan? TimeDuration Optional lifespan, 1 turn..10000 days.
+---@field summoner? GameHandle Optional summoner handle.
+
+---@param monster_type GameId GameId<monster>
+---@param position TripointCoord Loaded absolute map-square coordinate.
+---@param options? BoydMonsterSpawnOptions Typed native spawn options.
+---@return BoydResult result `value` contains handle, monster, position and hallucination.
+function BoydSpawnsApi.monster_configured(monster_type, position, options) end
+
 ---@class BoydMonstersApi
 local BoydMonstersApi = {}
 ---@param monster GameHandle Exact live monster.

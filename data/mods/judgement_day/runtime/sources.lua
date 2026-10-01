@@ -190,7 +190,10 @@ function sources.task_can_spawn(bit)
         and not sources.task_ready(bit)
 end
 
--- Draw the task boss out near the avatar so the player can fight it.
+-- Draw the task boss out near the avatar so the player can fight it.  This
+-- mirrors the native Anathema ambush: 30..40 tiles out and the global
+-- readiness flag consumed.  The monster's own special attacks run the scripted
+-- battle (resilience, healing, escalation, final form).
 function sources.spawn_task_boss(bit)
     local source = sources.for_anchor(bit)
     if source == nil or source.task == nil or source.task.spawn == nil then
@@ -204,10 +207,27 @@ function sources.spawn_task_boss(bit)
     if snapshot == nil or snapshot.value == nil then
         return false
     end
-    local result = boyd.services.spawns.monster(
+
+    boyd.services.variables.set_global("Anathema_Ready", 0)
+    local read = boyd.services.variables.get_global("Anathema_Warnings")
+    if read == nil or read.value == nil or read.value.exists ~= true or
+        type(read.value.value) ~= "number" or read.value.value < 1 then
+        boyd.services.variables.set_global("Anathema_Warnings", 1)
+    end
+
+    local result = boyd.services.spawns.monster_configured(
         boyd.services.types.id("monster", source.task.spawn),
-        snapshot.value.position, 8, false)
-    return result ~= nil and result.error == nil
+        snapshot.value.position,
+        { min_radius = 30, max_radius = 40, upgrade = false })
+    if result == nil or result.error ~= nil then
+        return false
+    end
+
+    boyd.presentation.notice_any_key(
+        "You feel a threat closing in, more dangerous than anything you've ever "
+        .. "faced.  Your instincts urge you to flee, as fighting them is certain "
+        .. "to cause your death.\nRUN.")
+    return true
 end
 
 -- World placement -------------------------------------------------------------

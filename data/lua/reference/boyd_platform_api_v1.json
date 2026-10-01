@@ -7,7 +7,7 @@
     "root_class": "BoydPlatformV1"
   },
   "lua_luals": {
-    "class_count": 750,
+    "class_count": 751,
     "classes": [
       {
         "fields": [
@@ -2403,32 +2403,32 @@
       {
         "fields": [
           {
-            "line": 11468,
+            "line": 11490,
             "name": "kinds",
             "type": "fun():"
           },
           {
-            "line": 11463,
+            "line": 11485,
             "name": "point",
             "type": "fun(origin:"
           },
           {
-            "line": 11467,
+            "line": 11489,
             "name": "project_combine",
             "type": "fun(coarse:"
           },
           {
-            "line": 11466,
+            "line": 11488,
             "name": "project_remain",
             "type": "fun(value:"
           },
           {
-            "line": 11465,
+            "line": 11487,
             "name": "project_to",
             "type": "fun(value:"
           },
           {
-            "line": 11464,
+            "line": 11486,
             "name": "tripoint",
             "type": "fun(origin:"
           }
@@ -2438,67 +2438,67 @@
       {
         "fields": [
           {
-            "line": 11420,
+            "line": 11442,
             "name": "active_mods",
             "type": "table"
           },
           {
-            "line": 11422,
+            "line": 11444,
             "name": "add_hook",
             "type": "fun(hook_name:"
           },
           {
-            "line": 11424,
+            "line": 11446,
             "name": "bionic_functions",
             "type": "table"
           },
           {
-            "line": 11421,
+            "line": 11443,
             "name": "cata_internal",
             "type": "table"
           },
           {
-            "line": 11417,
+            "line": 11439,
             "name": "current_mod",
             "type": "string"
           },
           {
-            "line": 11423,
+            "line": 11445,
             "name": "iuse_functions",
             "type": "table"
           },
           {
-            "line": 11429,
+            "line": 11451,
             "name": "mapgen_functions",
             "type": "table"
           },
           {
-            "line": 11419,
+            "line": 11441,
             "name": "mod_runtime",
             "type": "table<string,"
           },
           {
-            "line": 11418,
+            "line": 11440,
             "name": "mod_storage",
             "type": "table<string,"
           },
           {
-            "line": 11426,
+            "line": 11448,
             "name": "monster_ai_functions",
             "type": "table"
           },
           {
-            "line": 11428,
+            "line": 11450,
             "name": "monster_functions",
             "type": "table"
           },
           {
-            "line": 11425,
+            "line": 11447,
             "name": "mutation_functions",
             "type": "table"
           },
           {
-            "line": 11427,
+            "line": 11449,
             "name": "npc_ai_functions",
             "type": "table"
           }
@@ -2508,67 +2508,67 @@
       {
         "fields": [
           {
-            "line": 11438,
+            "line": 11460,
             "name": "abs_to_bub",
             "type": "fun(position:"
           },
           {
-            "line": 11439,
+            "line": 11461,
             "name": "add_msg",
             "type": "fun(text:"
           },
           {
-            "line": 11446,
+            "line": 11468,
             "name": "add_on_every_x_hook",
             "type": "fun(interval:"
           },
           {
-            "line": 11437,
+            "line": 11459,
             "name": "bub_to_abs",
             "type": "fun(position:"
           },
           {
-            "line": 11443,
+            "line": 11465,
             "name": "create_item",
             "type": "fun(position:"
           },
           {
-            "line": 11441,
+            "line": 11463,
             "name": "current_turn",
             "type": "fun():"
           },
           {
-            "line": 11434,
+            "line": 11456,
             "name": "get_avatar",
             "type": "fun():"
           },
           {
-            "line": 11435,
+            "line": 11457,
             "name": "get_creature_at",
             "type": "fun(position:"
           },
           {
-            "line": 11440,
+            "line": 11462,
             "name": "get_messages",
             "type": "fun(limit?:"
           },
           {
-            "line": 11436,
+            "line": 11458,
             "name": "get_monster_at",
             "type": "fun(position:"
           },
           {
-            "line": 11445,
+            "line": 11467,
             "name": "place_player_local_at",
             "type": "fun(target:"
           },
           {
-            "line": 11444,
+            "line": 11466,
             "name": "place_player_overmap_at",
             "type": "fun(target:"
           },
           {
-            "line": 11442,
+            "line": 11464,
             "name": "rng",
             "type": "table"
           }
@@ -2578,42 +2578,42 @@
       {
         "fields": [
           {
-            "line": 11455,
+            "line": 11477,
             "name": "clear_lua_log",
             "type": "fun():"
           },
           {
-            "line": 11454,
+            "line": 11476,
             "name": "debugmsg",
             "type": "fun(text:"
           },
           {
-            "line": 11453,
+            "line": 11475,
             "name": "log_error",
             "type": "fun(text:"
           },
           {
-            "line": 11451,
+            "line": 11473,
             "name": "log_info",
             "type": "fun(text:"
           },
           {
-            "line": 11452,
+            "line": 11474,
             "name": "log_warn",
             "type": "fun(text:"
           },
           {
-            "line": 11457,
+            "line": 11479,
             "name": "reload_lua_code",
             "type": "fun():"
           },
           {
-            "line": 11458,
+            "line": 11480,
             "name": "save_game",
             "type": "fun():"
           },
           {
-            "line": 11456,
+            "line": 11478,
             "name": "set_log_capacity",
             "type": "fun(capacity:"
           }
@@ -5413,6 +5413,81 @@
       {
         "fields": [],
         "name": "BoydMissionsApi"
+      },
+      {
+        "fields": [
+          {
+            "line": 11407,
+            "name": "friendly",
+            "type": "boolean"
+          },
+          {
+            "line": 11410,
+            "name": "hallucination",
+            "type": "boolean"
+          },
+          {
+            "line": 11405,
+            "name": "indoor_only",
+            "type": "boolean"
+          },
+          {
+            "line": 11414,
+            "name": "lifespan",
+            "type": "TimeDuration"
+          },
+          {
+            "line": 11403,
+            "name": "max_radius",
+            "type": "integer"
+          },
+          {
+            "line": 11402,
+            "name": "min_radius",
+            "type": "integer"
+          },
+          {
+            "line": 11413,
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "line": 11406,
+            "name": "open_air_allowed",
+            "type": "boolean"
+          },
+          {
+            "line": 11404,
+            "name": "outdoor_only",
+            "type": "boolean"
+          },
+          {
+            "line": 11409,
+            "name": "pacified",
+            "type": "boolean"
+          },
+          {
+            "line": 11408,
+            "name": "pet",
+            "type": "boolean"
+          },
+          {
+            "line": 11415,
+            "name": "summoner",
+            "type": "GameHandle"
+          },
+          {
+            "line": 11411,
+            "name": "temporary_drop_items",
+            "type": "boolean"
+          },
+          {
+            "line": 11412,
+            "name": "upgrade",
+            "type": "boolean"
+          }
+        ],
+        "name": "BoydMonsterSpawnOptions"
       },
       {
         "fields": [],
@@ -21460,7 +21535,7 @@
         "name": "ZoneTypeDefinitionOptions"
       }
     ],
-    "function_count": 1465,
+    "function_count": 1466,
     "functions": [
       {
         "line": "2724",
@@ -22861,7 +22936,7 @@
         "parameters": "owner, token, step"
       },
       {
-        "line": "11406",
+        "line": "11428",
         "name": "set_friendly",
         "owner": "BoydMonstersApi",
         "parameters": "monster, friendly"
@@ -26351,6 +26426,12 @@
         "name": "monster",
         "owner": "BoydSpawnsApi",
         "parameters": "monster_type, position, radius, upgrade"
+      },
+      {
+        "line": "11421",
+        "name": "monster_configured",
+        "owner": "BoydSpawnsApi",
+        "parameters": "monster_type, position, options"
       },
       {
         "line": "8405",

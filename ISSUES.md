@@ -32,7 +32,10 @@ NPC, and the claim requires and consumes it.
   `arcana_hermitage_2` safe. Items placed into container furniture via
   `place_item_group`, otherwise on the floor via `place_item`.
 - NPC paths: vampire-hunter leader (Xedra, draws out `mon_vampire_anathema` for
-  the player via `spawns.monster` and trades for the kill); Forge Lord
+  the player via `services.spawns.monster_configured` at the native 30..40
+  radius, sets `Anathema_Ready`/`Anathema_Warnings`, and shows the native RUN
+  interrupt inside the dialogue callback; the monster's own special attacks run
+  the scripted battle); Forge Lord
   (Magiclysm, kill a black dragon); the Hermit (Arcana, kill `mon_archon` and
   bring `essence_blood`). MoM is location-only and its map is guarded by
   `mon_transcendant_alpha_psion` ("mathematician A57"), spawned via mapgen
