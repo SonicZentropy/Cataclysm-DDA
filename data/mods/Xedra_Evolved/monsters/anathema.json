@@ -447,6 +447,7 @@
     "//1": "Near holy ground, near vast water, the sun has risen, or you're about to outrun it (55 tiles away).",
     "condition": {
       "and": [
+        { "math": [ "u_monsters_nearby('mon_vampire_anathema', 'radius': 60) > 0" ] },
         {
           "or": [
             { "u_near_om_location": "church_1", "range": 5 },
@@ -512,8 +513,7 @@
             "is_day",
             { "math": [ "u_monsters_nearby('mon_vampire_anathema', 'radius': 55) == 0" ] }
           ]
-        },
-        { "math": [ "u_monsters_nearby('mon_vampire_anathema', 'radius': 60) > 0" ] }
+        }
       ]
     },
     "//2": "Despawn the Anathema, adjust var for later to bring them back.",
