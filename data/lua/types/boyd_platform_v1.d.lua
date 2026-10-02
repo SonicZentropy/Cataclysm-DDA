@@ -326,6 +326,35 @@ function BoydOvermapApi.snapshot(token) end
 ---@return BoydResult result `value` is a BoydOvermapEditResult.
 function BoydOvermapApi.edit(token, expected_revision, changes) end
 
+---@class BoydOvermapSearchOptions
+---@field types? (string|GameId|table)[] Terrain selectors: strings, GameId<overmap_terrain>, or `{ terrain = ..., match = ... }` tables.
+---@field exclude_types? (string|GameId|table)[] Terrain selectors to exclude.
+---@field special? string Overmap-special id the tile must belong to.
+---@field minimum_radius? integer Minimum search radius.
+---@field radius? integer Search radius; `closest` allows up to 2000.
+---@field radius_z? integer Vertical search radius, 0..5.
+---@field seen? boolean Filter by seen state.
+---@field explored? boolean Filter by explored state.
+---@field offset? integer Pagination offset, 0..1000000.
+---@field limit? integer Page size, 0..256.
+
+---@class BoydOvermapRevealValue
+---@field scanned integer Tiles scanned.
+---@field existing integer Tiles in existing overmaps.
+---@field changed integer Tiles newly revealed.
+---@field radius integer Reveal radius used.
+---@field vision GameEnum GameEnum<OmVisionLevel> applied vision.
+
+---@param origin TripointCoord Explicit absolute overmap-terrain (`abs_omt`) coordinate.
+---@param options? BoydOvermapSearchOptions Bounded search options; required for `closest`.
+---@return BoydResult result `value` is the closest matching BoydOvermapTileSnapshot; `not_found` when nothing matches.
+function BoydOvermapApi.closest(origin, options) end
+
+---@param center TripointCoord Explicit absolute overmap-terrain (`abs_omt`) coordinate.
+---@param radius integer Reveal radius, 0..30.
+---@return BoydResult result `value` is a BoydOvermapRevealValue.
+function BoydOvermapApi.reveal(center, radius) end
+
 ---@class BoydHandlesApi
 local BoydHandlesApi = {}
 

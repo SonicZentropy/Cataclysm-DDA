@@ -281,6 +281,78 @@ function sources.awaken_anathema(context)
     return 0
 end
 
+-- Mark the nearest mortuary on the overmap at the player's request.
+local RITUAL_OMT = "mortuary"
+local RITUAL_SEARCH_RADIUS = 120
+local RITUAL_REVEAL_RADIUS = 5
+
+local function compass_direction(dx, dy)
+    local ns = ""
+    if dy > 0 then
+        ns = "south"
+    elseif dy < 0 then
+        ns = "north"
+    end
+    local ew = ""
+    if dx > 0 then
+        ew = "east"
+    elseif dx < 0 then
+        ew = "west"
+    end
+    if ns == "" then
+        return ew == "" and "here" or ew
+    end
+    if ew == "" then
+        return ns
+    end
+    return ns .. "-" .. ew
+end
+
+function sources.mark_ritual_site()
+    local handle = avatar()
+    if handle == nil then
+        return false
+    end
+    local snapshot = boyd.services.creatures.snapshot(handle)
+    if snapshot == nil or snapshot.value == nil then
+        return false
+    end
+    local origin = snapshot.value.position:project_to("omt")
+    local found = boyd.services.overmap.closest(origin, {
+        types = { RITUAL_OMT },
+        radius = RITUAL_SEARCH_RADIUS,
+    })
+    if found == nil or found.value == nil then
+        boyd.services.message(
+            "The hunter frowns. \"No mortuary within reach. Scout further, then "
+            .. "ask me again.\"")
+        return false
+    end
+
+    local target = found.value.position
+    boyd.services.overmap.reveal(target, RITUAL_REVEAL_RADIUS)
+
+    -- Re-read the tile after revealing so the note edit sees the current revision.
+    local token_result = boyd.services.overmap.tile_token(target)
+    if token_result ~= nil and token_result.value ~= nil then
+        local tile = boyd.services.overmap.snapshot(token_result.value)
+        if tile ~= nil and tile.value ~= nil then
+            boyd.services.overmap.edit(token_result.value, tile.value.revision, {
+                set_note = { value = "Mortuary - Anathema rite" },
+                set_note_danger = { dangerous = true, radius = 8 },
+            })
+        end
+    end
+
+    local dx = target.x - origin.x
+    local dy = target.y - origin.y
+    local span = math.max(math.abs(dx), math.abs(dy))
+    boyd.services.message(
+        "The hunter marks a mortuary on your map, roughly " .. tostring(span)
+        .. " overmap tiles to the " .. compass_direction(dx, dy) .. ".")
+    return true
+end
+
 -- World placement -------------------------------------------------------------
 
 local function make_placement(source)

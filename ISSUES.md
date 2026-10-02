@@ -38,7 +38,10 @@ NPC, and the claim requires and consumes it.
   RUN interrupt inside the item callback; the monster's own special attacks run
   the scripted battle. A cathedral would not work - `cathedral_b_*` is on the
   native withdrawal EOC's holy-ground list, which despawns the Anathema, so the
-  rite uses a mortuary and requires night); Forge Lord
+  rite uses a mortuary and requires night. The leader also offers directions:
+  `services.overmap.closest` finds the nearest `mortuary`, `services.overmap.reveal`
+  uncovers it, and `services.overmap.edit` drops a danger note ("Mortuary -
+  Anathema rite") plus a distance/direction message); Forge Lord
   (Magiclysm, kill a black dragon); the Hermit (Arcana, kill `mon_archon` and
   bring `essence_blood`). MoM is location-only and its map is guarded by
   `mon_transcendant_alpha_psion` ("mathematician A57"), spawned via mapgen

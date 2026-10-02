@@ -299,15 +299,33 @@ local function register_topics()
         end
     end
 
+    -- Xedra also offers directions to the nearest mortuary.
+    local function xedra_responses(bit)
+        local base = task_responses(bit)
+        return function(context)
+            local out = base(context)
+            table.insert(out, {
+                text = "Where can I find a mortuary?",
+                topic = "TALK_DONE",
+                on_select = function(_context)
+                    sources.mark_ritual_site()
+                    return "TALK_DONE"
+                end,
+            })
+            return out
+        end
+    end
+
     boyd.dialogue.register_topic {
         id = "jd_src_xedra_npc",
         dynamic_line = function(_context)
             return "\"We pulled a XEDRA instrument out of a containment cell. "
                 .. "It is yours if you help me put down the thing hunting my "
                 .. "people: the Anathema. Take my reliquary - anoint a slab in a "
-                .. "mortuary after dark, and it will come to you.\""
+                .. "mortuary after dark, and it will come to you. Ask, and I will "
+                .. "mark the nearest one.\""
         end,
-        responses = task_responses(state.ANCHOR_HUB),
+        responses = xedra_responses(state.ANCHOR_HUB),
     }
 
     boyd.dialogue.register_topic {

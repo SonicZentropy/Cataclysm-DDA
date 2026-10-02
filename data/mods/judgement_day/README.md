@@ -83,7 +83,7 @@ described in the play path above. NPC trades are repeatable if the item is lost.
 
 | Quest item | Mod | Boss | Where to find it | NPC alternative |
 |---|---|---|---|---|
-| Hub 01 weather core | Xedra Evolved | the **Vampiric Anathema** (`mon_vampire_anathema`) | XEDRA field office, evidence locker (locked; computer "Evidence Locker Access") | Vampire-hunter leader: take his **anointed reliquary** and use it in a **mortuary after dark** to draw the Anathema out |
+| Hub 01 weather core | Xedra Evolved | the **Vampiric Anathema** (`mon_vampire_anathema`) | XEDRA field office, evidence locker (locked; computer "Evidence Locker Access") | Vampire-hunter leader: take his **anointed reliquary**, ask him to **mark the nearest mortuary**, and use it there **after dark** to draw the Anathema out |
 | LIXA resonance map | MindOverMatter | **"mathematician A57"** (`mon_transcendant_alpha_psion`) | PHAVIAN biokinesis microlab (locked; boss guards the map) | — |
 | Exodii resonator | Magiclysm | a **black dragon** | Forge of Wonders vault (locked doors and a sealed wall) | Forge Lord (Valzain): kill a black dragon |
 | Balthazar power governor | Arcana | an **archon** (`mon_archon`) | the Hermit's cabin, locked safe | the Hermit: kill an archon and bring a vial of essence |
@@ -96,7 +96,9 @@ unaffected.
 
 > The Anathema is native endgame content: holy ground, running water, and
 > daylight all repel it, so the rite must be performed in a mortuary at night.
-> The mortuary is the intended site.
+> The vampire-hunter leader offers **"Where can I find a mortuary?"** — he marks
+> the nearest one on your overmap with a note and tells you roughly which way it
+> lies.
 
 ---
 
