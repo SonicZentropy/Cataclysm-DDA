@@ -284,18 +284,12 @@ local function register_topics()
                         return npc_turn_in(context, bit)
                     end,
                 })
-            elseif sources.task_can_spawn(bit) then
+            elseif sources.task_needs_relic(bit) then
                 table.insert(out, {
-                    text = "Draw it out.",
+                    text = "Give me the reliquary.",
                     topic = "TALK_DONE",
                     on_select = function(_context)
-                        if sources.spawn_task_boss(bit) then
-                            boyd.services.message(
-                                "Judgment Day: something ancient answers the call.")
-                        else
-                            boyd.services.message(
-                                "Judgment Day: the call goes unanswered.")
-                        end
+                        sources.give_task_relic(bit)
                         return "TALK_DONE"
                     end,
                 })
@@ -309,8 +303,9 @@ local function register_topics()
         id = "jd_src_xedra_npc",
         dynamic_line = function(_context)
             return "\"We pulled a XEDRA instrument out of a containment cell. "
-                .. "It is yours if you help me put down the thing that has been "
-                .. "hunting my people: the Anathema. I can call it out.\""
+                .. "It is yours if you help me put down the thing hunting my "
+                .. "people: the Anathema. Take my reliquary - anoint a slab in a "
+                .. "mortuary after dark, and it will come to you.\""
         end,
         responses = task_responses(state.ANCHOR_HUB),
     }

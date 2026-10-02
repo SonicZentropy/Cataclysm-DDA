@@ -4,8 +4,9 @@
 -- faction claim.  It is instead found in that Mod's own content:
 --
 --   * Xedra Evolved  -> Hub 01 weather core, in the XEDRA field office evidence
---     locker.  The vampire-hunter leader trades one for putting down the
---     Vampiric Anathema, which he draws out for you.
+--     locker.  The vampire-hunter leader gives you a reliquary; anoint a slab
+--     in a mortuary after dark to draw out the Vampiric Anathema, then bring
+--     proof of the kill back to him.
 --   * MindOverMatter -> LIXA resonance map, in the PHAVIAN biokinesis microlab,
 --     guarded by the alpha psion "mathematician A57".
 --   * Magiclysm      -> Exodii resonator, in the sealed Forge of Wonders vault.
@@ -37,9 +38,9 @@ local SOURCES = {
         oter = "field_office_5",
         x = 5, y = 20, container = true,
         hint = "the XEDRA field office evidence locker",
-        -- The Anathema does not spawn for ordinary survivors, so the NPC draws
-        -- one out when the player takes the task.
-        task = { kills = { "mon_vampire_anathema" }, spawn = "mon_vampire_anathema" },
+        -- The Anathema does not spawn for ordinary survivors.  The NPC lends a
+        -- reliquary; using it in a mortuary at night wakes the Anathema.
+        task = { kills = { "mon_vampire_anathema" }, relic = "jd_anointed_reliquary" },
     },
     [state.ANCHOR_LIXA] = {
         mod = "mom",
@@ -183,29 +184,78 @@ function sources.task_text(bit)
     return table.concat(parts, " and ")
 end
 
--- True when the task has a boss the NPC can draw out and it has not been killed.
-function sources.task_can_spawn(bit)
+-- Relic support ---------------------------------------------------------------
+
+-- True when the task's relic has not been handed over yet.
+function sources.task_needs_relic(bit)
     local source = sources.for_anchor(bit)
-    return source ~= nil and source.task ~= nil and source.task.spawn ~= nil
-        and not sources.task_ready(bit)
+    if source == nil or source.task == nil or source.task.relic == nil then
+        return false
+    end
+    local handle = avatar()
+    return handle == nil or not have_item(handle, source.task.relic, 1)
 end
 
--- Draw the task boss out near the avatar so the player can fight it.  This
--- mirrors the native Anathema ambush: 30..40 tiles out and the global
--- readiness flag consumed.  The monster's own special attacks run the scripted
--- battle (resilience, healing, escalation, final form).
-function sources.spawn_task_boss(bit)
+-- Hand over the task relic.  Called from the NPC's dialogue.
+function sources.give_task_relic(bit)
     local source = sources.for_anchor(bit)
-    if source == nil or source.task == nil or source.task.spawn == nil then
+    if source == nil or source.task == nil or source.task.relic == nil then
         return false
     end
     local handle = avatar()
     if handle == nil then
         return false
     end
+    if not have_item(handle, source.task.relic, 1) then
+        boyd.services.inventory.give(handle, item_id(source.task.relic), 1)
+    end
+    return true
+end
+
+-- Terrain the rite requires.
+local RITUAL_TERRAIN = { mortuary = true }
+
+local function current_overmap_terrain(handle)
     local snapshot = boyd.services.creatures.snapshot(handle)
     if snapshot == nil or snapshot.value == nil then
-        return false
+        return nil
+    end
+    local ok, token_result = pcall(function()
+        return boyd.services.overmap.tile_token(
+            snapshot.value.position:project_to("omt"))
+    end)
+    if not ok or token_result == nil or token_result.value == nil then
+        return nil
+    end
+    local tile = boyd.services.overmap.snapshot(token_result.value)
+    if tile == nil or tile.value == nil then
+        return nil
+    end
+    return tile.value.terrain_type
+end
+
+-- Draw the Anathema out from a mortuary after dark.  Mirrors the native ambush:
+-- 30..40 tiles out and the global readiness flag consumed.  The monster's own
+-- special attacks run the scripted battle (resilience, healing, escalation,
+-- final form).  Holy ground, water and daylight still repel it, by design.
+function sources.awaken_anathema(context)
+    local handle = avatar()
+    if handle == nil then
+        return 0
+    end
+    local terrain = current_overmap_terrain(handle)
+    if terrain == nil or not RITUAL_TERRAIN[terrain] then
+        context:message("The reliquary stays cold. It needs a place of the dead.")
+        return 0
+    end
+    if not boyd.services.gameplay.environment.is_night() then
+        context:message("The reliquary is inert in daylight. Come back after dark.")
+        return 0
+    end
+
+    local snapshot = boyd.services.creatures.snapshot(handle)
+    if snapshot == nil or snapshot.value == nil then
+        return 0
     end
 
     boyd.services.variables.set_global("Anathema_Ready", 0)
@@ -216,18 +266,19 @@ function sources.spawn_task_boss(bit)
     end
 
     local result = boyd.services.spawns.monster_configured(
-        boyd.services.types.id("monster", source.task.spawn),
+        boyd.services.types.id("monster", "mon_vampire_anathema"),
         snapshot.value.position,
         { min_radius = 30, max_radius = 40, upgrade = false })
     if result == nil or result.error ~= nil then
-        return false
+        context:message("The reliquary finds no answer here.")
+        return 0
     end
 
     boyd.presentation.notice_any_key(
         "You feel a threat closing in, more dangerous than anything you've ever "
         .. "faced.  Your instincts urge you to flee, as fighting them is certain "
         .. "to cause your death.\nRUN.")
-    return true
+    return 0
 end
 
 -- World placement -------------------------------------------------------------

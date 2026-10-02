@@ -5,6 +5,7 @@
 
 local ocean = require("runtime.ocean")
 local endings = require("runtime.endings")
+local sources = require("runtime.sources")
 
 local items = {}
 
@@ -45,6 +46,13 @@ function items.register(mod)
         .. "are aligned to open the rift.",
         ";", 600, 400, 9000, "steel")
     controller:on_use(endings.use_controller, "Open the rift")
+
+    local reliquary = simple(mod, "jd_anointed_reliquary", "anointed reliquary",
+        "A lead-lined reliquary of blessed ash and old blood, carried by the "
+        .. "vampire hunters. Anoint a slab in a mortuary after dark and the "
+        .. "Anathema will come.",
+        "!", 300, 200, 3000, "steel")
+    reliquary:on_use(sources.awaken_anathema, "Anoint a slab")
 end
 
 return items
