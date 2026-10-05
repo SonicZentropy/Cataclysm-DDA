@@ -76,23 +76,28 @@ flavour messages as it climbs.
 ## Mod-sourced items (optional)
 
 When one of these Mods is loaded, the matching quest item is no longer handed
-over by the faction claim: it must be recovered from that Mod's content (or
-traded by its quest NPC) and then **brought to the faction**. The claim consumes
-it. With none of these Mods loaded, the claims grant the items exactly as
-described in the play path above. NPC trades are repeatable if the item is lost.
+over by the faction claim. It has **two independent routes**, and the claim
+consumes the item when you deliver it:
 
-| Quest item | Mod | Boss | Where to find it | NPC alternative |
+- **Boss route (preferred):** kill the named boss and the item is yours, free
+  and immediate. This still works if the faction NPC hates you.
+- **Craft route (slow):** buy a component from that Mod's quest NPC for the
+  faction's currency, then craft the item from rare parts. Each recipe is
+  deliberately brutal — an extremely long craft and high levels in two skills —
+  so the boss is the preferred path.
+
+| Item | Mod | Boss (kill → item) | NPC sells component for | Craft skills |
 |---|---|---|---|---|
-| Hub 01 weather core | Xedra Evolved | the **Vampiric Anathema** (`mon_vampire_anathema`) | XEDRA field office, evidence locker (locked; computer "Evidence Locker Access") | Vampire-hunter leader: take his **anointed reliquary**, ask him to **mark the nearest mortuary**, and use it there **after dark** to draw the Anathema out |
-| LIXA resonance map | MindOverMatter | **"mathematician A57"** (`mon_transcendant_alpha_psion`) | PHAVIAN biokinesis microlab (locked; boss guards the map) | — |
-| Exodii resonator | Magiclysm | a **black dragon** | Forge of Wonders vault (locked doors and a sealed wall) | Forge Lord (Valzain): kill a black dragon |
-| Balthazar power governor | Arcana | an **archon** (`mon_archon`) | the Hermit's cabin, locked safe | the Hermit: kill an archon and bring a vial of essence |
+| Hub 01 weather core | Xedra Evolved | Vampiric Anathema (summon the relic at a mortuary after dark) | vampire-hunter leader: `vampire_blood` ×3 | electronics 8 / computer 7 |
+| LIXA resonance map | MindOverMatter | "mathematician A57" (`mon_transcendant_alpha_psion`) | PHAVIAN technician (new Lua NPC): `FMCNote` ×40 | electronics 8 / computer 8 |
+| Exodii resonator | Magiclysm | black dragon | Forge Lord: `denarius` ×200 | electronics 9 / mechanics 8 |
+| Balthazar power governor | Arcana | archon (`mon_archon`) | the Hermit: `CF_golden_scale` ×20 | electronics 8 / mechanics 8 |
+| tidal anchor | — | — | — | mechanics 9 / fabrication 8 |
 
-Every Mod's branch includes a boss: Xedra via the mortuary rite, Magiclysm via
-the Forge Lord's hunt, Arcana via both the Hermit and the temple, and
-MindOverMatter via the boss guarding the map. Nothing is placed and no NPC
-branch appears unless the governing Mod is loaded, so a vanilla-only game is
-unaffected.
+The **anointed reliquary** (needed to summon the Anathema) is given by the
+vampire-hunter leader and can also be crafted, so the Xedra boss route never
+depends on the NPC's goodwill. Nothing is placed and no NPC branch appears
+unless the governing Mod is loaded, so a vanilla-only game is unaffected.
 
 > The Anathema is native endgame content: holy ground, running water, and
 > daylight all repel it, so the rite must be performed in a mortuary at night.

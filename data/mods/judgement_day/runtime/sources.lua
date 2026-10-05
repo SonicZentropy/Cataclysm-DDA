@@ -1,20 +1,12 @@
--- Judgment Day: mod-sourced quest items.
+-- Judgment Day: how each quest item is obtained from the optional Mods.
 --
--- When a governing Mod is loaded, its quest item is no longer granted by the
--- faction claim.  It is instead found in that Mod's own content:
+-- Every faction item has two independent routes:
+--   * boss route (preferred): killing the named boss grants the item outright;
+--   * crafting route (slow): buy the faction component from that Mod's quest
+--     NPC for its currency, then craft the item from rare parts in an
+--     extremely long, high-skill recipe.
 --
---   * Xedra Evolved  -> Hub 01 weather core, in the XEDRA field office evidence
---     locker.  The vampire-hunter leader gives you a reliquary; anoint a slab
---     in a mortuary after dark to draw out the Vampiric Anathema, then bring
---     proof of the kill back to him.
---   * MindOverMatter -> LIXA resonance map, in the PHAVIAN biokinesis microlab,
---     guarded by the alpha psion "mathematician A57".
---   * Magiclysm      -> Exodii resonator, in the sealed Forge of Wonders vault.
---     The Forge Lord trades one for proof of a black dragon kill.
---   * Arcana         -> Balthazar power governor, in the hermit's locked safe.
---     The Hermit trades one for an archon kill and a vial of essence.
---
--- With no governing Mod loaded, claims keep granting the item as before.
+-- With no governing Mod loaded, the faction claim grants the item as before.
 
 local boyd = require("boyd")
 local state = require("runtime.state")
@@ -22,54 +14,59 @@ local integration = require("runtime.integration")
 
 local sources = {}
 
--- Per-anchor acquisition descriptor -----------------------------------------
--- mod       : integration key that governs this item
--- item      : quest item id
--- group     : single-item group used to place into furniture containers
--- oter/x/y  : placement target (concrete OMT id and local 0..23 coordinate)
--- container : true places inside furniture, false spawns on the floor
--- hint      : where to look, used by the faction claims
--- task      : optional NPC alternative { kills = { ids }, item = id, count = n }
+-- Descriptor fields:
+-- mod       : integration key that governs the item
+-- item      : final quest item id
+-- drops     : monster ids whose death grants `item` (boss route)
+-- component : component bought from the NPC (craft route)
+-- currency  : { id, count } price paid for the component
+-- relic     : optional summoning relic handed out by the NPC
+-- guard     : optional mapgen boss spawn { monster, oter, x, y }
+-- npc       : optional mapgen NPC spawn { template, oter, x, y }
 local SOURCES = {
     [state.ANCHOR_HUB] = {
         mod = "xedra",
         item = "jd_hub_weather_core",
-        group = "jd_src_hub_core",
-        oter = "field_office_5",
-        x = 5, y = 20, container = true,
-        hint = "the XEDRA field office evidence locker",
-        -- The Anathema does not spawn for ordinary survivors.  The NPC lends a
-        -- reliquary; using it in a mortuary at night wakes the Anathema.
-        task = { kills = { "mon_vampire_anathema" }, relic = "jd_anointed_reliquary" },
+        drops = { "mon_vampire_anathema" },
+        relic = "jd_anointed_reliquary",
+        component = "jd_hew_interface_module",
+        currency = { id = "vampire_blood", count = 3 },
+        hint = "the Vampiric Anathema, or the vampire-hunter leader's interface module",
     },
     [state.ANCHOR_LIXA] = {
         mod = "mom",
         item = "jd_lixa_resonance_map",
-        group = "jd_src_lixa_map",
-        oter = "microlab_psi_phavian_biokinesis_mutation_lab_se",
-        x = 16, y = 6, container = false,
-        boss = "mon_transcendant_alpha_psion",
-        boss_x = 15, boss_y = 7,
-        hint = "the PHAVIAN biokinesis microlab",
+        drops = { "mon_transcendant_alpha_psion" },
+        component = "jd_resonance_coupler",
+        currency = { id = "FMCNote", count = 40 },
+        guard = {
+            monster = "mon_transcendant_alpha_psion",
+            oter = "microlab_psi_phavian_biokinesis_mutation_lab_se",
+            x = 15, y = 7,
+        },
+        npc = {
+            template = "jd_phavian_tech",
+            oter = "microlab_psi_phavian_biokinesis_mutation_lab_se",
+            x = 20, y = 8,
+        },
+        hint = "mathematician A57, or the PHAVIAN technician's resonance coupler",
     },
     [state.ANCHOR_EXODII] = {
         mod = "magiclysm",
         item = "jd_exodii_resonator",
-        group = "jd_src_exodii_resonator",
-        oter = "forge_x1y1z0",
-        x = 19, y = 4, container = false,
-        hint = "the sealed vault beneath the Forge of Wonders",
-        task = { kills = { "mon_dragon_black_wyrmling", "mon_dragon_black_young",
-                           "mon_dragon_black_adult" } },
+        drops = { "mon_dragon_black_wyrmling", "mon_dragon_black_young",
+                  "mon_dragon_black_adult" },
+        component = "jd_exodii_adapter",
+        currency = { id = "denarius", count = 200 },
+        hint = "a black dragon, or the Forge Lord's Exodii adapter",
     },
     [state.ANCHOR_BALTHAZAR] = {
         mod = "arcana",
         item = "jd_power_governor",
-        group = "jd_src_power_governor",
-        oter = "arcana_hermitage_2",
-        x = 11, y = 9, container = true,
-        hint = "the locked safe in the hermit's cabin",
-        task = { kills = { "mon_archon" }, item = "essence_blood", count = 1 },
+        drops = { "mon_archon" },
+        component = "jd_arcane_regulator",
+        currency = { id = "CF_golden_scale", count = 20 },
+        hint = "an archon, or the Hermit's arcane regulator",
     },
 }
 
@@ -90,8 +87,8 @@ local function have_item(handle, id, count)
     return result ~= nil and result.value ~= nil and result.value.has_amount == true
 end
 
-local function kill_key(bit)
-    return "jd_kills_" .. bit
+local function grant(handle, id, count)
+    boyd.services.inventory.give(handle, item_id(id), count or 1)
 end
 
 -- Returns the descriptor for an anchor only when its governing Mod is loaded.
@@ -105,7 +102,7 @@ end
 
 function sources.hint(bit)
     local source = SOURCES[bit]
-    return source ~= nil and source.hint or nil
+    return source ~= nil and source.hint or "its source"
 end
 
 -- Faction-claim support.
@@ -125,94 +122,55 @@ function sources.claim(bit)
     return false
 end
 
--- NPC task support ------------------------------------------------------------
-
-function sources.task_ready(bit)
+-- Crafting route: buy the component from the faction NPC for its currency.
+function sources.buy_component(bit)
     local source = sources.for_anchor(bit)
-    if source == nil or source.task == nil then
-        return false
-    end
-    if source.task.kills ~= nil and
-        boyd.state.character.get(kill_key(bit), 0) < 1 then
-        return false
-    end
-    if source.task.item ~= nil then
-        local handle = avatar()
-        if handle == nil or not have_item(handle, source.task.item,
-                                          source.task.count or 1) then
-            return false
-        end
-    end
-    return true
-end
-
--- Consume the task requirements and hand over the quest item.  Repeatable.
-function sources.task_complete(bit)
-    local source = sources.for_anchor(bit)
-    if source == nil or not sources.task_ready(bit) then
+    if source == nil then
         return false
     end
     local handle = avatar()
     if handle == nil then
         return false
     end
-    if source.task.item ~= nil then
-        boyd.services.inventory.consume(handle, item_id(source.task.item),
-                                        source.task.count or 1)
+    local price = source.currency
+    if not have_item(handle, price.id, price.count) then
+        boyd.services.message(
+            "You cannot cover the price: " .. tostring(price.count) .. "x "
+            .. price.id .. ".")
+        return false
     end
-    if source.task.kills ~= nil then
-        boyd.state.character.set(kill_key(bit), 0)
-    end
-    boyd.services.inventory.give(handle, item_id(source.item), 1)
+    boyd.services.inventory.consume(handle, item_id(price.id), price.count)
+    grant(handle, source.component, 1)
+    boyd.services.message("You obtain the " .. source.component .. ".")
     return true
 end
 
--- Human-readable task summary for dialogue.
-function sources.task_text(bit)
-    local source = sources.for_anchor(bit)
-    if source == nil or source.task == nil then
-        return nil
-    end
-    local parts = {}
-    if source.task.kills ~= nil then
-        table.insert(parts, "kill " .. table.concat(source.task.kills, " or "))
-    end
-    if source.task.item ~= nil then
-        table.insert(parts, "bring " .. tostring(source.task.count or 1) .. "x "
-            .. source.task.item)
-    end
-    return table.concat(parts, " and ")
-end
+-- The Xedra relic and the Anathema rite -----------------------------------------
 
--- Relic support ---------------------------------------------------------------
-
--- True when the task's relic has not been handed over yet.
-function sources.task_needs_relic(bit)
+function sources.needs_relic(bit)
     local source = sources.for_anchor(bit)
-    if source == nil or source.task == nil or source.task.relic == nil then
+    if source == nil or source.relic == nil then
         return false
     end
     local handle = avatar()
-    return handle == nil or not have_item(handle, source.task.relic, 1)
+    return handle == nil or not have_item(handle, source.relic, 1)
 end
 
--- Hand over the task relic.  Called from the NPC's dialogue.
-function sources.give_task_relic(bit)
+function sources.give_relic(bit)
     local source = sources.for_anchor(bit)
-    if source == nil or source.task == nil or source.task.relic == nil then
+    if source == nil or source.relic == nil then
         return false
     end
     local handle = avatar()
     if handle == nil then
         return false
     end
-    if not have_item(handle, source.task.relic, 1) then
-        boyd.services.inventory.give(handle, item_id(source.task.relic), 1)
+    if not have_item(handle, source.relic, 1) then
+        grant(handle, source.relic, 1)
     end
     return true
 end
 
--- Terrain the rite requires.
 local RITUAL_TERRAIN = { mortuary = true }
 
 local function current_overmap_terrain(handle)
@@ -236,8 +194,7 @@ end
 
 -- Draw the Anathema out from a mortuary after dark.  Mirrors the native ambush:
 -- 30..40 tiles out and the global readiness flag consumed.  The monster's own
--- special attacks run the scripted battle (resilience, healing, escalation,
--- final form).  Holy ground, water and daylight still repel it, by design.
+-- special attacks run the scripted battle.
 function sources.awaken_anathema(context)
     local handle = avatar()
     if handle == nil then
@@ -332,7 +289,6 @@ function sources.mark_ritual_site()
     local target = found.value.position
     boyd.services.overmap.reveal(target, RITUAL_REVEAL_RADIUS)
 
-    -- Re-read the tile after revealing so the note edit sees the current revision.
     local token_result = boyd.services.overmap.tile_token(target)
     if token_result ~= nil and token_result.value ~= nil then
         local tile = boyd.services.overmap.snapshot(token_result.value)
@@ -353,7 +309,27 @@ function sources.mark_ritual_site()
     return true
 end
 
--- World placement -------------------------------------------------------------
+-- Boss drop route --------------------------------------------------------------
+
+function sources.on_kill(event)
+    local victim = event ~= nil and event.data ~= nil and event.data.victim_type or nil
+    local handle = avatar()
+    if victim == nil or handle == nil then
+        return
+    end
+    for _, source in pairs(SOURCES) do
+        for _, id in ipairs(source.drops) do
+            if id == victim then
+                grant(handle, source.item, 1)
+                boyd.services.message(
+                    "Judgment Day: you recover the " .. source.item .. " from the kill.")
+                return
+            end
+        end
+    end
+end
+
+-- World generation: spawn the guard boss and the Mod quest NPC ---------------
 
 local function make_placement(source)
     return function(payload)
@@ -361,59 +337,33 @@ local function make_placement(source)
         if context == nil then
             return
         end
-        if source.boss ~= nil then
-            context:place_monster(source.boss_x or source.x,
-                                  source.boss_y or source.y,
-                                  source.boss, 1, false, "", false)
+        if source.guard ~= nil then
+            context:place_monster(source.guard.x, source.guard.y,
+                                  source.guard.monster, 1, false, "", false)
         end
-        if source.container then
-            context:place_item_group(source.x, source.y, source.x, source.y,
-                                     source.group, 100, "")
-        else
-            context:place_item(source.x, source.y, source.item, 1, 0, "")
-        end
-    end
-end
-
-local function kill_matches(source, victim)
-    if source.task == nil or source.task.kills == nil then
-        return false
-    end
-    for _, id in ipairs(source.task.kills) do
-        if id == victim then
-            return true
-        end
-    end
-    return false
-end
-
-function sources.on_kill(event)
-    local victim = event ~= nil and event.data ~= nil and event.data.victim_type or nil
-    if victim == nil then
-        return
-    end
-    for bit, source in pairs(SOURCES) do
-        if kill_matches(source, victim) then
-            local key = kill_key(bit)
-            boyd.state.character.set(key, boyd.state.character.get(key, 0) + 1)
+        if source.npc ~= nil then
+            context:queue_npc(source.npc.x, source.npc.y,
+                              source.npc.template, "")
         end
     end
 end
 
 function sources.on_world_ready(_event)
     for bit, source in pairs(SOURCES) do
-        if integration.has(source.mod) then
+        local placement = source.guard or source.npc
+        if integration.has(source.mod) and placement ~= nil then
             boyd.services.mapgen.on_postprocess(
-                "jd_source_place_" .. bit, { terrain_ids = { source.oter } })
+                "jd_source_place_" .. bit,
+                { terrain_ids = { placement.oter } })
         end
     end
 end
 
 function sources.configure(mod)
     for bit, source in pairs(SOURCES) do
-        mod:handler("jd_source_place_" .. bit, make_placement(source), 1)
-        local group = mod:item_group { id = source.group, kind = "collection" }
-        group:item(source.item, 100)
+        if source.guard ~= nil or source.npc ~= nil then
+            mod:handler("jd_source_place_" .. bit, make_placement(source), 1)
+        end
     end
     mod:event("game:character_kills_monster", sources.on_kill)
 end

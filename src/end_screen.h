@@ -42,6 +42,7 @@ struct end_screen {
 
         void load( const JsonObject &jo, std::string_view );
         static const std::vector<end_screen> &get_all();
+        static void reset();
         bool was_loaded = false;
 
         end_screen_id id;

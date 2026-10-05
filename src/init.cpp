@@ -680,6 +680,7 @@ void DynamicDataLoader::unload_data()
     disease_type::reset();
     dreams.clear();
     emit::reset();
+    end_screen::reset();
     get_help().reset();
     enchantment::reset();
     event_statistic::reset();
@@ -724,6 +725,8 @@ void DynamicDataLoader::unload_data()
     overmap_specials::reset();
     overmap_special_migration::reset();
     overmap_terrains::reset();
+    dimension_region_layout::reset();
+    dimension_world::reset();
     overmap::reset_oter_id_migrations();
     overmap::reset_oter_id_camp_migrations();
     map_data_placeholders::reset();

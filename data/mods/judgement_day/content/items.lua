@@ -53,6 +53,22 @@ function items.register(mod)
         .. "Anathema will come.",
         "!", 300, 200, 3000, "steel")
     reliquary:on_use(sources.awaken_anathema, "Anoint a slab")
+
+    -- Purchased components for the long-form crafting route.  Each is bought
+    -- from the relevant quest NPC for that faction's currency, then combined
+    -- with rare parts in an extremely slow, high-skill recipe.
+    simple(mod, "jd_hew_interface_module", "HEW interface module",
+        "A Hub 01 telemetry module, mated to a salvaged weather-core bus.",
+        "@", 250, 150, 2000, "steel")
+    simple(mod, "jd_resonance_coupler", "resonance coupler",
+        "A PHAVIAN coupler that tunes a laser interferometer to a psionic band.",
+        "@", 250, 150, 2000, "steel")
+    simple(mod, "jd_exodii_adapter", "Exodii adapter",
+        "An offworld adapter ring that lets a mundane resonator hold a rift note.",
+        "@", 300, 200, 2500, "steel")
+    simple(mod, "jd_arcane_regulator", "arcane regulator",
+        "A rune-etched regulator that keeps a bound spirit from boiling a grid.",
+        "@", 400, 250, 3000, "steel")
 end
 
 return items

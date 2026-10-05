@@ -65,6 +65,11 @@ const std::vector<end_screen> &end_screen::get_all()
     return end_screen_factory.get_all();
 }
 
+void end_screen::reset()
+{
+    end_screen_factory.reset();
+}
+
 void end_screen_data::draw_end_screen_ui( bool actually_dead, const std::string &forced_id )
 {
     input_context ctxt;

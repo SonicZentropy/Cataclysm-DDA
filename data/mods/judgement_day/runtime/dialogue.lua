@@ -262,48 +262,43 @@ local function register_topics()
         },
     }
 
-    -- Mod-sourced item NPC paths.  These only become reachable when the
-    -- governing Mod defines the native topic they are grafted onto.
-    local function npc_turn_in(context, bit)
-        if sources.task_complete(bit) then
-            boyd.services.message("Judgment Day: the trade is made.")
-        else
-            boyd.services.message("Judgment Day: you have not met the price yet.")
-        end
-        return "TALK_DONE"
+    -- Mod-sourced crafting components.  Buying the component needs the faction's
+    -- currency and a non-hostile NPC; killing the faction boss skips all of it,
+    -- so the boss route is the preferred one.
+    local function buy_response(bit, text)
+        return {
+            text = text,
+            topic = "TALK_DONE",
+            on_select = function(_context)
+                sources.buy_component(bit)
+                return "TALK_DONE"
+            end,
+        }
     end
 
-    local function task_responses(bit)
+    local function trade_responses(bit, buy_text)
+        return function(_context)
+            return {
+                buy_response(bit, buy_text),
+                { text = "Not yet.", topic = "TALK_DONE" },
+            }
+        end
+    end
+
+    local function xedra_responses(bit)
         return function(_context)
             local out = {}
-            if sources.task_ready(bit) then
-                table.insert(out, {
-                    text = "I have what you asked for.",
-                    topic = "TALK_DONE",
-                    on_select = function(context)
-                        return npc_turn_in(context, bit)
-                    end,
-                })
-            elseif sources.task_needs_relic(bit) then
+            if sources.needs_relic(bit) then
                 table.insert(out, {
                     text = "Give me the reliquary.",
                     topic = "TALK_DONE",
                     on_select = function(_context)
-                        sources.give_task_relic(bit)
+                        sources.give_relic(bit)
                         return "TALK_DONE"
                     end,
                 })
             end
-            table.insert(out, { text = "Not yet.", topic = "TALK_DONE" })
-            return out
-        end
-    end
-
-    -- Xedra also offers directions to the nearest mortuary.
-    local function xedra_responses(bit)
-        local base = task_responses(bit)
-        return function(context)
-            local out = base(context)
+            table.insert(out, buy_response(bit, "I will buy an interface module."))
             table.insert(out, {
                 text = "Where can I find a mortuary?",
                 topic = "TALK_DONE",
@@ -312,6 +307,7 @@ local function register_topics()
                     return "TALK_DONE"
                 end,
             })
+            table.insert(out, { text = "Not yet.", topic = "TALK_DONE" })
             return out
         end
     end
@@ -319,11 +315,10 @@ local function register_topics()
     boyd.dialogue.register_topic {
         id = "jd_src_xedra_npc",
         dynamic_line = function(_context)
-            return "\"We pulled a XEDRA instrument out of a containment cell. "
-                .. "It is yours if you help me put down the thing hunting my "
-                .. "people: the Anathema. Take my reliquary - anoint a slab in a "
-                .. "mortuary after dark, and it will come to you. Ask, and I will "
-                .. "mark the nearest one.\""
+            return "\"Put down the thing hunting my people - the Anathema - and the "
+                .. "weather core is yours. Or buy an interface module from me and "
+                .. "build your own. Take my reliquary; anoint a slab in a mortuary "
+                .. "after dark and it will come. Ask, and I will mark the nearest.\""
         end,
         responses = xedra_responses(state.ANCHOR_HUB),
     }
@@ -331,20 +326,35 @@ local function register_topics()
     boyd.dialogue.register_topic {
         id = "jd_src_magiclysm_npc",
         dynamic_line = function(_context)
-            return "\"The resonator? The vault is sealed, and I do not open it for "
-                .. "strangers. Put down a black dragon and I will make an "
-                .. "exception.\""
+            return "\"The resonator? Put down a black dragon and I will hand one "
+                .. "over. Otherwise buy an adapter from my forge and build one "
+                .. "yourself - if you have the skill and the patience.\""
         end,
-        responses = task_responses(state.ANCHOR_EXODII),
+        responses = trade_responses(state.ANCHOR_EXODII,
+            "I will buy an Exodii adapter."),
     }
 
     boyd.dialogue.register_topic {
         id = "jd_src_arcana_npc",
         dynamic_line = function(_context)
-            return "\"My safe holds something you want. Kill the archon that walks "
-                .. "the temple and bring me a vial of its essence.\""
+            return "\"Kill the archon that walks the temple and the governor is "
+                .. "yours. Or buy a regulator from me and bind your own - the "
+                .. "works take a very long time.\""
         end,
-        responses = task_responses(state.ANCHOR_BALTHAZAR),
+        responses = trade_responses(state.ANCHOR_BALTHAZAR,
+            "I will buy an arcane regulator."),
+    }
+
+    -- The Lua-authored MindOverMatter NPC.
+    boyd.dialogue.register_topic {
+        id = "jd_mom_tech_topic",
+        dynamic_line = function(_context)
+            return "\"The LIXA plate? I can part with a resonance coupler for the "
+                .. "right price. Or go bother A57 and take it off the body. Your "
+                .. "funeral.\""
+        end,
+        responses = trade_responses(state.ANCHOR_LIXA,
+            "I will buy a resonance coupler."),
     }
 end
 

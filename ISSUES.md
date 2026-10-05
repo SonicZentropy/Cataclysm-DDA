@@ -16,6 +16,25 @@ Mash button, type words
 
 ---
 
+# Feature (2026-10-01, seventh): two routes per quest item
+
+Every faction item now has a boss route (preferred) and an NPC+craft route:
+
+- Boss route: killing the named boss grants the item directly via the
+  `game:character_kills_monster` handler (`sources.on_kill`). No NPC needed.
+- Craft route: buy a component from the faction NPC (`sources.buy_component`,
+  currency-based) and craft the item. Recipes (`content/recipes.lua`) are
+  deliberately slow (2.5M-3.5M moves) and require high levels of two skills.
+- New Lua-authored MoM NPC (`content/npcs.lua`): class `NC_JD_PHAVIAN_TECH`,
+  template `jd_phavian_tech`, placed in the biokinesis microlab via mapgen
+  `queue_npc`; sells `jd_resonance_coupler` for `FMCNote`. This proves Lua NPC
+  creation and spawning.
+- MoM guard boss `mon_transcendant_alpha_psion` is mapgen-spawned via
+  `place_monster`; its death grants the LIXA map.
+- Removed the locked-stash item placements. The Xedra relic is given by the
+  leader and craftable, so the boss route is NPC-independent.
+- Tidal anchor is now craftable (mechanics 9 / fabrication 8).
+
 # Feature (2026-10-01, sixth): mod-sourced quest items
 
 When one of `xedra_evolved`, `mindovermatter`, `magiclysm`, or `Arcana` is
