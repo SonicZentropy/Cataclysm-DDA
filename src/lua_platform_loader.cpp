@@ -51,6 +51,7 @@ extern "C" {
 #include "generic_factory.h"
 #include "item_factory.h"
 #include "itype.h"
+#include "options.h"
 #include "path_info.h"
 #include <functional>
 
@@ -95,8 +96,9 @@ bool path_is_within( const fs::path &path, const fs::path &directory )
 std::optional<fs::path> resolve_local_module( const fs::path &root,
         const std::string &module_name )
 {
-    // This is a preferred search path, not a module-name permission filter.
-    // Keep ordinary Lua names, including UTF-8 and repeated dot separators.
+    // A module is a Mod-root-relative Lua file.  Keep ordinary Lua names,
+    // including UTF-8 and repeated dot separators, but reject any candidate
+    // that resolves outside the Mod root.
     if( module_name.empty() || module_name.find( '\0' ) != std::string::npos ) {
         return std::nullopt;
     }
@@ -105,7 +107,6 @@ std::optional<fs::path> resolve_local_module( const fs::path &root,
                   static_cast<char>( fs::path::preferred_separator ) );
     const fs::path relative_path = fs::u8path( relative );
     if( relative_path.is_absolute() || relative_path.has_root_name() ) {
-        // Absolute names belong to the caller's ordinary package searchers.
         return std::nullopt;
     }
     const std::array<fs::path, 2> candidates = {
@@ -115,7 +116,7 @@ std::optional<fs::path> resolve_local_module( const fs::path &root,
     for( const fs::path &candidate : candidates ) {
         std::error_code filesystem_error;
         const fs::path canonical_candidate = fs::canonical( candidate, filesystem_error );
-        if( !filesystem_error &&
+        if( !filesystem_error && path_is_within( canonical_candidate, root ) &&
             fs::is_regular_file( canonical_candidate, filesystem_error ) && !filesystem_error ) {
             return canonical_candidate;
         }
@@ -148,16 +149,21 @@ std::optional<fs::path> resolve_shared_module( const std::string & module_name )
     if( relative_path.is_absolute() || relative_path.has_root_name() ) {
         return std::nullopt;
     }
-    const fs::path base = fs::u8path( PATH_INFO::datadir() ) / fs::u8path( "lua" ) /
-                          fs::u8path( "lib" );
+    std::error_code filesystem_error;
+    const fs::path base = fs::canonical(
+                              fs::u8path( PATH_INFO::datadir() ) / fs::u8path( "lua" ) /
+                              fs::u8path( "lib" ), filesystem_error );
+    if( filesystem_error ) {
+        return std::nullopt;
+    }
     const std::array<fs::path, 2> candidates = {
         base / fs::u8path( relative + ".lua" ),
         base / relative_path / fs::u8path( "init.lua" )
     };
     for( const fs::path &candidate : candidates ) {
-        std::error_code filesystem_error;
+        filesystem_error.clear();
         const fs::path canonical_candidate = fs::canonical( candidate, filesystem_error );
-        if( !filesystem_error &&
+        if( !filesystem_error && path_is_within( canonical_candidate, base ) &&
             fs::is_regular_file( canonical_candidate, filesystem_error ) && !filesystem_error ) {
             return canonical_candidate;
         }
@@ -370,7 +376,7 @@ struct file_execution_result {
 file_execution_result execute_file( sol::state &lua, const fs::path &path,
                                     const std::string &context )
 {
-    sol::load_result loaded = lua.load_file( path.generic_u8string() );
+    sol::load_result loaded = lua.load_file( path.generic_u8string(), sol::load_mode::text );
     if( !loaded.valid() ) {
         const sol::error error = loaded;
         throw std::runtime_error( context + " [" + path.generic_u8string() + "]: " + error.what() );
@@ -391,17 +397,123 @@ file_execution_result execute_file( sol::state &lua, const fs::path &path,
     return snapshot;
 }
 
+// Engine-only library policy.  Executed once per Mod state before any Mod code
+// (including mod.lua metadata) runs.  The chunk receives the debug-introspection
+// developer flag and returns a table holding debug.getinfo, which the authoring
+// SDK needs but Mod code never sees.
+constexpr std::string_view platform_sandbox_source = R"lua(
+local expose_debug = ...
+
+-- Base library: no file loading.  load() is forced to text chunks because Lua
+-- does not validate precompiled bytecode and a hostile binary chunk can crash
+-- or corrupt the interpreter.
+local real_load = load
+dofile = nil
+loadfile = nil
+load = function( chunk, chunkname, mode, env )
+    if type( mode ) ~= "string" or mode == "" then
+        mode = "t"
+    else
+        mode = mode:gsub( "b", "" )
+        if mode == "" then
+            mode = "t"
+        end
+    end
+    return real_load( chunk, chunkname, mode, env )
+end
+
+-- os: keep clocks only.  No process, filesystem, environment or locale access.
+if type( os ) == "table" then
+    os.execute = nil
+    os.remove = nil
+    os.rename = nil
+    os.tmpname = nil
+    os.exit = nil
+    os.getenv = nil
+    os.setlocale = nil
+end
+
+-- package: no filesystem search, no native library loading.  The loader
+-- installs the Mod-local Lua searcher as the only remaining searcher.
+if type( package ) == "table" then
+    package.path = ""
+    package.cpath = ""
+    package.loadlib = nil
+    package.searchpath = nil
+    package.searchers = {}
+    package.preload = {}
+end
+
+-- debug: the SDK's source-location helper survives privately.  The introspection
+-- helpers are a sandbox escape, so they are exposed to Mod code only when the
+-- developer option is enabled.
+local sdk_debug = {}
+if type( debug ) == "table" then
+    sdk_debug.getinfo = debug.getinfo
+    local restricted = nil
+    if expose_debug then
+        restricted = {
+            getupvalue = debug.getupvalue,
+            setupvalue = debug.setupvalue,
+            setmetatable = debug.setmetatable,
+        }
+    end
+    debug = nil
+    _G.debug = restricted
+    package.loaded.debug = restricted
+end
+
+return sdk_debug
+)lua";
+
 void initialize_state( sol::state &lua, const fs::path &requested_root,
                        const std::shared_ptr<runtime> &platform = nullptr )
 {
-    // Mods are trusted executable code. State ownership is not a sandbox.
-    lua.open_libraries();
+    // Mods are Lua-only executable content.  This state exposes only the
+    // libraries a Mod needs and none of the process-level escape hatches (io,
+    // os process/file access, native module loading).  State ownership is still
+    // not a process sandbox: the Platform does not promise crash containment or
+    // protection from a native engine defect, only that the Lua API surface has
+    // no route to the host filesystem, processes or network.
+    lua.open_libraries( sol::lib::base, sol::lib::package, sol::lib::coroutine,
+                        sol::lib::table, sol::lib::string, sol::lib::math,
+                        sol::lib::utf8, sol::lib::os, sol::lib::debug );
 
     std::error_code filesystem_error;
     const fs::path root = fs::canonical( requested_root, filesystem_error );
     if( filesystem_error || !fs::is_directory( root, filesystem_error ) || filesystem_error ) {
         throw std::runtime_error( "Cannot resolve Lua-first Mod root '" +
                                   requested_root.generic_u8string() + "'" );
+    }
+
+    // Enforce the library policy before any Mod code runs.  debug.getupvalue,
+    // debug.setupvalue and debug.setmetatable are a sandbox escape, so they are
+    // exposed only when the developer option is enabled.
+    const bool expose_debug_introspection =
+        has_option( "LUA_PLATFORM_DEBUG_INTROSPECTION" ) &&
+        get_option<bool>( "LUA_PLATFORM_DEBUG_INTROSPECTION" );
+    sol::table sdk_debug = lua.create_table();
+    {
+        sol::load_result sandbox = lua.load( std::string( platform_sandbox_source ),
+                                             "boyd.sandbox" );
+        if( !sandbox.valid() ) {
+            const sol::error error = sandbox;
+            throw std::runtime_error(
+                std::string( "Lua-first Platform sandbox failed to load: " ) +
+                error.what() );
+        }
+        sol::protected_function sandbox_function = sandbox;
+        const sol::protected_function_result sandbox_result =
+            sandbox_function( expose_debug_introspection );
+        if( !sandbox_result.valid() ) {
+            const sol::error error = sandbox_result;
+            throw std::runtime_error(
+                std::string( "Lua-first Platform sandbox failed: " ) + error.what() );
+        }
+        sol::object value = sandbox_result.get<sol::object>();
+        if( value.is<sol::table>() ) {
+            sdk_debug = value.as<sol::table>();
+        }
     }
 
     sol::table boyd = lua.create_table();
@@ -412,19 +524,6 @@ void initialize_state( sol::state &lua, const fs::path &requested_root,
     }
 
     sol::table package = lua["package"];
-    // Let Lua's native searchers resolve a library shipped beside main.lua,
-    // preserving their entry-symbol rules and all original external paths.
-    // cpath has no escaping for its separators/placeholders. Such roots can
-    // still load native libraries through an explicit package.loadlib path.
-    if( root.generic_u8string().find_first_of( ";?" ) == std::string::npos ) {
-#if defined(_WIN32)
-        const fs::path native_pattern = root / fs::u8path( "?.dll" );
-#else
-        const fs::path native_pattern = root / fs::u8path( "?.so" );
-#endif
-        package["cpath"] = native_pattern.generic_u8string() + ";" +
-                           package.get<std::string>( "cpath" );
-    }
     sol::table loaded = package["loaded"];
     loaded["boyd"] = boyd;
 
@@ -438,7 +537,7 @@ void initialize_state( sol::state &lua, const fs::path &requested_root,
                                       error.what() );
         }
         sol::protected_function sdk_function = sdk;
-        const sol::protected_function_result sdk_result = sdk_function( boyd );
+        const sol::protected_function_result sdk_result = sdk_function( boyd, sdk_debug );
         if( !sdk_result.valid() ) {
             const sol::error error = sdk_result;
             throw std::runtime_error( std::string( "Lua-first Platform SDK failed: " ) +
@@ -469,12 +568,10 @@ void initialize_state( sol::state &lua, const fs::path &requested_root,
         }
     }
 
-    // Keep Lua's normal loaders, cache and loader-data return semantics. Insert
-    // the Mod-local searcher first, without restricting the remaining searchers.
+    // The sandbox chunk emptied package.searchers.  Install the Mod-local
+    // searcher as the only loader: it resolves Lua modules under the Mod root
+    // and the shared lib directory.  There is no native or external searcher.
     sol::table searchers = package["searchers"];
-    for( std::size_t index = searchers.size(); index > 0; --index ) {
-        searchers[index + 1] = searchers.get<sol::object>( index );
-    }
     searchers.set_function( 1, [&lua, root]( const std::string & module_name ) {
         sol::variadic_results result;
         std::optional<fs::path> path = resolve_local_module( root, module_name );
@@ -487,7 +584,8 @@ void initialize_state( sol::state &lua, const fs::path &requested_root,
             result.push_back( sol::make_object( lua, "\n\tno Mod-local module '" + module_name + "'" ) );
             return result;
         }
-        sol::load_result loaded_file = lua.load_file( path->generic_u8string() );
+        sol::load_result loaded_file = lua.load_file( path->generic_u8string(),
+                                          sol::load_mode::text );
         if( !loaded_file.valid() ) {
             const sol::error error = loaded_file;
             throw std::runtime_error( path->generic_u8string() + ": " + error.what() );
@@ -532,8 +630,8 @@ runtime_state load_source( const mod_source &source )
 {
     const mod_source resolved = resolve_source( source );
     DebugLog( D_WARNING, D_MAIN )
-            << "Executing Lua-first Platform Mod entry as trusted executable code "
-            << "(with access to the player system): "
+            << "Executing Lua-first Platform Mod entry in the Lua-only state policy "
+            << "(no host filesystem, process or network access): "
             << resolved.entry.generic_u8string();
     runtime_state result;
     result.id = resolved.id;
@@ -606,8 +704,8 @@ bool read_mod_definition( const fs::path &root, mod_definition &result, std::str
             throw std::runtime_error( "Lua-first mod.lua escapes its Mod root or is not a regular file" );
         }
         DebugLog( D_WARNING, D_MAIN )
-                << "Executing Lua-first Platform Mod metadata as trusted executable code "
-                << "(with access to the player system): "
+                << "Executing Lua-first Platform Mod metadata in the Lua-only state policy "
+                << "(no host filesystem, process or network access): "
                 << path.generic_u8string();
         sol::state lua;
         initialize_state( lua, canonical_root );

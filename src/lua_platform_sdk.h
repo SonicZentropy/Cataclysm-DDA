@@ -18,8 +18,10 @@ namespace cata::lua_platform
  * replaced or extended without touching the runtime.
  */
 inline constexpr std::string_view boyd_sdk_source = R"lua(
--- The state-owned boyd table is supplied as the single chunk argument.
-local boyd = ...
+-- The state-owned boyd table and the Platform's private debug helper table are
+-- supplied as the chunk arguments.  platform_debug carries debug.getinfo only;
+-- it is never exposed to Mod code.
+local boyd, platform_debug = ...
 
 local registered_names = {}
 local pending = {}
@@ -40,7 +42,10 @@ end
 -- callback survives save/load and hot reload without a hand-written id.  The
 -- name is deterministic as long as the function does not move in its file.
 local function auto_name( fn )
-    local info = debug.getinfo( fn, "Sl" )
+    if platform_debug == nil or platform_debug.getinfo == nil then
+        return nil
+    end
+    local info = platform_debug.getinfo( fn, "Sl" )
     if info == nil then
         return nil
     end

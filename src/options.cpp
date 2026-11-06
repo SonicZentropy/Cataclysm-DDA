@@ -3131,6 +3131,16 @@ void options_manager::add_options_debug() {
         false
     );
 
+    add("LUA_PLATFORM_DEBUG_INTROSPECTION", "debug",
+        to_translation("Expose Lua debug introspection to Mod scripts"),
+        to_translation("When enabled, Lua Mods may call debug.getupvalue, debug.setupvalue and "
+                       "debug.setmetatable.  These functions can read or alter native and C "
+                       "function state and are a deliberate sandbox escape for Mod development "
+                       "only.  Leave disabled for normal play; changing this requires reloading "
+                       "the world's Lua Mod scripts."),
+        false
+    );
+
     add_empty_line();
 
     add_option_group("debug", Group("occlusion_opts", to_translation("Occlusion options"),

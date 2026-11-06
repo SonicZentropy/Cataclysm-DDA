@@ -52,8 +52,9 @@ struct mod_source {
 };
 
 /** Execute root/mod.lua and require exactly one native boyd.ModDefinition result.
- * This executes trusted code, including external/native modules. User-facing
- * callers must present the execution-risk notice before invoking discovery;
+ * This executes Mod code, but in the Platform's Lua-only state policy: no io/os
+ * process or filesystem access and no native module loading.  User-facing
+ * callers must present the Mod execution notice before invoking discovery;
  * the low-level loader cannot assume an initialized UI or prompt safely.
  */
 bool read_mod_definition( const std::filesystem::path &root, mod_definition &result,
