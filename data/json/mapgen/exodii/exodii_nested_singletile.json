@@ -271,7 +271,7 @@
 			"mapping": {
 				"X": {
 					"furniture": ["f_standing_tank"],
-					"liquids": { "liquid": "denat_alcohol", "amount": [200, 500] }
+					"liquids": { "liquid": "denat_alcohol", "amount": [500, 20000] }
 				}
 			}
 		}
@@ -286,7 +286,7 @@
 			"mapping": {
 				"X": {
 					"furniture": ["f_standing_tank"],
-					"liquids": { "liquid": "chem_methanol", "amount": [200, 500] }
+					"liquids": { "liquid": "chem_methanol", "amount": [500, 20000] }
 				}
 			}
 		}

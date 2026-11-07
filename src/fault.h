@@ -3,11 +3,11 @@
 #define CATA_SRC_FAULT_H
 
 #include <map>
-#include <memory>
 #include <set>
 #include <string>
 #include <string_view>
 #include <tuple>
+#include <utility>
 #include <vector>
 
 #include "calendar.h"
@@ -16,6 +16,7 @@
 #include "requirements.h"
 #include "translation.h"
 #include "type_id.h"
+#include "value_ptr.h"
 #include "weighted_list.h"
 
 class JsonObject;
@@ -113,6 +114,11 @@ class fault_fix
         friend class generic_factory<fault_fix>;
         friend class fault;
         friend class cata::lua_platform::content_transaction;
+
+        // used to store requirements, since requirement ids are unavailable at the moment of loading
+        // transferred into requirements at finalization
+        std::vector<std::pair<requirement_id, int>> pending_requirements;
+
         shared_ptr_fast<requirement_data> requirements = make_shared_fast<requirement_data>();
 };
 

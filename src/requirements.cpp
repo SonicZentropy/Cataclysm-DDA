@@ -28,6 +28,7 @@
 #include "item.h"
 #include "item_components.h"
 #include "item_factory.h"
+#include "item_location.h"
 #include "item_pocket.h"
 #include "item_tname.h"
 #include "itype.h"
@@ -952,25 +953,31 @@ std::vector<std::string> requirement_data::get_folded_tools_list( const Characte
     return output_buffer;
 }
 
+// Debug hammerspace belongs to a character, so a query with no actor has none.
+static bool uses_hammerspace( const Character *actor, craft_flags flags )
+{
+    return actor != nullptr && ( flags & craft_flags::ignore_hammerspace ) == craft_flags::none &&
+           actor->has_trait( trait_DEBUG_HS );
+}
+
 bool requirement_data::can_make_with_inventory( const Character *actor,
         const read_only_visitable &crafting_inv,
         const std::function<bool( const item & )> &filter, int batch, craft_flags flags,
         bool restrict_volume ) const
 {
-    // Debug hammerspace belongs to a character, so a query with no actor has none.
-    if( actor != nullptr && actor->has_trait( trait_DEBUG_HS ) ) {
+    if( uses_hammerspace( actor, flags ) ) {
         return true;
     }
 
     bool retval = true;
     // All functions must be called to update the available settings in the components.
-    if( !has_comps( actor, crafting_inv, qualities, return_true<item> ) ) {
+    if( !has_comps( actor, crafting_inv, qualities, return_true<item>, 1, flags ) ) {
         retval = false;
     }
     if( !has_comps( actor, crafting_inv, tools, return_true<item>, batch, flags ) ) {
         retval = false;
     }
-    if( !has_comps( actor, crafting_inv, components, filter, batch ) ) {
+    if( !has_comps( actor, crafting_inv, components, filter, batch, flags ) ) {
         retval = false;
     }
     if( !check_enough_materials( actor, crafting_inv, filter, batch, restrict_volume ) ) {
@@ -1025,9 +1032,9 @@ bool requirement_data::has_comps( const Character *actor,
 bool quality_requirement::has(
     const Character *actor,
     const read_only_visitable &crafting_inv, const std::function<bool( const item & )> &, int,
-    craft_flags, const std::function<void( int )> & ) const
+    craft_flags flags, const std::function<void( int )> & ) const
 {
-    if( actor != nullptr && actor->has_trait( trait_DEBUG_HS ) ) {
+    if( uses_hammerspace( actor, flags ) ) {
         return true;
     }
     // Intrinsic only: has_quality also walks the actor's items, which crafting_inv has
@@ -1054,7 +1061,7 @@ bool tool_comp::has(
     int batch,
     craft_flags flags, const std::function<void( int )> &visitor ) const
 {
-    if( actor != nullptr && actor->has_trait( trait_DEBUG_HS ) ) {
+    if( uses_hammerspace( actor, flags ) ) {
         return true;
     }
     if( !by_charges() ) {
@@ -1095,9 +1102,9 @@ bool item_comp::has(
     const Character *actor, const read_only_visitable &crafting_inv,
     const std::function<bool( const item & )> &filter,
     int batch,
-    craft_flags, const std::function<void( int )> & ) const
+    craft_flags flags, const std::function<void( int )> & ) const
 {
-    if( actor != nullptr && actor->has_trait( trait_DEBUG_HS ) ) {
+    if( uses_hammerspace( actor, flags ) ) {
         return true;
     }
     const int cnt = std::abs( count ) * batch;
@@ -1475,22 +1482,17 @@ requirement_data requirement_data::continue_requirements( const std::vector<item
             int qty = craft_components.charges_of( comp.type, comp.count );
             comp.count -= qty;
             // This is terrible but inventory doesn't have a use_charges() function so...
-            std::vector<item *> del;
-            craft_components.visit_items( [&comp, &qty, &del]( item * e, item * ) {
+            std::vector<item_location> del;
+            craft_components.visit_items( [&comp, &qty, &del]( item_location e ) {
                 std::list<item> used;
-                if( e->use_charges( comp.type, qty, used, tripoint_bub_ms::zero ) ) {
+                if( e->use_charges( e, comp.type, qty, used, tripoint_bub_ms::zero ) ) {
                     del.push_back( e );
                 }
                 return qty > 0 ? VisitResponse::SKIP : VisitResponse::ABORT;
             } );
-            craft_components.remove_items_with( [&del]( const item & e ) {
-                for( const item *it : del ) {
-                    if( it == &e ) {
-                        return true;
-                    }
-                }
-                return false;
-            } );
+            for( item_location &loc : del ) {
+                loc.remove_item();
+            }
         } else {
             int amount = craft_components.amount_of( comp.type, comp.count );
             comp.count -= amount;

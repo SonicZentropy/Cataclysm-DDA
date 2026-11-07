@@ -1273,6 +1273,16 @@
   },
   {
     "type": "technique",
+    "id": "TECH_SLIME_KICK",
+    "name": "Kick",
+    "crit_ok": true,
+    "unarmed_allowed": true,
+    "messages": [ "You smash %s", "<npcname> smashes %s" ],
+    "description": "A basic slime kick",
+    "attack_vectors": [ "vector_slime_kick" ]
+  },
+  {
+    "type": "technique",
     "id": "TECH_CRAB_PUNCH",
     "//": "This is just base punch for crabs",
     "name": "Punch",
@@ -1605,6 +1615,20 @@
       { "stat": "damage", "type": "bash", "scale": -3 },
       { "stat": "movecost", "scaling-stat": "melee", "scale": -1.25 },
       { "stat": "movecost", "scaling-stat": "dex", "scale": -0.5 }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "TECH_TENTACLE_SLAP",
+    "name": "Slap",
+    "crit_ok": true,
+    "unarmed_allowed": true,
+    "messages": [ "You slap %s", "<npcname> slaps %s" ],
+    "description": "A basic tentacle slap",
+    "attack_vectors": [ "vector_tentacle_slap" ],
+    "flat_bonuses": [
+      { "stat": "movecost", "scaling-stat": "melee", "scale": -3.75 },
+      { "stat": "movecost", "scaling-stat": "dex", "scale": -1 }
     ]
   },
   {

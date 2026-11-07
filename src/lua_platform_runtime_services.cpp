@@ -2011,7 +2011,8 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
             value["healing_time"] =
                 cata::lua_platform::script_time_duration::from_native( entry.get_healing_time() );
             value["healing_progress"] =
-                cata::lua_platform::script_time_duration::from_native( entry.get_healing_progress() );
+                cata::lua_platform::script_time_duration::from_native(
+                    time_duration::from_seconds( entry.get_healing_progress() ) );
             value["healing_fraction"] = healing_fraction;
             snapshot[index + 1] = std::move( value );
         }

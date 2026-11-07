@@ -405,5 +405,11 @@
       [ "bio_ods", 10 ],
       [ "bio_weight", 15 ]
     ]
+  },
+  {
+    "type": "item_group",
+    "id": "bionics_ancient",
+    "subtype": "collection",
+    "entries": [ { "item": "bio_creeyncaggii", "prob": 100 } ]
   }
 ]

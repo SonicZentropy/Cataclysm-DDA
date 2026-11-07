@@ -411,7 +411,7 @@ static void play_music_file( const std::string &filename, int volume, const bool
     }
 
     const std::string path = absolute_path ? filename :
-                             ( current_soundpack_path / filename ).get_unrelative_path().u8string();
+                             ( current_soundpack_path / filename ).get_unrelative_path().generic_u8string();
     current_music = sound_backend::load_music( path );
     if( current_music == nullptr ) {
         return;

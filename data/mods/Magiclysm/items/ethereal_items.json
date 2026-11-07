@@ -673,7 +673,7 @@
 	{
 		"id": "aura_stoneskin",
 		"type": "ITEM",
-		"subtypes": ["ARMOR"],
+		"subtypes": ["ARMOR", "ARTIFACT"],
 		"category": "armor",
 		"name": { "str_sp": "stoneskin coating" },
 		"description": "A thin layer of shifting, almost fluid living rock, covering the entire body.",
@@ -705,6 +705,13 @@
 					"foot_l",
 					"foot_r"
 				]
+			}
+		],
+		"passive_effects": [
+			{
+				"has": "WORN",
+				"condition": "ALWAYS",
+				"ench_effects": [{ "effect": "effect_magiclysm_bruise_immune", "intensity": 1 }]
 			}
 		]
 	},
@@ -1054,13 +1061,14 @@
 		"warmth": 0,
 		"material_thickness": 0,
 		"flags": [
-			"OVERSIZE",
+			"MORPHIC",
 			"OUTER",
 			"STURDY",
 			"NO_REPAIR",
 			"NO_SALVAGE",
 			"TRADER_AVOID",
-			"PADDED"
+			"PADDED",
+			"UNRESTRICTED"
 		],
 		"max_worn": 1,
 		"armor": [
@@ -1850,7 +1858,8 @@
 					{ "value": "DEXTERITY", "add": -1 },
 					{ "value": "STRENGTH", "add": 1 },
 					{ "value": "CLIMATE_CONTROL_HEAT", "add": 20 }
-				]
+				],
+				"ench_effects": [{ "effect": "effect_magiclysm_bruise_immune", "intensity": 1 }]
 			}
 		]
 	},
