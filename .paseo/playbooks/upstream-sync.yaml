@@ -1,0 +1,256 @@
+title: Upstream sync
+description: |
+  Merge upstream/master into a sync branch, revert the commits that contradict the fork's
+  philosophy, and leave a report at the end.
+
+  Manager notes:
+  - `merge` can end with `needs_decision`: the human must choose keep / take / stop when
+    upstream deleted fork-adjacent code. Pass its summary and details through unchanged.
+  - When `triage` completes, open the `approve` gate with `request_gate`: one short sentence
+    as the summary, and the triage tables (`candidates`, `edge_cases`) in `details`, so the
+    list is readable at the gate.
+  - When `test_it` opens, quote `steps.build.outputs.exe_path` (or say no build ran this
+    sync) and `steps.merge.outputs.branch`; the human runs the game themselves.
+  - Give the `report` after-task `get_run` with view "full" in its brief, and tell the human
+    the fast-forward command from its summary when the run ends.
+concurrency: 1
+
+inputs:
+  build:
+    type: enum
+    values: [auto, always, never]
+    default: auto
+    description: "auto builds only when the merge conflicted in C++."
+  instructions:
+    type: string
+    default: ""
+    description: "Optional steering for the triage, e.g. 'also revert #88834' or 'ignore the arcana fixes'."
+
+steps:
+  - id: merge
+    title: Merge upstream
+    role: sync-editor
+    agent: { thinking: high }
+    timeout: 90m
+    prompt: |
+      Phase: merge.
+
+      Start by fetching and reporting the range, then merge it. Extra instruction from the
+      human (may be empty): {{ inputs.instructions }}
+
+      Follow the merge phase of your instructions. Resolve the conflicts, but never decide a
+      case where upstream deletes fork-adjacent code: report `needs_decision` with that case in
+      your summary and details instead. If upstream is already merged, report `nothing_to_do`.
+      If the human answers "stop" to a case, report `stopped`.
+
+      Always give all outputs, including on `needs_decision` (use placeholders there).
+    inputs:
+      instructions: ~
+    outcomes: [success, needs_decision, nothing_to_do, stopped]
+    outputs:
+      branch: { type: string }
+      upstream_sha: { type: string }
+      base_sha: { type: string }
+      commit_count: { type: number }
+      up_to_date: { type: string, description: "true or false" }
+      merge_summary: { type: string }
+      cpp_conflicts: { type: string, description: "true when a src/ conflict was resolved, else false" }
+      fork_code_cases: { type: string }
+    on:
+      needs_decision:
+        ask: "Upstream deleted code the fork depends on. How should I handle this case?"
+        max_loops: 20
+        choices:
+          keep: { label: "Keep the fork code", comment: optional }
+          take: { label: "Take upstream's version", comment: optional }
+          stop: { label: "Stop here", comment: optional }
+      nothing_to_do: end
+      stopped: end
+
+  - id: triage
+    title: Triage the range
+    needs: [merge]
+    role: sync-analyst
+    agent: { thinking: high }
+    timeout: 45m
+    prompt: |
+      Phase: triage.
+
+      Range: {{ inputs.base_sha }}..{{ inputs.upstream_sha }} ({{ inputs.commit_count }} commits)
+      Sync branch: {{ inputs.branch }}
+      Merge summary from the editor:
+      {{ inputs.merge_summary }}
+      Extra instruction from the human (may be empty): {{ inputs.instructions }}
+
+      Apply the rubric in your instructions to the commits upstream brought in. Produce
+      candidates, candidate_shas, kept, examined_count and edge_cases.
+    inputs:
+      base_sha: ~
+      upstream_sha: ~
+      commit_count: ~
+      branch: ~
+      merge_summary: ~
+      instructions: ~
+    outputs:
+      candidates: { type: string }
+      candidate_shas: { type: string }
+      kept: { type: string }
+      examined_count: { type: number }
+      edge_cases: { type: string }
+
+  - id: approve
+    title: Approve the reverts
+    needs: [triage]
+    gate: "Revert the candidate commits the analyst listed?"
+    choices:
+      revert_all: { label: "Revert all" }
+      revise: { label: "Change the list", comment: required }
+      merge_only: { label: "Merge only" }
+    on:
+      revise: { goto: triage, max_loops: 2 }
+      merge_only: end
+
+  - id: revert
+    title: Apply the reverts
+    needs: [approve]
+    role: sync-editor
+    timeout: 30m
+    prompt: |
+      Phase: revert.
+
+      Range base: {{ inputs.base_sha }}
+      Approved commits, oldest first: {{ inputs.candidate_shas }}
+      Their reasons:
+      {{ inputs.candidates }}
+
+      If this attempt carries feedback (a failed check, or the human saying the build is broken),
+      repair that first as the fix phase of your instructions: smallest possible change, committed
+      as `Merge fixes: <what>`. Then apply any approved revert that is not applied yet.
+
+      Revert each remaining one with `git revert --no-edit`, oldest first. Abort and record a
+      deferred entry when a revert conflicts, and skip commits that are already reverted on this
+      branch. Output reverted, deferred, revert_count and deferred_count.
+    inputs:
+      base_sha: ~
+      candidate_shas: ~
+      candidates: ~
+    outputs:
+      reverted: { type: string }
+      deferred: { type: string }
+      revert_count: { type: number }
+      deferred_count: { type: number }
+
+  - id: check
+    title: Check the tree
+    needs: [revert]
+    role: sync-analyst
+    timeout: 15m
+    prompt: |
+      Phase: check.
+
+      Range: {{ inputs.base_sha }}..HEAD on branch {{ inputs.branch }}
+
+      Run the deterministic checks in your instructions (JSON syntax of every changed file,
+      leftover conflict markers, clean tree, no merge in progress) and report `clean` or `dirty`
+      with the exact failures.
+    inputs:
+      base_sha: ~
+      branch: ~
+    outcomes: [clean, dirty]
+    outputs:
+      check_summary: { type: string }
+      json_failures: { type: number }
+      conflict_markers: { type: number }
+    on:
+      dirty: { goto: revert, max_loops: 2 }
+
+  - id: build
+    title: Build when needed
+    needs: [check]
+    role: sync-analyst
+    timeout: 90m
+    prompt: |
+      Phase: build.
+
+      C++ conflicts this sync: {{ inputs.cpp_conflicts }}
+      Build mode: {{ inputs.build }}
+      Sync branch: {{ inputs.branch }}
+
+      Build only if that calls for it, then report built, exe_path and build_summary. Do not run
+      the game and do not test anything yourself.
+    inputs:
+      cpp_conflicts: ~
+      build: ~
+      branch: ~
+    outputs:
+      built: { type: string, description: "true or false" }
+      exe_path: { type: string }
+      build_summary: { type: string }
+
+  - id: test_it
+    title: Test in game
+    needs: [build]
+    gate: "Run the game on this branch and confirm it loads before I finish."
+    choices:
+      looks_good: { label: "It works, finish" }
+      broken: { label: "It's broken", comment: required }
+      build_now: { label: "Build it first" }
+      stop: { label: "Stop here" }
+    on:
+      broken: { goto: revert, max_loops: 2 }
+      build_now: { goto: build, max_loops: 2 }
+      stop: end
+
+after:
+  - id: report
+    title: Write the sync report
+    trigger: auto
+    role: sync-editor
+    timeout: 20m
+    prompt: |
+      Phase: report.
+
+      Branch {{ inputs.branch }}, upstream {{ inputs.upstream_sha }}, {{ inputs.commit_count }} commits, run status {{ inputs.run_status }}.
+
+      Merge: {{ inputs.merge_summary }}
+      Fork-adjacent cases: {{ inputs.fork_code_cases }}
+      Candidates the analyst found:
+      {{ inputs.candidates }}
+      Kept:
+      {{ inputs.kept }}
+      Examined: {{ inputs.examined_count }} commits
+      Edge cases: {{ inputs.edge_cases }}
+      Reverted:
+      {{ inputs.reverted }}
+      Deferred:
+      {{ inputs.deferred }}
+      Counts: {{ inputs.revert_count }} reverted, {{ inputs.deferred_count }} deferred
+      Checks: {{ inputs.check_summary }}
+      Build: {{ inputs.built }} {{ inputs.exe_path }} {{ inputs.build_summary }}
+      Run failure (may be empty): {{ inputs.run_failure }}
+
+      Follow the report phase of your instructions: prepend the section to UPSTREAM_SYNC_LOG.md,
+      add the one-line data/BOYD_CHANGES.md entries, commit as "Update changes" unless the
+      worktree is mid-merge, and finish your summary with the fast-forward command. Where an
+      input is empty, say why (which step the run never reached) instead of inventing content.
+    inputs:
+      branch: "{{ steps.merge.outputs.branch }}"
+      upstream_sha: "{{ steps.merge.outputs.upstream_sha }}"
+      commit_count: "{{ steps.merge.outputs.commit_count }}"
+      merge_summary: "{{ steps.merge.outputs.merge_summary }}"
+      cpp_conflicts: "{{ steps.merge.outputs.cpp_conflicts }}"
+      fork_code_cases: "{{ steps.merge.outputs.fork_code_cases }}"
+      candidates: "{{ steps.triage.outputs.candidates }}"
+      kept: "{{ steps.triage.outputs.kept }}"
+      examined_count: "{{ steps.triage.outputs.examined_count }}"
+      edge_cases: "{{ steps.triage.outputs.edge_cases }}"
+      reverted: "{{ steps.revert.outputs.reverted }}"
+      deferred: "{{ steps.revert.outputs.deferred }}"
+      revert_count: "{{ steps.revert.outputs.revert_count }}"
+      deferred_count: "{{ steps.revert.outputs.deferred_count }}"
+      check_summary: "{{ steps.check.outputs.check_summary }}"
+      built: "{{ steps.build.outputs.built }}"
+      exe_path: "{{ steps.build.outputs.exe_path }}"
+      build_summary: "{{ steps.build.outputs.build_summary }}"
+      run_status: "{{ run.status }}"
+      run_failure: "{{ run.failure }}"
