@@ -99,6 +99,16 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - Remove killing zombie kids being a moral panic, they're fucking monsters yo. Now it's shocking the first time, kinda bad a few more, then you're good.
 - Put phase immersion suit back in LIXA so there's some reward for all the misery, RM-13 can stay on the hub dude since that's a fun excursion
 - Zed grabs returned to 10s cooldown instead of 2s
+- Reverted obsoleting the earth autodocs and deleting the microlab special tiles - PF Old labs are content, if you hate them don't go in them
+- Reverted unibody frames not having an initial part - PF It's a frame, you should be able to install it
+- Reverted guardrails and railings not being climbable - PF Zombies walking through handrails was never a balance change, just a headache
+- Reverted damaged tires / tire_defects - PF No wheel or tire damage, fixing wheels is not gameplay
+- Reverted mainlining CBM slots - PF CBM slots are on by default off and stay that way, the option comes back
+- Reverted deleting the mil_surplus item group - PF More loot, more spawns, no reason to remove it
+- Reverted deleting the hdframe and foldxlframe recipes - PF Nothing nonsensical about building a heavy frame
+- Reverted creek beds dropping real sticks for stick_common - PF Useful sticks should not get rarer
+- Reverted only letting survivors install improvised frames - PF If you can find the frame you can install it
+- Reverted obsoleting small and large repairkits - PF Repairkits work, stop replacing every toolbox with guns_toolbox
 
 ## Performance
 
