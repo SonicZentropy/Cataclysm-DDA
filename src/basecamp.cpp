@@ -502,7 +502,11 @@ bool apply_platform_food_delta( faction &owner, const std::int64_t delta,
     if( delta < 0 ) {
         nutrients requested;
         requested.calories = ( -delta ) * 1000;
-        const nutrients left = owner.consume_food_supply( requested ).total();
+        // consume_food_supply returns what was taken, so derive what is left over
+        const camp_food_portion taken = owner.consume_food_supply( requested );
+        nutrients left = requested;
+        left -= taken.total();
+        left.ensure_positive();
         if( left.calories != 0 || !left.vitamins().empty() ) {
             owner.debug_food_supply() = before;
             error = "resource_work food reservation could not be applied atomically";
