@@ -142,7 +142,7 @@
     "price_postapoc": "23 cent",
     "material": [ "milk" ],
     "volume": "15 ml",
-    "//COMMENT": "This food is a spread and cannot be eaten directly. It can be eaten automatically as a 'seasoning' or used in crafting/cooking.",
+    "//COMMENT": "A spread: it can be eaten directly, but NO_AUTO_CONSUME keeps it out of automatic 'seasoning' use. Still fires EOC_BUTTER_NAUSEA if eaten three times in six hours.",
     "flags": [ "NO_AUTO_CONSUME" ],
     "fun": 2,
     "vitamins": [ [ "milk_allergen", 1 ] ],
