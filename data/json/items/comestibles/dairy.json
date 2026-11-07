@@ -143,7 +143,7 @@
     "material": [ "milk" ],
     "volume": "15 ml",
     "//COMMENT": "This food is a spread and cannot be eaten directly. It can be eaten automatically as a 'seasoning' or used in crafting/cooking.",
-    "flags": [ "NO_AUTO_CONSUME", "INEDIBLE" ],
+    "flags": [ "NO_AUTO_CONSUME" ],
     "fun": 2,
     "vitamins": [ [ "milk_allergen", 1 ] ],
     "consumption_effect_on_conditions": [
