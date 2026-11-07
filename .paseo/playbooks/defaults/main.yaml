@@ -1,0 +1,8 @@
+# The plugin's fallback manager is claude/claude-opus-5-5 (server/defaults.ts), and the
+# Claude provider is disabled on this machine. Starting a run in a new workspace must create
+# a manager agent, so without this the worktree is created and the run never starts: an
+# empty tab with no run in it.
+manager:
+  provider: pi
+  model: opencode-go/deepseek-v4.1-flash
+  thinking: high
