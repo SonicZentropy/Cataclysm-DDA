@@ -838,10 +838,6 @@ bool game::do_turn()
     }
 
     {
-        cata_timer scent_update_timer( "scent.update" );
-        scent.update( u.pos_bub(), m );
-    }
-    {
         AI_PROF_SCOPE( "game::build_floor_caches" );
         cata_timer build_floor_cache_timer( "build_floor_cache" );
         // We need floor cache before checking falling 'n stuff
@@ -950,7 +946,7 @@ bool game::do_turn()
                 guy.check_and_recover_morale();
             }
         }
-
+    }
 
     if( calendar::once_every( 9_turns ) ) {
         cata_timer check_and_recover_morale_timer( "check_and_recover_morale" );

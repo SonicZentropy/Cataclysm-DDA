@@ -502,7 +502,7 @@ bool apply_platform_food_delta( faction &owner, const std::int64_t delta,
     if( delta < 0 ) {
         nutrients requested;
         requested.calories = ( -delta ) * 1000;
-        const nutrients left = owner.consume_food_supply( requested );
+        const nutrients left = owner.consume_food_supply( requested ).total();
         if( left.calories != 0 || !left.vitamins().empty() ) {
             owner.debug_food_supply() = before;
             error = "resource_work food reservation could not be applied atomically";
@@ -657,6 +657,10 @@ bool consume_detached_recipe_items(
     std::string &error )
 {
     int remaining = quantity;
+    // The escrow items live in this vector, not in a container, but use_charges/use_amount
+    // walk their subtree through an item_location: keep one scratch inventory alive so each
+    // entry can hand its handle a backing store.  It owns nothing and is never queried.
+    temp_crafting_inventory escrow_backing;
     for( auto entry = values.begin(); entry != values.end() && remaining > 0; ) {
         if( entry->metadata.tool != in_tools || entry->value.is_null() ) {
             ++entry;
@@ -670,13 +674,14 @@ bool consume_detached_recipe_items(
         const int before = remaining;
         std::list<item> consumed_values;
         bool remove_root = false;
+        const item_location entry_loc( escrow_backing, &entry->value );
         if( item::count_by_charges( type ) ) {
             remove_root = entry->value.use_charges(
-                              type, remaining, consumed_values,
-                              tripoint_bub_ms::zero, filter, nullptr, in_tools );
+                              entry_loc, type, remaining, consumed_values,
+                              tripoint_bub_ms::zero, filter, in_tools );
         } else {
             remove_root = entry->value.use_amount(
-                              type, remaining, consumed_values, filter );
+                              entry_loc, type, remaining, consumed_values, filter );
         }
         if( consumed != nullptr && !in_tools ) {
             for( item &value : consumed_values ) {

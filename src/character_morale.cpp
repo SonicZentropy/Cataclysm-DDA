@@ -184,26 +184,6 @@ void Character::set_trauma( int amt )
     clamp_trauma();
 }
 
-double Character::get_modifier_for_ALL_morale() const
-{
-    if( has_flag( json_flag_NUMB ) ) {
-        return 0.0; // I just don't care about anything anymore... (medical mutant)
-    }
-
-    // Only player is bothered by guilt kills, because only player tracks them.
-    if( !is_avatar() || has_flag( json_flag_PSYCHOPATH ) ||
-        has_flag( json_flag_PRED3 ) || has_flag( json_flag_PRED4 ) ) {
-        // No guilt.
-        return 1.0;
-    }
-
-    // Sanity check, at 1000 kills we're down to all morale modifiers being ~5% of max.
-    const int num_kills = std::clamp( g->get_kill_tracker().guilt_kill_count(), 0, 1000 );
-    const int trauma_experiences = get_trauma();
-    const int total_trauma = num_kills + trauma_experiences;
-    return std::pow( 0.997, total_trauma );
-}
-
 int Character::get_morale_level( bool raw ) const
 {
     // BOYD: morale deadening stays reverted - trauma never scales the level here, so the

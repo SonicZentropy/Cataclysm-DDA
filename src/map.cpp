@@ -11071,6 +11071,8 @@ void map::build_map_cache( const int zlev, bool skip_lightmap, bool skip_seen_ca
         ai_profile::count( "map::build_map_cache.seen_cache_deferred" );
     }
     if( camera_cache_dirty && !skip_seen_cache ) {
+        camera_fov_moncams = std::move( moncams );
+        for( Character::cached_moncam const &mon : mcache ) {
             if( inbounds( mon.second ) ) {
                 int const range = mon.first->type->vision_day;
                 build_seen_cache( get_bub( mon.second ), mon.second.z(), range, true,
