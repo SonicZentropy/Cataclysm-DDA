@@ -308,7 +308,6 @@
 		"common": false,
 		"worn_override": "NC_JENNY_worn",
 		"weapon_override": "NC_JENNY_weapon",
-		"bye_message_override": "<jenny_bye>",
 		"sells_belongings": true,
 		"shopkeeper_item_group": [
 			{ "group": "JENNY_STOCK", "rigid": true },
@@ -359,6 +358,7 @@
 		"name_unique": "Jenny Walker",
 		"name_suffix": "Hub handler",
 		"class": "NC_JENNY",
+		"snip_bye": "<jenny_bye>",
 		"attitude": 0,
 		"mission": "NULL",
 		"chat": "JENNY_TALK_INTRO",
