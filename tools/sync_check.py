@@ -28,9 +28,19 @@ def git(*args, check=False):
 
 
 def default_base():
+    """The branch tip before this sync's merge, so the range covers merge + reverts.
+
+    After merging, merge-base(HEAD, upstream/master) is the upstream tip, which would
+    hide the merge itself. The newest merge commit's first parent is what we want.
+    """
+    merge = git('rev-list', '--min-parents=2', '-n', '1', 'HEAD').stdout.strip()
+    if merge:
+        base = git('rev-parse', merge + '^1').stdout.strip()
+        if base:
+            return base
     base = git('merge-base', 'HEAD', 'upstream/master').stdout.strip()
     if not base:
-        sys.exit('cannot find a merge-base with upstream/master; pass a base commit')
+        sys.exit('cannot find a base commit; pass one explicitly')
     return base
 
 
