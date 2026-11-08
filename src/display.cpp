@@ -922,8 +922,8 @@ std::pair<std::string, nc_color> display::faction_text( const Character &u )
         return std::pair( display_name, display_color );
     }
     display_name = owner->get_name();
-
-    if( owner->guaranteed_hostile() ) {
+    // TODO: Make this magic number into a constant
+    if( owner->likes_u < -10 ) {
         display_color = c_red;
     } else if( u.get_faction()->id == owner ) {
         display_color = c_blue;

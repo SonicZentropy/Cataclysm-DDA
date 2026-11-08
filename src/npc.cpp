@@ -1797,7 +1797,7 @@ void npc::form_opinion( const Character &you )
         set_attitude( NPCATT_TALK );
     } else if( op_of_u.fear - 2 * personality.aggression - personality.bravery < -30 ) {
         set_attitude( NPCATT_KILL );
-    } else if( my_fac && my_fac->guaranteed_hostile() ) {
+    } else if( my_fac && my_fac->likes_u < -10 ) {
         if( is_player_ally() ) {
             mutiny();
         }
@@ -1926,7 +1926,7 @@ void npc::mutiny()
         add_msg( m_bad, _( "%s is tired of your incompetent leadership and abuse!" ), disp_name() );
     }
     // NPCs leaving your faction due to mistreatment further reduce their opinion of you
-    if( my_fac->guaranteed_hostile() ) {
+    if( my_fac->likes_u < -10 ) {
         op_of_u.trust += my_fac->respects_u / 10;
         op_of_u.anger += my_fac->likes_u / 10;
     }
@@ -2827,7 +2827,7 @@ bool npc::guaranteed_hostile() const
 {
     return ( attitude_to( get_player_character() ) == Attitude::HOSTILE ) ||
            is_enemy() ||
-           ( my_fac && my_fac->guaranteed_hostile() );
+           ( my_fac && my_fac->likes_u < -10 );
 }
 
 bool npc::is_walking_with() const
