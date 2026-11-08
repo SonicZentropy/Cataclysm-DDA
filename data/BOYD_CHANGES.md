@@ -109,6 +109,10 @@ TLG - Awesome ideas ported from TLG, a much finer fork than this one
 - Reverted creek beds dropping real sticks for stick_common - PF Useful sticks should not get rarer
 - Reverted only letting survivors install improvised frames - PF If you can find the frame you can install it
 - Reverted obsoleting small and large repairkits - PF Repairkits work, stop replacing every toolbox with guns_toolbox
+- Factions that hate you still talk to you - PF a relationship check is just another way to lock the player out of dialogue (reverted #89113)
+- Vehicle part volumes restored (frames 85 L, benches 95 L, seat volumes) - PF the "sanify" pass shrank cargo space for nothing (reverted #89176 and #81191)
+- Kills are unowned again, loot what you like - PF corpse ownership by whoever landed the last hit is one more rule that only takes options away (reverted #88949)
+- CBM slots now actually work both ways - the CBM_SLOTS_ENABLED option is off by default (unlimited installs); turning it on enforces the vanilla per-limb cap, which needed the slot data the 88956 revert had stripped
 
 ## Performance
 
