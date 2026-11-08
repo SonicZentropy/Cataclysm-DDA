@@ -1,6 +1,7 @@
 [
   {
     "id": "robofac_arm_bionic_basic_l",
+    "bionic_slots": 40,
     "type": "body_part",
     "//": "See comments in `body_part_struct::load` of bodypart.cpp about why xxx and xxx_multiple are not inside a single translation object.",
     "name": "left bionic arm",
@@ -69,6 +70,7 @@
   },
   {
     "id": "robofac_arm_bionic_basic_r",
+    "bionic_slots": 40,
     "type": "body_part",
     "name": "right bionic arm",
     "name_multiple": "bionic arms",
@@ -136,6 +138,7 @@
   },
   {
     "id": "robofac_hand_bionic_basic_l",
+    "bionic_slots": 10,
     "type": "body_part",
     "name": "left bionic hand",
     "name_multiple": "bionic hands",
@@ -175,6 +178,7 @@
   },
   {
     "id": "robofac_hand_bionic_basic_r",
+    "bionic_slots": 10,
     "type": "body_part",
     "name": "right bionic hand",
     "name_multiple": "bionic hands",
@@ -214,6 +218,7 @@
   },
   {
     "id": "robofac_leg_bionic_basic_l",
+    "bionic_slots": 60,
     "type": "body_part",
     "name": "left bionic leg",
     "name_multiple": "bionic legs",
@@ -289,6 +294,7 @@
   },
   {
     "id": "robofac_leg_bionic_basic_r",
+    "bionic_slots": 60,
     "type": "body_part",
     "name": "right bionic leg",
     "name_multiple": "bionic legs",
@@ -364,6 +370,7 @@
   },
   {
     "id": "robofac_foot_bionic_basic_l",
+    "bionic_slots": 14,
     "type": "body_part",
     "name": "left bionic foot",
     "name_multiple": "bionic feet",
@@ -405,6 +412,7 @@
   },
   {
     "id": "robofac_foot_bionic_basic_r",
+    "bionic_slots": 14,
     "type": "body_part",
     "name": "right bionic foot",
     "name_multiple": "bionic feet",
@@ -446,6 +454,7 @@
   },
   {
     "id": "arm_bionic_basic_l",
+    "bionic_slots": 40,
     "type": "body_part",
     "//": "See comments in `body_part_struct::load` of bodypart.cpp about why xxx and xxx_multiple are not inside a single translation object.",
     "name": "left bionic arm",
@@ -509,6 +518,7 @@
   },
   {
     "id": "arm_bionic_basic_r",
+    "bionic_slots": 40,
     "type": "body_part",
     "name": "right bionic arm",
     "name_multiple": "bionic arms",
@@ -571,6 +581,7 @@
   },
   {
     "id": "hand_bionic_basic_l",
+    "bionic_slots": 10,
     "type": "body_part",
     "name": "left bionic hand",
     "name_multiple": "bionic hands",
@@ -605,6 +616,7 @@
   },
   {
     "id": "hand_bionic_basic_r",
+    "bionic_slots": 10,
     "type": "body_part",
     "name": "right bionic hand",
     "name_multiple": "bionic hands",
@@ -639,6 +651,7 @@
   },
   {
     "id": "leg_bionic_basic_l",
+    "bionic_slots": 60,
     "type": "body_part",
     "name": "left bionic leg",
     "name_multiple": "bionic legs",
@@ -714,6 +727,7 @@
   },
   {
     "id": "leg_bionic_basic_r",
+    "bionic_slots": 60,
     "type": "body_part",
     "name": "right bionic leg",
     "name_multiple": "bionic legs",
@@ -789,6 +803,7 @@
   },
   {
     "id": "foot_bionic_basic_l",
+    "bionic_slots": 14,
     "type": "body_part",
     "name": "left bionic foot",
     "name_multiple": "bionic feet",
@@ -830,6 +845,7 @@
   },
   {
     "id": "foot_bionic_basic_r",
+    "bionic_slots": 14,
     "type": "body_part",
     "name": "right bionic foot",
     "name_multiple": "bionic feet",
@@ -871,6 +887,7 @@
   },
   {
     "id": "torso_bionic_basic",
+    "bionic_slots": 168,
     "type": "body_part",
     "name": "bionic torso",
     "accusative": { "ctxt": "bodypart_accusative", "str": "bionic torso" },
@@ -965,6 +982,7 @@
   },
   {
     "id": "head_bionic_basic",
+    "bionic_slots": 36,
     "type": "body_part",
     "name": "bionic head",
     "accusative": { "ctxt": "bodypart_accusative", "str": "bionic head" },
@@ -1042,6 +1060,7 @@
   },
   {
     "id": "eyes_bionic_basic",
+    "bionic_slots": 8,
     "type": "body_part",
     "name": "bionic eyes",
     "accusative": { "ctxt": "bodypart_accusative", "str": "bionic eyes" },
@@ -1086,6 +1105,7 @@
   },
   {
     "id": "mouth_bionic_basic",
+    "bionic_slots": 8,
     "type": "body_part",
     "name": "bionic mouth",
     "accusative": { "ctxt": "bodypart_accusative", "str": "bionic mouth" },
@@ -1117,6 +1137,7 @@
   },
   {
     "id": "bionic_treads_leg",
+    "bionic_slots": 0,
     "type": "body_part",
     "name": "bionic treads",
     "accusative": { "ctxt": "bodypart_accusative", "str": "bionic treads" },

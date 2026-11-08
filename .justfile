@@ -22,9 +22,9 @@ sync-merge:
 sync-find ref:
 	./tools/sync.sh find {{ref}}
 
-# Revert one commit; on conflict abort, print the conflicting paths, exit 1
-sync-revert sha:
-	./tools/sync.sh revert {{sha}}
+# Revert one commit (add "1" as mainline for a merge commit); on conflict abort, exit 1
+sync-revert sha mainline="":
+	./tools/sync.sh revert {{sha}} {{mainline}}
 
 # Deterministic checks: JSON syntax of changed files, conflict markers, tree state
 sync-check base="":

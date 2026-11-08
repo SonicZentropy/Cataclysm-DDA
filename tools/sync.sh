@@ -6,7 +6,9 @@
 #   ./tools/sync.sh start            create or reuse today's sync branch, switch to it
 #   ./tools/sync.sh merge            merge upstream/master (conflicts stay in the tree)
 #   ./tools/sync.sh find <ref>       PR number, PR URL or sha -> upstream commit(s)
-#   ./tools/sync.sh revert <sha>     revert one commit, abort on conflict (exit 1)
+#   ./tools/sync.sh revert <sha> [mainline]
+#                                    revert one commit (a merge needs its mainline, usually 1),
+#                                    abort on conflict (exit 1)
 set -euo pipefail
 
 repo_root=$(git rev-parse --show-toplevel)
@@ -60,8 +62,13 @@ cmd_find() {
 }
 
 cmd_revert() {
-  sha=${1:?usage: sync.sh revert <sha>}
-  if git revert --no-edit "$sha"; then
+  sha=${1:?usage: sync.sh revert <sha> [mainline]}
+  mainline=${2:-}
+  if [ -n "$mainline" ]; then
+    if git revert --no-edit -m "$mainline" "$sha"; then
+      return 0
+    fi
+  elif git revert --no-edit "$sha"; then
     return 0
   fi
   printf '\nREVERT CONFLICT: %s\n' "$sha" >&2
@@ -78,5 +85,5 @@ case "${1:-}" in
   merge) cmd_merge ;;
   find) shift; cmd_find "$@" ;;
   revert) shift; cmd_revert "$@" ;;
-  *) echo "usage: sync.sh {fetch|start|merge|find <ref>|revert <sha>}" >&2; exit 2 ;;
+  *) echo "usage: sync.sh {fetch|start|merge|find <ref>|revert <sha> [mainline]}" >&2; exit 2 ;;
 esac

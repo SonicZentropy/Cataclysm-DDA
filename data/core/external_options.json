@@ -135,7 +135,7 @@
   {
     "type": "EXTERNAL_OPTION",
     "name": "CBM_SLOTS_ENABLED",
-    "//": "Enables CBM slots mechanics.  If true CBM slots are enabled.",
+    "//": "Enforce the per-body-part CBM slot limits.  If false (the default) you can install as many CBMs into a limb as you like; set it to true for the vanilla cap.",
     "stype": "bool",
     "value": false
   },
