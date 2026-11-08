@@ -441,6 +441,16 @@ item_holder_descriptor read_item_holder_descriptor(
     return result;
 }
 
+std::vector<item_location> all_item_locations( Character &who )
+{
+    std::vector<item_location> result;
+    who.visit_items( [&result]( const item_location &loc ) {
+        result.push_back( loc );
+        return VisitResponse::NEXT;
+    } );
+    return result;
+}
+
 std::optional<item_location> exact_character_item_location(
     Character &character, item *target )
 {
@@ -448,7 +458,8 @@ std::optional<item_location> exact_character_item_location(
         return std::nullopt;
     }
     std::optional<item_location> result;
-    character.visit_items( [&character, target, &result]( item * candidate, item * ) {
+    character.visit_items( [&character, target, &result]( const item_location &loc ) {
+        const item *candidate = loc.get_item();
         if( candidate == target ) {
             result.emplace( character, target );
             return VisitResponse::ABORT;
@@ -733,7 +744,7 @@ std::optional<game_handle_error> build_item_query_root(
                 }
             }
         } else {
-            for( item_location location : character.all_items_loc() ) {
+            for( item_location location : all_item_locations( character ) ) {
                 item *entry = location.get_item();
                 if( entry == nullptr || entry->is_null() ) {
                     return game_handle_error{
@@ -4619,7 +4630,8 @@ std::optional<game_handle_error> insert_item_into_holder(
         if( destination.descriptor.slot == "inventory" ) {
             bool stack_conflict = false;
             character.visit_items( [&source_copy, &stack_conflict, source_original](
-            item * candidate, item * ) {
+            const item_location &loc ) {
+                const item *candidate = loc.get_item();
                 if( candidate != nullptr && candidate != source_original &&
                     candidate->stacks_with( source_copy ) ) {
                     stack_conflict = true;
@@ -5130,7 +5142,8 @@ std::optional<game_handle_error> equipment_destination_preflight(
 
     bool stack_conflict = false;
     destination.character->visit_items(
-    [&value, &ignored_items, &stack_conflict]( item * candidate, item * ) {
+    [&value, &ignored_items, &stack_conflict]( const item_location &loc ) {
+        const item *candidate = loc.get_item();
         if( candidate != nullptr &&
             ignored_items.find( candidate ) == ignored_items.end() &&
             candidate->stacks_with( value ) ) {
@@ -5516,8 +5529,10 @@ std::optional<game_handle_error> prepare_equipment_transaction(
         const ret_val<void> direct_permitted = actor->can_wear(
                 *resolved_item.value );
         if( !direct_permitted.success() ) {
-            actor->worn.visit_items(
-            [&]( item * candidate, item * ) {
+            actor->worn.visit_items( *actor,
+            [&]( const item_location &loc ) {
+                item_location mutable_loc = loc;
+                item *candidate = mutable_loc.get_item();
                 if( candidate != nullptr &&
                     equipment_worn_item_conflicts(
                         *actor, *resolved_item.value, *candidate ) ) {

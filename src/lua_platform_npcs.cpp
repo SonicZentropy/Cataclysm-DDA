@@ -2442,8 +2442,10 @@ item *find_character_item_by_uid(
 {
     item *found = nullptr;
     character.visit_items(
-    [&]( item * entry, item * ) {
-        if( entry->uid().get_value() == uid ) {
+    [&]( const item_location &loc ) {
+        item_location mutable_loc = loc;
+        item *entry = mutable_loc.get_item();
+        if( entry != nullptr && entry->uid().get_value() == uid ) {
             found = entry;
             return VisitResponse::ABORT;
         }

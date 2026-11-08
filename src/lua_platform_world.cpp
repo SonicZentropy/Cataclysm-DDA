@@ -2746,15 +2746,24 @@ sol::table transform_world_radius(
                    state, std::move( value ) ) );
 }
 
+void translate_linked_item( item &value, const tripoint_rel_ms &offset )
+{
+    if( value.has_link_data() && !value.has_no_links() &&
+        value.link().t_abs_pos != tripoint_abs_ms::invalid ) {
+        value.link().t_abs_pos += offset;
+        value.link().s_abs_pos = tripoint_abs_ms::invalid;
+        value.set_var( eoc_cable_relocation_turn_var, -1 );
+    }
+}
+
 void translate_world_linked_items(
     visitable &items, const tripoint_rel_ms &offset )
 {
-    items.visit_items( [&]( item * value, item * ) {
-        if( value->has_link_data() && !value->has_no_links() &&
-            value->link().t_abs_pos != tripoint_abs_ms::invalid ) {
-            value->link().t_abs_pos += offset;
-            value->link().s_bub_pos = tripoint_bub_ms::invalid;
-            value->set_var( eoc_cable_relocation_turn_var, -1 );
+    items.visit_items( [&]( const item_location &loc ) {
+        item_location mutable_loc = loc;
+        item *value = mutable_loc.get_item();
+        if( value != nullptr ) {
+            translate_linked_item( *value, offset );
         }
         return VisitResponse::NEXT;
     } );
@@ -2767,7 +2776,7 @@ void translate_submap_linked_items(
         for( int y = 0; y < SEEY; ++y ) {
             for( item &entry :
                  value.get_items( point_sm_ms( x, y ) ) ) {
-                translate_world_linked_items( entry, offset );
+                translate_linked_item( entry, offset );
             }
         }
     }

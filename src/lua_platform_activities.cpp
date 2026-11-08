@@ -121,6 +121,16 @@ time_duration checked_activity_duration(
     return duration.to_native();
 }
 
+std::vector<item_location> all_item_locations( Character &who )
+{
+    std::vector<item_location> result;
+    who.visit_items( [&result]( const item_location &loc ) {
+        result.push_back( loc );
+        return VisitResponse::NEXT;
+    } );
+    return result;
+}
+
 std::optional<item_location> owned_item_location(
     Character &character, item *target )
 {
@@ -128,7 +138,8 @@ std::optional<item_location> owned_item_location(
         return std::nullopt;
     }
     std::optional<item_location> result;
-    character.visit_items( [&character, target, &result]( item * candidate, item * ) {
+    character.visit_items( [&character, target, &result]( const item_location &loc ) {
+        const item *candidate = loc.get_item();
         if( candidate == target ) {
             result.emplace( character, target );
             return VisitResponse::ABORT;
@@ -454,7 +465,7 @@ void install_activity_api(
             return make_game_error_result( state, *error );
         }
         std::vector<drop_or_stash_item_info> to_drop;
-        for( const item_location &entry : worker->all_items_loc() ) {
+        for( const item_location &entry : all_item_locations( *worker ) ) {
             if( !entry->is_favorite &&
                 entry.where() == item_location::type::container &&
                 entry.parent_item().where() ==

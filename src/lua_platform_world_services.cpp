@@ -1051,17 +1051,27 @@ std::optional<game_handle_error> monster_relocation_state_error(
     return std::nullopt;
 }
 
-void translate_relocated_linked_items(
-    visitable &items, const tripoint_rel_ms &offset )
+void translate_relocated_linked_item( item &entry,
+                                      const tripoint_rel_ms &offset )
 {
     static constexpr std::string_view cable_turn_key =
         "eoc_cable_relocation_turn";
-    items.visit_items( [&]( item * entry, item * ) {
-        if( entry->has_link_data() && !entry->has_no_links() &&
-            entry->link().t_abs_pos != tripoint_abs_ms::invalid ) {
-            entry->link().t_abs_pos += offset;
-            entry->link().s_bub_pos = tripoint_bub_ms::invalid;
-            entry->set_var( std::string( cable_turn_key ), -1 );
+    if( entry.has_link_data() && !entry.has_no_links() &&
+        entry.link().t_abs_pos != tripoint_abs_ms::invalid ) {
+        entry.link().t_abs_pos += offset;
+        entry.link().s_abs_pos = tripoint_abs_ms::invalid;
+        entry.set_var( std::string( cable_turn_key ), -1 );
+    }
+}
+
+void translate_relocated_linked_items(
+    visitable &items, const tripoint_rel_ms &offset )
+{
+    items.visit_items( [&]( const item_location &loc ) {
+        item_location mutable_loc = loc;
+        item *entry = mutable_loc.get_item();
+        if( entry != nullptr ) {
+            translate_relocated_linked_item( *entry, offset );
         }
         return VisitResponse::NEXT;
     } );
@@ -1202,7 +1212,7 @@ void translate_vehicle_item_links(
         for( item &cargo :
              entry.get_items(
                  entry.part( part.part_index() ) ) ) {
-            translate_relocated_linked_items(
+            translate_relocated_linked_item(
                 cargo, offset );
         }
     }
@@ -2095,7 +2105,7 @@ sol::table relocate_item(
 
     const tripoint_abs_ms before = source->pos_abs();
     item moved = **source;
-    translate_relocated_linked_items(
+    translate_relocated_linked_item(
         moved, destination - before );
 
     sol::table value = state.create_table();

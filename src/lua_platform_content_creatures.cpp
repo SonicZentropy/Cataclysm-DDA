@@ -4259,12 +4259,12 @@ bool creatures_content_transaction::apply_phase( const creatures_content_apply_p
                 native.weight = static_cast<int>( source.weight );
                 native.limit = static_cast<unsigned int>( source.per_part_limit );
                 if( !source.required_body_part_flag.empty() ) {
-                    native.whitelist_bp_with_flag = json_character_flag(
-                                                        source.required_body_part_flag );
+                    native.whitelist_bp_with_flag = { json_character_flag(
+                                                          source.required_body_part_flag ) };
                 }
                 if( !source.forbidden_body_part_flag.empty() ) {
-                    native.blacklist_bp_with_flag = json_character_flag(
-                                                        source.forbidden_body_part_flag );
+                    native.blacklist_bp_with_flag = { json_character_flag(
+                                                          source.forbidden_body_part_flag ) };
                 }
                 for( const std::string &damage_id : source.damage_types ) {
                     native.damage_types.emplace_back( damage_id );

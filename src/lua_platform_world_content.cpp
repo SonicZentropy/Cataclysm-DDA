@@ -3534,7 +3534,9 @@ bool world_content_transaction::apply( std::string &error )
             native.worn_override = item_group_id( source.worn );
             native.carry_override = item_group_id( source.carry );
             native.weapon_override = item_group_id( source.weapon );
-            native.bye_message_override = source.bye_message;
+            // Upstream moved bye messages to the per-NPC "snip_bye" field (#89277),
+            // so a class-level bye_message has nowhere to go; the Lua field stays
+            // parsed for compatibility but no longer overrides anything.
             native.traits = trait_group::Trait_group_tag( source.traits );
             native.shop_cons_rates_id = shopkeeper_cons_rates_id( source.consumption_rates );
             native.shop_blacklist_id = shopkeeper_blacklist_id( source.blacklist );
