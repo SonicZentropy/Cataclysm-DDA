@@ -270,8 +270,7 @@ void install_activity_api(
             } );
         }
         const activity_type &definition = native_id.obj();
-        if( activity_handlers::do_turn_functions.count( native_id ) != 0 ||
-            activity_handlers::finish_functions.count( native_id ) != 0 ) {
+        if( activity_handlers::do_turn_functions.count( native_id ) != 0 ) {
             return make_game_error_result( state, {
                 "specialized_activity",
                 "services.activities.assign_timed cannot construct an activity with native turn or completion handlers"

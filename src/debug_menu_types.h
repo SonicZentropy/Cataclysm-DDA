@@ -124,6 +124,7 @@ enum class debug_menu_index : int {
     LUA_TOGGLE_DEBUG_LOGGING,
     LUA_TOGGLE_HOOK_PROBE,
     LUA_LIST_MODS,
+    TOGGLE_DISABLE_WOUNDS,
     last
 };
 

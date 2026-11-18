@@ -322,6 +322,7 @@ std::string enum_to_string<debug_menu::debug_menu_index>( debug_menu::debug_menu
         case debug_menu::debug_menu_index::LUA_TOGGLE_DEBUG_LOGGING: return "LUA_TOGGLE_DEBUG_LOGGING";
         case debug_menu::debug_menu_index::LUA_TOGGLE_HOOK_PROBE: return "LUA_TOGGLE_HOOK_PROBE";
         case debug_menu::debug_menu_index::LUA_LIST_MODS: return "LUA_LIST_MODS";
+        case debug_menu::debug_menu_index::TOGGLE_DISABLE_WOUNDS: return "TOGGLE_DISABLE_WOUNDS";
         // *INDENT-ON*
         case debug_menu::debug_menu_index::last:
             break;
@@ -1037,6 +1038,7 @@ static int game_uilist()
 {
     std::vector<uilist_entry> uilist_initializer = {
         { uilist_entry( debug_menu_index::ENABLE_ACHIEVEMENTS, true, 'a', _( "Enable achievements" ) ) },
+        { uilist_entry( debug_menu_index::TOGGLE_DISABLE_WOUNDS, true, 'w', _( "Toggle disable wounds" ) ) },
         { uilist_entry( debug_menu_index::UNLOCK_ALL, true, 'u', _( "Unlock all progression" ) ) },
         { uilist_entry( debug_menu_index::SHOW_MSG, true, 'd', _( "Show debug message" ) ) },
         { uilist_entry( debug_menu_index::CRASH_GAME, true, 'C', _( "Crash game (test crash handling)" ) ) },
@@ -4927,6 +4929,24 @@ const std::vector<debug_action_entry> &all_actions()
             {
                 g->toggle_debug_hour_timer();
             }
+        },
+
+        {
+            debug_menu_index::TOGGLE_DISABLE_WOUNDS,
+            translate_marker( "Toggle disable wounds" ),
+            "wound wounds bleeding disable debug", "Game", []()
+            {
+                const std::string option_name = "DISABLE_WOUNDS";
+                const bool new_val = !get_option<bool>( option_name );
+                get_options().get_option( option_name ).setValue( new_val ? "true" : "false" );
+                get_options().save();
+                if( new_val ) {
+                    get_avatar().remove_all_wounds();
+                }
+                add_msg( m_info, _( "Wounds system: %s." ),
+                         new_val ? _( "disabled" ) : _( "enabled" ) );
+            },
+            translate_marker( "Wounds stop being applied and existing wounds are removed while disabled" )
         },
 
         // Quick character / game setup

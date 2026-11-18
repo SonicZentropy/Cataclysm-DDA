@@ -2609,8 +2609,27 @@ void Character::apply_wound( bodypart_id bp, wound wd, dealt_damage_instance &dd
     morale->on_stat_change( "perceived_pain", get_perceived_pain() );
 }
 
+void Character::remove_all_wounds()
+{
+    bool had_wounds = false;
+    for( auto &[bp_id, bp] : body ) {
+        if( !bp.get_wounds().empty() ) {
+            had_wounds = true;
+            bp.get_wounds().clear();
+        }
+    }
+    if( had_wounds ) {
+        morale->on_stat_change( "perceived_pain", get_perceived_pain() );
+    }
+}
+
 void Character::update_wounds( time_duration time_passed )
 {
+    if( get_option<bool>( "DISABLE_WOUNDS" ) ) {
+        remove_all_wounds();
+        return;
+    }
+
     for( auto& [bp_id, bp] : body ) {
         bp.update_wounds( *this, time_passed );
 
@@ -2772,6 +2791,9 @@ static weighted_int_list<wound_type_id> populate_potential_wounds( const Charact
 
 void Character::apply_random_wound_from_damage( bodypart_id bp, const dealt_damage_instance &d )
 {
+    if( get_option<bool>( "DISABLE_WOUNDS" ) ) {
+        return;
+    }
     for( const std::pair<const damage_type_id, int> &p : d.dealt_dams ) {
         if( p.second == 0 ) {
             continue;

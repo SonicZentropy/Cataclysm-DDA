@@ -202,7 +202,7 @@ class VehicleSpawn
         static void load( const JsonObject &jo );
         static void reset();
         static bool has_builtin( const std::string &id );
-        static std::shared_ptr<VehicleFunction> make_builtin( const std::string &id );
+        static shared_ptr_fast<VehicleFunction> make_builtin( const std::string &id );
 
     private:
         weighted_float_list<shared_ptr_fast<VehicleFunction>> types;

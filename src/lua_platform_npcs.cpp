@@ -1406,7 +1406,7 @@ void validate_dialogue_topic(
         throw std::invalid_argument(
             "services.npcs.open_dialogue topic requires 1 to 256 non-control bytes" );
     }
-    if( get_talk_topic( topic ) == nullptr &&
+    if( talk_topic_all::get_talk_topic( topic ) == nullptr &&
         !detail::runtime_has_dialogue_topic(
             topic, runtime_generation, world_generation ) ) {
         throw std::invalid_argument(

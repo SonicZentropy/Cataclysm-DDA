@@ -7878,7 +7878,7 @@ bool content_transaction::apply( std::string &error )
                 }
                 native.add(
                     spawn.weight,
-                    std::make_shared<VehicleFunction_json>(
+                    make_shared_fast<VehicleFunction_json>(
                         vgroup_id( spawn.vehicle_group ),
                         jmapgen_int( static_cast<int>( spawn.number_min ),
                                      static_cast<int>( spawn.number_max ) ),

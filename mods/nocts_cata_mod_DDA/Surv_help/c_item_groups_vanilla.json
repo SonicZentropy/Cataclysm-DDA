@@ -3,7 +3,7 @@
     "id": "camping",
     "copy-from": "camping",
     "type": "item_group",
-    "subtype": "collection",
+    "subtype": "distribution",
     "extend": { "items": [ [ "hammer_multitool", 10 ], [ "parawatch", 10 ], [ "parabracelets", 10 ] ] }
   },
   {

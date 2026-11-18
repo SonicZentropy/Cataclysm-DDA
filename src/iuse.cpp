@@ -2149,7 +2149,7 @@ std::optional<int> iuse::water_purifier( Character *p, item_location &it, const 
     return charges_of_water;
 }
 
-std::optional<int> iuse::water_tablets( Character *p, item *it, const tripoint_bub_ms & )
+std::optional<int> iuse::water_tablets( Character *p, item_location &it, const tripoint_bub_ms & )
 {
     map &here = get_map();
 
@@ -2169,7 +2169,7 @@ std::optional<int> iuse::water_tablets( Character *p, item *it, const tripoint_b
         return std::nullopt;
     }
 
-    return purify_water( p, it, obj );
+    return purify_water( p, &*it, obj );
 }
 
 // Part of iuse::water_tablets, but with the user interaction split out so it can be unit tested

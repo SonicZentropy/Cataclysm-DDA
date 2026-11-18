@@ -2707,7 +2707,8 @@ sol::table activate_item(
     const int before_charges = actually_used->charges;
     const int before_damage = actually_used->damage();
     const bool before_active = actually_used->is_active();
-    const bool destroyed = character->invoke_item( entry, method, target );
+    item_location activated = item_location( *character, entry );
+    const bool destroyed = character->invoke_item( activated, method, target );
     const native_handle_result<item> after = item_handle.resolve_item(
                 runtime_generation, world_generation );
     item *actually_used_after = after ? after.value->get_usable_item( method ) : nullptr;

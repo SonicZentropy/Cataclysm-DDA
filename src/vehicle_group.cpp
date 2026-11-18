@@ -291,7 +291,7 @@ bool VehicleSpawn::has_builtin( const std::string &id )
     return builtin_functions.count( id ) != 0;
 }
 
-std::shared_ptr<VehicleFunction> VehicleSpawn::make_builtin( const std::string &id )
+shared_ptr_fast<VehicleFunction> VehicleSpawn::make_builtin( const std::string &id )
 {
     const auto found = builtin_functions.find( id );
     if( found == builtin_functions.end() ) {

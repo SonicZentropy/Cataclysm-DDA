@@ -1564,6 +1564,11 @@ void options_manager::add_options_general() {
         to_translation("Completely disables NPC and monster AI updates for performance testing. NPCs and monsters will not move, think, or act."),
         false, COPT_NO_HIDE);
 
+    add("DISABLE_WOUNDS", "debug",
+        to_translation("Disable wounds"),
+        to_translation("Completely disables the wounds system. No new wound can be applied from any source, and wounds already present are removed on the next turn."),
+        false, COPT_NO_HIDE);
+
     add("AI_PROFILE_TIMERS", "debug",
         to_translation("AI performance profiler"),
         to_translation("Collects aggregated AI, creature tracker, and map processing timings and writes them to config/debug.log once per in-game hour.  Diagnostic only; enabling it has a small performance cost."),

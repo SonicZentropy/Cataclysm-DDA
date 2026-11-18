@@ -100,11 +100,5 @@
     "type": "overmap_special_migration",
     "id": "void_spider_lair",
     "//": "Migrated to its own region in 0.J experimental"
-  },
-  {
-    "type": "overmap_special_migration",
-    "id": "gas station bunker",
-    "new_id": "gas station bunkerless",
-    "//": "Removed in 0.J experimental"
-  }
+}
 ]

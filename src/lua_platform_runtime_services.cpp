@@ -1994,7 +1994,7 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
     } );
     services["bionics"] = std::move( bionics );
     const auto make_wound_snapshot = []( sol::state_view lua_state,
-    const bodypart & part ) {
+    const Character * who, const bodypart & part ) {
         sol::table snapshot = lua_state.create_table();
         const std::vector<wound> &native_wounds = part.get_wounds();
         for( std::size_t index = 0; index < native_wounds.size(); ++index ) {
@@ -2007,7 +2007,7 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
             sol::table value = lua_state.create_table();
             value["id"] = cata::lua_platform::script_game_id( "wound", entry.type.str() );
             value["base_pain"] = entry.get_base_pain();
-            value["current_pain"] = entry.get_pain();
+            value["current_pain"] = entry.get_pain( who );
             value["healing_time"] =
                 cata::lua_platform::script_time_duration::from_native( entry.get_healing_time() );
             value["healing_progress"] =
@@ -2018,7 +2018,7 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
         }
         return snapshot;
     };
-    const auto same_wounds = []( const std::vector<wound> &lhs,
+    const auto same_wounds = []( const Character * who, const std::vector<wound> &lhs,
     const std::vector<wound> &rhs ) {
         if( lhs.size() != rhs.size() ) {
             return false;
@@ -2026,7 +2026,7 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
         for( std::size_t index = 0; index < lhs.size(); ++index ) {
             if( lhs[index].type != rhs[index].type ||
                 lhs[index].get_base_pain() != rhs[index].get_base_pain() ||
-                lhs[index].get_pain() != rhs[index].get_pain() ||
+                lhs[index].get_pain( who ) != rhs[index].get_pain( who ) ||
                 lhs[index].get_healing_time() != rhs[index].get_healing_time() ||
                 lhs[index].get_healing_progress() != rhs[index].get_healing_progress() ) {
                 return false;
@@ -2065,7 +2065,7 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
         const bodypart *part = character->get_part( native_part_id );
         return cata::lua_platform::make_game_value_result(
                    lua_state, sol::make_object( lua_state,
-                                                make_wound_snapshot( lua_state, *part ) ) );
+                                                make_wound_snapshot( lua_state, character, *part ) ) );
     } );
     wounds.set_function( "add", [require_write, runtime_generation, world_generation,
                                                 make_wound_snapshot, same_wounds]( sol::this_state state,
@@ -2101,7 +2101,7 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
         }
         bodypart *part = character->get_part( native_part_id );
         const std::vector<wound> before_native = part->get_wounds();
-        sol::table before = make_wound_snapshot( lua_state, *part );
+        sol::table before = make_wound_snapshot( lua_state, character, *part );
         const wound_type_id native_wound_id( wound_id.value() );
         const int limit = native_wound_id->get_limit();
         const std::size_t existing_count = std::count_if(
@@ -2110,11 +2110,13 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
             return existing.type == native_wound_id;
         } );
         if( limit == 0 || existing_count < static_cast<std::size_t>( limit ) ) {
-            character->apply_wound( native_part_id, native_wound_id );
+            dealt_damage_instance ddi;
+            ddi.bp_hit = native_part_id;
+            character->apply_wound( native_part_id, native_wound_id, ddi );
         }
-        sol::table after = make_wound_snapshot( lua_state, *part );
+        sol::table after = make_wound_snapshot( lua_state, character, *part );
         sol::table value = lua_state.create_table();
-        value["changed"] = !same_wounds( before_native, part->get_wounds() );
+        value["changed"] = !same_wounds( character, before_native, part->get_wounds() );
         value["before"] = std::move( before );
         value["after"] = std::move( after );
         return cata::lua_platform::make_game_value_result(
@@ -2153,10 +2155,10 @@ void install_runtime_api( const std::shared_ptr<runtime> &value,
             } );
         }
         bodypart *part = character->get_part( native_part_id );
-        sol::table before = make_wound_snapshot( lua_state, *part );
+        sol::table before = make_wound_snapshot( lua_state, character, *part );
         const std::size_t count_before = part->get_wounds().size();
         part->remove_all_wounds_of_type( wound_type_id( wound_id.value() ) );
-        sol::table after = make_wound_snapshot( lua_state, *part );
+        sol::table after = make_wound_snapshot( lua_state, character, *part );
         sol::table value = lua_state.create_table();
         const bool changed = part->get_wounds().size() != count_before;
         if( changed ) {

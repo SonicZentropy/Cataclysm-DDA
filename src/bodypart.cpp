@@ -21,6 +21,7 @@
 #include "lua_platform_content.h"
 #include "magic_enchantment.h"
 #include "messages.h"
+#include "options.h"
 #include "pimpl.h"
 #include "rng.h"
 #include "string_formatter.h"
@@ -1168,6 +1169,9 @@ std::vector<wound> &bodypart::get_wounds()
 void bodypart::add_or_worsen_wound( const wound_type_id wd, const Character *who,
                                     dealt_damage_instance &ddi )
 {
+    if( get_option<bool>( "DISABLE_WOUNDS" ) ) {
+        return;
+    }
     wound wo = wound( wd, who, id, ddi );
     add_or_worsen_wound( wo, who, ddi );
 }
@@ -1175,6 +1179,9 @@ void bodypart::add_or_worsen_wound( const wound_type_id wd, const Character *who
 void bodypart::add_or_worsen_wound( const wound &wd, const Character *who,
                                     dealt_damage_instance &ddi )
 {
+    if( get_option<bool>( "DISABLE_WOUNDS" ) ) {
+        return;
+    }
     const std::vector<wound_progress> &wound_progression = wd.type->wound_progression;
 
     // todo: move one_in( 2 ) to something more reasonable
@@ -1204,16 +1211,25 @@ void bodypart::add_or_worsen_wound( const wound &wd, const Character *who,
 
 void bodypart::add_wound( const wound &wd )
 {
+    if( get_option<bool>( "DISABLE_WOUNDS" ) ) {
+        return;
+    }
     wounds.emplace_back( wd );
 }
 
 void bodypart::add_wound( const wound_type_id wd, const Character &who, int damage )
 {
+    if( get_option<bool>( "DISABLE_WOUNDS" ) ) {
+        return;
+    }
     wounds.emplace_back( wd, &who, id, damage );
 }
 
 void bodypart::add_wound( const wound_type_id wd, const Character &who, dealt_damage_instance &ddi )
 {
+    if( get_option<bool>( "DISABLE_WOUNDS" ) ) {
+        return;
+    }
     wounds.emplace_back( wd, &who, id, ddi );
 }
 
