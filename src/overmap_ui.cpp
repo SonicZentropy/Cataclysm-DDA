@@ -1113,7 +1113,7 @@ static void draw_ascii( const catacurses::window &w, overmap_draw_data_t &data )
             std::string ter_sym = " ";
 
             const om_vision_level vision = om_vision_level::full; // ZEN: Remove this horribly annoying feature and return to seeing everything by default
-            if( vision == om_vision_level::unseen ) {
+            if( vision != om_vision_level::unseen ) {
                 // Only load terrain if we can actually see it
                 cur_ter = overmap_buffer.ter( omp );
             }

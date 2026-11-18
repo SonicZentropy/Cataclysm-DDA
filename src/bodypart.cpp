@@ -1165,13 +1165,15 @@ std::vector<wound> &bodypart::get_wounds()
     return wounds;
 }
 
-void bodypart::add_or_worsen_wound( const wound_type_id wd )
+void bodypart::add_or_worsen_wound( const wound_type_id wd, const Character *who,
+                                    dealt_damage_instance &ddi )
 {
-    wound wo = wound( wd );
-    add_or_worsen_wound( wo );
+    wound wo = wound( wd, who, id, ddi );
+    add_or_worsen_wound( wo, who, ddi );
 }
 
-void bodypart::add_or_worsen_wound( const wound &wd )
+void bodypart::add_or_worsen_wound( const wound &wd, const Character *who,
+                                    dealt_damage_instance &ddi )
 {
     const std::vector<wound_progress> &wound_progression = wd.type->wound_progression;
 
@@ -1182,19 +1184,11 @@ void bodypart::add_or_worsen_wound( const wound &wd )
             if( x_in_y( wdp.chance, 100 ) ) {
 
                 const wound *old_wound = get_wound( wd.type );
-                wound new_wound = wound( wdp.id );
+                wound new_wound = wound( wdp.id, who, id, ddi );
                 new_wound += *old_wound;
 
-                add_msg_debug( debugmode::DF_WOUNDS,
-                               "at bodypart %s, wound %s (pain %d, duration %s) progresses to wound %s (pain %d, duration %s).",
-                               id.str(),
-                               wd.type.str(),
-                               wd.get_pain(),
-                               to_string_writable( wd.get_healing_time() ),
-                               new_wound.type.str(),
-                               new_wound.get_pain(),
-                               to_string_writable( new_wound.get_healing_time() )
-                             );
+                add_msg_debug( debugmode::DF_WOUNDS, "at bodypart %s, wound %s progresses to wound %s.",
+                               id.str(), wd.type.str(), new_wound.type.str() );
 
                 remove_wound( *old_wound );
                 add_wound( new_wound );
@@ -1202,14 +1196,7 @@ void bodypart::add_or_worsen_wound( const wound &wd )
         }
 
     } else {
-
-        add_msg_debug( debugmode::DF_WOUNDS,
-                       "at bodypart %s, adding wound %s (pain %d, duration %s).",
-                       id.str(),
-                       wd.type.str(),
-                       wd.get_pain(),
-                       to_string_writable( wd.get_healing_time() )
-                     );
+        add_msg_debug( debugmode::DF_WOUNDS, "at bodypart %s, adding wound %s.", id.str(), wd.type.str() );
 
         add_wound( wd );
     }
@@ -1220,9 +1207,14 @@ void bodypart::add_wound( const wound &wd )
     wounds.emplace_back( wd );
 }
 
-void bodypart::add_wound( const wound_type_id wd )
+void bodypart::add_wound( const wound_type_id wd, const Character &who, int damage )
 {
-    wounds.emplace_back( wd );
+    wounds.emplace_back( wd, &who, id, damage );
+}
+
+void bodypart::add_wound( const wound_type_id wd, const Character &who, dealt_damage_instance &ddi )
+{
+    wounds.emplace_back( wd, &who, id, ddi );
 }
 
 bool bodypart::has_wounds() const
@@ -1238,6 +1230,13 @@ bool bodypart::has_wound( const wound_type_id wd ) const
         }
     }
     return false;
+}
+
+bool bodypart::has_bleeding_wound() const
+{
+    return std::any_of( wounds.begin(), wounds.end(), []( const wound & wd ) {
+        return wd.type->is_bleeding_wound();
+    } );
 }
 
 wound *bodypart::get_wound( const wound_type_id wd_id )
@@ -1292,8 +1291,7 @@ void bodypart::update_wounds( const Character &who, time_duration time_passed )
                 // todo: carry over the time difference into a new wound, when time_passed will vary
                 who.add_msg_if_player(
                     m_bad, string_format( it->type->get_progress_timer_message(), body_part_name( id ) ) );
-
-                new_wounds.emplace_back( it->wound_progress_timer.value().first );
+                new_wounds.emplace_back( it->wound_progress_timer.value().first, &who, id, it->get_hp_damage() );
                 it = wounds.erase( it );
                 break;
             case wound_update_ret::REMOVE:
