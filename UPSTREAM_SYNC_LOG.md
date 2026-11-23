@@ -3,6 +3,38 @@
 Newest first. One section per sync; the procedure lives in `.agents/skills/cataclysm-sync/`
 and the commands in `.justfile` (`just sync-*`).
 
+## 2026-11-22 — upstream `90f1030052` (106 commits)
+
+Branch `sync/upstream-2026-11-22` · 0 reverted · build: **ok** (0 errors, 0 warnings, 2m19s incremental)
+
+### Reverted
+
+(none this sync — the user dropped the #89569 revert from the plan before applying anything)
+
+### Merge decisions
+
+- Clean auto-merge of the 106-commit range; conflicts resolved in `feral_humans.json`,
+  `overmap_special/specials.json`, `character.h`, `character_health.cpp`, `magic_spell_effect.cpp`,
+  `map.cpp`, `melee.cpp`; fork behaviour kept where it overlapped.
+
+### Repairs needed for a green build
+
+- `src/map_cache.cpp`: upstream split `map.cpp` into per-concern translation units; the fork's
+  3-parameter `build_map_cache` (with the deferred-FoV/`skip_seen_cache` path) was not carried into
+  the new TU, so the declaration in `src/map.h` and the call in `src/do_turn.cpp` no longer matched.
+- `src/lua_platform_content_items.cpp`: `lua_platform_iuse_actor::use` still used the pre-refactor
+  `item &` parameter while `iuse_actor::use` now takes `item_location &`.
+- `src/lua_platform_content_creatures.cpp`: `wound_fix::skills` became `std::vector<wound_skill>`;
+  wound-fix skill lists now build via the `wound_skill` aggregate.
+
+### Build
+
+`just sync-build` → `Build succeeded`, 0 Warning(s), 0 Error(s), 2m19s (incremental over existing deps).
+
+### Not reverted
+
+- #89569: user instruction — “just don't revert that one afterall”.
+
 ## 2026-11-08 — upstream `ecb1ef6bc9a` (5 commits)
 
 Branch `sync/upstream-2026-11-08` · 4 reverted · build: **ok** (0 errors, 0 warnings, 5m08s)
