@@ -53,7 +53,7 @@ class help_data
         const help_category &get_help_category( const int &option ) {
             return _help_categories[option];
         }
-        const std::map<const int, const help_category> &get_help_categories() {
+        const std::map<int, help_category> &get_help_categories() {
             return _help_categories;
         }
     private:
@@ -61,7 +61,7 @@ class help_data
         friend class cata::lua_platform::presentation_content_transaction;
 
         void load_object( const JsonObject &jo, const std::string &src );
-        std::map<const int, const help_category> _help_categories;
+        std::map<int, help_category> _help_categories;
         // Only persists per load, intentionally resets on menu -> game, game -> menu
         std::unordered_set<int> _read_categories;
         // Modifier for each mods order

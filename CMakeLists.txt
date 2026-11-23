@@ -113,7 +113,7 @@ endif()
 #SET(CMAKE_SHARED_LIBRARY_C_FLAGS "${CMAKE_SHARED_LIBRARY_C_FLAGS} -m32")
 #SET(CMAKE_SHARED_LIBRARY_CXX_FLAGS "${CMAKE_SHARED_LIBRARY_CXX_FLAGS} -m32")
 
-if (NOT MSVC)
+if (NOT MSVC AND NOT EMSCRIPTEN)
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -mcx16")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -mcx16")
 endif()
@@ -284,40 +284,85 @@ if ("${CMAKE_SOURCE_DIR}" STREQUAL "${CMAKE_BINARY_DIR}")
              See doc/c++/COMPILING-CMAKE.md for details and more info.")
 endif ()
 
-#set(THREADS_USE_PTHREADS_WIN32 True)
-set(CMAKE_THREAD_PREFER_PTHREAD True)
-find_package(Threads REQUIRED)
-
-find_package(ZLIB REQUIRED)
-
-# Check for build types and libraries
-if (TILES)
-    message(STATUS "Searching for SDL3 library --")
-    # SDL_SetGPURenderState and SDL_GetGPURendererDevice were added in SDL 3.4.0;
-    # the GPU shader path requires that floor.
-    find_package(SDL3 3.4.0 CONFIG)
-    if (NOT (SDL3_FOUND OR TARGET SDL3::SDL3 OR TARGET SDL3::SDL3-static))
+# Emscripten provides SDL3 and SDL3_ttf as static ports with no CMake config
+# packages.  SDL3_image is built statically into EMSCRIPTEN_SDL3_IMAGE_PREFIX.
+# Lua and sol2 are vendored under src/, so full platform parity is possible here.
+if (EMSCRIPTEN)
+    if (NOT DEFINED EMSCRIPTEN_SDL3_IMAGE_PREFIX)
         message(FATAL_ERROR
-                "The tiles build requires SDL3 >= 3.4.0 to be installed. \
-                 Install or build a newer SDL3 development library, \
-                 or build without -DTILES=ON for a text-only compilation.")
+                "EMSCRIPTEN_SDL3_IMAGE_PREFIX must point to a WASM SDL3_image installation")
     endif ()
+    set(_EMS_SYSROOT "$ENV{EMSDK}/upstream/emscripten/cache/sysroot")
+    add_library(SDL3::SDL3-static STATIC IMPORTED)
+    set_target_properties(SDL3::SDL3-static PROPERTIES
+            IMPORTED_LOCATION "${_EMS_SYSROOT}/lib/wasm32-emscripten/libSDL3.a"
+            INTERFACE_INCLUDE_DIRECTORIES "${_EMS_SYSROOT}/include/SDL3")
+    add_library(SDL3::SDL3 ALIAS SDL3::SDL3-static)
+    add_library(SDL3_ttf::SDL3_ttf-static STATIC IMPORTED)
+    set_target_properties(SDL3_ttf::SDL3_ttf-static PROPERTIES
+            IMPORTED_LOCATION "${_EMS_SYSROOT}/lib/wasm32-emscripten/libSDL3_ttf.a"
+            INTERFACE_INCLUDE_DIRECTORIES "${_EMS_SYSROOT}/include/SDL3_ttf")
+    add_library(SDL3_ttf::SDL3_ttf ALIAS SDL3_ttf::SDL3_ttf-static)
+    add_library(SDL3_image::SDL3_image-static STATIC IMPORTED)
+    set_target_properties(SDL3_image::SDL3_image-static PROPERTIES
+            IMPORTED_LOCATION "${EMSCRIPTEN_SDL3_IMAGE_PREFIX}/lib/libSDL3_image.a"
+            INTERFACE_INCLUDE_DIRECTORIES "${EMSCRIPTEN_SDL3_IMAGE_PREFIX}/include/SDL3_image")
+    add_library(SDL3_image::SDL3_image ALIAS SDL3_image::SDL3_image-static)
+    include_directories(
+            "${_EMS_SYSROOT}/include"
+            "${_EMS_SYSROOT}/include/SDL3"
+            "${_EMS_SYSROOT}/include/SDL3_ttf"
+            "${EMSCRIPTEN_SDL3_IMAGE_PREFIX}/include")
 
-    message(STATUS "Searching for SDL3_ttf library --")
-    find_package(SDL3_ttf CONFIG)
-    if (NOT (SDL3_TTF_FOUND OR TARGET SDL3_ttf::SDL3_ttf OR TARGET SDL3_ttf::SDL3_ttf-static))
-        message(FATAL_ERROR
-                "The tiles build requires SDL3_ttf to be installed.")
+    add_compile_options(-sUSE_SDL=3 -sUSE_SDL_TTF=3 -fwasm-exceptions -Wno-error
+            -Wno-experimental -Wno-gnu-zero-variadic-macro-arguments
+            -Wno-unused-parameter -Wno-unused-variable -Wno-unused-private-field
+            -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-template)
+    add_link_options(-sUSE_SDL=3 -sUSE_SDL_TTF=3 -fwasm-exceptions -Wno-experimental
+            -sJSPI -sFORCE_FILESYSTEM
+            -sEXPORTED_RUNTIME_METHODS=FS,jsStackTrace
+            -sINITIAL_MEMORY=512MB -sMAXIMUM_MEMORY=4GB -sALLOW_MEMORY_GROWTH
+            -sSTACK_SIZE=262144 -sENVIRONMENT=web -lidbfs.js -lembind
+            -sMAX_WEBGL_VERSION=2 -sLZ4 -Os)
+    if (TILES)
+        add_definitions(-DTILES)
     endif ()
+else ()
+    #set(THREADS_USE_PTHREADS_WIN32 True)
+    set(CMAKE_THREAD_PREFER_PTHREAD True)
+    find_package(Threads REQUIRED)
 
-    message(STATUS "Searching for SDL3_image library --")
-    find_package(SDL3_image CONFIG)
-    if (NOT (SDL3_IMAGE_FOUND OR TARGET SDL3_image::SDL3_image
-                              OR TARGET SDL3_image::SDL3_image-static))
-        message(FATAL_ERROR
-                "The tiles build requires SDL3_image to be installed.")
+    find_package(ZLIB REQUIRED)
+
+    # Check for build types and libraries
+    if (TILES)
+        message(STATUS "Searching for SDL3 library --")
+        # SDL_SetGPURenderState and SDL_GetGPURendererDevice were added in SDL 3.4.0;
+        # the GPU shader path requires that floor.
+        find_package(SDL3 3.4.0 CONFIG)
+        if (NOT (SDL3_FOUND OR TARGET SDL3::SDL3 OR TARGET SDL3::SDL3-static))
+            message(FATAL_ERROR
+                    "The tiles build requires SDL3 >= 3.4.0 to be installed. \
+                     Install or build a newer SDL3 development library, \
+                     or build without -DTILES=ON for a text-only compilation.")
+        endif ()
+
+        message(STATUS "Searching for SDL3_ttf library --")
+        find_package(SDL3_ttf CONFIG)
+        if (NOT (SDL3_TTF_FOUND OR TARGET SDL3_ttf::SDL3_ttf OR TARGET SDL3_ttf::SDL3_ttf-static))
+            message(FATAL_ERROR
+                    "The tiles build requires SDL3_ttf to be installed.")
+        endif ()
+
+        message(STATUS "Searching for SDL3_image library --")
+        find_package(SDL3_image CONFIG)
+        if (NOT (SDL3_IMAGE_FOUND OR TARGET SDL3_image::SDL3_image
+                                  OR TARGET SDL3_image::SDL3_image-static))
+            message(FATAL_ERROR
+                    "The tiles build requires SDL3_image to be installed.")
+        endif ()
+        add_definitions(-DTILES)
     endif ()
-    add_definitions(-DTILES)
 endif ()
 
 if (CURSES)

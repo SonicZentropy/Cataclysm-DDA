@@ -101,7 +101,7 @@ bool help_window::is_space_for_two_cat()
 {
     static std::optional<float> two_column_min_width;
     if( !two_column_min_width ) {
-        const std::map<const int, const help_category> &cats = data.get_help_categories();
+        const std::map<int, help_category> &cats = data.get_help_categories();
         float longest = 0;
         for( const auto &cat : cats ) {
             float cat_x = ImGui::CalcTextSize( cat.second.name.translated().c_str() ).x;
@@ -139,7 +139,7 @@ help_window::help_window() : cataimgui::window( "help",
     ctxt.register_action( "HELP_KEYBINDINGS" );
     const hotkey_queue &hkq = hotkey_queue::alphabets();
     input_event next_hotkey = ctxt.first_unassigned_hotkey( hkq );
-    for( const std::pair<const int, const help_category> &option_category :
+    for( const std::pair<const int, help_category> &option_category :
          data.get_help_categories() ) {
         hotkeys.emplace( option_category.first, next_hotkey );
         next_hotkey = ctxt.next_unassigned_hotkey( hkq, next_hotkey );
@@ -168,7 +168,7 @@ void help_window::draw_controls()
 void help_window::draw_category_selection()
 {
     selected_option = -1;
-    const std::map<const int, const help_category> &cats = data.get_help_categories();
+    const std::map<int, help_category> &cats = data.get_help_categories();
     if( !is_space_for_two_cat() ) {
         format_title();
         if( ImGui::BeginChild( "Category Options" ) ) {
@@ -310,7 +310,7 @@ float help_window::get_wrap_width()
 
 void help_window::show()
 {
-    const std::map<const int, const help_category> &cats = data.get_help_categories();
+    const std::map<int, help_category> &cats = data.get_help_categories();
     while( true ) {
         while( !has_selected_category ) {
             ui_manager::redraw_invalidated();
@@ -402,7 +402,7 @@ void help_window::swap_translated_paragraphs()
 
 int help_window::previous_option( int option )
 {
-    const std::map<const int, const help_category> &cats = data.get_help_categories();
+    const std::map<int, help_category> &cats = data.get_help_categories();
     auto it = cats.find( option );
     cata_assert( it != cats.end() );
     if( --it == --cats.begin() ) {
@@ -413,7 +413,7 @@ int help_window::previous_option( int option )
 
 int help_window::next_option( int option )
 {
-    const std::map<const int, const help_category> &cats = data.get_help_categories();
+    const std::map<int, help_category> &cats = data.get_help_categories();
     auto it = cats.find( option );
     cata_assert( it != cats.end() );
     if( ++it == cats.end() ) {

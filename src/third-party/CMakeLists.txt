@@ -99,12 +99,14 @@ if (TILES)
         set(_imgui_freetype_sources "")
         set(_imgui_freetype_libraries "")
         if (NOT ANDROID)
-            find_package(Freetype REQUIRED)
+            if (NOT EMSCRIPTEN)
+                find_package(Freetype REQUIRED)
+                set(_imgui_freetype_libraries Freetype::Freetype)
+            endif ()
             set(_imgui_freetype_sources
                 imgui/imgui_freetype.cpp
                 imgui/imgui_freetype.h
                 )
-            set(_imgui_freetype_libraries Freetype::Freetype)
         endif ()
         add_library(
                 imgui

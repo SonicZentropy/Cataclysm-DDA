@@ -261,3 +261,4 @@ tests/objwin/tiles/pch/tests-pch.hpp.gch
 /cataclysm-tiles.data
 /cataclysm-tiles.data.js
 /web_bundle/
+/build-web-cmake/
