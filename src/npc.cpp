@@ -50,9 +50,7 @@
 #include "itype.h"
 #include "iuse.h"
 #include "iuse_actor.h"
-#if defined(CATA_ENABLE_LUA_PLATFORM) && CATA_ENABLE_LUA_PLATFORM
-    #include "lua_platform_handle.h"
-#endif
+#include "lua_platform_handle.h"
 #include "lua_platform_hooks.h"
 #include "lua_platform_runtime.h"
 #include "magic.h"

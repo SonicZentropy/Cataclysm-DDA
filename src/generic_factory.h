@@ -1,5 +1,7 @@
 #pragma once
+#ifdef _MSC_VER
 #pragma optimize("", off)
+#endif
 #ifndef CATA_SRC_GENERIC_FACTORY_H
 #define CATA_SRC_GENERIC_FACTORY_H
 
@@ -2367,4 +2369,6 @@ class activity_level_reader : public generic_typed_reader<activity_level_reader>
 };
 
 #endif // CATA_SRC_GENERIC_FACTORY_H
+#ifdef _MSC_VER
 #pragma optimize("", on)
+#endif

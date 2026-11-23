@@ -56,7 +56,7 @@
 #   endif
 #endif
 
-#if 1 // BACKTRACE always enabled (gate removed)
+#if 1 && !defined(__EMSCRIPTEN__) // BACKTRACE always enabled (gate removed)
 #   if defined(_WIN32)
 #       include <dbghelp.h>
 #       if defined(LIBBACKTRACE)
@@ -1331,8 +1331,8 @@ void debug_write_backtrace( std::ostream &out )
     } else {
         out << "\n\n    Failed to initialize libbacktrace\n";
     }
-#   elif defined(__CYGWIN__)
-    // BACKTRACE is not supported under CYGWIN!
+#   elif defined(__CYGWIN__) || defined(__EMSCRIPTEN__)
+    // BACKTRACE is not supported under CYGWIN or Emscripten!
     ( void ) out;
 #   else
     int count = backtrace( bt, bt_cnt );
@@ -1645,7 +1645,7 @@ std::string game_info::operating_system()
 #endif
 }
 
-#if !defined(EMSCRIPTEN) && !defined(__CYGWIN__) && !defined (__ANDROID__) && ( defined (__linux__) || defined(unix) || defined(__unix__) || defined(__unix) || ( defined(__APPLE__) && defined(__MACH__) ) || defined(CATA_IS_ON_BSD) ) // linux; unix; MacOs; BSD
+#if !defined(__EMSCRIPTEN__) && !defined(__CYGWIN__) && !defined (__ANDROID__) && ( defined (__linux__) || defined(unix) || defined(__unix__) || defined(__unix) || ( defined(__APPLE__) && defined(__MACH__) ) || defined(CATA_IS_ON_BSD) ) // linux; unix; MacOs; BSD
 namespace
 {
 class FILEDeleter

@@ -3275,7 +3275,7 @@ void options_manager::add_options_debug() {
 
     add("SKIP_VERIFICATION", "debug", to_translation("Skip verification step during loading"),
         to_translation("If enabled, this skips the JSON verification step during loading.  This may give a faster loading time, but risks JSON errors not being caught until runtime."),
-#if defined(EMSCRIPTEN)
+#if defined(__EMSCRIPTEN__)
         true
 #else
         false
@@ -4418,7 +4418,7 @@ std::string options_manager::show(bool ingame, const bool world_options_only, bo
     calendar::set_eternal_night(::get_option<std::string>("ETERNAL_TIME_OF_DAY") == "night");
     calendar::set_eternal_day(::get_option<std::string>("ETERNAL_TIME_OF_DAY") == "day");
 
-#if !defined(EMSCRIPTEN) && !defined(__ANDROID__) && !defined(TUI)
+#if !defined(__EMSCRIPTEN__) && !defined(__ANDROID__) && !defined(TUI)
     if (terminal_size_changed) {
         int scaling_factor = get_scaling_factor();
         point TERM(::get_option<int>("TERMINAL_X"), ::get_option<int>("TERMINAL_Y"));
@@ -4613,7 +4613,7 @@ bool options_manager::has_option(const std::string& name) const {
 options_manager::cOpt& options_manager::get_option(const std::string& name) {
     std::unordered_map<std::string, cOpt>::iterator opt = options.find(name);
     if (opt == options.end()) {
-        if (name._Starts_with("SPAWN_RATE_")) {
+        if( name.rfind( "SPAWN_RATE_", 0 ) == 0 ) {
             opt = options.find("SPAWN_RATE_other");
         }
 

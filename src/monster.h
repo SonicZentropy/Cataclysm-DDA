@@ -110,7 +110,7 @@ class monster : public Creature
         monster copy_for_persistence() const;
 
         mfaction_id get_monster_faction() const override {
-            return faction.id();
+            return faction;
         }
         void gravity_check() override;
         void gravity_check( map *here ) override;

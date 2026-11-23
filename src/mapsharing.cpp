@@ -16,7 +16,7 @@
 #include "platform_win.h"
 #endif
 
-#if defined(EMSCRIPTEN)
+#if defined(__EMSCRIPTEN__)
 #include <emscripten.h>
 #endif
 
@@ -166,7 +166,7 @@ void ofstream_wrapper::close()
                                                from_u8string( temp_path.u8string() ) ) );
     }
 
-#if defined(EMSCRIPTEN)
+#if defined(__EMSCRIPTEN__)
     EM_ASM( window.setFsNeedsSync(); );
 #endif
 }

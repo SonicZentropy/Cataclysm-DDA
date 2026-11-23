@@ -1,3 +1,4 @@
+#if CATA_ENABLE_LUA_PLATFORM
 #include "lua_platform_mapgen_dispatch.h"
 
 #include <mutex>
@@ -45,3 +46,4 @@ bool dispatch_mapgen_generate( mapgendata &data )
 }
 
 } // namespace cata::lua_platform
+#endif // CATA_ENABLE_LUA_PLATFORM
