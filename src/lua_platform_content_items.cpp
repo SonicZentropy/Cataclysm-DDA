@@ -2155,9 +2155,9 @@ class lua_platform_iuse_actor : public iuse_actor
 
         void load( const JsonObject &, const std::string & ) override {}
 
-        std::optional<int> use( Character *character, item &used_item, map *here,
+        std::optional<int> use( Character *character, item_location &used_item, map *here,
                                 const tripoint_bub_ms &position ) const override {
-            return invoke_use_handler( mod_id_, handler_id_, character, used_item,
+            return invoke_use_handler( mod_id_, handler_id_, character, *used_item,
                                        here, position );
         }
 

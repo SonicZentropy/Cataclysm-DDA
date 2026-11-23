@@ -4685,7 +4685,8 @@ bool creatures_content_transaction::apply_phase( const creatures_content_apply_p
                 native.time = time_duration::from_turns( static_cast<int>( source.duration_turns ) );
                 native.mod_hp = static_cast<int>( source.health_delta );
                 for( const auto &[skill, level] : source.skills ) {
-                    native.skills.emplace( skill_id( skill ), static_cast<int>( level ) );
+                    native.skills.push_back( wound_skill{ skill_id( skill ),
+                                                          static_cast<int>( level ) } );
                 }
                 for( const wound_fix_proficiency_definition_data &proficiency :
                      source.proficiencies ) {

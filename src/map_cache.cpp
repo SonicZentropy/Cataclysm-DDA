@@ -16,6 +16,7 @@ This file is for the most important map cache operations only.
 #include <utility>
 #include <vector>
 
+#include "ai_profile.h"
 #include "avatar.h"
 #include "cached_options.h"
 #include "character.h"
@@ -206,8 +207,9 @@ void map::ensure_scene_caches() const
     }
 }
 
-void map::build_map_cache( const int zlev, bool skip_lightmap )
+void map::build_map_cache( const int zlev, bool skip_lightmap, bool skip_seen_cache )
 {
+    AI_PROF_SCOPE( "map::build_map_cache" );
     const int minz = zlevels ? -OVERMAP_DEPTH : zlev;
     const int maxz = zlevels ? OVERMAP_HEIGHT : zlev;
     build_scene_caches();
@@ -238,7 +240,7 @@ void map::build_map_cache( const int zlev, bool skip_lightmap )
                                     std::vector<int>();
     seen_cache_dirty |= avatar_fov_pos != p || sr != avatar_fov_range || eye != avatar_fov_eye_level ||
                         vision_parts != avatar_fov_vision_parts || camera_cache_dirty;
-    if( seen_cache_dirty ) {
+    if( seen_cache_dirty && !skip_seen_cache ) {
         // avatar cast writes vehicle cameras, all cameras merge into what's
         // left, so nothing an old camera saw may survive
         for( int z = -OVERMAP_DEPTH; z <= OVERMAP_HEIGHT; z++ ) {
@@ -267,8 +269,16 @@ void map::build_map_cache( const int zlev, bool skip_lightmap )
             tilecontext->set_draw_cache_dirty();
         }
 #endif
+    } else if( seen_cache_dirty ) {
+        // The avatar's view is stale, but nothing reads it until the running
+        // activity ends, so the cast waits for the first turn after it.  The
+        // avatar_fov_* state and seen_cache_generation stay as of the last cast,
+        // which keeps them unequal to the current position/range/eye/parts and
+        // withholds the generation bump, so the very next build casts.  The scene
+        // caches themselves were rebuilt above, so nothing else goes stale.
+        ai_profile::count( "map::build_map_cache.seen_cache_deferred" );
     }
-    if( camera_cache_dirty ) {
+    if( camera_cache_dirty && !skip_seen_cache ) {
         camera_fov_moncams = std::move( moncams );
         for( Character::cached_moncam const &mon : mcache ) {
             if( inbounds( mon.second ) ) {
