@@ -589,17 +589,7 @@
       "sound": "Snick, snick, gachunk!",
       "byproducts": [ { "item": "lc_wire", "count": 20 } ]
     },
-    "flags": [
-      "TRANSPARENT",
-      "NOITEM",
-      "THIN_OBSTACLE",
-      "PERMEABLE",
-      "UNSTABLE",
-      "CLIMBABLE",
-      "AUTO_WALL_SYMBOL",
-      "BURROWABLE",
-      "FACTION_SECURITY"
-    ],
+    "flags": [ "TRANSPARENT", "NOITEM", "THIN_OBSTACLE", "PERMEABLE", "UNSTABLE", "CLIMBABLE", "AUTO_WALL_SYMBOL", "BURROWABLE" ],
     "connect_groups": "CHAINFENCE",
     "connects_to": "CHAINFENCE",
     "examine_action": "chainfence",
@@ -831,7 +821,6 @@
       "FLAMMABLE_ASH",
       "CLIMBABLE",
       "AUTO_WALL_SYMBOL",
-      "FACTION_SECURITY",
       "BURROWABLE"
     ],
     "connect_groups": "WOODFENCE",

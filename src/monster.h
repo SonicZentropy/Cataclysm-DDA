@@ -109,10 +109,9 @@ class monster : public Creature
         // Transfer between active and overmap storage without creating a new entity.
         monster copy_for_persistence() const;
 
-        // Get the monfaction associated with this monster
-        mfaction_id get_monster_faction() const override;
-        //Get the *NPC* faction associated with this monster's monfaction, may be null
-        faction_id get_parent_faction() const;
+        mfaction_id get_monster_faction() const override {
+            return faction.id();
+        }
         void gravity_check() override;
         void gravity_check( map *here ) override;
         void poly( const mtype_id &id );
