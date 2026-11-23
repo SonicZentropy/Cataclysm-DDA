@@ -1,5 +1,6 @@
 #if defined(TILES)
 #include "cata_tiles.h"
+#include "spectator_export.h"
 #include "tileset_loader.h"
 
 #include <algorithm>
@@ -624,6 +625,11 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
 #endif
 
     has_animated_tiles_ = false;
+
+    if( spectator_export::enabled() && tile_width > 0 && tile_height > 0 ) {
+        spectator_export::begin_frame( width / tile_width, height / tile_height,
+                                       center.x(), center.y(), center.z(), 0 );
+    }
 
     {
         //set clipping to prevent drawing over stuff we shouldn't
@@ -1660,6 +1666,9 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
             throw std::runtime_error(
                 "cata_tiles::draw: variant_pass flush failed at end of frame; renderer in undefined state" );
         }
+    }
+    if( spectator_export::enabled() ) {
+        spectator_export::end_frame();
     }
 }
 
@@ -3199,6 +3208,10 @@ bool cata_tiles::draw_sprite_at(
     }
 
     const int sprite_index = spritelist[sprite_num];
+    if( spectator_export::enabled() ) {
+        spectator_export::add_sprite( p.x, p.y, sprite_index, rota_fg,
+                                      static_cast<int>( rp.ll ) );
+    }
     const texture *sprite_tex = tileset_ptr->get_tile( sprite_index );
 
     const cata_shader::variant_kind variant =

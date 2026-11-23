@@ -327,5 +327,17 @@
     </script>
     <script async type="text/javascript" src="cataclysm-tiles.data.js"></script>
     <script async type="text/javascript" src="cataclysm-tiles.js"></script>
+    <script>
+      const spectatorParams = new URLSearchParams(location.search);
+      if (spectatorParams.has("spectator")) {
+        const relay = spectatorParams.get("relay") || "localhost:8766";
+        const socket = new WebSocket(`ws://${relay}/ws/host`);
+        socket.onopen = () => {
+          window.boydSpectatorFrame = json => {
+            if (socket.readyState === WebSocket.OPEN) socket.send(json);
+          };
+        };
+      }
+    </script>
   </body>
 </html>
