@@ -18,7 +18,6 @@
 
 #include "activity_actor_definitions.h"
 #include "avatar.h"
-#include "basecamp.h"
 #include "bionics.h"
 #include "bodypart.h"
 #include "calendar.h"
@@ -30,7 +29,6 @@
 #include "debug.h"
 #include "display.h"
 #include "enums.h"
-#include "faction.h"
 #include "flag.h"
 #include "flexbuffer_json.h"
 #include "game.h"
@@ -54,7 +52,6 @@
 #include "npctrade.h"
 #include "options.h"
 #include "output.h"
-#include "overmapbuffer.h"
 #include "pickup.h"
 #include "player_activity.h"
 #include "pocket_type.h"
@@ -2497,7 +2494,7 @@ drop_locations game_menus::inv::multidrop( Character &you )
 
     inv_s.add_character_items( you );
     inv_s.set_title( _( "Multidrop" ) );
-
+    inv_s.set_hint( _( "To drop x items, type a number before selecting." ) );
     inv_s.set_hint( _( "To drop x items, type a number before selecting." ) );
 
     if( inv_s.empty() ) {

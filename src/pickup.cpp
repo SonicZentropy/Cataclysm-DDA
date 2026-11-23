@@ -13,7 +13,6 @@
 
 #include "activity_actor_definitions.h"
 #include "auto_pickup.h"
-#include "calendar.h"
 #include "character.h"
 #include "crafting.h"
 #include "contents_change_handler.h"
