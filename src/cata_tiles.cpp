@@ -627,6 +627,25 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
     has_animated_tiles_ = false;
 
     if( spectator_export::enabled() && tile_width > 0 && tile_height > 0 ) {
+        static bool atlas_sent = false;
+        if( !atlas_sent ) {
+            std::string atlas = "[";
+            bool first = true;
+            for( const atlas_replay_descriptor &d : tileset_ptr->get_atlas_descriptors() ) {
+                if( !first ) {
+                    atlas += ',';
+                }
+                first = false;
+                atlas += "{\"file\":\"" + d.image_path_u8 +
+                         "\",\"start\":" + std::to_string( d.atlas_offset ) +
+                         ",\"count\":" + std::to_string( d.expected_tilecount ) +
+                         ",\"sw\":" + std::to_string( d.sprite_width ) +
+                         ",\"sh\":" + std::to_string( d.sprite_height ) + "}";
+            }
+            atlas += "]";
+            spectator_export::set_atlas( atlas );
+            atlas_sent = true;
+        }
         spectator_export::begin_frame( width / tile_width, height / tile_height,
                                        center.x(), center.y(), center.z(),
                                        to_turn<int>( calendar::turn ), tile_width, tile_height );
@@ -3167,9 +3186,6 @@ bool cata_tiles::draw_from_id_string_internal( const std::string &id, TILE_CATEG
     const tile_render_params rp{ ll, nv_color_active, pos, m_draw_light, m_shown_anchor };
     // test seam: draw_sprite_at logs under this id
     test_draw_id = test_draw_light_log ? &id : nullptr;
-    if( spectator_export::enabled() ) {
-        spectator_export::add_tile_id( pos.x(), pos.y(), pos.z(), found_id, static_cast<int>( ll ) );
-    }
     draw_tile_at( display_tile, screen_pos, loc_rand, rota, rp,
                   retract, height_3d, offset );
 
@@ -3291,6 +3307,11 @@ bool cata_tiles::draw_sprite_at(
                     tileset_ptr->get_tile_width() );
     destination.w = width * tile_width * tile.pixelscale / tileset_ptr->get_tile_width();
     destination.h = height * tile_height * tile.pixelscale / tileset_ptr->get_tile_height();
+
+    if( spectator_export::enabled() ) {
+        spectator_export::add_sprite_px( destination.x, destination.y, destination.w, destination.h,
+                                         sprite_index, static_cast<int>( rp.ll ) );
+    }
 
     const bool iso = is_isometric();
 

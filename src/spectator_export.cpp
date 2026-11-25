@@ -23,6 +23,7 @@ int frame_center_x = 0;
 int frame_center_y = 0;
 int frame_center_z = 0;
 std::string frame;
+std::string atlas_json = "[]";
 
 void emit( const std::string &json )
 {
@@ -76,6 +77,7 @@ void begin_frame( int columns, int rows, int center_x, int center_y, int center_
             ",\"h\":" + std::to_string( rows ) +
             ",\"tileWidth\":" + std::to_string( tile_w ) +
             ",\"tileHeight\":" + std::to_string( tile_h ) +
+            ",\"atlas\":" + atlas_json +
             ",\"cam\":{\"x\":" + std::to_string( center_x ) +
             ",\"y\":" + std::to_string( center_y ) +
             ",\"z\":" + std::to_string( center_z ) + "},\"tiles\":[";
@@ -131,6 +133,27 @@ void add_tile_id( int world_x, int world_y, int world_z, const std::string &id, 
         frame += c;
     }
     frame += "\",\"light\":" + std::to_string( light ) + "}";
+}
+
+void add_sprite_px( int x, int y, int w, int h, int sprite_index, int light )
+{
+    if( !pending ) {
+        return;
+    }
+    if( frame.back() != '[' && frame.back() != ',' ) {
+        frame += ',';
+    }
+    frame += "{\"x\":" + std::to_string( x ) +
+             ",\"y\":" + std::to_string( y ) +
+             ",\"w\":" + std::to_string( w ) +
+             ",\"h\":" + std::to_string( h ) +
+             ",\"sid\":" + std::to_string( sprite_index ) +
+             ",\"light\":" + std::to_string( light ) + "}";
+}
+
+void set_atlas( const std::string &json )
+{
+    atlas_json = json;
 }
 
 void end_frame()

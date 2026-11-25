@@ -12,6 +12,8 @@ const IMAGE_BASE = `../gfx/${TILESET}/`;
 
 const sprites = new Map();
 const images = new Map();
+let atlas = null;
+let atlasLoading = null;
 let lastMessages = [];
 
 function toSpriteIndex( value ) {
@@ -82,13 +84,54 @@ async function loadTileset() {
     return { sw, sh };
 }
 
-function drawSprite( rect, x, y, sw, sh, light ) {
+function drawSprite( rect, x, y, w, h, light ) {
     if ( !rect ) return;
-    ctx.drawImage( rect.image, rect.x, rect.y, rect.w, rect.h, x, y, sw, sh );
-    if ( light < 4 ) {
-        ctx.fillStyle = `rgba(0,0,0,${( 4 - light ) * 0.18})`;
-        ctx.fillRect( x, y, sw, sh );
+    // Sprites are anchored bottom-centre on their cell, and may be larger than
+    // one cell (tall walls, large furniture, vehicles).
+    const dx = x + Math.round( ( w - rect.w ) / 2 );
+    const dy = y + h - rect.h;
+    // lit_level: DARK, LOW, BRIGHT_ONLY, LIT, BRIGHT, MEMORIZED, BLANK
+    const dim = [0.70, 0.35, 0.20, 0.08, 0, 0.30, 0][light] ?? 0;
+    // Modulate the sprite itself. A black overlay per sprite compounds across
+    // layered clothing/body/item sprites and turns busy cells black.
+    if ( dim > 0 ) {
+        ctx.filter = `brightness(${( 1 - dim ).toFixed(3)})`;
     }
+    ctx.drawImage( rect.image, rect.x, rect.y, rect.w, rect.h, dx, dy, rect.w, rect.h );
+    ctx.filter = 'none';
+}
+
+function atlasRect( sid ) {
+    if ( !atlas ) return null;
+    for ( const r of atlas ) {
+        if ( sid >= r.start && sid < r.start + r.count ) {
+            const local = sid - r.start;
+            const cols = Math.max( 1, Math.floor( r.image.width / r.sw ) );
+            return { image: r.image, x: ( local % cols ) * r.sw, y: Math.floor( local / cols ) * r.sh,
+                     w: r.sw, h: r.sh };
+        }
+    }
+    return null;
+}
+
+function ensureAtlas( list ) {
+    if ( atlas || atlasLoading ) return atlasLoading;
+    atlasLoading = ( async () => {
+        const ranges = [];
+        for ( const g of list ) {
+            const url = '/' + g.file;
+            let img = images.get( url );
+            if ( !img ) {
+                img = new Image();
+                img.src = url;
+                await img.decode();
+                images.set( url, img );
+            }
+            ranges.push( { start: g.start, count: g.count, image: img, sw: g.sw, sh: g.sh } );
+        }
+        atlas = ranges;
+    } )();
+    return atlasLoading;
 }
 
 function render( frame ) {
@@ -102,11 +145,22 @@ function render( frame ) {
     ctx.fillStyle = '#000';
     ctx.fillRect( 0, 0, canvas.width, canvas.height );
     let unmapped = 0;
+    const spriteMode = !!( frame.tiles && frame.tiles[0] && frame.tiles[0].sid !== undefined );
+    if ( spriteMode && frame.atlas && frame.atlas.length && !atlas ) {
+        ensureAtlas( frame.atlas ).then( () => render( frame ) );
+        return;
+    }
     for ( const cell of frame.tiles || [] ) {
+        const light = cell.light === undefined ? 4 : cell.light;
+        if ( spriteMode ) {
+            const rect = atlasRect( cell.sid );
+            if ( !rect ) { unmapped++; continue; }
+            drawSprite( rect, cell.x, cell.y, cell.w || sw, cell.h || sh, light );
+            continue;
+        }
         const entry = sprites.get( cell.id );
         if ( !entry ) { unmapped++; continue; }
         const x = cell.x * sw, y = cell.y * sh;
-        const light = cell.light === undefined ? 4 : cell.light;
         drawSprite( entry.bg, x, y, sw, sh, light );
         drawSprite( entry.fg, x, y, sw, sh, light );
     }
