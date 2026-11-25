@@ -12,3 +12,10 @@ cp "$CMAKE_WEB_BUILD_DIR/src/cataclysm-tiles.wasm" .
 export TMPDIR='.'
 source "$EMSDK/emsdk_env.sh"
 bash build-scripts/prepare-web.sh
+
+# Precompress large assets once so the server does not burn CPU per request.
+# tower-http's ServeDir serves these when the client advertises br/gzip.
+find build -maxdepth 1 -type f \( -name '*.wasm' -o -name '*.data' -o -name '*.js' -o -name '*.mjs' \) -size +1M | while read -r f; do
+    brotli -q 5 -f -o "$f.br" "$f"
+    gzip -9 -k -f "$f"
+done

@@ -17,6 +17,7 @@ void add_sprite( int world_x, int world_y, int world_z, int sprite_index, bool f
 void add_tile_id( int world_x, int world_y, int world_z, const std::string &id, int light );
 void add_sprite_px( int x, int y, int w, int h, int sprite_index, int light );
 void set_atlas( const std::string &json );
+bool image_mode();
 void end_frame();
 } // namespace spectator_export
 

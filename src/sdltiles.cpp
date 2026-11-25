@@ -71,6 +71,7 @@
 #include "sdl_renderer_recovery.h"
 #include "sdl_wrappers.h"
 #include "sdl_font.h"
+#include "spectator_export.h"
 #include "sdl_quad_batch.h"
 #include "tileset_loader.h"
 #include "sdl_gamepad.h"

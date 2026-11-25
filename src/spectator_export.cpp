@@ -156,9 +156,23 @@ void set_atlas( const std::string &json )
     atlas_json = json;
 }
 
+bool image_mode()
+{
+#if defined(__EMSCRIPTEN__)
+    return EM_ASM_INT( { return window.boydSpectatorImage ? 1 : 0; } ) != 0;
+#else
+    return false;
+#endif
+}
+
 void end_frame()
 {
     if( !pending ) {
+        return;
+    }
+    if( image_mode() ) {
+        // Whole-window pixels go out from the present path instead.
+        pending = false;
         return;
     }
     frame += "],\"messages\":[";

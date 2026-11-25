@@ -326,6 +326,23 @@
           e.preventDefault();
       }
     </script>
+    <script>
+      // Spectator capture needs readable pixels after the frame is presented.
+      // SDL's GL context clears the drawing buffer on present, and the engine's
+      // renderer readback fails under the GL/GPU backends, so force
+      // preserveDrawingBuffer on the context before the game creates it.
+      (function () {
+        const p = new URLSearchParams(location.search);
+        if (!p.has("spectator") || p.has("tiles")) return;
+        const orig = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+          if (type === "webgl" || type === "webgl2" || type === "experimental-webgl") {
+            attrs = Object.assign({}, attrs || {}, { preserveDrawingBuffer: true });
+          }
+          return orig.call(this, type, attrs);
+        };
+      })();
+    </script>
     <script async type="text/javascript" src="cataclysm-tiles.data.js"></script>
     <script async type="text/javascript" src="cataclysm-tiles.js"></script>
     <script>
@@ -341,12 +358,36 @@
         const relay = spectatorParams.get("relay") || location.host;
         const room = spectatorParams.get("room") || "main";
         const wsScheme = location.protocol === "https:" ? "wss" : "ws";
-        const socket = new WebSocket(`${wsScheme}://${relay}/ws/host?room=${encodeURIComponent(room)}`);
+        const socket = new WebSocket(`${wsScheme}://${relay}/ws/host?room=${encodeURIComponent(room)}${spectatorParams.get("token") ? `&token=${encodeURIComponent(spectatorParams.get("token"))}` : ""}`);
+        // Default: stream the whole window so viewers see the sidebar and menus
+        // exactly as the player does. ?tiles=1 keeps the sprite-frame path.
+        const imageMode = !spectatorParams.has("tiles");
+        window.boydSpectatorImage = imageMode;
         socket.onopen = () => {
           window.boydSpectatorFrame = json => {
             if (socket.readyState === WebSocket.OPEN) socket.send(json);
           };
         };
+        if (imageMode) {
+          // Poll the canvas instead of relying on an engine callback: the game
+          // only presents when something changes, so a 220ms poll sends frames
+          // at the host's own redraw pace and skips identical images.
+          let lastSent = "";
+          setInterval(() => {
+            if (socket.readyState !== WebSocket.OPEN) return;
+            const src = document.getElementById("canvas");
+            if (!src || !src.width || !src.height) return;
+            let url;
+            try {
+              url = src.toDataURL("image/webp", 0.5);
+            } catch (e) {
+              return;
+            }
+            if (!url || url === lastSent) return;
+            lastSent = url;
+            socket.send(JSON.stringify({ v: 2, w: src.width, h: src.height, img: url }));
+          }, 220);
+        }
       }
     </script>
   </body>

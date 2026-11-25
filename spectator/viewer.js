@@ -180,8 +180,31 @@ function render( frame ) {
     statusEl.textContent = `${when} · ${( frame.tiles || [] ).length} tiles · ${unmapped} unmapped`;
 }
 
+let tilesetLoaded = false;
+let tilesetPromise = null;
+
+function ensureTileset() {
+    if ( !tilesetPromise ) {
+        tilesetPromise = loadTileset().then( r => { tilesetLoaded = true; return r; } );
+    }
+    return tilesetPromise;
+}
+
+function renderImage( data ) {
+    const img = new Image();
+    img.onload = () => {
+        if ( canvas.width !== img.width || canvas.height !== img.height ) {
+            canvas.width = img.width;
+            canvas.height = img.height;
+        }
+        ctx.drawImage( img, 0, 0 );
+        window.__spectatorLastFrame = data;
+        statusEl.textContent = `live ${img.width}x${img.height} · ${data.bytes || '?'}KB`;
+    };
+    img.src = data.img;
+}
+
 async function main() {
-    const { sw, sh } = await loadTileset();
     const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
     const url = `${scheme}://${location.host}/ws/view?room=${encodeURIComponent( ROOM )}`;
     ctx.fillStyle = '#000';
@@ -192,11 +215,22 @@ async function main() {
     const ws = new WebSocket( url );
     ws.onopen = () => { statusEl.textContent = 'connected — waiting for frames'; };
     ws.onmessage = e => {
-        try { render( JSON.parse( e.data ) ); }
-        catch ( err ) { statusEl.textContent = 'bad frame: ' + err.message; }
+        try {
+            const data = JSON.parse( e.data );
+            if ( data.img ) {
+                renderImage( data );
+                return;
+            }
+            if ( !tilesetLoaded ) {
+                ensureTileset().then( () => render( data ) );
+                return;
+            }
+            render( data );
+        } catch ( err ) { statusEl.textContent = 'bad frame: ' + err.message; }
     };
-    ws.onclose = () => { statusEl.textContent = `disconnected (tiles ${sw}x${sh}); retrying…`; setTimeout( main, 2000 ); };
+    ws.onclose = () => { statusEl.textContent = 'disconnected; retrying…'; setTimeout( main, 2000 ); };
     ws.onerror = () => ws.close();
+    ensureTileset().catch( e => { statusEl.textContent = 'tileset load failed: ' + e.message; } );
 }
 
 window.__spectatorRender = render;

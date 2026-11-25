@@ -52,12 +52,15 @@ fly. If you put Cloudflare or another CDN in front, disable its buffering for
 ## Rooms and privacy
 
 - `?room=name` on the host page selects a stream; viewers pass the same room.
-  Default is `main`.
-- Rooms are public: anyone who knows the name can watch. There is no host
-  authentication yet, so a public deployment should either keep room names
-  unguessable or put the host page behind an access control layer.
-- The viewer never receives save data or input events, only rendered tiles and
-  the message log.
+  Default is `main`. Room names are limited to 64 characters of
+  `[A-Za-z0-9-_]`.
+- Start the server with `BOYD_HOST_TOKEN=secret` to require `?token=secret` on
+  host connections. Without it, anyone who can reach the relay can publish into
+  any room name. Viewers never need the token.
+- Frames larger than 4 MB are dropped by the relay, and each room's broadcast
+  buffer holds 128 frames so a slow viewer loses old frames instead of stalling
+  the host.
+- The viewer never receives save data or input events, only the rendered window.
 
 ## Saves
 
