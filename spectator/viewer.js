@@ -96,7 +96,13 @@ async function main() {
     const { sw, sh } = await loadTileset();
     const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
     const url = `${scheme}://${location.host}/ws/view`;
+    ctx.fillStyle = '#000';
+    ctx.fillRect( 0, 0, canvas.width, canvas.height );
+    ctx.fillStyle = '#888';
+    ctx.font = '16px monospace';
+    ctx.fillText( 'Waiting for host frames…', 20, 30 );
     const ws = new WebSocket( url );
+    ws.onopen = () => { statusEl.textContent = 'connected — waiting for frames'; };
     ws.onmessage = e => {
         try { render( JSON.parse( e.data ) ); }
         catch ( err ) { statusEl.textContent = 'bad frame: ' + err.message; }
