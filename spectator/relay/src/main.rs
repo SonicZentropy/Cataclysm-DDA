@@ -49,13 +49,16 @@ async fn rooms_json( State( rooms ): State<Rooms> ) -> impl IntoResponse {
     let mut list: Vec<_> = map
         .iter()
         .map( |( name, st )| {
-            let json = format!(
+            let age = st
+                .last_frame
+                .map( |t| t.elapsed().as_secs().to_string() )
+                .unwrap_or_else( || "null".to_string() );
+            format!(
                 "{{\"room\":\"{}\",\"viewers\":{},\"ageSeconds\":{}}}",
                 name.replace( '"', "" ),
                 st.viewers,
-                st.last_frame.map( |t| t.elapsed().as_secs() ).unwrap_or( u64::MAX )
-            );
-            json
+                age
+            )
         } )
         .collect();
     list.sort();

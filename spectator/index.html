@@ -32,8 +32,8 @@ async function refresh() {
     }
     el.className = '';
     el.innerHTML = rooms.map(r => {
-      const live = r.ageSeconds <= 10;
-      const age = r.ageSeconds === 18446744073709551615 ? 'never' : (live ? 'live' : `${r.ageSeconds}s ago`);
+      const live = r.ageSeconds !== null && r.ageSeconds <= 10;
+      const age = r.ageSeconds === null ? 'never' : (live ? 'live' : `${r.ageSeconds}s ago`);
       const state = live ? 'live' : 'stale';
       return `<div class="room"><a href="/spectator/viewer.html?room=${encodeURIComponent(r.room)}">${r.room}</a>` +
              `<span class="meta">${r.viewers} watching</span>` +
