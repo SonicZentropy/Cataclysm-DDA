@@ -263,3 +263,9 @@ tests/objwin/tiles/pch/tests-pch.hpp.gch
 /web_bundle/
 /build-web-cmake/
 /spectator/relay/target/
+
+/relay.log
+/relay-token.log
+/native-build.log
+/cmake-web-build.log
+/cmake-package.log
