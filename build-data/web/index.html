@@ -329,6 +329,9 @@
     <script async type="text/javascript" src="cataclysm-tiles.js"></script>
     <script>
       const spectatorParams = new URLSearchParams(location.search);
+      if (spectatorParams.has("autostart")) {
+        window.boydAutostart = true;
+      }
       if (spectatorParams.has("spectator")) {
         const relay = spectatorParams.get("relay") || "localhost:8766";
         const socket = new WebSocket(`ws://${relay}/ws/host`);

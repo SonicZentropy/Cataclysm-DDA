@@ -876,6 +876,16 @@ void run_game_loop( cli_opts &cli )
 {
     main_menu::queued_world_to_load = std::move( cli.world );
 
+#if defined(__EMSCRIPTEN__)
+    if( EM_ASM_INT( { return window.boydAutostart ? 1 : 0; } ) != 0 ) {
+        main_menu::autostart = true;
+    }
+#else
+    if( std::getenv( "CDDA_AUTOSTART" ) != nullptr ) {
+        main_menu::autostart = true;
+    }
+#endif
+
     while( true ) {
         main_menu menu;
         if( !menu.opening_screen() ) {

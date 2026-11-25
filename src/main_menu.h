@@ -24,6 +24,9 @@ class main_menu
 
         static std::string queued_world_to_load;
         static std::string queued_save_id_to_load;
+        // Skip the menu and start a random "Play Now" character. Set from
+        // CDDA_AUTOSTART=1 natively or window.boydAutostart in the browser.
+        static bool autostart;
     private:
         // ASCII art that says "Cataclysm Dark Days Ahead"
         std::vector<std::string> mmenu_title;

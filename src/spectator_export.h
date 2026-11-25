@@ -12,7 +12,8 @@ namespace spectator_export
 {
 bool enabled();
 void begin_frame( int columns, int rows, int center_x, int center_y, int center_z, int turn );
-void add_sprite( int x, int y, int sprite_index, bool foreground, int light );
+void add_sprite( int world_x, int world_y, int world_z, int sprite_index, bool foreground, int light );
+void add_tile_id( int world_x, int world_y, int world_z, const std::string &id, int light );
 void end_frame();
 } // namespace spectator_export
 

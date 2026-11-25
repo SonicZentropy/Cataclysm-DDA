@@ -83,6 +83,7 @@ enum class main_menu_opts : int {
 
 std::string main_menu::queued_world_to_load;
 std::string main_menu::queued_save_id_to_load;
+bool main_menu::autostart = false;
 
 static int getopt( main_menu_opts o )
 {
@@ -595,6 +596,13 @@ bool main_menu::opening_screen()
     init_strings();
 
     load_char_templates();
+
+    if( autostart ) {
+        autostart = false; // one shot, so quitting returns to the menu normally
+        sel1 = 1;
+        sel2 = 3; // "Play Now": random world and character, no prompts
+        return new_character_tab();
+    }
 
     ctxt.register_cardinal();
     ctxt.register_action( "NEXT_TAB" );

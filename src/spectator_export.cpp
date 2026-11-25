@@ -14,6 +14,11 @@ namespace
 {
 bool active = false;
 bool pending = false;
+int frame_columns = 0;
+int frame_rows = 0;
+int frame_center_x = 0;
+int frame_center_y = 0;
+int frame_center_z = 0;
 std::string frame;
 
 void emit( const std::string &json )
@@ -54,6 +59,11 @@ void begin_frame( int columns, int rows, int center_x, int center_y, int center_
     if( pending ) {
         end_frame();
     }
+    frame_columns = columns;
+    frame_rows = rows;
+    frame_center_x = center_x;
+    frame_center_y = center_y;
+    frame_center_z = center_z;
     frame.clear();
     frame.reserve( 16384 );
     frame = "{\"v\":1,\"turn\":" + std::to_string( turn ) +
@@ -65,9 +75,18 @@ void begin_frame( int columns, int rows, int center_x, int center_y, int center_
     pending = true;
 }
 
-void add_sprite( int x, int y, int sprite_index, bool foreground, int light )
+void add_sprite( int world_x, int world_y, int world_z, int sprite_index, bool foreground, int light )
 {
     if( !pending ) {
+        return;
+    }
+    // Frames are camera-relative; the raw draw position is not the viewer grid.
+    if( world_z != frame_center_z ) {
+        return;
+    }
+    const int x = world_x - frame_center_x + frame_columns / 2;
+    const int y = world_y - frame_center_y + frame_rows / 2;
+    if( x < 0 || y < 0 || x >= frame_columns || y >= frame_rows ) {
         return;
     }
     if( frame.back() != '[' && frame.back() != ',' ) {
@@ -78,6 +97,33 @@ void add_sprite( int x, int y, int sprite_index, bool foreground, int light )
              ",\"sid\":" + std::to_string( sprite_index ) +
              ",\"fg\":" + ( foreground ? "1" : "0" ) +
              ",\"light\":" + std::to_string( light ) + "}";
+}
+
+void add_tile_id( int world_x, int world_y, int world_z, const std::string &id, int light )
+{
+    if( !pending ) {
+        return;
+    }
+    if( world_z != frame_center_z ) {
+        return;
+    }
+    const int x = world_x - frame_center_x + frame_columns / 2;
+    const int y = world_y - frame_center_y + frame_rows / 2;
+    if( x < 0 || y < 0 || x >= frame_columns || y >= frame_rows ) {
+        return;
+    }
+    if( frame.back() != '[' && frame.back() != ',' ) {
+        frame += ',';
+    }
+    frame += "{\"x\":" + std::to_string( x ) +
+             ",\"y\":" + std::to_string( y ) + ",\"id\":\"";
+    for( const char c : id ) {
+        if( c == '"' || c == '\\' ) {
+            frame += '\\';
+        }
+        frame += c;
+    }
+    frame += "\",\"light\":" + std::to_string( light ) + "}";
 }
 
 void end_frame()

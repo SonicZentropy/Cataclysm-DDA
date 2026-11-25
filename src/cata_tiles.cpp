@@ -3166,6 +3166,9 @@ bool cata_tiles::draw_from_id_string_internal( const std::string &id, TILE_CATEG
     const tile_render_params rp{ ll, nv_color_active, pos, m_draw_light, m_shown_anchor };
     // test seam: draw_sprite_at logs under this id
     test_draw_id = test_draw_light_log ? &id : nullptr;
+    if( spectator_export::enabled() ) {
+        spectator_export::add_tile_id( pos.x(), pos.y(), pos.z(), found_id, static_cast<int>( ll ) );
+    }
     draw_tile_at( display_tile, screen_pos, loc_rand, rota, rp,
                   retract, height_3d, offset );
 
@@ -3208,10 +3211,6 @@ bool cata_tiles::draw_sprite_at(
     }
 
     const int sprite_index = spritelist[sprite_num];
-    if( spectator_export::enabled() ) {
-        spectator_export::add_sprite( p.x, p.y, sprite_index, rota_fg,
-                                      static_cast<int>( rp.ll ) );
-    }
     const texture *sprite_tex = tileset_ptr->get_tile( sprite_index );
 
     const cata_shader::variant_kind variant =
