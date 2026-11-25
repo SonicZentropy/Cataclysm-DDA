@@ -445,7 +445,15 @@ void monmove()
     g->despawn_nonlocal_monsters();
 
     // Now, do active NPCs.
+    // Long player activities (sleeping, crafting, waiting) freeze NPC turns when
+    // the world option asks for it; monsters above still act as normal.
+    const bool npc_auto_off = get_option<bool>( "AUTO_DISABLE_NPC_ACTIVITY" ) &&
+                              ( u.in_sleep_state() ||
+                                ( u.activity && u.activity.moves_left > 500 ) );
     for( npc &guy : g->all_npcs() ) {
+        if( npc_auto_off ) {
+            continue;
+        }
         process_npc_turn( m, guy );
     }
     g->cleanup_dead();

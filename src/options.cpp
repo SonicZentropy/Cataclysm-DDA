@@ -2989,6 +2989,14 @@ void options_manager::add_options_world_default() {
         COPT_ALWAYS_HIDE
     );
 
+    add( "AUTO_DISABLE_NPC_ACTIVITY", "world_default",
+         to_translation( "Auto-disable NPC processing during long activities" ),
+         to_translation( "While you sleep, craft or wait, NPCs stop taking turns, "
+                         "like the manual NPC suspend control. Keeps busy bases from "
+                         "spending CPU on every NPC each turn." ),
+         false
+       );
+
     add("MONSTER_SPEED", "world_default", translation(), translation(), 1, 1000, 100, COPT_ALWAYS_HIDE,
         "%i%%"
     );
