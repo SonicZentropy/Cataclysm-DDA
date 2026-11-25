@@ -6,6 +6,7 @@ const statusEl = document.getElementById( 'status' );
 const messagesEl = document.getElementById( 'messages' );
 
 const TILESET = new URLSearchParams( location.search ).get( 'tileset' ) || 'UltimateCataclysm';
+const ROOM = new URLSearchParams( location.search ).get( 'room' ) || 'main';
 const CONFIG_URL = `../gfx/${TILESET}/tile_config.json`;
 const IMAGE_BASE = `../gfx/${TILESET}/`;
 
@@ -113,7 +114,7 @@ function render( frame ) {
     if ( JSON.stringify( msgs ) !== JSON.stringify( lastMessages ) ) {
         lastMessages = msgs;
         messagesEl.innerHTML = msgs.map( m =>
-            `<div>${String( m.text || '' ).replace( /[<>&]/g, c => ( {'<':'&lt;','>':'&gt;','&':'&amp;'} )[c] )}</div>`
+            `<div><span class="msg-time">${String( m.time || '' ).replace( /[<>&]/g, c => ( {'<':'&lt;','>':'&gt;','&':'&amp;'} )[c] )}</span> ${String( m.text || '' ).replace( /[<>&]/g, c => ( {'<':'&lt;','>':'&gt;','&':'&amp;'} )[c] )}</div>`
         ).join( '' );
         messagesEl.scrollTop = messagesEl.scrollHeight;
     }
@@ -123,7 +124,7 @@ function render( frame ) {
 async function main() {
     const { sw, sh } = await loadTileset();
     const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
-    const url = `${scheme}://${location.host}/ws/view`;
+    const url = `${scheme}://${location.host}/ws/view?room=${encodeURIComponent( ROOM )}`;
     ctx.fillStyle = '#000';
     ctx.fillRect( 0, 0, canvas.width, canvas.height );
     ctx.fillStyle = '#888';

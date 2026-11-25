@@ -6794,6 +6794,21 @@ static void init_term_size_and_scaling_factor()
     point terminal( get_option<int>( "TERMINAL_X" ), get_option<int>( "TERMINAL_Y" ) );
 #endif
 
+#if defined(__EMSCRIPTEN__)
+    // The window is the terminal grid times the font cell, and the browser
+    // canvas is the display. Default 80x24 at 8x16 gives a 640x384 window,
+    // which leaves the tiles gutter with only ~9 columns. Derive the grid
+    // from the viewport instead so the canvas matches the page.
+    {
+        const int viewport_w = EM_ASM_INT( { return window.innerWidth; } );
+        const int viewport_h = EM_ASM_INT( { return window.innerHeight; } );
+        if( viewport_w > 0 && viewport_h > 0 && fontwidth > 0 && fontheight > 0 ) {
+            terminal.x = viewport_w / fontwidth;
+            terminal.y = viewport_h / fontheight;
+        }
+    }
+#endif
+
 #if !defined(__ANDROID__)
 
     if( get_option<std::string>( "SCALING_FACTOR" ) == "2" ) {

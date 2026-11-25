@@ -4,6 +4,8 @@
 #include <fstream>
 #include <string>
 
+#include "messages.h"
+
 #if defined(__EMSCRIPTEN__)
 #    include <emscripten/em_asm.h>
 #endif
@@ -131,7 +133,39 @@ void end_frame()
     if( !pending ) {
         return;
     }
-    frame += "],\"messages\":[]}";
+    frame += "],\"messages\":[";
+    const auto msgs = Messages::recent_messages( 8 );
+    bool first = true;
+    for( const auto &msg : msgs ) {
+        if( !first ) {
+            frame += ',';
+        }
+        first = false;
+        frame += "{\"time\":\"";
+        for( const char c : msg.first ) {
+            if( c == '"' || c == '\\' ) {
+                frame += '\\';
+            }
+            if( c == '\n' ) {
+                frame += ' ';
+                continue;
+            }
+            frame += c;
+        }
+        frame += "\",\"text\":\"";
+        for( const char c : msg.second ) {
+            if( c == '"' || c == '\\' ) {
+                frame += '\\';
+            }
+            if( c == '\n' ) {
+                frame += ' ';
+                continue;
+            }
+            frame += c;
+        }
+        frame += "\"}";
+    }
+    frame += "]}";
     emit( frame );
     pending = false;
 }

@@ -628,7 +628,8 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
 
     if( spectator_export::enabled() && tile_width > 0 && tile_height > 0 ) {
         spectator_export::begin_frame( width / tile_width, height / tile_height,
-                                       center.x(), center.y(), center.z(), 0 );
+                                       center.x(), center.y(), center.z(),
+                                       to_turn<int>( calendar::turn ) );
     }
 
     {

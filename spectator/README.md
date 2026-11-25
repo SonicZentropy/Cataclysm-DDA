@@ -1,44 +1,57 @@
-# BOYD spectator prototype
+# BOYD spectator
 
-Two-stage spectator path. Viewers render tiles locally in plain JavaScript;
-they do not run the game and do not download the WASM bundle.
+Viewers render tiles locally in plain JavaScript. They do not run the game and
+do not download the WASM bundle, so a viewer connection costs one WebSocket.
 
 - Stage 1: world frame export (`spectator_export.cpp`, hooks in `cata_tiles.cpp`)
   and tile rendering (`viewer.js`).
 - Stage 2: message events in the same frame packet (`messages` array) shown in
   the viewer sidebar.
+- Hosting: one Rust (axum) process serves the packaged game bundle and relays
+  frames between a host and any number of viewers, per room.
 
 ## Frame format
 
 ```json
-{"v":1,"turn":0,"w":40,"h":24,"tileWidth":20,"tileHeight":20,
- "cam":{"x":0,"y":0,"z":0},
- "tiles":[{"x":0,"y":0,"sid":123,"fg":1,"light":3}],
- "messages":[{"turn":0,"text":"..."}]}
+{"v":1,"turn":1234,"w":29,"h":25,
+ "cam":{"x":71,"y":70,"z":0},
+ "tiles":[{"x":0,"y":0,"id":"t_floor_center","light":3}],
+ "messages":[{"time":"8:00:04 AM","text":"..."}]}
 ```
 
-`sid` is the tileset sprite index. Native builds append frames to
-`spectator-frames.jsonl`; browser builds call `window.boydSpectatorFrame(json)`.
+Tiles carry the resolved tileset id (`found_id`), not an atlas index, so the
+viewer can look it up in `tile_config.json` including `additional_tiles`
+variants. Coordinates are world position minus camera position, so the frame is
+camera-relative. `light` is the engine's lit_level.
+
+Native builds append frames to `spectator-frames.jsonl`; browser builds call
+`window.boydSpectatorFrame(json)`.
 
 ## Build and run
 
-1. `cargo build --release` (in `spectator/relay`)
-2. `node spectator/tools/make-demo-frame.js`
-3. `./target/release/boyd-spectator-relay.exe ../..`
-4. Open `http://localhost:8766/spectator/viewer.html?tileset=UltimateCataclysm`
-5. Open the game bundle as `index.html?spectator=1&relay=localhost:8766`
+From the repository root:
+
+1. `bash build-scripts/package-web-cmake.sh` (produces `build/`)
+2. `cargo build --release --manifest-path spectator/relay/Cargo.toml`
+3. `spectator/relay/target/release/boyd-spectator-relay.exe . 8766`
+4. Host: `http://localhost:8766/build/index.html?spectator=1&autostart=1&room=demo`
+5. Viewer: `http://localhost:8766/spectator/viewer.html?room=demo`
 
 Caveats that change the commands:
-- The relay serves the repository root so the viewer can fetch `gfx/<tileset>/`.
-- `?spectator=1` installs the JS callback that turns frame export on; there is
+- `?spectator=1` installs the JS callback that turns frame export on. There is
   no environment variable in the browser.
-- The demo frame is synthetic (real tile ids, generated pattern) and exists to
-  test the viewer without a running game.
+- `?room=` selects a relay room (default `main`), so several hosts can stream
+  at once; viewers subscribe to the same room.
+- `?autostart=1` starts a random "Play Now" character without touching the
+  menu. It exists for headless testing and demos.
+- The relay serves the repository root: the game bundle is under `build/`, and
+  the viewer reads `gfx/<tileset>/` directly because the packaged bundle ships
+  tilesets as on-demand `.data` packages the viewer does not parse.
+- `?relay=host:port` overrides the relay address used by the host page.
 
 ## Remaining work
 
-- The engine hook records sprite indices and screen coordinates; verify the
-  coordinate mapping against real gameplay frames before relying on it.
-- Replace the WebSocket relay with precompressed frame broadcast and add
-  backpressure/drop policies for slow viewers.
-- Add host-side message capture (currently an empty `messages` array).
+- Compress frames (tiles change little between turns) and add a drop policy
+  for slow viewers; the broadcast channel already reports lag.
+- Add a room listing/index page so viewers can pick a live host.
+- Authenticate hosts so arbitrary clients cannot publish into a room.

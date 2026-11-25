@@ -6,9 +6,10 @@
 <style>
   body { margin: 0; background: #101010; color: #ddd; font: 14px monospace; display: flex; height: 100vh; }
   #stage { flex: 1; display: flex; align-items: center; justify-content: center; }
-  canvas { image-rendering: pixelated; background: #000; }
+  canvas { image-rendering: pixelated; background: #000; max-width: 100%; max-height: 100vh; }
   #side { width: 320px; padding: 8px; border-left: 1px solid #333; overflow: hidden; }
   #messages { height: calc(100vh - 40px); overflow-y: auto; font-size: 12px; line-height: 1.4; }
+  .msg-time { color: #666; }
   #status { color: #888; margin-bottom: 8px; }
 </style>
 </head>

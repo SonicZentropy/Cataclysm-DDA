@@ -334,7 +334,8 @@
       }
       if (spectatorParams.has("spectator")) {
         const relay = spectatorParams.get("relay") || "localhost:8766";
-        const socket = new WebSocket(`ws://${relay}/ws/host`);
+        const room = spectatorParams.get("room") || "main";
+        const socket = new WebSocket(`ws://${relay}/ws/host?room=${encodeURIComponent(room)}`);
         socket.onopen = () => {
           window.boydSpectatorFrame = json => {
             if (socket.readyState === WebSocket.OPEN) socket.send(json);
