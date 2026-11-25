@@ -197,9 +197,10 @@ function renderImage( data ) {
             canvas.width = img.width;
             canvas.height = img.height;
         }
+        canvas.classList.add( 'img-mode' );
         ctx.drawImage( img, 0, 0 );
         window.__spectatorLastFrame = data;
-        statusEl.textContent = `live ${img.width}x${img.height} · ${data.bytes || '?'}KB`;
+        statusEl.textContent = `live ${img.width}x${img.height}`;
     };
     img.src = data.img;
 }
