@@ -11,10 +11,17 @@ use futures_util::{SinkExt, StreamExt};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
+use std::time::Instant;
 use tokio::sync::broadcast;
 use tower_http::services::ServeDir;
 
-type Rooms = Arc<Mutex<HashMap<String, broadcast::Sender<String>>>>;
+struct RoomState {
+    tx: broadcast::Sender<String>,
+    viewers: usize,
+    last_frame: Option<Instant>,
+}
+
+type Rooms = Arc<Mutex<HashMap<String, RoomState>>>;
 
 fn default_room() -> String {
     "main".to_string()
@@ -27,8 +34,31 @@ fn room_of( q: &HashMap<String, String> ) -> String {
 fn sender_for( rooms: &Rooms, room: &str ) -> broadcast::Sender<String> {
     let mut map = rooms.lock().expect( "rooms lock" );
     map.entry( room.to_string() )
-        .or_insert_with( || broadcast::channel( 128 ).0 )
+        .or_insert_with( || RoomState {
+            tx: broadcast::channel( 128 ).0,
+            viewers: 0,
+            last_frame: None,
+        } )
+        .tx
         .clone()
+}
+
+async fn rooms_json( State( rooms ): State<Rooms> ) -> impl IntoResponse {
+    let map = rooms.lock().expect( "rooms lock" );
+    let mut list: Vec<_> = map
+        .iter()
+        .map( |( name, st )| {
+            let json = format!(
+                "{{\"room\":\"{}\",\"viewers\":{},\"ageSeconds\":{}}}",
+                name.replace( '"', "" ),
+                st.viewers,
+                st.last_frame.map( |t| t.elapsed().as_secs() ).unwrap_or( u64::MAX )
+            );
+            json
+        } )
+        .collect();
+    list.sort();
+    ( [ ( "content-type", "application/json" ) ], format!( "[{}]", list.join( "," ) ) )
 }
 
 async fn host_ws(
@@ -43,6 +73,11 @@ async fn host_ws(
             match msg {
                 Message::Text( text ) => {
                     let _ = tx.send( text.to_string() );
+                    if let Ok( mut map ) = rooms.lock() {
+                        if let Some( st ) = map.get_mut( &room ) {
+                            st.last_frame = Some( Instant::now() );
+                        }
+                    }
                 }
                 Message::Close( _ ) => break,
                 _ => {}
@@ -59,6 +94,11 @@ async fn view_ws(
     let room = room_of( &q );
     ws.on_upgrade( move |socket| async move {
         let tx = sender_for( &rooms, &room );
+        if let Ok( mut map ) = rooms.lock() {
+            if let Some( st ) = map.get_mut( &room ) {
+                st.viewers += 1;
+            }
+        }
         let mut rx = tx.subscribe();
         let ( mut sink, mut stream ) = socket.split();
         loop {
@@ -82,6 +122,11 @@ async fn view_ws(
                 else => break,
             }
         }
+        if let Ok( mut map ) = rooms.lock() {
+            if let Some( st ) = map.get_mut( &room ) {
+                st.viewers = st.viewers.saturating_sub( 1 );
+            }
+        }
     } )
 }
 
@@ -100,6 +145,7 @@ async fn main() {
     let app = Router::new()
         .route( "/ws/host", get( host_ws ) )
         .route( "/ws/view", get( view_ws ) )
+        .route( "/rooms", get( rooms_json ) )
         .fallback_service( ServeDir::new( root.clone() ) )
         .with_state( rooms );
 

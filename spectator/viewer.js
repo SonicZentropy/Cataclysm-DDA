@@ -118,7 +118,8 @@ function render( frame ) {
         ).join( '' );
         messagesEl.scrollTop = messagesEl.scrollHeight;
     }
-    statusEl.textContent = `turn ${frame.turn || 0} · ${( frame.tiles || [] ).length} tiles · ${unmapped} unmapped`;
+    const when = frame.clock || `turn ${frame.turn || 0}`;
+    statusEl.textContent = `${when} · ${( frame.tiles || [] ).length} tiles · ${unmapped} unmapped`;
 }
 
 async function main() {

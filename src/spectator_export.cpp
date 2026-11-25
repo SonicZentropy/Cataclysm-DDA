@@ -5,6 +5,7 @@
 #include <string>
 
 #include "messages.h"
+#include "calendar.h"
 
 #if defined(__EMSCRIPTEN__)
 #    include <emscripten/em_asm.h>
@@ -56,7 +57,8 @@ bool enabled()
 #endif
 }
 
-void begin_frame( int columns, int rows, int center_x, int center_y, int center_z, int turn )
+void begin_frame( int columns, int rows, int center_x, int center_y, int center_z, int turn,
+                  int tile_w, int tile_h )
 {
     if( pending ) {
         end_frame();
@@ -69,8 +71,11 @@ void begin_frame( int columns, int rows, int center_x, int center_y, int center_
     frame.clear();
     frame.reserve( 16384 );
     frame = "{\"v\":1,\"turn\":" + std::to_string( turn ) +
-            ",\"w\":" + std::to_string( columns ) +
+            ",\"clock\":\"" + to_string_time_of_day( calendar::turn ) +
+            "\",\"w\":" + std::to_string( columns ) +
             ",\"h\":" + std::to_string( rows ) +
+            ",\"tileWidth\":" + std::to_string( tile_w ) +
+            ",\"tileHeight\":" + std::to_string( tile_h ) +
             ",\"cam\":{\"x\":" + std::to_string( center_x ) +
             ",\"y\":" + std::to_string( center_y ) +
             ",\"z\":" + std::to_string( center_z ) + "},\"tiles\":[";

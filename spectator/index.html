@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BOYD — live hosts</title>
+<style>
+  body { margin: 0; background: #101010; color: #ddd; font: 15px monospace; padding: 24px; }
+  h1 { font-size: 18px; font-weight: normal; color: #fff; }
+  #rooms { margin-top: 16px; }
+  .room { display: flex; gap: 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #2a2a2a; }
+  .room a { color: #9cd1ff; text-decoration: none; }
+  .room a:hover { text-decoration: underline; }
+  .meta { color: #888; }
+  .live { color: #7ee08a; }
+  .stale { color: #999; }
+  .empty { color: #888; }
+</style>
+</head>
+<body>
+<h1>BOYD — live hosts</h1>
+<div id="rooms" class="empty">loading…</div>
+<p class="meta">Rooms appear when a host opens the game with <code>?spectator=1&amp;room=&lt;name&gt;</code>.</p>
+<script>
+async function refresh() {
+  const el = document.getElementById('rooms');
+  try {
+    const rooms = await (await fetch('/rooms', { cache: 'no-store' })).json();
+    if (!rooms.length) {
+      el.className = 'empty';
+      el.textContent = 'no hosts right now';
+      return;
+    }
+    el.className = '';
+    el.innerHTML = rooms.map(r => {
+      const live = r.ageSeconds <= 10;
+      const age = r.ageSeconds === 18446744073709551615 ? 'never' : (live ? 'live' : `${r.ageSeconds}s ago`);
+      const state = live ? 'live' : 'stale';
+      return `<div class="room"><a href="/spectator/viewer.html?room=${encodeURIComponent(r.room)}">${r.room}</a>` +
+             `<span class="meta">${r.viewers} watching</span>` +
+             `<span class="${state}">${age}</span></div>`;
+    }).join('');
+  } catch (e) {
+    el.className = 'empty';
+    el.textContent = 'cannot reach relay: ' + e.message;
+  }
+}
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

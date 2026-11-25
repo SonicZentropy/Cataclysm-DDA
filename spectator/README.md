@@ -36,6 +36,7 @@ From the repository root:
 3. `spectator/relay/target/release/boyd-spectator-relay.exe . 8766`
 4. Host: `http://localhost:8766/build/index.html?spectator=1&autostart=1&room=demo`
 5. Viewer: `http://localhost:8766/spectator/viewer.html?room=demo`
+6. Live host list: `http://localhost:8766/spectator/index.html` (reads `/rooms`)
 
 Caveats that change the commands:
 - `?spectator=1` installs the JS callback that turns frame export on. There is
@@ -53,5 +54,4 @@ Caveats that change the commands:
 
 - Compress frames (tiles change little between turns) and add a drop policy
   for slow viewers; the broadcast channel already reports lag.
-- Add a room listing/index page so viewers can pick a live host.
 - Authenticate hosts so arbitrary clients cannot publish into a room.
