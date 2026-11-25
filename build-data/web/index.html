@@ -56,6 +56,7 @@
         text-align: center;
         font-family: Terminus, monospace;
         z-index: 4;
+        pointer-events: none;
       }
 
       #settings-gear {
@@ -331,6 +332,9 @@
       const spectatorParams = new URLSearchParams(location.search);
       if (spectatorParams.has("autostart")) {
         window.boydAutostart = true;
+        // The menu never renders on this path, so nothing would clear the overlay.
+        const loadingEl = document.getElementById("loading-message");
+        if (loadingEl) loadingEl.style.display = "none";
       }
       if (spectatorParams.has("spectator")) {
         // Same origin by default, so a public deployment works without a param.
