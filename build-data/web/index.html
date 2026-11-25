@@ -333,9 +333,11 @@
         window.boydAutostart = true;
       }
       if (spectatorParams.has("spectator")) {
-        const relay = spectatorParams.get("relay") || "localhost:8766";
+        // Same origin by default, so a public deployment works without a param.
+        const relay = spectatorParams.get("relay") || location.host;
         const room = spectatorParams.get("room") || "main";
-        const socket = new WebSocket(`ws://${relay}/ws/host?room=${encodeURIComponent(room)}`);
+        const wsScheme = location.protocol === "https:" ? "wss" : "ws";
+        const socket = new WebSocket(`${wsScheme}://${relay}/ws/host?room=${encodeURIComponent(room)}`);
         socket.onopen = () => {
           window.boydSpectatorFrame = json => {
             if (socket.readyState === WebSocket.OPEN) socket.send(json);

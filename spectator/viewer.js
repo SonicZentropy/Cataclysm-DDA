@@ -113,8 +113,12 @@ function render( frame ) {
     const msgs = frame.messages || [];
     if ( JSON.stringify( msgs ) !== JSON.stringify( lastMessages ) ) {
         lastMessages = msgs;
+        // Engine messages carry <color_...> markup that the canvas log does not use.
+        const clean = s => String( s || '' )
+            .replace( /<\/?color(?:_[a-z0-9_]+)?>/gi, '' )
+            .replace( /[<>&]/g, c => ( {'<':'&lt;','>':'&gt;','&':'&amp;'} )[c] );
         messagesEl.innerHTML = msgs.map( m =>
-            `<div><span class="msg-time">${String( m.time || '' ).replace( /[<>&]/g, c => ( {'<':'&lt;','>':'&gt;','&':'&amp;'} )[c] )}</span> ${String( m.text || '' ).replace( /[<>&]/g, c => ( {'<':'&lt;','>':'&gt;','&':'&amp;'} )[c] )}</div>`
+            `<div><span class="msg-time">${clean( m.time )}</span> ${clean( m.text )}</div>`
         ).join( '' );
         messagesEl.scrollTop = messagesEl.scrollHeight;
     }

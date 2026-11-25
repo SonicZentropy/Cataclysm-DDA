@@ -13,6 +13,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 use tokio::sync::broadcast;
+use tower_http::compression::CompressionLayer;
 use tower_http::services::ServeDir;
 
 struct RoomState {
@@ -147,7 +148,8 @@ async fn main() {
         .route( "/ws/view", get( view_ws ) )
         .route( "/rooms", get( rooms_json ) )
         .fallback_service( ServeDir::new( root.clone() ) )
-        .with_state( rooms );
+        .with_state( rooms )
+        .layer( CompressionLayer::new() );
 
     let listener = tokio::net::TcpListener::bind( ( "0.0.0.0", port ) )
         .await
