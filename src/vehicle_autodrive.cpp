@@ -787,8 +787,8 @@ bool vehicle::autodrive_controller::check_drivable( map &here, const tripoint_bu
         return false;
     }
 
-        // Zen - REMOVE wheel damage this is awful
-    // // don't drive over junk which could damage our wheels, the player must always manually do that.
+    // Zen - REMOVE wheel damage this is awful
+    // don't drive over junk which could damage our wheels, the player must always manually do that.
     // if( here.has_items( pt ) ) {
     //     return false;
     // }

@@ -3180,5 +3180,10 @@
     "id": "EFFECT_LUA_ON_REMOVED",
     "type": "json_flag",
     "//": "Allows an effect type to trigger the bounded Lua hook after it is removed."
+  },
+  {
+        "id": "BONE_WOUND",
+    "type": "json_flag",
+    "info": "An injury to a bone"
   }
 ]

@@ -347,6 +347,7 @@ void monmove()
     g->cleanup_dead();
     map &m = get_map();
     avatar &u = get_avatar();
+    const bool moving_vehicles = m.has_moving_vehicles();
 
     const bool has_monster_do_turn =
         cata::lua_platform::has_native_hook( "on_monster_do_turn" );
@@ -408,7 +409,7 @@ void monmove()
             // Controlled critters don't make their own plans
             if( !critter.has_effect( effect_controlled ) ) {
                 // Formulate a path to follow
-                critter.plan();
+                critter.plan( moving_vehicles );
             } else {
                 critter.set_moves( 0 );
                 break;

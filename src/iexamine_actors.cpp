@@ -67,6 +67,11 @@ void appliance_convert_examine_actor::call( Character &you, const tripoint_bub_m
     if( !query_yn( _( "Connect %s to grid?" ), item::nname( appliance_item ) ) ) {
         return;
     }
+
+    if( !g->examine_ter_furn_faction_anger_check( examp ) ) {
+        return;
+    }
+
     map &here = get_map();
     if( furn_set ) {
         here.furn_set( examp, *furn_set );
@@ -212,6 +217,9 @@ void cardreader_examine_actor::call( Character &you, const tripoint_bub_ms &exam
     std::vector<item_location> cards = get_cards( you, examp );
 
     if( !cards.empty() && query_yn( _( query_msg ) ) ) {
+        if( !g->examine_ter_furn_faction_anger_check( examp ) ) {
+            return;
+        }
         you.mod_moves( -to_moves<int>( 1_seconds ) );
         open = apply( examp );
         for( monster &critter : g->all_monsters() ) {
@@ -298,6 +306,9 @@ void eoc_examine_actor::call( Character &you, const tripoint_bub_ms &examp ) con
 {
     map &here = get_map();
 
+    if( !g->examine_ter_furn_faction_anger_check( examp ) ) {
+        return;
+    }
     dialogue d( get_talker_for( you ), nullptr );
     d.set_value( "this", here.furn( examp ).id().str() );
     d.set_value( "pos", here.get_abs( examp ) );
@@ -384,6 +395,11 @@ void mortar_examine_actor::call( Character &you, const tripoint_bub_ms &examp ) 
         add_msg( _( "Target is too close." ) );
         return;
     }
+
+    if( !g->examine_ter_furn_faction_anger_check( examp ) ) {
+        return;
+    }
+
     time_duration aim_dur = aim_duration.evaluate( d );
     you.assign_activity( ACT_MORTAR_AIMING, to_moves<int>( aim_dur ) );
 

@@ -3785,7 +3785,7 @@ static void import_folower()
         cata::lua_platform::dispatch_native_npc_spawn(
             *temp, "debug_import" );
     } catch( const std::exception &err ) {
-        debugmsg( _( "Failed to read NPC: %s" ), err.what() );
+        debugmsg( "Failed to read NPC: %s", err.what() );
     }
 }
 
@@ -4073,7 +4073,7 @@ static void vehicle_export()
             popup( _( "Written: %s .\n Please format the exported file for readability." ),
                    veh_path.get_unrelative_path().string() );
         } catch( const std::exception &err ) {
-            debugmsg( _( "Failed to export vehicle: %s" ), err.what() );
+            debugmsg( "Failed to export vehicle: %s", err.what() );
         }
         return;
     }

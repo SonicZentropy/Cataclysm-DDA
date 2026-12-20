@@ -90,6 +90,7 @@ class dimension_world
         void finalize();
         static void finalize_all();
         static void reset();
+        static const std::vector<dimension_world> &get_all();
         static void load_dimensions( const JsonObject &jo, const std::string &src );
 };
 
