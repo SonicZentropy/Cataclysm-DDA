@@ -86,6 +86,10 @@ struct wound_type_progress_timer {
 
     time_duration evaluate_time() const;
     std::string get_message() const;
+    // BOYD: runtime timer registration for Lua-registered wound types (upstream replaced the
+    // old healing_time pair with timer definitions loaded from JSON).
+    static bool register_timer( const wound_type_progress_timer &timer );
+    static void unregister_timer( const wound_type_progress_timer_id &id );
     bool has_flag( flag_id fl ) const {
         return flags.count( fl ) > 0;
     };

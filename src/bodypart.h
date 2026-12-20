@@ -229,6 +229,9 @@ struct body_part_type {
 
     public:
         bodypart_str_id id;
+        // BOYD: legacy "string id" (upstream removed it in the bodypart rework); the Lua
+        // platform still exposes it and it was always "BP_NULL" after loading.
+        std::string legacy_id = "BP_NULL";
         // "Parent" of this part for damage purposes - main parts are their own "parents"
         bodypart_str_id main_part;
         // "Parent" of this part for connectedness - should be next part towards head.

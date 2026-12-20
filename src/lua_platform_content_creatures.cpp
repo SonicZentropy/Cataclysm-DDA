@@ -4249,10 +4249,19 @@ bool creatures_content_transaction::apply_phase( const creatures_content_apply_p
                 native.pain_ = { static_cast<int>( source.pain_min ),
                                  static_cast<int>( source.pain_max )
                                };
-                native.healing_time_ = {
+                // BOYD: upstream replaced wound_type::healing_time_ with progress timers; the Lua API
+                // still takes healing_min_turns/healing_max_turns, so build the equivalent main
+                // natural-healing progress timer for this wound type.
+                wound_type_progress_timer healing_timer;
+                healing_timer.id = id.str() + "_lua_main_timer";
+                healing_timer.time = {
                     time_duration::from_turns( static_cast<int>( source.healing_min_turns ) ),
                     time_duration::from_turns( static_cast<int>( source.healing_max_turns ) )
                 };
+                healing_timer.flags = { flag_id( "MAIN_TIMER" ), flag_id( "NATURAL_HEALING" ) };
+                wound_type_progress_timer::unregister_timer( healing_timer.id );
+                wound_type_progress_timer::register_timer( healing_timer );
+                native.progress_timer = { healing_timer.id };
                 native.damage_required = { static_cast<int>( source.damage_min ),
                                            static_cast<int>( source.damage_max )
                                          };
@@ -5472,6 +5481,9 @@ void creatures_content_transaction::rollback_phase( const creatures_content_roll
             break;
         }
         case creatures_content_rollback_phase::wound_type:
+            for( const auto &undo_entry : pimpl_->wound_type_undo ) {
+                wound_type_progress_timer::unregister_timer( undo_entry.first.str() + "_lua_main_timer" );
+            }
             if( !pimpl_->wound_type_undo.empty() ) {
                 pimpl_->wound_fix_links_dirty = true;
             }

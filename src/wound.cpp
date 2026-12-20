@@ -41,6 +41,16 @@ static const wound_timer_flag_id json_flag_CLEANED( "CLEANED" );
 
 static std::map<wound_type_progress_timer_id, wound_type_progress_timer> wound_timers_all;
 
+bool wound_type_progress_timer::register_timer( const wound_type_progress_timer &timer )
+{
+    return wound_timers_all.emplace( timer.id, timer ).second;
+}
+
+void wound_type_progress_timer::unregister_timer( const wound_type_progress_timer_id &id )
+{
+    wound_timers_all.erase( id );
+}
+
 void wound_type::load( const JsonObject &jo, const std::string_view & )
 {
     name_.make_plural();
