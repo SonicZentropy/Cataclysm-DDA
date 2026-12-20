@@ -75,6 +75,15 @@ std::optional<std::string> gpu_backend_hint( const std::string &option_value, bo
 // recovery/pause/resize is queued or the buffer bind failed, so the caller can
 // keep the clear request armed for a later frame.
 bool clear_sdl_window();
+// BOYD: while rendering is blocked by an activity/sleep (#89655), keep showing
+// the old terrain viewport instead of a blank/stale screen. Once a frame has
+// been captured with capture_terrain_viewport(), draw_cached_terrain_viewport()
+// blits that copy back (cheap, no tile redraw) and returns true.
+bool draw_cached_terrain_viewport();
+// Capture the terrain viewport area from the current display buffer frame.
+void capture_terrain_viewport();
+// Drop the cached terrain viewport (next blocked frame re-captures it).
+void clear_cached_terrain_viewport();
 // Returns the main game window. Needed by text input wrappers and other
 // SDL APIs that require an explicit window parameter.
 SDL_Window *get_sdl_window();

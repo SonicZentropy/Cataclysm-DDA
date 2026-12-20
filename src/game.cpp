@@ -3392,11 +3392,33 @@ bool game::has_blink_curses()
 
 void game::draw( ui_adaptor &ui )
 {
+#if defined(TILES)
+    bool capture_viewport_after_draw = false;
+#endif
     if( u.activity_limits_rendering() ) {
+        // BOYD: upstream (#89655) just stops drawing the viewport here, leaving the
+        // player on a blank/stale screen. Keep showing the old viewport instead:
+        // blit the viewport cached when rendering got limited (the expensive tile
+        // render is skipped). The first blocked frame is drawn normally once so
+        // the cache captures a clean viewport.
+#if defined(TILES)
+        if( draw_cached_terrain_viewport() ) {
+            // We still want to draw the sidebar, so the player can see the time of day and be sure the game hasn't gotten stuck.
+            // There is no measurable performance impact for drawing it, so it's free!
+            draw_panels( true );
+            return;
+        }
+        capture_viewport_after_draw = true;
+#else
         // We still want to draw the sidebar, so the player can see the time of day and be sure the game hasn't gotten stuck.
         // There is no measurable performance impact for drawing it, so it's free!
         draw_panels( true );
         return;
+#endif
+    } else {
+#if defined(TILES)
+        clear_cached_terrain_viewport();
+#endif
     }
     map &here = get_map();
 
@@ -3437,6 +3459,11 @@ void game::draw( ui_adaptor &ui )
     wnoutrefresh( w_terrain );
 
     draw_panels( true );
+#if defined(TILES)
+    if( capture_viewport_after_draw ) {
+        capture_terrain_viewport();
+    }
+#endif
 
     // Ensure that the cursor lands on the character when everything is drawn.
     // This allows screen readers to describe the area around the player, making it

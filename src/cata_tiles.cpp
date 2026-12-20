@@ -611,8 +611,10 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
                        color_block_overlay_container &color_blocks )
 {
     display_buffer_draw_scope draw_scope;
-    if( display_buffer_scope_is_invalid() || !g ||
-        get_player_character().activity_limits_rendering() ) {
+    // BOYD: the terrain render is skipped in game::draw() while rendering is
+    // limited (#89655), not here: that first blocked frame is drawn once so the
+    // viewport cache keeps the old viewport instead of a blank/stale screen.
+    if( display_buffer_scope_is_invalid() || !g ) {
         return;
     }
 

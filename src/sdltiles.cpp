@@ -150,6 +150,11 @@ static SDL_Window_Ptr window;
 static SDL_Renderer_Ptr renderer;
 static Uint32 pixel_format = SDL_PIXELFORMAT_UNKNOWN;
 static SDL_Texture_Ptr display_buffer;
+// BOYD: terrain viewport kept on screen while activity_limits_rendering() blocks
+// the normal terrain redraw (see draw_cached_terrain_viewport()).
+static SDL_Texture_Ptr cached_terrain_viewport;
+static SDL_Rect cached_terrain_viewport_rect = { 0, 0, 0, 0 };
+static uint64_t cached_terrain_viewport_generation = 0;
 static GeometryRenderer_Ptr geometry;
 // reused across curses text passes; always flushed before a pass returns
 static text_batch curses_text_batch;
@@ -379,6 +384,7 @@ static bool SetupRenderTarget()
         }
     }
     display_buffer = std::move( staged );
+    clear_cached_terrain_viewport();
     return true;
 }
 
@@ -770,6 +776,7 @@ static void WinCreate()
                            "Failed to initialize display buffer under accelerated rendering, falling back to software rendering.";
             software_renderer = true;
             display_buffer.reset();
+            clear_cached_terrain_viewport();
             renderer.reset();
             // The poisoned accelerated renderer is destroyed; clear the latch
             // SetupRenderTarget raised so the software fallback is not pre-refused.
@@ -840,6 +847,7 @@ static void WinDestroy()
     reset_shared_lightmap();
     shared_lightmap.reset();
     shared_variant_pass.reset();
+    clear_cached_terrain_viewport();
     display_buffer.reset();
     renderer.reset();
     ::window.reset();
@@ -1506,6 +1514,84 @@ void clear_window_area( const catacurses::window &win_ )
     cata_cursesport::WINDOW *const win = win_.get<cata_cursesport::WINDOW>();
     geometry->rect( renderer, point( win->pos.x * fontwidth, win->pos.y * fontheight ),
                     win->width * fontwidth, win->height * fontheight, color_as_sdl( catacurses::black ) );
+}
+
+// BOYD: keep showing the old viewport while rendering is limited (#89655):
+// capture the terrain area once from a clean frame, then blit it back every
+// blocked frame so the viewport stays visible while transient UI drawn over it
+// clears normally.
+void clear_cached_terrain_viewport()
+{
+    cached_terrain_viewport.reset();
+    cached_terrain_viewport_rect = { 0, 0, 0, 0 };
+    cached_terrain_viewport_generation = 0;
+}
+
+static bool terrain_viewport_rect( SDL_Rect &rect )
+{
+    if( g == nullptr || !g->w_terrain || font == nullptr ) {
+        return false;
+    }
+    cata_cursesport::WINDOW *const win = g->w_terrain.get<cata_cursesport::WINDOW>();
+    if( win == nullptr ) {
+        return false;
+    }
+    const point buffer_dims = compute_display_buffer_dims();
+    const int x = win->pos.x * fontwidth;
+    const int y = win->pos.y * fontheight;
+    const int w = TERRAIN_WINDOW_TERM_WIDTH * font->width;
+    const int h = TERRAIN_WINDOW_TERM_HEIGHT * font->height;
+    rect.x = std::max( 0, x );
+    rect.y = std::max( 0, y );
+    rect.w = std::min( x + w, buffer_dims.x ) - rect.x;
+    rect.h = std::min( y + h, buffer_dims.y ) - rect.y;
+    return rect.w > 0 && rect.h > 0;
+}
+
+bool draw_cached_terrain_viewport()
+{
+    display_buffer_draw_scope draw_scope;
+    if( !draw_scope.should_draw() || !display_buffer ) {
+        return false;
+    }
+    SDL_Rect rect;
+    if( !terrain_viewport_rect( rect ) || !cached_terrain_viewport ||
+        cached_terrain_viewport_generation != renderer_resource_generation() ||
+        cached_terrain_viewport_rect.x != rect.x || cached_terrain_viewport_rect.y != rect.y ||
+        cached_terrain_viewport_rect.w != rect.w || cached_terrain_viewport_rect.h != rect.h ) {
+        return false;
+    }
+    RenderCopy( renderer, cached_terrain_viewport, nullptr, &rect );
+    return true;
+}
+
+void capture_terrain_viewport()
+{
+    display_buffer_draw_scope draw_scope;
+    if( !draw_scope.should_draw() || !display_buffer ) {
+        return;
+    }
+    SDL_Rect rect;
+    if( !terrain_viewport_rect( rect ) ) {
+        return;
+    }
+    clear_cached_terrain_viewport();
+    if( GetRenderTarget( renderer ) != display_buffer.get() ) {
+        return;
+    }
+    SDL_Surface *const raw = SDL_RenderReadPixels( renderer.get(), &rect );
+    if( raw == nullptr ) {
+        return;
+    }
+    SDL_Surface_Ptr surface( raw );
+    SDL_Texture_Ptr captured = CreateTextureFromSurface( renderer, surface );
+    if( !captured ) {
+        return;
+    }
+    SetTextureBlendMode( captured, SDL_BLENDMODE_NONE );
+    cached_terrain_viewport = std::move( captured );
+    cached_terrain_viewport_rect = rect;
+    cached_terrain_viewport_generation = renderer_resource_generation();
 }
 
 // Shared variant_pass pointer for the pass-aware target binds, or null when
