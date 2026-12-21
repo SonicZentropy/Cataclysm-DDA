@@ -369,7 +369,17 @@ void vehicle::init_state( map &placed_on, int init_veh_fuel, veh_spawn_status in
     // More realistically it should be -5 days old
     last_update = calendar::turn_zero;
 
-    if( get_option<bool>( "OVERRIDE_VEHICLE_INIT_STATE" ) ) {
+    // Hand carts and trash cans are not cars; mods that disable every vehicle
+    // spawn (OVERRIDE_VEHICLE_INIT_STATE / VEHICLE_STATUS_AT_SPAWN) should not
+    // turn the mapgen-authored ones into broken wrecks.
+    static const std::set<vproto_id> exempt_from_init_override_types = {
+        vproto_id( "rolling_trash_can" ),
+        vproto_id( "shopping_cart" ),
+        vproto_id( "grocery_cart" ),
+    };
+    const bool exempt_from_init_override =
+        exempt_from_init_override_types.count( type ) > 0;
+    if( get_option<bool>( "OVERRIDE_VEHICLE_INIT_STATE" ) && !exempt_from_init_override ) {
         if( !force_status ) {
             init_veh_status = static_cast<veh_spawn_status>( get_option<int>( "VEHICLE_STATUS_AT_SPAWN" ) );
         }
