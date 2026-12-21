@@ -798,7 +798,15 @@ void load_static_game_data( const cli_opts &cli )
         if( cli.check_mods ) {
             init_colors();
             const std::vector<mod_id> mods( cli.opts.begin(), cli.opts.end() );
-            exit( g->check_mod_data( mods ) && !debug_has_error_been_observed() ? 0 : 1 );
+            const int exit_status = g->check_mod_data( mods ) &&
+                                    !debug_has_error_been_observed() ? 0 : 1;
+            // Tear down the game while function-local statics used by its
+            // destructor (Lua runtime registries, tileset caches, etc.) are
+            // still alive.  Global `g` is constructed before those statics,
+            // so its atexit destructor would otherwise run after they are gone.
+            deinitDebug();
+            g.reset();
+            exit( exit_status );
         }
     } catch( const std::exception &err ) {
         debugmsg( "%s", err.what() );
