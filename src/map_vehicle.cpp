@@ -846,12 +846,18 @@ float map::vehicle_vehicle_collision( vehicle &veh, vehicle &veh2,
     point_rel_ms epicenter2;
 
     float dmg;
+    float speed1_before = 0.0f;
+    float speed2_before = 0.0f;
+    float speed1_after = 0.0f;
+    float speed2_after = 0.0f;
     // Vertical collisions will be simpler for a while (1D)
     if( !vertical ) {
         // For reference, a cargo truck weighs ~25300, a bicycle 690,
         //  and 38mph is 3800 'velocity'
         rl_vec2d velo_veh1 = veh.velo_vec();
         rl_vec2d velo_veh2 = veh2.velo_vec();
+        speed1_before = velo_veh1.magnitude() / 100.0f;
+        speed2_before = velo_veh2.magnitude() / 100.0f;
         const float m1 = to_kilogram( veh.total_mass( *this ) );
         const float m2 = to_kilogram( veh2.total_mass( *this ) );
         //Energy of vehicle1 and vehicle2 before collision
@@ -898,21 +904,15 @@ float map::vehicle_vehicle_collision( vehicle &veh, vehicle &veh2,
         rl_vec2d final1 = collision_axis_y * vel1_y_a + collision_axis_x * vel1_x_a;
         rl_vec2d final2 = collision_axis_y * vel2_y_a + collision_axis_x * vel2_x_a;
 
-        veh.move.init( point_rel_ms( final1.as_point() ) );
-        if( final1.dot_product( veh.face_vec() ) < 0 ) {
-            // Car is being pushed backwards. Make it move backwards
-            veh.velocity = -final1.magnitude();
-        } else {
-            veh.velocity = final1.magnitude();
+        // A vehicle moves along `move` times the sign of `velocity`. A vehicle that is pushed
+        // backwards gets a negative speed, so `move` points against its new velocity.
+        for( auto [v, vel] : { std::pair{ &veh, final1 }, std::pair{ &veh2, final2 } } ) {
+            const auto backwards = vel.dot_product( v->face_vec() ) < 0;
+            v->move.init( point_rel_ms( ( backwards ? vel * -1.0f : vel ).as_point() ) );
+            v->velocity = backwards ? -vel.magnitude() : vel.magnitude();
         }
-
-        veh2.move.init( point_rel_ms( final2.as_point() ) );
-        if( final2.dot_product( veh2.face_vec() ) < 0 ) {
-            // Car is being pushed backwards. Make it move backwards
-            veh2.velocity = -final2.magnitude();
-        } else {
-            veh2.velocity = final2.magnitude();
-        }
+        speed1_after = final1.magnitude() / 100.0f;
+        speed2_after = final2.magnitude() / 100.0f;
 
         //give veh2 the initiative to proceed next before veh1
         float avg_of_turn = ( veh2.of_turn + veh.of_turn ) / 2.0f;
@@ -987,11 +987,13 @@ float map::vehicle_vehicle_collision( vehicle &veh, vehicle &veh2,
         veh2.damage_all( *this, dmg2_part / 2, dmg2_part, damage_bash, epicenter2 );
     }
 
-    if( dmg_veh1 > 800 ) {
+    // Skid when the collision changes the speed of a vehicle by more than 5.3 m/s, the old limit of
+    // 800 damage for a 1500 kg car. A heavy vehicle that hits a light one keeps its course.
+    constexpr auto skid_delta_v_mps = 5.3f;
+    if( dmg_veh1 > 0 && std::fabs( speed1_before - speed1_after ) > skid_delta_v_mps ) {
         veh.skidding = true;
     }
-
-    if( dmg_veh2 > 800 ) {
+    if( dmg_veh2 > 0 && std::fabs( speed2_before - speed2_after ) > skid_delta_v_mps ) {
         veh2.skidding = true;
     }
 

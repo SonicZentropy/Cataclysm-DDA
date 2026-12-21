@@ -596,6 +596,7 @@ void map::bash_ter_furn( const tripoint_bub_ms &p, bash_params &params, bool rep
                 supported = true;
             }
         }
+        params.resistance = std::max( params.resistance, bash->hp( supported, blocked ) );
         // Semi-persistant map damage. Increment by one for each bash over smin
         // Gradually makes hard bashes easier
         int damage = get_map_damage( tripoint_bub_ms( p ) );

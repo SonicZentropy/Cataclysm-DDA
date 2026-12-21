@@ -5126,7 +5126,9 @@ units::power vehicle::static_drag( bool actual ) const
         }
     }
 
-    return extra_drag + ( actual && !engine_on && !is_actively_towed ? -1500_W : 0_W );
+    // Locked wheels on asphalt slow a vehicle by about 0.7 g (687 cm/s each second).
+    constexpr auto brake_hold_drag = -687_W;
+    return extra_drag + ( actual && !engine_on && !is_actively_towed ? brake_hold_drag : 0_W );
 }
 
 float vehicle::strain( map &here ) const

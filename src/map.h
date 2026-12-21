@@ -201,6 +201,9 @@ struct bash_params {
      * have a roof either.
     */
     bool bashing_from_above = false;
+    // Effective bash strength (hp) of the terrain or furniture that was hit, after blocked and
+    // supported strengths. 0 when no furniture or terrain was bashed.
+    int resistance = 0;
 };
 
 /** Draw parameters used by map::drawsq() and similar methods. */
