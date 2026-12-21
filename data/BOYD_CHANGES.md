@@ -123,6 +123,8 @@ pass.
 - Opt-in AI/map profiler (`AI_PROFILE_TIMERS`) writes per-hour timings to `config/debug.log`
 - Bounded `creature_tracker::find_reachable` scans + `PARROT_AT_DANGER` cooldown/data cooldowns - this was the single worst offender
 - Moving-vehicle targets cached once per turn instead of once per monster
+- NPC pathfinding remembers a failed destination for 5 turns instead of re-running A* every tick
+- Sleeping with the eyes closed keeps the old viewport on screen instead of a blank/stale one; only the sidebar redraws (upstream #89655 reworked)
 - Seen cache no longer rebuilt every turn from field intensity changes
 - Avatar field-of-view not rebuilt while a long activity runs (`LAZY_ACTIVITY_FOV`)
 - Lightmap only invalidated when the quantized natural light level actually changes
