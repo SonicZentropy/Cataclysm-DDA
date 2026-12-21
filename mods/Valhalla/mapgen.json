@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": ["pagan_cult_mod_enter"],
+    "om_terrain": "pagan_cult_mod_enter",
     "weight": 100,
     "object": {
       "faction_owner": [{ "id": "valhallists", "x": [0, 23], "y": [0, 23] }],
@@ -50,7 +50,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": ["pagan_cult_mod_right_corner"],
+    "om_terrain": "pagan_cult_mod_right_corner",
     "weight": 100,
     "object": {
       "faction_owner": [{ "id": "valhallists", "x": [0, 23], "y": [0, 23] }],
@@ -94,7 +94,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": ["pagan_cult_mod_left_corner"],
+    "om_terrain": "pagan_cult_mod_left_corner",
     "weight": 100,
     "object": {
       "faction_owner": [{ "id": "valhallists", "x": [0, 23], "y": [0, 23] }],
@@ -133,7 +133,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": ["pagan_cult_mod_right_corner_up"],
+    "om_terrain": "pagan_cult_mod_right_corner_up",
     "weight": 100,
     "object": {
       "faction_owner": [{ "id": "valhallists", "x": [0, 23], "y": [0, 23] }],
@@ -172,7 +172,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": ["pagan_cult_mod_left_corner_up"],
+    "om_terrain": "pagan_cult_mod_left_corner_up",
     "weight": 100,
     "object": {
       "faction_owner": [{ "id": "valhallists", "x": [0, 23], "y": [0, 23] }],
@@ -276,7 +276,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": ["pagan_cult_mod_long_wall"],
+    "om_terrain": "pagan_cult_mod_long_wall",
     "//": "Garage",
     "weight": 100,
     "object": {
@@ -337,7 +337,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": ["pagan_cult_mod_long_wall"],
+    "om_terrain": "pagan_cult_mod_long_wall",
     "//": "garden",
     "weight": 70,
     "object": {
@@ -383,7 +383,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": ["pagan_cult_mod_longhouse"],
+    "om_terrain": "pagan_cult_mod_longhouse",
     "weight": 100,
     "object": {
       "faction_owner": [{ "id": "valhallists", "x": [0, 23], "y": [0, 23] }],
@@ -430,7 +430,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": ["pagan_cult_mod_henge"],
+    "om_terrain": "pagan_cult_mod_henge",
     "weight": 100,
     "object": {
       "faction_owner": [{ "id": "valhallists", "x": [0, 23], "y": [0, 23] }],

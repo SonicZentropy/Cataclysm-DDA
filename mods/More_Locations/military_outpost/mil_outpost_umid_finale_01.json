@@ -1,6 +1,6 @@
 [{
 	"type": "mapgen",
-	"om_terrain": ["mil_outpost_umid_finale"],
+	"om_terrain": "mil_outpost_umid_finale",
 	"//": "underground middle",
 	"weight": 250,
 	"object": {

@@ -62,7 +62,7 @@
         ]
       }
     },
-    "om_terrain": [ "flesh_cavern_entrance" ],
+    "om_terrain": "flesh_cavern_entrance",
     "type": "mapgen",
     "weight": 1000
   },
@@ -102,7 +102,7 @@
         ".": [ "t_rock", [ "t_secro_rock_wall_flesh", 2 ] ]
       }
     },
-    "om_terrain": [ "flesh_cavern_bot" ],
+    "om_terrain": "flesh_cavern_bot",
     "type": "mapgen",
     "weight": 1000
   },
@@ -142,7 +142,7 @@
         ".": [ "t_rock", [ "t_secro_rock_wall_flesh", 2 ] ]
       }
     },
-    "om_terrain": [ "flesh_cavern_bot" ],
+    "om_terrain": "flesh_cavern_bot",
     "type": "mapgen",
     "weight": 1000
   },
@@ -188,7 +188,7 @@
       "furniture": { "u": [ [ "f_null", 3 ], "f_secro_flesh_core" ] },
       "monster": { "O": { "monster": "mon_sflesh_flesh_weak" } }
     },
-    "om_terrain": [ "flesh_cavern_boss" ],
+    "om_terrain": "flesh_cavern_boss",
     "type": "mapgen",
     "weight": 1000
   }

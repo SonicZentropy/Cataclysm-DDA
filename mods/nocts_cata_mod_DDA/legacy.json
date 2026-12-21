@@ -1254,7 +1254,7 @@
   },
   {
 	"type": "mapgen",
-    "om_terrain": [ "b_field" ],
+    "om_terrain": "b_field",
     "weight": 1000,
     "object": {
       "rows": [

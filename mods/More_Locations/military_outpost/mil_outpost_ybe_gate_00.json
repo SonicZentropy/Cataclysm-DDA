@@ -1,6 +1,6 @@
 [{
 	"type": "mapgen",
-	"om_terrain": ["mil_outpost_ybe_gate"],
+	"om_terrain": "mil_outpost_ybe_gate",
 	"//": "yard bottom edge gate",
 	"weight": 0,
 	"object": {

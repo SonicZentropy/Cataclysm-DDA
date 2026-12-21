@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "Plain_Slaughter" ],
+    "om_terrain": "Plain_Slaughter",
     "weight": 1000,
     "object": {
       "rows": [
@@ -53,7 +53,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Plain_Slaughter" ],
+    "om_terrain": "Plain_Slaughter",
     "weight": 500,
     "object": {
       "rows": [

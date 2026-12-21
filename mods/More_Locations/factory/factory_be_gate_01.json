@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "factory_be_gate" ],
+    "om_terrain": "factory_be_gate",
     "//": "bottom edge gate",
     "weight": 250,
     "object": {

@@ -1,6 +1,6 @@
 [{
 	"type": "mapgen",
-	"om_terrain": ["mil_outpost_ubrc"],
+	"om_terrain": "mil_outpost_ubrc",
 	"//": "underground bottom right corner",
 	"weight": 250,
 	"object": {

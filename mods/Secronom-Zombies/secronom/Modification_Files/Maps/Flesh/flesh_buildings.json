@@ -172,7 +172,7 @@
   {
     "//": "Mil surplus",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 150,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -229,7 +229,7 @@
   {
     "//": "Mil surplus",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 150,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -367,7 +367,7 @@
   {
     "//": "Gym",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 500,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -438,7 +438,7 @@
   {
     "//": "Gym",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 500,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -517,7 +517,7 @@
   {
     "//": "Doctor's Office",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -579,7 +579,7 @@
   {
     "//": "Doctor's Office",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -632,7 +632,7 @@
   {
     "//": "Doctor's Office",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_dirt_flesh",
@@ -718,7 +718,7 @@
   {
     "//": "Pharmacy",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -799,7 +799,7 @@
   {
     "//": "Pharmacy",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -889,7 +889,7 @@
   {
     "//": "Butcher Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 350,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -983,7 +983,7 @@
     "//": "Butcher Shop",
     "type": "mapgen",
     "weight": 350,
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "object": {
       "fill_ter": "t_secro_floor_flesh",
       "rows": [
@@ -1073,7 +1073,7 @@
     "//": "Butcher Shop",
     "type": "mapgen",
     "weight": 350,
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "object": {
       "fill_ter": "t_secro_floor_flesh",
       "rows": [
@@ -1153,7 +1153,7 @@
   {
     "//": "Grocery Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 750,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -1277,7 +1277,7 @@
   {
     "//": "Grocery Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 750,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -1351,7 +1351,7 @@
   {
     "//": "Hardware Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 375,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -1428,7 +1428,7 @@
   {
     "//": "Hardware Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 375,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -1530,7 +1530,7 @@
   {
     "//": "Hardware Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 375,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -1616,7 +1616,7 @@
   {
     "//": "Hardware Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 375,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -1706,7 +1706,7 @@
   {
     "//": "Electronics Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 325,
     "object": {
       "fill_ter": "t_secro_linoleum_gray_flesh",
@@ -1810,7 +1810,7 @@
   {
     "//": "Electronics Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 325,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -1895,7 +1895,7 @@
   {
     "//": "Gun Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 125,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -2008,7 +2008,7 @@
   {
     "//": "Gun Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 125,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -2086,7 +2086,7 @@
   {
     "//": "Gun Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 125,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -2273,7 +2273,7 @@
   {
     "//": "Liquor Shop",
     "type": "mapgen",
-    "om_terrain": [ "s_shop_flesh" ],
+    "om_terrain": "s_shop_flesh",
     "weight": 525,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -2352,7 +2352,7 @@
   {
     "//": "Church",
     "type": "mapgen",
-    "om_terrain": [ "s_park_flesh" ],
+    "om_terrain": "s_park_flesh",
     "weight": 500,
     "object": {
       "fill_ter": "t_secro_dirt_flesh",
@@ -2414,7 +2414,7 @@
   {
     "//": "Church",
     "type": "mapgen",
-    "om_terrain": [ "s_park_flesh" ],
+    "om_terrain": "s_park_flesh",
     "weight": 500,
     "object": {
       "fill_ter": "t_secro_dirt_flesh",
@@ -2492,7 +2492,7 @@
   {
     "//": "house mapgens of 4 to 19 from vanilla.",
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -2620,7 +2620,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -2730,7 +2730,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -2852,7 +2852,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -2975,7 +2975,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -3080,7 +3080,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -3195,7 +3195,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -3304,7 +3304,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -3414,7 +3414,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -3534,7 +3534,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -3659,7 +3659,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -3789,7 +3789,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -3921,7 +3921,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -4038,7 +4038,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -4157,7 +4157,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -4293,7 +4293,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "s_house_flesh" ],
+    "om_terrain": "s_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -4415,7 +4415,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_rd_updown_flesh" ],
+    "om_terrain": "secro_rd_updown_flesh",
     "weight": 100,
     "object": {
       "fill_ter": "t_secro_dirt_flesh",
@@ -4464,7 +4464,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_rd_leftright_flesh" ],
+    "om_terrain": "secro_rd_leftright_flesh",
     "weight": 100,
     "object": {
       "fill_ter": "t_secro_dirt_flesh",
@@ -4513,7 +4513,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_rd_4d_flesh" ],
+    "om_terrain": "secro_rd_4d_flesh",
     "weight": 100,
     "object": {
       "fill_ter": "t_secro_dirt_flesh",
@@ -4562,7 +4562,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_flesh_city_core" ],
+    "om_terrain": "secro_flesh_city_core",
     "weight": 100,
     "object": {
       "fill_ter": "t_secro_dirt_flesh",

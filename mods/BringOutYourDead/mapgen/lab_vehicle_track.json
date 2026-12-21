@@ -2,7 +2,7 @@
   {
     "//": "Aftershock - vehicle testing",
     "type": "mapgen",
-    "om_terrain": [ "lab_1side" ],
+    "om_terrain": "lab_1side",
     "weight": 100,
     "object": {
       "fill_ter": "t_thconc_floor",

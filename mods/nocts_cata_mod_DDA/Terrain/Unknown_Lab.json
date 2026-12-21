@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_1" ],
+    "om_terrain": "Unknown_Lab_1",
     "weight": 1000,
     "object": {
       "rows": [
@@ -73,7 +73,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_2" ],
+    "om_terrain": "Unknown_Lab_2",
     "weight": 1000,
     "object": {
       "rows": [
@@ -132,7 +132,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_3" ],
+    "om_terrain": "Unknown_Lab_3",
     "weight": 1000,
     "object": {
       "rows": [
@@ -248,7 +248,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_4" ],
+    "om_terrain": "Unknown_Lab_4",
     "weight": 1000,
     "object": {
       "rows": [
@@ -314,7 +314,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_b1" ],
+    "om_terrain": "Unknown_Lab_b1",
     "weight": 1000,
     "object": {
       "fill_ter": "t_soil",
@@ -414,7 +414,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_b2" ],
+    "om_terrain": "Unknown_Lab_b2",
     "weight": 1000,
     "object": {
       "fill_ter": "t_soil",
@@ -530,7 +530,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_b3" ],
+    "om_terrain": "Unknown_Lab_b3",
     "weight": 1000,
     "object": {
       "fill_ter": "t_soil",
@@ -638,7 +638,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_b4" ],
+    "om_terrain": "Unknown_Lab_b4",
     "weight": 1000,
     "object": {
       "fill_ter": "t_soil",
@@ -741,7 +741,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_roof_1" ],
+    "om_terrain": "Unknown_Lab_roof_1",
     "weight": 1000,
     "object": {
       "fill_ter": "t_open_air",
@@ -776,7 +776,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_roof_3" ],
+    "om_terrain": "Unknown_Lab_roof_3",
     "weight": 1000,
     "object": {
       "fill_ter": "t_open_air",
@@ -829,7 +829,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "Unknown_Lab_roof_4" ],
+    "om_terrain": "Unknown_Lab_roof_4",
     "weight": 1000,
     "object": {
       "fill_ter": "t_open_air",

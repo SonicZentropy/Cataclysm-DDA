@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "surv_camp" ],
+    "om_terrain": "surv_camp",
     "weight": 1000,
     "object": {
       "//": "Can make all the meat jerky you want!",

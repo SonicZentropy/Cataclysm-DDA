@@ -1,6 +1,6 @@
 [{
 	"type": "mapgen",
-	"om_terrain": ["mil_outpost_2tlc"],
+	"om_terrain": "mil_outpost_2tlc",
 	"//": "second floor top left corner",
 	"weight": 0,
 	"object": {

@@ -2,7 +2,7 @@
   {
     "//": "Let's pick some mapgens to infest with our gorey version of it! They're rarer, tho.",
     "type": "mapgen",
-    "om_terrain": [ "secro_house_flesh" ],
+    "om_terrain": "secro_house_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -122,7 +122,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_house_flesh" ],
+    "om_terrain": "secro_house_flesh",
     "weight": 200,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -233,7 +233,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_house_flesh" ],
+    "om_terrain": "secro_house_flesh",
     "weight": 300,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -351,7 +351,7 @@
   {
     "//": "Prepper basements are less likely to be the reward for invading a flesh house.",
     "type": "mapgen",
-    "om_terrain": [ "secro_basement_flesh" ],
+    "om_terrain": "secro_basement_flesh",
     "weight": 250,
     "object": {
       "rotation": [ 0, 3 ],
@@ -442,7 +442,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_basement_flesh" ],
+    "om_terrain": "secro_basement_flesh",
     "weight": 125,
     "object": {
       "fill_ter": "t_rock",
@@ -571,7 +571,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_basement_flesh" ],
+    "om_terrain": "secro_basement_flesh",
     "weight": 50,
     "object": {
       "fill_ter": "t_rock",

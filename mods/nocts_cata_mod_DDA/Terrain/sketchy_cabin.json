@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "sketchy_cabin_1" ],
+    "om_terrain": "sketchy_cabin_1",
     "weight": 1000,
     "object": {
       "rows": [
@@ -103,7 +103,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "sketchy_cabin_2" ],
+    "om_terrain": "sketchy_cabin_2",
     "weight": 1000,
     "object": {
       "rows": [
@@ -160,7 +160,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "sketchy_cabin_b1" ],
+    "om_terrain": "sketchy_cabin_b1",
     "weight": 1000,
     "object": {
       "rows": [
@@ -282,7 +282,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "sketchy_cabin_b2" ],
+    "om_terrain": "sketchy_cabin_b2",
     "weight": 1000,
     "object": {
       "rows": [
@@ -377,7 +377,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "sketchy_cabin_1_roof" ],
+    "om_terrain": "sketchy_cabin_1_roof",
     "weight": 1000,
     "object": {
       "fill_ter": "t_shingle_flat_roof",
@@ -417,7 +417,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "sketchy_cabin_2_roof" ],
+    "om_terrain": "sketchy_cabin_2_roof",
     "weight": 1000,
     "object": {
       "fill_ter": "t_metal_flat_roof",

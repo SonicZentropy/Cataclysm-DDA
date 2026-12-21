@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "mil_outpost_1mid" ],
+    "om_terrain": "mil_outpost_1mid",
     "//": "ground level middle parking lot",
     "weight": 250,
     "object": {

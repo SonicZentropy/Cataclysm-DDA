@@ -2,7 +2,7 @@
   {
     "//": "Vanilla bunker, but fleshy. We don't use the 'box-y' mapgen.",
     "type": "mapgen",
-    "om_terrain": [ "secro_bunker_flesh" ],
+    "om_terrain": "secro_bunker_flesh",
     "object": {
       "rows": [
         "                        ",
@@ -71,7 +71,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_bunker_basement_flesh" ],
+    "om_terrain": "secro_bunker_basement_flesh",
     "weight": 250,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -167,7 +167,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_bunker_basement_flesh" ],
+    "om_terrain": "secro_bunker_basement_flesh",
     "weight": 500,
     "object": {
       "fill_ter": "t_secro_floor_flesh",
@@ -260,7 +260,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "secro_bunker_basement_fvvault_flesh" ],
+    "om_terrain": "secro_bunker_basement_fvvault_flesh",
     "weight": 250,
     "object": {
       "fill_ter": "t_secro_floor_flesh",

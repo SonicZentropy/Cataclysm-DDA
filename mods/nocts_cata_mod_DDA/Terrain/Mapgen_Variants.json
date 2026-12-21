@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "bunker" ],
+    "om_terrain": "bunker",
     "object": {
       "rows": [
         " ---------------------- ",
@@ -67,7 +67,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "mil_base_5e" ],
+    "om_terrain": "mil_base_5e",
     "weight": 250,
     "object": {
       "fill_ter": "t_thconc_floor",

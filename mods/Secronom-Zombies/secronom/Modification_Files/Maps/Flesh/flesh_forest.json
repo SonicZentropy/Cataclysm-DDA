@@ -6,7 +6,7 @@
       "place_terrain": [ { "ter": "t_region_groundcover_forest", "x": 11, "y": 11 } ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
     },
-    "om_terrain": [ "flesh_forest_vfaraway" ],
+    "om_terrain": "flesh_forest_vfaraway",
     "type": "mapgen"
   },
   {
@@ -22,7 +22,7 @@
       ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
     },
-    "om_terrain": [ "flesh_forest_vfar" ],
+    "om_terrain": "flesh_forest_vfar",
     "type": "mapgen"
   },
   {
@@ -40,7 +40,7 @@
       ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
     },
-    "om_terrain": [ "flesh_forest_far" ],
+    "om_terrain": "flesh_forest_far",
     "type": "mapgen"
   },
   {
@@ -60,7 +60,7 @@
       ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
     },
-    "om_terrain": [ "flesh_forest_mid" ],
+    "om_terrain": "flesh_forest_mid",
     "type": "mapgen"
   },
   {
@@ -82,7 +82,7 @@
       ],
       "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
     },
-    "om_terrain": [ "flesh_forest_near" ],
+    "om_terrain": "flesh_forest_near",
     "type": "mapgen"
   },
   {

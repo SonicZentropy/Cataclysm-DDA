@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "mil_outpost_yte" ],
+    "om_terrain": "mil_outpost_yte",
     "//": "outer yard top edge",
     "weight": 250,
     "object": {

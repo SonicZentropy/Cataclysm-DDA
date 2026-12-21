@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "makeshift_command_center_1" ],
+    "om_terrain": "makeshift_command_center_1",
     "object": {
       "rows": [
         "------&&&&&&&&&&&&------",
@@ -35,7 +35,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "makeshift_command_center_2" ],
+    "om_terrain": "makeshift_command_center_2",
     "object": {
       "rows": [
         "|,,.,,,,,######,.,,,,,,|",
@@ -96,7 +96,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "makeshift_command_center_b" ],
+    "om_terrain": "makeshift_command_center_b",
     "object": {
       "rows": [
         "FFFFFFFFFF!!!!FFFFFFFFFF",
@@ -244,7 +244,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "makeshift_command_center_roof" ],
+    "om_terrain": "makeshift_command_center_roof",
     "weight": 1000,
     "object": {
       "fill_ter": "t_open_air",

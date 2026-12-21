@@ -2,7 +2,7 @@
   {
     "type": "mapgen",
     
-    "om_terrain": [ "shrine_anomaly" ],
+    "om_terrain": "shrine_anomaly",
     "weight": 300,
     "object": {
       "rows": [
@@ -53,7 +53,7 @@
   {
     "type": "mapgen",
     
-    "om_terrain": [ "shrine_anomaly_2" ],
+    "om_terrain": "shrine_anomaly_2",
     "weight": 300,
     "object": {
       "rows": [
@@ -117,7 +117,7 @@
   {
     "type": "mapgen",
     
-    "om_terrain": [ "shrine_anomaly_3" ],
+    "om_terrain": "shrine_anomaly_3",
     "weight": 300,
     "object": {
       "rows": [

@@ -1,6 +1,6 @@
 [{
 	"type": "mapgen",
-	"om_terrain": ["factory_le"],
+	"om_terrain": "factory_le",
 	"//": "left edge",
 	"weight": 250,
 	"object": {

@@ -1,6 +1,6 @@
 [{
 	"type": "mapgen",
-	"om_terrain": ["mil_outpost_uteb"],
+	"om_terrain": "mil_outpost_uteb",
 	"//": "underground top edge. B stair",
 	"weight": 100,
 	"object": {

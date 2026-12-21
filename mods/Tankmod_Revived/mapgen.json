@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": ["garage_gas_2"],
+    "om_terrain": "garage_gas_2",
     "//": "Variation with military spawns and a vehicle.  Most often a Patton, sometimes not fully restored to battle-ready condition.",
     "weight": 25,
     "object": {
@@ -161,7 +161,7 @@
   {
     "type": "mapgen",
 
-    "om_terrain": ["s_garage"],
+    "om_terrain": "s_garage",
     "weight": 100,
     "object": {
       "fill_ter": "t_thconc_floor",
@@ -262,7 +262,7 @@
   {
     "type": "mapgen",
 
-    "om_terrain": ["s_garage_1"],
+    "om_terrain": "s_garage_1",
     "weight": 100,
     "object": {
       "fill_ter": "t_floor",
@@ -353,7 +353,7 @@
   {
     "type": "mapgen",
 
-    "om_terrain": ["s_garage_2"],
+    "om_terrain": "s_garage_2",
     "weight": 100,
     "object": {
       "fill_ter": "t_thconc_floor",
@@ -457,7 +457,7 @@
   {
     "type": "mapgen",
 
-    "om_terrain": ["s_vfw"],
+    "om_terrain": "s_vfw",
     "weight": 100,
     "object": {
       "fill_ter": "t_floor",
@@ -599,7 +599,7 @@
   {
     "type": "mapgen",
 
-    "om_terrain": ["outpost"],
+    "om_terrain": "outpost",
     "weight": 100,
     "object": {
       "rows": [
@@ -764,7 +764,7 @@
   {
     "type": "mapgen",
 
-    "om_terrain": ["bunker"],
+    "om_terrain": "bunker",
     "object": {
       "rows": [
         "------------------------",

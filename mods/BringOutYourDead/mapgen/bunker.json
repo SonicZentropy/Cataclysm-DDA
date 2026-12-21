@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "bunker_basement_1" ],
+    "om_terrain": "bunker_basement_1",
     "weight": 150,
     "object": {
       "fill_ter": "t_floor",
@@ -99,7 +99,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "bunker_basement_1" ],
+    "om_terrain": "bunker_basement_1",
     "weight": 200,
     "object": {
       "fill_ter": "t_floor",

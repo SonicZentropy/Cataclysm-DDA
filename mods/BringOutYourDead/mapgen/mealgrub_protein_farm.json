@@ -29,7 +29,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "mealgrub_protein_farm_n1" ],
+    "om_terrain": "mealgrub_protein_farm_n1",
     "object": {
       "fill_ter": "t_strconc_floor",
       "rows": [
@@ -76,7 +76,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "mealgrub_protein_farm_n2" ],
+    "om_terrain": "mealgrub_protein_farm_n2",
     "object": {
       "fill_ter": "t_strconc_floor",
       "rows": [
