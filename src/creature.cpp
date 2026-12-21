@@ -715,7 +715,7 @@ bool Creature::sees( const map &here, const Creature &critter ) const
 
     if( ( target_range > 2 && critter.digging() &&
           here.has_flag( ter_furn_flag::TFLAG_DIGGABLE, critter_pos ) ) ||
-        ( critter.has_flag( mon_flag_CAMOUFLAGE ) && target_range > this->get_eff_per() ) ||
+        ( critter.has_flag( mon_flag_CAMOUFLAGE ) && target_range > spotting_range() ) ||
         ( critter.has_flag( mon_flag_WATER_CAMOUFLAGE ) &&
           target_range > this->get_eff_per() &&
           ( critter.is_likely_underwater( here ) ||
@@ -2737,6 +2737,11 @@ int Creature::get_speed() const
 }
 
 int Creature::get_eff_per() const
+{
+    return 0;
+}
+
+int Creature::spotting_range() const
 {
     return 0;
 }

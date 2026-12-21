@@ -327,6 +327,7 @@ static const skill_id skill_dodge( "dodge" );
 static const skill_id skill_driving( "driving" );
 static const skill_id skill_melee( "melee" );
 static const skill_id skill_pistol( "pistol" );
+static const skill_id skill_survival( "survival" );
 static const skill_id skill_swimming( "swimming" );
 static const skill_id skill_throw( "throw" );
 
@@ -3421,6 +3422,11 @@ int Character::get_eff_per() const
     return ( Character::get_per() + int( Character::has_proficiency(
             proficiency_prof_spotting ) ) *
              Character::get_per_base() ) * get_limb_score( limb_score_vision ) ;
+}
+
+int Character::spotting_range() const
+{
+    return Character::get_eff_per() + Character::get_skill_level( skill_survival ) / 2;
 }
 
 int Character::ranged_dex_mod() const

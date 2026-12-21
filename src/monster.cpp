@@ -1950,6 +1950,12 @@ int monster::get_eff_per() const
     return std::min( type->vision_night, type->vision_day );
 }
 
+int monster::spotting_range() const
+{
+    // Camouflaged monsters notice other camouflaged creatures only up close
+    return std::max( type->vision_day, type->vision_night ) / 8;
+}
+
 void monster::process_triggers()
 {
     process_trigger( mon_trigger::STALK, [this]() {

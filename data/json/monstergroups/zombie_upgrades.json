@@ -96,6 +96,7 @@
     "//": "Masters pick from here when upgrading.  Note that 'freq' units are tenth of a percent, with default filling in the gap.",
     "monsters": [
       { "monster": "mon_zombie_soldier_blackops_1", "weight": 250 },
+      { "monster": "mon_zombie_soldier_camo_1", "weight": 250, "cost_multiplier": 2 },
       { "monster": "mon_zombie_soldier_acid_1", "weight": 200 },
       { "monster": "mon_zombie_soldier_acid_2", "weight": 250 },
       { "monster": "mon_bestial_stalker", "weight": 250 },

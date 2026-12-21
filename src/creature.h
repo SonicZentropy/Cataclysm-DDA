@@ -794,6 +794,8 @@ class Creature : public viewer
 
         virtual int get_speed() const;
         virtual int get_eff_per() const;
+        /** Returns the range at which this creature can spot camouflaged creatures */
+        virtual int spotting_range() const;
         virtual creature_size get_size() const = 0;
         virtual int get_hp( const bodypart_id &bp ) const;
         virtual int get_hp() const;

@@ -577,6 +577,7 @@
     "name": { "str_sp": "rock bass" },
     "looks_like": "mon_fish_sunfish",
     "description": "A rock bass.  Related to sunfish, this tiny fish has a camouflage-like patterning and red eyes.",
+    "extend": { "flags": [ "CAMOUFLAGE" ] },
     "volume": "750 ml",
     "weight": "350 g",
     "reproduction": { "baby_type": { "baby_egg": "egg_rock_bass" }, "baby_count": 2, "baby_timer": 17 }

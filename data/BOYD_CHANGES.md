@@ -131,3 +131,8 @@ pass.
 - Optional parallel scent diffusion and shadowcasting on the worker pool
 - Xedra anathema EOC reordered so it doesn't do ~60 overmap lookups every second
 - Monster neighbour scan checks occupancy before terrain; removed a per-turn error backtrace spam from stuck critters
+
+## Bright Nights ports
+
+- Camouflage zombies return with BN's CAMOUFLAGE spotting range (viewer effective Perception + half Survival; monsters spot camouflaged creatures from max(vision_day, vision_night)/8 tiles) and camo soldier drops including forest and urban ghillie suits - from Bright Nights #10405
+

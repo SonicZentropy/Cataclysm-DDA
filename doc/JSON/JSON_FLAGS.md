@@ -1166,7 +1166,7 @@ Used to describe monster characteristics and set their properties and abilities.
 - ```BIOLOGICALPROOF``` Immune to biological damage.
 - ```BORES``` Tunnels through just about anything (15x bash multiplier e.g. dark wyrms' bash skill 12 -> 180).
 - ```BULLETPROOF``` Immune to ballistic damage.
-- ```CAMOUFLAGE``` Stays invisible up to (current Perception, + base Perception if the character has the Spotting proficiency) tiles away, even in broad daylight.  Monsters see it from the lower of `vision_day` and `vision_night` ranges.
+- ```CAMOUFLAGE``` Stays invisible at distances greater than the viewer's spotting range, even in broad daylight.  A character's spotting range is effective Perception (current Perception, + base Perception with the Spotting proficiency, scaled by vision limb score) plus half of the Survival skill (rounded down).  Monsters spot it from up to the greater of `vision_day` and `vision_night` divided by 8 tiles away.
 - ```CANPLAY``` This creature can be played with if it's a pet.
 - ```CAN_BE_CULLED``` This animal can be culled if it's a pet.
 - ```CAN_DIG``` Will dig on any diggable terrain the same way `DIGS` does, however, will walk normally over non-diggable terrain.

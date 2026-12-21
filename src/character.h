@@ -673,6 +673,9 @@ class Character : public Creature, public visitable
         int get_arm_str() const;
         // Defines distance from which CAMOUFLAGE mobs are visible
         int get_eff_per() const override;
+        // Defines distance from which CAMOUFLAGE mobs can be spotted: effective
+        // perception plus half of the Survival skill (rounded down)
+        int spotting_range() const override;
         // Counts how many traits a character has via threshold substitution
         int count_threshold_substitute_traits() const;
 

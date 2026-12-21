@@ -461,5 +461,77 @@
         "ELECTRIC"
       ]
     }
+  },
+  {
+    "id": "mon_zombie_soldier_camo_1",
+    "type": "MONSTER",
+    "name": {
+      "str": "camouflage zombie"
+    },
+    "description": "Once a soldier, it is dressed head to toe in a bulky camouflage suit, making it extremely hard to spot at long distance.",
+    "copy-from": "mon_zombie_soldier",
+    "looks_like": "mon_zombie_soldier",
+    "hp": 120,
+    "speed": 70,
+    "melee_skill": 5,
+    "melee_dice": 3,
+    "melee_dice_sides": 6,
+    "dodge": 1,
+    "vision_day": 35,
+    "vision_night": 5,
+    "death_drops": "mon_zombie_soldier_camo_death_drops",
+    "upgrades": {
+      "half_life": 38,
+      "into": "mon_zombie_soldier_camo_2"
+    },
+    "armor": {
+      "bash": 11,
+      "cut": 21,
+      "bullet": 32,
+      "electric": 3
+    },
+    "extend": {
+      "flags": [
+        "CAMOUFLAGE",
+        "SMELLS"
+      ]
+    }
+  },
+  {
+    "id": "mon_zombie_soldier_camo_2",
+    "type": "MONSTER",
+    "name": {
+      "str": "camouflaged hunter zombie"
+    },
+    "description": "This agile zombie was once a soldier, being covered in tangles of camouflage material that have grown into its skin and change color to match its background, making it nearly impossible to spot at long distances.",
+    "copy-from": "mon_zombie_soldier_camo_1",
+    "looks_like": "mon_zombie_soldier_camo_1",
+    "hp": 140,
+    "speed": 90,
+    "melee_skill": 7,
+    "dodge": 4,
+    "vision_day": 40,
+    "vision_night": 6,
+    "upgrades": false,
+    "armor": {
+      "bash": 14,
+      "cut": 28,
+      "bullet": 42,
+      "electric": 3
+    },
+    "extend": {
+      "flags": [
+        "KEENNOSE"
+      ],
+      "special_attacks": [
+        {
+          "type": "leap",
+          "cooldown": 10,
+          "max_range": 8,
+          "min_consider_range": 3,
+          "max_consider_range": 7
+        }
+      ]
+    }
   }
 ]

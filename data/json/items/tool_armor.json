@@ -4854,5 +4854,123 @@
       { "covers": [ "head" ], "encumbrance": 5, "coverage": 40, "specifically_covers": [ "head_crown" ] }
     ],
     "passive_effects": [ { "id": "nvg_great" }, { "id": "THERMAL_VISION_GOOD" }, { "id": "AR_targeting_system" } ]
+  },
+  {
+    "id": "nature_ghillie",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str": "woodland ghillie suit"
+    },
+    "description": "A bulky woodland camo suit covered with natural and synthetic foliage meant to reduce visibility in natural environments.",
+    "weight": "7915 g",
+    "volume": "7500 ml",
+    "price": "1800 USD",
+    "price_postapoc": "20 USD",
+    "to_hit": -3,
+    "material": [
+      "plastic",
+      "cotton"
+    ],
+    "symbol": "[",
+    "color": "green",
+    "warmth": 30,
+    "environmental_protection": 2,
+    "material_thickness": 8,
+    "armor": [
+      {
+        "covers": [
+          "head",
+          "mouth",
+          "eyes",
+          "torso",
+          "arm_l",
+          "arm_r",
+          "leg_l",
+          "leg_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 30,
+        "material": [
+          {
+            "type": "plastic",
+            "covered_by_mat": 100,
+            "thickness": 8
+          },
+          {
+            "type": "cotton",
+            "covered_by_mat": 100,
+            "thickness": 8
+          }
+        ]
+      }
+    ],
+    "flags": [
+      "VARSIZE",
+      "STURDY",
+      "OUTER",
+      "HOOD"
+    ]
+  },
+  {
+    "id": "urban_ghillie",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str": "urban ghillie suit"
+    },
+    "description": "A bulky gray camo suit covered with debris and garbage bags meant to reduce visibility in urban and rocky environments.",
+    "weight": "7915 g",
+    "volume": "7500 ml",
+    "price": "1800 USD",
+    "price_postapoc": "20 USD",
+    "to_hit": -3,
+    "material": [
+      "plastic",
+      "cotton"
+    ],
+    "symbol": "[",
+    "color": "dark_gray",
+    "warmth": 30,
+    "environmental_protection": 2,
+    "material_thickness": 8,
+    "armor": [
+      {
+        "covers": [
+          "head",
+          "mouth",
+          "eyes",
+          "torso",
+          "arm_l",
+          "arm_r",
+          "leg_l",
+          "leg_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 30,
+        "material": [
+          {
+            "type": "plastic",
+            "covered_by_mat": 100,
+            "thickness": 8
+          },
+          {
+            "type": "cotton",
+            "covered_by_mat": 100,
+            "thickness": 8
+          }
+        ]
+      }
+    ],
+    "flags": [
+      "VARSIZE",
+      "STURDY",
+      "OUTER",
+      "HOOD"
+    ]
   }
 ]
