@@ -269,3 +269,4 @@ tests/objwin/tiles/pch/tests-pch.hpp.gch
 /native-build.log
 /cmake-web-build.log
 /cmake-package.log
+/.codegraph/
