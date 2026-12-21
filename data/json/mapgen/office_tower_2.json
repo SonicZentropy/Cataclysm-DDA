@@ -255,7 +255,7 @@
   },
 	{
 		"type": "mapgen",
-		"om_terrain": [ "office_tower_2_a1_tower_lab" ],
+		"om_terrain": "office_tower_2_a1_tower_lab",
 		"object": {
 			"fill_ter": "t_linoleum_white",
 			"rows": [
@@ -362,7 +362,7 @@
 		"//": "Because north and west walls are part of the adjacent tile, the corner-most square in an L-shaped inner corner can be missing.",
 		"//2": "This map adds it back in, to prevent an open air-gap where players can fall into sky.",
 		"type": "mapgen",
-		"om_terrain": [ "office_tower_open_air_corner" ],
+		"om_terrain": "office_tower_open_air_corner",
 		"object": {
 			"fill_ter": "t_open_air",
 			"palettes": [ "parametrized_highrise_walls_palette" ],

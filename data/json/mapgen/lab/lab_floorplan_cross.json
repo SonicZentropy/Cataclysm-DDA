@@ -2,7 +2,7 @@
 	{
 		"//": "Cross floorplan which fills a quadrant with rocks when a side is empty, and possibly adds vaults.",
 		"type": "mapgen",
-		"om_terrain": [ "lab_4side" ],
+		"om_terrain": "lab_4side",
 		"weight": 200,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -67,7 +67,7 @@
 	{
 		"//": "Cross floorplan which fills a quadrant with rocks when a side is empty, and possibly adds vaults.",
 		"type": "mapgen",
-		"om_terrain": [ "lab_4side" ],
+		"om_terrain": "lab_4side",
 		"weight": 200,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -132,7 +132,7 @@
 	{
 		"//": "Cross floorplan with a wide open hallway, smaller rooms, and minor clutter.",
 		"type": "mapgen",
-		"om_terrain": [ "lab_4side" ],
+		"om_terrain": "lab_4side",
 		"weight": 50,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -197,7 +197,7 @@
 	{
 		"//": "Non-cross format amenable to quadrants being filled in with rocks/vaults when a side is empty.",
 		"type": "mapgen",
-		"om_terrain": [ "lab_4side" ],
+		"om_terrain": "lab_4side",
 		"weight": 50,
 		"object": {
 			"fill_ter": "t_thconc_floor",

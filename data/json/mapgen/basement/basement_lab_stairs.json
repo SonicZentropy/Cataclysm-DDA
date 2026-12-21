@@ -1,7 +1,7 @@
 [
 	{
 		"type": "mapgen",
-		"om_terrain": [ "basement_hidden_lab_stairs" ],
+		"om_terrain": "basement_hidden_lab_stairs",
 		"//": "used by house_31 and house_32",
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -56,7 +56,7 @@
 	},
 	{
 		"type": "mapgen",
-		"om_terrain": [ "basement_hidden_lab_stairs" ],
+		"om_terrain": "basement_hidden_lab_stairs",
 		"//": "used by house_31 and house_32",
 		"object": {
 			"rotation": [ 0, 3 ],

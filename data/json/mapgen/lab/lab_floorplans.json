@@ -1,7 +1,7 @@
 [
 	{
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 100,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -57,7 +57,7 @@
 	},
 	{
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 100,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -120,7 +120,7 @@
 	{
 		"//": "electricity room, 2/3 chance of shock malfunction",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 50,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -207,7 +207,7 @@
 	{
 		"//": "chemlab and conveyor belts",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 100,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -268,7 +268,7 @@
 	{
 		"//": "large chemlab",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 100,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -447,7 +447,7 @@
 	},
 	{
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 100,
 		"object": {
 			"rotation": [3, 4],
@@ -500,7 +500,7 @@
 	{
 		"//": "rooms + reception desk",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 50,
 		"object": {
 			"rotation": [3, 4],
@@ -554,7 +554,7 @@
 	{
 		"//": "utility with random room",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 50,
 		"object": {
 			"rotation": [0, 3],
@@ -656,7 +656,7 @@
 	{
 		"//": "Autodoc operating theater",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 100,
 		"object": {
 			"rotation": [0, 3],
@@ -775,7 +775,7 @@
 	{
 		"//": "medical wing, Autodoc + centrifuge, monster in Autodoc room",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 50,
 		"object": {
 			"rotation": [0, 1],
@@ -852,7 +852,7 @@
 	{
 		"//": "alien containment.",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 100,
 		"object": {
 			"rotation": [0, 3],
@@ -958,7 +958,7 @@
 	{
 		"//": "operations or utility",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 100,
 		"object": {
 			"rotation": [0, 3],
@@ -1065,7 +1065,7 @@
 	{
 		"//": "Tribute",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 50,
 		"object": {
 			"rotation": [0, 3],
@@ -1128,7 +1128,7 @@
 	{
 		"//": "analyzer",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 100,
 		"object": {
 			"rotation": [0, 3],
@@ -1210,7 +1210,7 @@
 	{
 		"//": "Apartments",
 		"type": "mapgen",
-		"om_terrain": ["lab_4side"],
+		"om_terrain": "lab_4side",
 		"weight": 100,
 		"object": {
 			"rotation": [0, 1],

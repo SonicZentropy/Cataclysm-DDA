@@ -1,7 +1,7 @@
 [
 	{
 		"type": "mapgen",
-		"om_terrain": [ "central_lab_entrance" ],
+		"om_terrain": "central_lab_entrance",
 		"object": {
 			"predecessor_mapgen": "forest",
 			"rows": [
@@ -36,7 +36,7 @@
 	},
 	{
 		"type": "mapgen",
-		"om_terrain": [ "central_lab_shaft" ],
+		"om_terrain": "central_lab_shaft",
 		"object": {
 			"fill_ter": "t_soil",
 			"rows": [

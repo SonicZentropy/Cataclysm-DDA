@@ -263,7 +263,7 @@
   },
 	{
 		"type": "mapgen",
-		"om_terrain": [ "lodge_basement_laboratory_entrance" ],
+		"om_terrain": "lodge_basement_laboratory_entrance",
 		"//": "doesn't work rebuild later",
 		"object": {
 			"fill_ter": "t_rock",

@@ -2,7 +2,7 @@
 	{
 		"//": "collapsed hallway",
 		"type": "mapgen",
-		"om_terrain": [ "lab_1side" ],
+		"om_terrain": "lab_1side",
 		"weight": 25,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -45,7 +45,7 @@
 	{
 		"//": "library + two lab rooms (filled in with '.' in order to ensure a normal t_thconc_floor inside)",
 		"type": "mapgen",
-		"om_terrain": [ "lab_1side" ],
+		"om_terrain": "lab_1side",
 		"weight": 100,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -121,7 +121,7 @@
 	{
 		"//": "military bunker",
 		"type": "mapgen",
-		"om_terrain": [ "lab_1side" ],
+		"om_terrain": "lab_1side",
 		"weight": 200,
 		"object": {
 			"fill_ter": "t_strconc_floor",
@@ -214,7 +214,7 @@
 	{
 		"//": "prisoner containment",
 		"type": "mapgen",
-		"om_terrain": [ "lab_1side" ],
+		"om_terrain": "lab_1side",
 		"weight": 200,
 		"object": {
 			"fill_ter": "t_strconc_floor",

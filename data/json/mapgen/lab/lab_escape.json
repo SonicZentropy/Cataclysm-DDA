@@ -2,7 +2,7 @@
 	{
 		"//": "Cells where the player starts during a lab escape.",
 		"type": "mapgen",
-		"om_terrain": [ "lab_escape_cells" ],
+		"om_terrain": "lab_escape_cells",
 		"object": {
 			"fill_ter": "t_thconc_floor",
 			"rows": [
@@ -50,7 +50,7 @@
 	{
 		"//": "South of cells where the player starts during a lab escape. Should include a monster who can break glass",
 		"type": "mapgen",
-		"om_terrain": [ "lab_escape_entrance" ],
+		"om_terrain": "lab_escape_entrance",
 		"weight": 100,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -101,7 +101,7 @@
 	{
 		"//": "South of cells where the player starts during a lab escape. Should include a monster who can break glass",
 		"type": "mapgen",
-		"om_terrain": [ "lab_escape_entrance" ],
+		"om_terrain": "lab_escape_entrance",
 		"weight": 100,
 		"object": {
 			"fill_ter": "t_thconc_floor",
@@ -152,7 +152,7 @@
 	{
 		"//": "Cross floorplan which fills a quadrant with rocks when a side is empty, and possibly adds vaults.",
 		"type": "mapgen",
-		"om_terrain": [ "lab_escape_entrance" ],
+		"om_terrain": "lab_escape_entrance",
 		"weight": 100,
 		"object": {
 			"fill_ter": "t_thconc_floor",

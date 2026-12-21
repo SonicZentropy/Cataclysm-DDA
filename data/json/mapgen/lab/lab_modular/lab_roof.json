@@ -34,7 +34,8 @@
     }
   },
   {
-    "om_terrain": [ "full_basic_lab_roof", "full_mutagen_lab_roof" ],
+    "om_terrain": "full_basic_lab_roof",
+    "copy_to_om_terrain": [ "full_mutagen_lab_roof" ],
     "type": "mapgen",
     "object": {
       "fill_ter": "t_flat_roof",

@@ -2,7 +2,7 @@
 	{
 		"//": "Autodoc operating theater",
 		"type": "mapgen",
-		"om_terrain": [ "lab_finale_1level" ],
+		"om_terrain": "lab_finale_1level",
 		"weight": 25,
 		"object": {
 			"rotation": [ 0, 3 ],
@@ -86,7 +86,7 @@
 	{
 		"//": "nano_fabricator room",
 		"type": "mapgen",
-		"om_terrain": [ "lab_finale_1level" ],
+		"om_terrain": "lab_finale_1level",
 		"weight": 50,
 		"object": {
 			"rotation": [ 0, 3 ],
@@ -132,7 +132,7 @@
 	{
 		"//": "portal room",
 		"type": "mapgen",
-		"om_terrain": [ "lab_finale_1level" ],
+		"om_terrain": "lab_finale_1level",
 		"weight": 50,
 		"object": {
 			"rotation": [ 0, 3 ],
@@ -193,7 +193,7 @@
 	{
 		"//": "mutagen tank, ~75% chance normal mutagen, ~25% flavored mutagen",
 		"type": "mapgen",
-		"om_terrain": [ "lab_finale_1level" ],
+		"om_terrain": "lab_finale_1level",
 		"weight": 100,
 		"object": {
 			"rotation": [ 0, 3 ],
@@ -389,7 +389,7 @@
 	{
 		"//": "turrets finale",
 		"type": "mapgen",
-		"om_terrain": [ "lab_finale_1level" ],
+		"om_terrain": "lab_finale_1level",
 		"weight": 100,
 		"object": {
 			"fill_ter": "t_thconc_floor",
