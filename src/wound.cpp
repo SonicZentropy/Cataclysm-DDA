@@ -148,6 +148,7 @@ bool string_id<wound_type>::is_valid() const
 
 void wound_type::reset()
 {
+    wound_timers_all.clear();
     wound_type_factory.reset();
 }
 
