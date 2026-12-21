@@ -183,6 +183,12 @@ bool field::add_field( const field_type_id &field_type_to_add, const int new_int
     }
     auto it = _field_type_list->find( field_type_to_add );
     if( it != _field_type_list->end() ) {
+        if( field_type_to_add == fd_electricity && new_age <= 0_turns &&
+            it->second.electricity_conducted ) {
+            // A fresh external discharge can energize the puddle again.
+            it->second.electricity_conducted = false;
+            it->second.set_field_age( new_age );
+        }
         //Already exists, but lets update it. This is tentative.
         int prev_intensity = it->second.get_field_intensity();
         if( !it->second.is_field_alive() ) {

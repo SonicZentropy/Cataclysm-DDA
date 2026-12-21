@@ -4517,6 +4517,7 @@ bool creatures_content_transaction::apply_phase( const creatures_content_apply_p
                 static const std::map<std::string, description_affix> affixes = {
                     { "in", description_affix::DESCRIPTION_AFFIX_IN },
                     { "covered_in", description_affix::DESCRIPTION_AFFIX_COVERED_IN },
+                    { "covered_in_a", description_affix::DESCRIPTION_AFFIX_COVERED_IN_A },
                     { "on", description_affix::DESCRIPTION_AFFIX_ON },
                     { "under", description_affix::DESCRIPTION_AFFIX_UNDER },
                     { "illuminated_by", description_affix::DESCRIPTION_AFFIX_ILLUMINATED_BY }

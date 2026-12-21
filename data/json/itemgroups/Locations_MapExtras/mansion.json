@@ -612,7 +612,8 @@
       { "item": "wizard_cane", "prob": 10, "charges": [ 50, 100 ] },
       [ "sinister_cane", 10 ],
       [ "scythe_toy", 10 ],
-      [ "aim_game", 10 ]
+      [ "aim_game", 10 ],
+      [ "super_soaker", 10 ]
     ]
   },
   {

@@ -3486,22 +3486,56 @@
     "base_mods": { "str_mod": [ -0.34 ], "int_mod": [ -1 ] },
     "scaling_mods": { "str_mod": [ -0.34 ], "int_mod": [ -1 ] }
   },
-  {
+    {
     "type": "effect_type",
     "id": "sap",
-    "name": [ "Sap-coated" ],
-    "desc": [ "You're coated in sap!" ],
-    "apply_message": "You're coated in sap!",
-    "rating": "bad",
-    "miss_messages": [ [ "The sap's too sticky for you to fight effectively.", 3 ] ],
-    "base_mods": { "speed_mod": [ -25 ], "dex_mod": [ -3 ] },
-    "limb_score_mods": [
-      { "limb_score": "lift", "modifier": 0.8, "scaling": -0.15 },
-      { "limb_score": "block", "modifier": 0.8, "scaling": -0.15 },
-      { "limb_score": "breathing", "modifier": 0.9, "scaling": -0.1 },
-      { "limb_score": "balance", "modifier": 0.8, "scaling": -0.2 }
+    "name": [
+      "Sap-coated"
     ],
-    "flags": [ "EFFECT_LIMB_SCORE_MOD" ],
+    "desc": [
+      "You're coated in something sticky!"
+    ],
+    "apply_message": "You're coated in something sticky!",
+    "rating": "bad",
+    "miss_messages": [
+      [
+        "The sticky coating is hindering you from fighting effectively.",
+        3
+      ]
+    ],
+    "base_mods": {
+      "speed_mod": [
+        -25
+      ],
+      "dex_mod": [
+        -3
+      ]
+    },
+    "limb_score_mods": [
+      {
+        "limb_score": "lift",
+        "modifier": 0.8,
+        "scaling": -0.15
+      },
+      {
+        "limb_score": "block",
+        "modifier": 0.8,
+        "scaling": -0.15
+      },
+      {
+        "limb_score": "breathing",
+        "modifier": 0.9,
+        "scaling": -0.1
+      },
+      {
+        "limb_score": "balance",
+        "modifier": 0.8,
+        "scaling": -0.2
+      }
+    ],
+    "flags": [
+      "EFFECT_LIMB_SCORE_MOD"
+    ],
     "show_in_info": true
   },
   {

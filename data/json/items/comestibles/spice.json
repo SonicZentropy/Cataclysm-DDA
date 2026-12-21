@@ -230,7 +230,8 @@
     "fun": 3,
     "flags": [ "NO_AUTO_CONSUME", "INEDIBLE" ],
     "freezing_point": -30,
-    "phase": "liquid"
+    "phase": "liquid",
+    "spill_field": "fd_condiment"
   },
   {
     "type": "ITEM",

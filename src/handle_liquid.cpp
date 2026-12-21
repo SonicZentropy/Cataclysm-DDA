@@ -33,6 +33,7 @@
 #include "messages.h"
 #include "monster.h"
 #include "string_formatter.h"
+#include "string_input_popup.h"
 #include "translations.h"
 #include "uilist.h"
 #include "units.h"
@@ -240,6 +241,9 @@ void liquid_dest_opt::serialize( JsonOut &jsout ) const
     jsout.member( "pos", pos );
     jsout.member( "item_loc", item_loc );
     jsout.member( "vp_index", static_cast<uint64_t>( vp_index ) );
+    if( amount >= 0 ) {
+        jsout.member( "amount", amount );
+    }
     jsout.end_object();
 }
 
@@ -257,6 +261,10 @@ void liquid_dest_opt::deserialize( const JsonValue &jsin )
     uint64_t vp_index_as_int;
     data.read( "vp_index", vp_index_as_int );
     vp_index = static_cast<size_t>( vp_index_as_int );
+    amount = -1;
+    if( data.has_member( "amount" ) ) {
+        data.read( "amount", amount );
+    }
 }
 
 namespace liquid_handler
@@ -424,6 +432,27 @@ static bool handle_liquid_menu( const std::string &menu_prompt,
     return true;
 }
 
+static constexpr int liquid_transfer_all = -1;
+
+static bool can_partially_pour_on_ground( const item &liquid )
+{
+    return liquid.charges > 1;
+}
+
+static int prompt_for_ground_amount( const item &liquid )
+{
+    string_input_popup popup;
+    popup.title( _( "How much do you want to pour on the ground?" ) )
+    .text( std::to_string( liquid.charges ) )
+    .width( 40 )
+    .only_digits( true );
+    const std::optional<int> chosen = popup.query_int();
+    if( !chosen || *chosen <= 0 ) {
+        return 0;
+    }
+    return std::min( *chosen, liquid.charges );
+}
+
 static bool get_liquid_destination( const liquid_wrapper &source, liquid_dest_opt &target,
                                     const int radius = 0 )
 {
@@ -578,6 +607,32 @@ static bool get_liquid_destination( const liquid_wrapper &source, liquid_dest_op
         }
         target.dest_opt = LD_GROUND;
     } );
+    if( can_partially_pour_on_ground( *liquid_item ) ) {
+        menu_entries.emplace_back( -1, true, 'G', _( "Pour some on the ground" ) );
+        actions.emplace_back( [&]() {
+            const int chosen_amount = prompt_for_ground_amount( *liquid_item );
+            if( chosen_amount <= 0 ) {
+                add_msg( _( "Never mind." ) );
+                return;
+            }
+            const std::string liqstr = string_format( _( "Pour %s where?" ), liquid_item->display_name() );
+            const std::optional<tripoint_bub_ms> target_pos_ = choose_adjacent( liqstr );
+            if( !target_pos_ ) {
+                return;
+            }
+            if( liquid_pos == *target_pos_ ) {
+                add_msg( m_info, _( "That's where you took it from!" ) );
+                return;
+            }
+            target.pos = *target_pos_;
+            if( !here.can_put_items_ter_furn( target.pos ) ) {
+                add_msg( m_info, _( "You can't pour there!" ) );
+                return;
+            }
+            target.dest_opt = LD_GROUND;
+            target.amount = chosen_amount;
+        } );
+    }
 
     if( menu_entries.empty() ) {
         return false;

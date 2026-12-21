@@ -24,7 +24,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_HOT" ],
     "fun": 1,
-    "vitamins": [ [ "vitC", "4300 μg" ], [ "iron", "600 μg" ], [ "calcium", "8600 μg" ], [ "veggy_allergen", 1 ] ]
+    "vitamins": [ [ "vitC", "4300 μg" ], [ "iron", "600 μg" ], [ "calcium", "8600 μg" ], [ "veggy_allergen", 1 ] ],
+    "spill_field": "fd_condiment"
   },
   {
     "id": "maple_sap",
@@ -51,7 +52,8 @@
     "flags": [ "EATEN_COLD", "RAW" ],
     "phase": "liquid",
     "vitamins": [  ],
-    "freezing_point": -1
+    "freezing_point": -1,
+    "spill_field": "fd_syrup"
   },
   {
     "id": "mayonnaise",
@@ -79,7 +81,8 @@
     "flags": [ "FREEZERBURN", "NO_AUTO_CONSUME", "INEDIBLE" ],
     "phase": "liquid",
     "freezing_point": -4,
-    "vitamins": [ [ "egg_allergen", 1 ], [ "junk_allergen", 1 ] ]
+    "vitamins": [ [ "egg_allergen", 1 ], [ "junk_allergen", 1 ] ],
+    "spill_field": "fd_condiment"
   },
   {
     "id": "ketchup",
@@ -111,7 +114,8 @@
       [ "calcium", "2700 μg" ],
       [ "veggy_allergen", 1 ],
       [ "junk_allergen", 1 ]
-    ]
+    ],
+    "spill_field": "fd_condiment"
   },
   {
     "id": "barbecue_sauce",
@@ -189,7 +193,8 @@
     "charges": 48,
     "phase": "liquid",
     "flags": [ "NO_AUTO_CONSUME", "INEDIBLE" ],
-    "vitamins": [ [ "iron", 2 ], [ "junk_allergen", 1 ] ]
+    "vitamins": [ [ "iron", 2 ], [ "junk_allergen", 1 ] ],
+    "spill_field": "fd_condiment"
   },
   {
     "id": "honey_bottled",
@@ -213,7 +218,8 @@
     "charges": 16,
     "fun": 3,
     "flags": [ "NUTRIENT_OVERRIDE" ],
-    "phase": "liquid"
+    "phase": "liquid",
+    "spill_field": "fd_syrup"
   },
   {
     "type": "ITEM",
@@ -237,7 +243,8 @@
     "charges": 16,
     "fun": -4,
     "flags": [ "NO_AUTO_CONSUME" ],
-    "freezing_point": -2
+    "freezing_point": -2,
+    "spill_field": "fd_chemical"
   },
   {
     "type": "ITEM",
@@ -264,7 +271,8 @@
     "use_action": [ "BLECH" ],
     "flags": [ "NUTRIENT_OVERRIDE", "NO_AUTO_CONSUME", "INEDIBLE" ],
     "vitamins": [ [ "veggy_allergen", 1 ] ],
-    "freezing_point": -26
+    "freezing_point": -26,
+    "spill_field": "fd_cooking_oil"
   },
   {
     "type": "ITEM",
@@ -290,7 +298,8 @@
     "fun": 2,
     "flags": [ "USE_EAT_VERB" ],
     "vitamins": [ [ "calcium", 18 ], [ "iron", 23 ], [ "junk_allergen", 1 ] ],
-    "freezing_point": -29
+    "freezing_point": -29,
+    "spill_field": "fd_syrup"
   },
   {
     "type": "ITEM",
@@ -374,7 +383,8 @@
     "charges": 3,
     "flags": [ "NO_AUTO_CONSUME" ],
     "fun": 6,
-    "vitamins": [ [ "junk_allergen", 1 ] ]
+    "vitamins": [ [ "junk_allergen", 1 ] ],
+    "spill_field": "fd_syrup"
   },
   {
     "id": "coconut_water",

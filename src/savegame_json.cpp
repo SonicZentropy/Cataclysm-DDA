@@ -5351,6 +5351,11 @@ void submap::store( JsonOut &jsout ) const
                     jsout.write( cur.get_field_intensity() );
                     jsout.write( cur.get_field_age() );
                     cur.get_effect_source().serialize( jsout );
+                    if( cur.electricity_conducted ) {
+                        jsout.start_object();
+                        jsout.member( "electricity_conducted", true );
+                        jsout.end_object();
+                    }
                 }
                 jsout.end_array();
             }
@@ -5629,6 +5634,11 @@ void submap::load( const JsonValue &jv, const std::string &member_name, int vers
                         const JsonObject source_obj = field_json.next_object();
                         source.deserialize( source_obj );
                     }
+                    bool electricity_conducted = false;
+                    if( field_json.has_more() ) {
+                        const JsonObject metadata = field_json.next_object();
+                        electricity_conducted = metadata.get_bool( "electricity_conducted", false );
+                    }
                     if( auto it = field_migrations.find( ft ); it != field_migrations.end() ) {
                         ft = it->second;
                     }
@@ -5637,6 +5647,9 @@ void submap::load( const JsonValue &jv, const std::string &member_name, int vers
                     } else if( ft != field_type_str_id::NULL_ID() &&
                                m->fld[i][j].add_field( ft.id(), intensity, time_duration::from_turns( age ), source ) ) {
                         field_count++;
+                        if( electricity_conducted && m->fld[i][j].find_field( ft.id() ) != nullptr ) {
+                            m->fld[i][j].find_field( ft.id() )->electricity_conducted = true;
+                        }
                     }
                 }
             }

@@ -136,4 +136,5 @@ pass.
 
 - Camouflage zombies return with BN's CAMOUFLAGE spotting range (viewer effective Perception + half Survival; monsters spot camouflaged creatures from max(vision_day, vision_night)/8 tiles) and camo soldier drops including forest and urban ghillie suits - from Bright Nights #10405
 - Heavy vehicles spend kinetic energy to plow through walls and cars while light ones stop, and keep more of their speed; skid only on a hit that changes speed by more than 5.3 m/s, rammed parked cars roll in the direction hit, and parked brake drag is 0.7 g - from Bright Nights #11285
+- Liquids with a `spill_field` spill a puddle when dropped (one intensity per liter, capped footprint), get a new non-slip flag (`NOSLIP` on footwear), conductive fields spread electricity, flammable fuel fields ignite into fire, fires can be smothered by water puddles, and ground pouring can be partial - from Bright Nights #10099 (vehicle tanker and enchantment-flag variant omitted)
 

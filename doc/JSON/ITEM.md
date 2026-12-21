@@ -1565,6 +1565,10 @@ Similar to use_action, this drop_actions would be triggered when you throw the i
   }
 ```
 
+### Liquid spill fields
+
+Liquids can define `"spill_field"` to create a field when dropped onto ordinary ground. The field is created before any `drop_action`, and the item is consumed. Tiles with `LIQUIDCONT` do not convert liquids to fields. Each liter makes one visible intensity unit (minimum one); existing connected spills deepen first and then expand outward up to a capped footprint.
+
 ### Tick Actions
 
 `"tick_action"` of active tools is executed once on every turn. This action can be any use action or iuse but some of them may not work properly when not executed by player.

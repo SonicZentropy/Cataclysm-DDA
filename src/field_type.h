@@ -18,6 +18,7 @@
 #include "calendar.h"
 #include "catacharset.h"
 #include "color.h"
+#include "hsv_color.h"
 #include "effect.h"
 #include "effect_source.h"
 #include "enums.h"
@@ -34,6 +35,7 @@ template <typename T> class generic_factory;
 enum class description_affix : int {
     DESCRIPTION_AFFIX_IN,
     DESCRIPTION_AFFIX_COVERED_IN,
+    DESCRIPTION_AFFIX_COVERED_IN_A,
     DESCRIPTION_AFFIX_ON,
     DESCRIPTION_AFFIX_UNDER,
     DESCRIPTION_AFFIX_ILLUMINATED_BY,
@@ -211,6 +213,10 @@ struct field_type {
         bool has_elec = false;
         bool has_fume = false;
         bool moppable = false;
+        bool conductive = false;
+        bool flammable = false;
+        nc_color tint = c_unset;
+        std::optional<RGBColor> tint_rgb;
         description_affix desc_affix = description_affix::DESCRIPTION_AFFIX_NUM;
         std::optional<map_fd_bash_info> bash_info;
 
@@ -265,6 +271,15 @@ struct field_type {
         bool is_transparent_at( int intensity ) const;
         inline int get_max_intensity() const {
             return intensity_levels.size();
+        }
+        bool is_conductive() const {
+            return conductive;
+        }
+        nc_color get_tint() const {
+            return tint;
+        }
+        std::optional<RGBColor> get_tint_rgb() const {
+            return tint_rgb;
         }
         bool gas_can_spread() const {
             return phase == phase_id::GAS && percent_spread > 0;

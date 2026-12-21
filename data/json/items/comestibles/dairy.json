@@ -22,7 +22,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "vitamins": [ [ "vitC", 4 ], [ "calcium", 25 ], [ "milk_allergen", 1 ] ],
-    "fun": 1
+    "fun": 1,
+    "spill_field": "fd_milk"
   },
   {
     "type": "ITEM",

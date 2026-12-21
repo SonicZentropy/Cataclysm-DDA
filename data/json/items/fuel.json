@@ -16,7 +16,8 @@
     "material": [ "alcohol" ],
     "symbol": "~",
     "color": "white",
-    "ammo_type": "conc_alcohol"
+    "ammo_type": "conc_alcohol",
+    "spill_field": "fd_alcohol_strong"
   },
   {
     "id": "denat_alcohol",
@@ -70,7 +71,8 @@
     "ammo_type": "diesel",
     "damage": { "damage_type": "heat", "amount": 5, "armor_penetration": 4 },
     "range": 4,
-    "effects": [ "FLAME", "STREAM", "IGNITE" ]
+    "effects": [ "FLAME", "STREAM", "IGNITE" ],
+    "spill_field": "fd_fuel"
   },
   {
     "id": "jp8",
@@ -95,7 +97,8 @@
     "ammo_type": "jp8",
     "damage": { "damage_type": "heat", "amount": 5, "armor_penetration": 5 },
     "range": 4,
-    "effects": [ "FLAME", "STREAM", "IGNITE" ]
+    "effects": [ "FLAME", "STREAM", "IGNITE" ],
+    "spill_field": "fd_fuel"
   },
   {
     "id": "avgas",
@@ -120,7 +123,8 @@
     "ammo_type": "avgas",
     "damage": { "damage_type": "heat", "amount": 5, "armor_penetration": 5 },
     "range": 4,
-    "effects": [ "FLAME", "STREAM", "IGNITE" ]
+    "effects": [ "FLAME", "STREAM", "IGNITE" ],
+    "spill_field": "fd_fuel"
   },
   {
     "id": "biodiesel",
@@ -157,7 +161,8 @@
     "ammo_type": "gasoline",
     "damage": { "damage_type": "heat", "amount": 5, "armor_penetration": 5 },
     "range": 4,
-    "effects": [ "FLAME", "STREAM", "IGNITE" ]
+    "effects": [ "FLAME", "STREAM", "IGNITE" ],
+    "spill_field": "fd_fuel"
   },
   {
     "id": "lamp_oil",
@@ -182,7 +187,8 @@
     "ammo_type": "lamp_oil",
     "range": 6,
     "damage": { "damage_type": "heat", "amount": 2, "armor_penetration": 2 },
-    "effects": [ "FLAME", "STREAM" ]
+    "effects": [ "FLAME", "STREAM" ],
+    "spill_field": "fd_oil"
   },
   {
     "id": "motor_oil",
@@ -207,7 +213,8 @@
     "ammo_type": "motor_oil",
     "range": 6,
     "damage": { "damage_type": "heat", "amount": 2, "armor_penetration": 2 },
-    "effects": [ "FLAME", "STREAM" ]
+    "effects": [ "FLAME", "STREAM" ],
+    "spill_field": "fd_oil"
   },
   {
     "id": "hydraulic_oil",
@@ -280,7 +287,8 @@
     "ammo_type": "flammable",
     "damage": { "damage_type": "heat", "amount": 15, "armor_penetration": 30 },
     "range": 6,
-    "effects": [ "FLAME", "STREAM_BIG", "IGNITE" ]
+    "effects": [ "FLAME", "STREAM_BIG", "IGNITE" ],
+    "spill_field": "fd_sticky_fuel"
   },
   {
     "id": "gelled_gasoline",
@@ -294,7 +302,8 @@
     "price_postapoc": "5 USD",
     "ammo_type": "flammable",
     "damage": { "damage_type": "heat", "amount": 10, "armor_penetration": 10 },
-    "range": 3
+    "range": 3,
+    "spill_field": "fd_sticky_fuel"
   },
   {
     "id": "flamethrower_fuel",
@@ -306,7 +315,8 @@
     "price": "4 USD",
     "price_postapoc": "5 USD",
     "ammo_type": "flammable",
-    "range": 0
+    "range": 0,
+    "spill_field": "fd_fuel"
   },
   {
     "id": "propane",

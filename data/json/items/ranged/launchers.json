@@ -92,5 +92,87 @@
     "valid_mod_locations": [ [ "sling", 1 ] ],
     "pocket_data": [ { "pocket_type": "MAGAZINE", "ammo_restriction": { "water": 100 }, "watertight": true } ],
     "melee_damage": { "bash": 10 }
+  },
+  {
+    "id": "super_soaker",
+    "copy-from": "watercannon",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "name": {
+      "str": "super soaker"
+    },
+    "description": "A brightly-colored pressurized water gun with a hand pump and a one-liter reservoir.  Its short, gentle jet can douse small flames at close range.",
+    "symbol": "(",
+    "color": "light_cyan",
+    "material": [
+      "plastic"
+    ],
+    "price": "25 USD",
+    "price_postapoc": "250 cent",
+    "weight": "750 g",
+    "volume": "1500 ml",
+    "delete": {
+      "flags": [
+        "MOUNTED_GUN",
+        "NO_RELOAD"
+      ],
+      "ammo_effects": [
+        "BEANBAG"
+      ]
+    },
+    "ammo_effects": [
+      "JET"
+    ],
+    "ammo": [
+      "water"
+    ],
+    "reload_noise": "slosh.",
+    "melee_damage": {
+      "bash": 4
+    },
+    "to_hit": -1,
+    "range": 4,
+    "dispersion": 360,
+    "durability": 4,
+    "modes": [
+      [
+        "DEFAULT",
+        "single",
+        1
+      ],
+      [
+        "BURST",
+        "burst",
+        2
+      ]
+    ],
+    "clip_size": 4,
+    "reload": 180,
+    "loudness": 12,
+    "valid_mod_locations": [
+      [
+        "sling",
+        1
+      ],
+      [
+        "grip",
+        1
+      ],
+      [
+        "stock",
+        1
+      ]
+    ],
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "ammo_restriction": {
+          "water": 4
+        },
+        "watertight": true
+      }
+    ]
   }
 ]

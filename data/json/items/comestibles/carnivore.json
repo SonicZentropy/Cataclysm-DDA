@@ -348,7 +348,8 @@
     "symbol": "~",
     "charges": 1,
     "phase": "liquid",
-    "smoking_result": "null"
+    "smoking_result": "null",
+    "spill_field": "fd_blood"
   },
   {
     "id": "porkbelly",
@@ -500,7 +501,8 @@
     "material": [ "blood" ],
     "charges": 1,
     "phase": "liquid",
-    "smoking_result": "null"
+    "smoking_result": "null",
+    "spill_field": "fd_blood"
   },
   {
     "id": "mutant_meat_scrap",
@@ -1502,7 +1504,8 @@
     "charges": 1,
     "phase": "liquid",
     "smoking_result": "null",
-    "vitamins": [ [ "calcium", 2 ], [ "iron", 12 ], [ "meat_allergen", 1 ], [ "human_flesh_vitamin", 1 ] ]
+    "vitamins": [ [ "calcium", 2 ], [ "iron", 12 ], [ "meat_allergen", 1 ], [ "human_flesh_vitamin", 1 ] ],
+    "spill_field": "fd_blood"
   },
   {
     "type": "ITEM",
@@ -1678,7 +1681,8 @@
     "material": [ "blood" ],
     "charges": 1,
     "phase": "liquid",
-    "smoking_result": "null"
+    "smoking_result": "null",
+    "spill_field": "fd_blood"
   },
   {
     "id": "blood_tainted_human",

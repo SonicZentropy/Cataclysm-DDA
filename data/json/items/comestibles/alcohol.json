@@ -27,7 +27,8 @@
     "flags": [ "EATEN_COLD", "MYCUS_OK", "NO_AUTO_CONSUME" ],
     "fun": 25,
     "freezing_point": -8,
-    "vitamins": [ [ "veggy_allergen", 1 ] ]
+    "vitamins": [ [ "veggy_allergen", 1 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -87,7 +88,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "fun": 15,
     "vitamins": [ [ "ethanol", 5 ] ],
-    "freezing_point": -8
+    "freezing_point": -8,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -117,7 +119,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 7 ] ],
     "fun": 15,
-    "freezing_point": -8
+    "freezing_point": -8,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -145,7 +148,8 @@
     "flags": [ "NO_AUTO_CONSUME" ],
     "fun": 15,
     "vitamins": [ [ "ethanol", 7 ] ],
-    "freezing_point": -8
+    "freezing_point": -8,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -174,7 +178,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 6 ] ],
     "fun": 16,
-    "freezing_point": -9
+    "freezing_point": -9,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -203,7 +208,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "fun": 15,
     "vitamins": [ [ "ethanol", 9 ] ],
-    "freezing_point": -8
+    "freezing_point": -8,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -232,7 +238,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 9 ] ],
     "fun": 15,
-    "freezing_point": -8
+    "freezing_point": -8,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -261,7 +268,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -5,
     "fun": 14,
-    "vitamins": [ [ "ethanol", 5 ], [ "calcium", 1 ] ]
+    "vitamins": [ [ "ethanol", 5 ], [ "calcium", 1 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -291,7 +299,8 @@
     "freezing_point": -30,
     "phase": "liquid",
     "charges": 7,
-    "fun": 15
+    "fun": 15,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -321,7 +330,8 @@
     "flags": [ "EATEN_COLD", "NUTRIENT_OVERRIDE", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 15 ] ],
     "freezing_point": -30,
-    "fun": 15
+    "fun": 15,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -351,7 +361,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -30,
     "vitamins": [ [ "ethanol", 15 ] ],
-    "fun": 15
+    "fun": 15,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -381,7 +392,8 @@
     "fun": 15,
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 15 ] ],
-    "freezing_point": -30
+    "freezing_point": -30,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -411,7 +423,8 @@
     "fun": 18,
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 16 ] ],
-    "freezing_point": -30
+    "freezing_point": -30,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -441,7 +454,8 @@
     "freezing_point": -17,
     "phase": "liquid",
     "charges": 7,
-    "fun": 10
+    "fun": 10,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -532,7 +546,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 5 ] ],
     "fun": 10,
-    "freezing_point": -6
+    "freezing_point": -6,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -563,7 +578,8 @@
     "//": "why nutrient override?",
     "flags": [ "EATEN_COLD", "NUTRIENT_OVERRIDE", "NO_AUTO_CONSUME" ],
     "freezing_point": -30,
-    "fun": 5
+    "fun": 5,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -595,7 +611,8 @@
     "flags": [ "EATEN_COLD", "NUTRIENT_OVERRIDE", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 5 ] ],
     "freezing_point": -30,
-    "fun": 4
+    "fun": 4,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -625,7 +642,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "fun": 2,
     "freezing_point": -7,
-    "vitamins": [ [ "ethanol", 4 ], [ "fruit_allergen", 1 ] ]
+    "vitamins": [ [ "ethanol", 4 ], [ "fruit_allergen", 1 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -655,7 +673,8 @@
     "freezing_point": -30,
     "phase": "liquid",
     "charges": 7,
-    "fun": 12
+    "fun": 12,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -713,7 +732,8 @@
     "phase": "liquid",
     "fun": 20,
     "flags": [ "EATEN_HOT", "NO_AUTO_CONSUME" ],
-    "vitamins": [ [ "ethanol", 20 ], [ "milk_allergen", 1 ] ]
+    "vitamins": [ [ "ethanol", 20 ], [ "milk_allergen", 1 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -801,7 +821,8 @@
     "//": "Includes cola, so presumed to be a 250mL cocktail like the others.",
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "fun": 20,
-    "vitamins": [ [ "ethanol", 55 ], [ "vitC", 1 ] ]
+    "vitamins": [ [ "ethanol", 55 ], [ "vitC", 1 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -831,7 +852,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -34,
     "fun": 20,
-    "vitamins": [ [ "ethanol", 30 ], [ "vitC", 118 ], [ "calcium", 2 ], [ "iron", 1 ], [ "fruit_allergen", 1 ] ]
+    "vitamins": [ [ "ethanol", 30 ], [ "vitC", 118 ], [ "calcium", 2 ], [ "iron", 1 ], [ "fruit_allergen", 1 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -860,7 +882,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -34,
     "fun": 20,
-    "vitamins": [ [ "ethanol", 20 ], [ "vitC", 135 ], [ "calcium", 1 ], [ "iron", 1 ], [ "fruit_allergen", 1 ] ]
+    "vitamins": [ [ "ethanol", 20 ], [ "vitC", 135 ], [ "calcium", 1 ], [ "iron", 1 ], [ "fruit_allergen", 1 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -894,7 +917,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -30,
     "fun": 20,
-    "vitamins": [ [ "ethanol", 25 ], [ "junk_allergen", 1 ] ]
+    "vitamins": [ [ "ethanol", 25 ], [ "junk_allergen", 1 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1052,7 +1076,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -5,
     "fun": 10,
-    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 12 ] ]
+    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 12 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1081,7 +1106,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -5,
     "vitamins": [ [ "ethanol", 4 ] ],
-    "fun": 14
+    "fun": 14,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1139,7 +1165,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 4 ] ],
     "fun": 16,
-    "freezing_point": -4
+    "freezing_point": -4,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1168,7 +1195,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 5 ] ],
     "fun": 16,
-    "freezing_point": -4
+    "freezing_point": -4,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1197,7 +1225,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 4 ] ],
     "freezing_point": -5,
-    "fun": 12
+    "fun": 12,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1227,7 +1256,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -5,
     "fun": 8,
-    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 12 ] ]
+    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 12 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1258,7 +1288,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -45,
     "vitamins": [ [ "ethanol", 17 ] ],
-    "fun": 12
+    "fun": 12,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1287,7 +1318,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -5,
     "fun": 10,
-    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 12 ] ]
+    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 12 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1316,7 +1348,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -5,
     "fun": 14,
-    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 14 ] ]
+    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 14 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1345,7 +1378,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -5,
     "fun": 14,
-    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 15 ] ]
+    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 15 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1374,7 +1408,8 @@
     "freezing_point": -5,
     "fun": 14,
     "vitamins": [ [ "calcium", 1 ], [ "iron", 1 ], [ "ethanol", 17 ] ],
-    "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ]
+    "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1403,7 +1438,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -5,
     "fun": 14,
-    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 22 ] ]
+    "vitamins": [ [ "calcium", 1 ], [ "ethanol", 22 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1432,7 +1468,8 @@
     "fun": 18,
     "vitamins": [ [ "calcium", 1 ], [ "iron", 1 ], [ "ethanol", 28 ] ],
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
-    "freezing_point": -5
+    "freezing_point": -5,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1461,7 +1498,8 @@
     "flags": [ "EATEN_COLD", "EDIBLE_FROZEN", "NO_AUTO_CONSUME" ],
     "fun": 8,
     "vitamins": [ [ "vitC", 20 ], [ "fruit_allergen", 1 ], [ "ethanol", 10 ] ],
-    "freezing_point": -30
+    "freezing_point": -30,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1490,7 +1528,8 @@
     "flags": [ "EATEN_COLD", "EDIBLE_FROZEN", "NO_AUTO_CONSUME" ],
     "fun": 2,
     "vitamins": [ [ "vitC", 20 ], [ "fruit_allergen", 1 ], [ "ethanol", 10 ] ],
-    "freezing_point": -30
+    "freezing_point": -30,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1521,7 +1560,8 @@
     "vitamins": [ [ "ethanol", 8 ] ],
     "phase": "liquid",
     "charges": 7,
-    "fun": 17
+    "fun": 17,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1584,7 +1624,8 @@
     "freezing_point": -30,
     "phase": "liquid",
     "charges": 7,
-    "fun": 17
+    "fun": 17,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1636,7 +1677,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -33,
     "fun": 20,
-    "vitamins": [ [ "junk_allergen", 1 ], [ "ethanol", 15 ] ]
+    "vitamins": [ [ "junk_allergen", 1 ], [ "ethanol", 15 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1666,7 +1708,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -30,
     "fun": 20,
-    "vitamins": [ [ "junk_allergen", 1 ], [ "ethanol", 15 ] ]
+    "vitamins": [ [ "junk_allergen", 1 ], [ "ethanol", 15 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1695,7 +1738,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "freezing_point": -30,
     "vitamins": [ [ "ethanol", 100 ] ],
-    "fun": 20
+    "fun": 20,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1726,7 +1770,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 45 ] ],
     "freezing_point": -30,
-    "fun": 20
+    "fun": 20,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1753,7 +1798,8 @@
     "charges": 2,
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 15 ] ],
-    "fun": 10
+    "fun": 10,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1777,7 +1823,8 @@
     "flags": [ "NO_AUTO_CONSUME" ],
     "volume": "12 ml",
     "fun": -1,
-    "vitamins": [ [ "vitC", 2 ], [ "iron", 4 ], [ "junk_allergen", 1 ], [ "ethanol", 12 ] ]
+    "vitamins": [ [ "vitC", 2 ], [ "iron", 4 ], [ "junk_allergen", 1 ], [ "ethanol", 12 ] ],
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1807,7 +1854,8 @@
     "flags": [ "EATEN_COLD", "EATEN_HOT", "FREEZERBURN", "NO_AUTO_CONSUME" ],
     "fun": 20,
     "vitamins": [ [ "vitC", 3 ], [ "calcium", 12 ], [ "iron", 2 ], [ "egg_allergen", 1 ], [ "milk_allergen", 1 ], [ "ethanol", 6 ] ],
-    "freezing_point": -11
+    "freezing_point": -11,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",
@@ -1840,7 +1888,8 @@
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "ethanol", 30 ] ],
     "freezing_point": -30,
-    "fun": 20
+    "fun": 20,
+    "spill_field": "fd_alcohol"
   },
   {
     "type": "ITEM",

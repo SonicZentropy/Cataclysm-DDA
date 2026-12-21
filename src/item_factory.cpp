@@ -4681,6 +4681,8 @@ void itype::load( const JsonObject &jo, std::string_view src )
     //then check for an overriding looks_like field
     jo.read( "looks_like", looks_like );
 
+    optional( jo, was_loaded, "spill_field", spill_field );
+
     if( jo.has_string( "abstract" ) ) {
         mandatory( jo, was_loaded, "abstract", id );
     } else {

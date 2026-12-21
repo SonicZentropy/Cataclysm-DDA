@@ -185,6 +185,7 @@ static const activity_id ACT_FERTILIZE_PLANT( "ACT_FERTILIZE_PLANT" );
 static const activity_id ACT_FETCH_REQUIRED( "ACT_FETCH_REQUIRED" );
 static const activity_id ACT_FIELD_DRESS( "ACT_FIELD_DRESS" );
 static const activity_id ACT_FILL_LIQUID( "ACT_FILL_LIQUID" );
+static constexpr int liquid_transfer_all = -1;
 static const activity_id ACT_FIND_MOUNT( "ACT_FIND_MOUNT" );
 static const activity_id ACT_FIRSTAID( "ACT_FIRSTAID" );
 static const activity_id ACT_FISH( "ACT_FISH" );
@@ -6823,6 +6824,9 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
         // so make a copy of the liquid transferred and find how many charges were removed
         item liquid_copy = liquid;
         const int original_charges = liquid.charges;
+        const int offered_charges = destination.amount > liquid_transfer_all ?
+                                    std::min( original_charges, destination.amount ) : original_charges;
+        liquid_copy.charges = offered_charges;
         if( liquid.has_temperature() && units::to_joule_per_gram( liquid.specific_energy ) < 0 ) {
             liquid.set_item_temperature( std::max( get_weather().get_temperature( who.pos_bub() ),
                                                    temperatures::cold ) );
@@ -6874,7 +6878,7 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
                 break;
         }
 
-        const int removed_charges = original_charges - liquid_copy.charges;
+        const int removed_charges = offered_charges - liquid_copy.charges;
         if( removed_charges == 0 ) {
             // Nothing has been transferred, target must be full.
             reprompt();
@@ -6957,8 +6961,8 @@ void fill_liquid_activity_actor::handle_liquid( Character &who )
                 break;
         }
 
-        if( removed_charges < original_charges ) {
-            // Transferred less than the available charges -> target must be full
+        if( removed_charges < offered_charges ) {
+            // Transferred less than the offered charges -> target must be full
             reprompt();
         }
 

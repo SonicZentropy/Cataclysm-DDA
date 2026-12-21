@@ -92,7 +92,7 @@
     "warmth": 30,
     "material_thickness": 3,
     "environmental_protection": 6,
-    "flags": [ "VARSIZE", "WATERPROOF", "STURDY" ],
+    "flags": [ "VARSIZE", "WATERPROOF", "STURDY", "NOSLIP" ],
     "armor": [
       {
         "covers": [ "foot_l", "foot_r" ],
@@ -234,7 +234,7 @@
     "warmth": 75,
     "material_thickness": 5,
     "environmental_protection": 6,
-    "flags": [ "VARSIZE", "WATERPROOF", "STURDY" ],
+    "flags": [ "VARSIZE", "WATERPROOF", "STURDY", "NOSLIP" ],
     "armor": [
       {
         "covers": [ "foot_l", "foot_r" ],

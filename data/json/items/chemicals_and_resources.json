@@ -385,7 +385,8 @@
     "charges": 1,
     "category": "chems",
     "freezing_point": -8,
-    "conditional_names": [ { "type": "FLAG", "condition": "DIRTY", "name": "bleach spill" } ]
+    "conditional_names": [ { "type": "FLAG", "condition": "DIRTY", "name": "bleach spill" } ],
+    "spill_field": "fd_chemical"
   },
   {
     "type": "ITEM",
@@ -395,6 +396,7 @@
     "weight": "124 g",
     "color": "white",
     "flags": [ "CORROSIVE" ],
+    "spill_field": "fd_chemical",
     "container": "pressure_tank",
     "sealed": false,
     "symbol": "~",
@@ -453,7 +455,8 @@
     "phase": "liquid",
     "charges": 4,
     "category": "chems",
-    "fun": -30
+    "fun": -30,
+    "spill_field": "fd_chemical"
   },
   {
     "type": "ITEM",
@@ -583,7 +586,8 @@
     "phase": "liquid",
     "category": "chems",
     "freezing_point": -2,
-    "fun": -1
+    "fun": -1,
+    "spill_field": "fd_salt_water"
   },
   {
     "type": "ITEM",
@@ -607,7 +611,8 @@
     "phase": "liquid",
     "category": "chems",
     "freezing_point": -2,
-    "fun": -1
+    "fun": -1,
+    "spill_field": "fd_soapy_water"
   },
   {
     "type": "ITEM",
@@ -757,40 +762,54 @@
     "weight": "2120 mg",
     "//": "density: 2.12 g/cm3 (25 °C)"
   },
-  {
+    {
     "type": "ITEM",
-    "subtypes": [ "COMESTIBLE" ],
+    "subtypes": [
+      "COMESTIBLE"
+    ],
     "id": "chem_sulphuric_acid",
     "category": "chems",
     "price": "2 USD 50 cent",
     "price_postapoc": "12 cent",
-    "name": { "str_sp": "sulfuric acid" },
+    "name": {
+      "str_sp": "sulfuric acid"
+    },
     "symbol": "=",
     "color": "white",
-    "flags": [ "DROP_ACTION_ONLY_IF_LIQUID" ],
+    "flags": [
+      "DROP_ACTION_ONLY_IF_LIQUID"
+    ],
     "description": "Sulfuric acid: viscous, foul-smelling and extremely corrosive, particularly to organic matter and evil clowns.  Although used to prepare a number of chemicals, it is mostly known as battery acid, due to its widest commercial application.",
     "display_type": "BY_VOLUME",
     "comestible_type": "INVALID",
-    "material": [ "acid" ],
+    "material": [
+      "acid"
+    ],
     "volume": "250 ml",
     "weight": "455 g",
     "charges": 1,
     "phase": "liquid",
     "container": "bottle_glass",
     "freezing_point": -36,
-    "drop_action": { "type": "emit_actor", "emits": [ "emit_acid_drop" ], "scale_qty": true }
+    "spill_field": "fd_acid"
   },
-  {
+    {
     "type": "ITEM",
-    "subtypes": [ "COMESTIBLE" ],
+    "subtypes": [
+      "COMESTIBLE"
+    ],
     "id": "chem_muriatic_acid",
     "category": "chems",
     "price": "2 USD 50 cent",
     "price_postapoc": "5 cent",
-    "name": { "str_sp": "hydrochloric acid" },
+    "name": {
+      "str_sp": "hydrochloric acid"
+    },
     "symbol": "=",
     "color": "white",
-    "flags": [ "DROP_ACTION_ONLY_IF_LIQUID" ],
+    "flags": [
+      "DROP_ACTION_ONLY_IF_LIQUID"
+    ],
     "description": "Hydrochloric acid, also known as muriatic acid.  It is a strong acid that has a distinctive smell, important and frequently used ever since its discovery.  It still has a vast multitude of uses.",
     "display_type": "BY_VOLUME",
     "comestible_type": "INVALID",
@@ -800,7 +819,7 @@
     "phase": "liquid",
     "container": "bottle_glass",
     "freezing_point": -50,
-    "drop_action": { "type": "emit_actor", "emits": [ "emit_acid_drop" ], "scale_qty": true }
+    "spill_field": "fd_acid"
   },
   {
     "type": "ITEM",
@@ -821,28 +840,36 @@
     "phase": "liquid",
     "container": "bottle_glass"
   },
-  {
+    {
     "type": "ITEM",
-    "subtypes": [ "COMESTIBLE" ],
+    "subtypes": [
+      "COMESTIBLE"
+    ],
     "id": "chem_nitric_acid",
     "category": "chems",
     "price": "3 USD",
     "price_postapoc": "9 cent",
-    "name": { "str_sp": "nitric acid" },
+    "name": {
+      "str_sp": "nitric acid"
+    },
     "symbol": "=",
     "color": "white",
-    "flags": [ "DROP_ACTION_ONLY_IF_LIQUID" ],
+    "flags": [
+      "DROP_ACTION_ONLY_IF_LIQUID"
+    ],
     "description": "Nitric acid, a strong oxidant and an extremely corrosive material.  Mainly used in the production of synthetic fertilizers, for the etching of circuit boards, and in woodworking.  Remains quite useful both for making a vast array of pyrotechnic and explosive agents and as a direct weapon: not many beings enjoy being doused in nitric acid.",
     "display_type": "BY_VOLUME",
     "comestible_type": "INVALID",
-    "material": [ "acid" ],
+    "material": [
+      "acid"
+    ],
     "volume": "250 ml",
     "weight": "375 g",
     "charges": 1,
     "phase": "liquid",
     "container": "bottle_glass",
     "freezing_point": -42,
-    "drop_action": { "type": "emit_actor", "emits": [ "emit_acid_drop" ], "scale_qty": true }
+    "spill_field": "fd_acid"
   },
   {
     "type": "ITEM",
@@ -944,7 +971,8 @@
     "weight": "325 g",
     "ammo_type": "FAKE_NO_SHOOTING_generic_liquid",
     "phase": "liquid",
-    "container": "bottle_glass"
+    "container": "bottle_glass",
+    "spill_field": "fd_acid"
   },
   {
     "type": "ITEM",
@@ -1066,7 +1094,8 @@
     "material": [ "acid" ],
     "ammo_type": "FAKE_NO_SHOOTING_generic_liquid",
     "phase": "liquid",
-    "container": "bottle_glass"
+    "container": "bottle_glass",
+    "spill_field": "fd_chemical"
   },
   {
     "type": "ITEM",
@@ -1083,7 +1112,8 @@
     "weight": "300 g",
     "ammo_type": "FAKE_NO_SHOOTING_generic_liquid",
     "phase": "liquid",
-    "container": "bottle_glass"
+    "container": "bottle_glass",
+    "spill_field": "fd_chemical"
   },
   {
     "type": "ITEM",
@@ -1405,7 +1435,8 @@
     "volume": "250 ml",
     "charges": 1,
     "phase": "liquid",
-    "category": "chems"
+    "category": "chems",
+    "spill_field": "fd_sewage"
   },
   {
     "type": "ITEM",
@@ -1455,7 +1486,8 @@
     "volume": "50 ml",
     "charges": 1,
     "phase": "liquid",
-    "category": "chems"
+    "category": "chems",
+    "spill_field": "fd_chemical"
   },
   {
     "type": "ITEM",
@@ -1541,7 +1573,8 @@
     "charges": 1,
     "//": "0.7134 g/cm3",
     "weight": "713 mg",
-    "phase": "liquid"
+    "phase": "liquid",
+    "spill_field": "fd_chemical"
   },
   {
     "type": "ITEM",
@@ -1563,7 +1596,8 @@
     "charges": 1,
     "//": "1.1004 g/cm3",
     "weight": "1100 mg",
-    "phase": "liquid"
+    "phase": "liquid",
+    "spill_field": "fd_chemical"
   },
   {
     "type": "ITEM",
@@ -1585,7 +1619,8 @@
     "charges": 1,
     "//": "1.489 g/cm3 at 25C",
     "weight": "1489 mg",
-    "phase": "liquid"
+    "phase": "liquid",
+    "spill_field": "fd_chemical"
   },
   {
     "type": "ITEM",
@@ -2255,5 +2290,32 @@
     "name": { "str_sp": "steel-reinforced epoxy" },
     "description": "A strong adhesive reinforced with steel, primarily used for repairing and adhering metals.",
     "price_postapoc": "10 cents"
+  },
+  {
+    "id": "industrial_lubricant",
+    "type": "ITEM",
+    "subtypes": [
+      "COMESTIBLE"
+    ],
+    "comestible_type": "INVALID",
+    "category": "chems",
+    "name": {
+      "str_sp": "industrial lubricant"
+    },
+    "description": "A viscous liquid used as an industrial lubricant.",
+    "weight": "265 g",
+    "volume": "250 ml",
+    "price": "10 cent",
+    "price_postapoc": "5 cent",
+    "symbol": "!",
+    "color": "white",
+    "container": "bottle_glass",
+    "sealed": false,
+    "display_type": "BY_VOLUME",
+    "phase": "liquid",
+    "spill_field": "fd_industrial_lubricant",
+    "flags": [
+      "NUTRIENT_OVERRIDE"
+    ]
   }
 ]

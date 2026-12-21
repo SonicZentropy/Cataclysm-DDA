@@ -5231,10 +5231,18 @@ bool item::on_drop( const tripoint_bub_ms &pos, map &m )
         set_flag( flag_DIRTY );
     }
 
+    const bool spilled_to_field = made_of_from_type( phase_id::LIQUID ) &&
+                                  type->spill_field && !m.has_flag( ter_furn_flag::TFLAG_LIQUIDCONT, pos );
+    if( spilled_to_field ) {
+        m.spill_liquid_field( pos, *this );
+    }
+
     avatar &player_character = get_avatar();
     map_cursor mc( pos );
     item_location loc( mc, this );
-    return type->drop_action && type->drop_action.call( &player_character, loc, &m, pos );
+    const bool handled_by_drop_action =
+        type->drop_action && type->drop_action.call( &player_character, loc, &m, pos );
+    return spilled_to_field || handled_by_drop_action;
 }
 
 bool item::is_upgrade() const

@@ -3985,6 +3985,7 @@ void npc::move_to( const tripoint_bub_ms &pt, bool no_bashing, std::set<tripoint
             here.board_vehicle( p, this );
         }
         here.creature_on_trap( *this );
+        here.creature_in_field( *this, /*movement_only=*/true );
         here.creature_in_field( *this );
 
         if( will_be_cramped_in_vehicle_tile( here, here.get_abs( p ) ) ) {

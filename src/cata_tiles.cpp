@@ -44,6 +44,7 @@
 #include "enums.h"
 #include "field.h"
 #include "field_type.h"
+#include "hsv_color.h"
 #include "flexbuffer_json.h"
 #include "game.h"
 #include "game_constants.h"
@@ -150,6 +151,24 @@ static_assert( TILE_CATEGORY_IDS.size() == static_cast<size_t>( TILE_CATEGORY::l
 
 namespace
 {
+
+bool field_tint_for( const field_type_id &fld, tile_tint &out )
+{
+    const field_type &ft = fld.obj();
+    RGBColor rgb;
+    if( ft.get_tint_rgb() ) {
+        rgb = *ft.get_tint_rgb();
+    } else if( ft.get_tint() != c_unset ) {
+        rgb = curses_color_to_RGB( ft.get_tint() );
+    } else {
+        return false;
+    }
+    out.r = rgb.r;
+    out.g = rgb.g;
+    out.b = rgb.b;
+    out.a = static_cast<uint8_t>( tint_max_alpha );
+    return true;
+}
 
 std::string get_ascii_tile_id( const uint32_t sym, const int FG, const int BG )
 {
@@ -4008,8 +4027,17 @@ bool cata_tiles::draw_field_or_item( const tripoint_bub_ms &p, const lit_level l
                     }
 
                     // if we have found info on the item go through and draw its stuff
+                    tile_tint field_tint;
+                    const tile_tint *const saved_tint = m_cur_tint;
+                    const bool has_field_tint = field_tint_for( fld, field_tint );
+                    if( has_field_tint ) {
+                        m_cur_tint = &field_tint;
+                    }
                     ret_draw_field = draw_from_id_string( sprite_to_draw, TILE_CATEGORY::FIELD, empty_string, p,
                                                           subtile, rotation, ll, nv, height_3d, fe.get_field_intensity(), "", layer_var.offset );
+                    if( has_field_tint ) {
+                        m_cur_tint = saved_tint;
+                    }
                     break;
                 }
             }
@@ -4147,8 +4175,17 @@ bool cata_tiles::draw_field_or_item( const tripoint_bub_ms &p, const lit_level l
 
             //get field intensity
             int intensity = fld_overridden ? 0 : here.field_at( p ).displayed_intensity();
+            tile_tint field_tint;
+            const tile_tint *const saved_tint = m_cur_tint;
+            const bool has_field_tint = field_tint_for( fld, field_tint );
+            if( has_field_tint ) {
+                m_cur_tint = &field_tint;
+            }
             ret_draw_field = draw_from_id_string( fld.id().str(), TILE_CATEGORY::FIELD, empty_string,
                                                   p, subtile, rotation, lit, false, height_3d, intensity );
+            if( has_field_tint ) {
+                m_cur_tint = saved_tint;
+            }
         }
     }
 

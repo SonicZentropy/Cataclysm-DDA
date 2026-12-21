@@ -26,6 +26,7 @@
 #include "enums.h" // point
 #include "explosion.h"
 #include "flat_set.h"
+#include "field_type.h"
 #include "flexbuffer_json.h"
 #include "game_constants.h"
 #include "global_vars.h"
@@ -1416,6 +1417,9 @@ struct itype {
 
         /** Action to take BEFORE the item is placed on map. If it returns non-zero, item won't be placed. */
         use_function drop_action;
+
+        /** Field to spread when a liquid is spilled onto ordinary ground. */
+        field_type_id spill_field;
 
         /** Action to take when countdown expires */
         use_function countdown_action;

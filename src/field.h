@@ -74,6 +74,13 @@ class field_entry
         bool is_dangerous() const;
         bool is_mopsafe() const;
 
+        bool is_moppable() const {
+            return type.obj().moppable;
+        }
+
+        /// Conducted electricity fades in place instead of starting another pulse.
+        bool electricity_conducted = false;
+
         //Returns the display name of the current field given its current intensity.
         //IE: light smoke, smoke, heavy smoke
         std::string name() const {

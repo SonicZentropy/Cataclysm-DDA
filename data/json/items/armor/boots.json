@@ -762,7 +762,7 @@
     "warmth": 10,
     "material_thickness": 3,
     "environmental_protection": 12,
-    "flags": [ "WATERPROOF" ],
+    "flags": [ "WATERPROOF", "NOSLIP" ],
     "armor": [
       {
         "covers": [ "foot_l", "foot_r" ],
@@ -1074,7 +1074,7 @@
     "color": "light_gray",
     "warmth": 80,
     "environmental_protection": 1,
-    "flags": [ "VARSIZE", "WATERPROOF" ],
+    "flags": [ "VARSIZE", "WATERPROOF", "NOSLIP" ],
     "armor": [
       {
         "covers": [ "foot_l", "foot_r" ],
@@ -1141,7 +1141,7 @@
     "color": "light_gray",
     "warmth": 20,
     "material_thickness": 2,
-    "flags": [ "VARSIZE" ],
+    "flags": [ "VARSIZE", "NOSLIP" ],
     "armor": [
       {
         "covers": [ "foot_l", "foot_r" ],
@@ -2204,7 +2204,7 @@
     "color": "light_blue",
     "warmth": 20,
     "material_thickness": 2,
-    "flags": [ "VARSIZE" ],
+    "flags": [ "VARSIZE", "NOSLIP" ],
     "armor": [
       {
         "covers": [ "foot_l", "foot_r" ],
@@ -3612,6 +3612,69 @@
           { "type": "rubber", "covered_by_mat": 100, "thickness": 4.0 }
         ],
         "coverage": 100
+      }
+    ]
+  },
+  {
+    "id": "shoe_covers_noslip",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str": "pair of non-slip shoe covers",
+      "str_pl": "pairs of non-slip shoe covers"
+    },
+    "description": "A pair of disposable rubberized shoe covers meant to be pulled over normal footwear.  Their textured soles help keep your footing on slick surfaces, but the extra layer makes your steps clumsier.",
+    "weight": "190 g",
+    "volume": "750 ml",
+    "price": "12 USD",
+    "price_postapoc": "150 cent",
+    "material": [
+      "plastic",
+      "rubber"
+    ],
+    "symbol": "[",
+    "looks_like": "boots_rubber",
+    "color": "light_gray",
+    "environmental_protection": 2,
+    "warmth": 0,
+    "flags": [
+      "WATERPROOF",
+      "NOSLIP",
+      "OUTER",
+      "OVERSIZE"
+    ],
+    "armor": [
+      {
+        "covers": [
+          "foot_l",
+          "foot_r"
+        ],
+        "specifically_covers": [
+          "foot_toes_r",
+          "foot_toes_l",
+          "foot_ankle_r",
+          "foot_ankle_l",
+          "foot_heel_r",
+          "foot_heel_l",
+          "foot_sole_r",
+          "foot_sole_l"
+        ],
+        "material": [
+          {
+            "type": "plastic",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          },
+          {
+            "type": "rubber",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ],
+        "encumbrance": 8,
+        "coverage": 90
       }
     ]
   }

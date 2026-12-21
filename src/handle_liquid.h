@@ -110,6 +110,7 @@ struct liquid_dest_opt {
     tripoint_bub_ms pos;
     item_location item_loc;
     size_t vp_index; // of vehicle at pos
+    int amount = -1; // charges to pour, -1 means all
     void serialize( JsonOut &jsout ) const;
     void deserialize( const JsonValue &jsin );
 };

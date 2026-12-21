@@ -31,6 +31,7 @@
 #include "emit.h"
 #include "enums.h"
 #include "field.h"
+#include "field_ignition_utils.h"
 #include "field_type.h"
 #include "fire.h"
 #include "fungal_effects.h"
@@ -92,6 +93,7 @@ static const furn_str_id furn_f_ash( "f_ash" );
 static const itype_id itype_ash( "ash" );
 static const itype_id itype_rock( "rock" );
 
+static const flag_id flag_NOSLIP( "NOSLIP" );
 static const json_character_flag json_flag_HEATSINK( "HEATSINK" );
 static const json_character_flag json_flag_HEAT_IMMUNE( "HEAT_IMMUNE" );
 
@@ -114,6 +116,12 @@ static const trait_id trait_THRESH_MYCUS( "THRESH_MYCUS" );
 static const trait_id trait_THRESH_SPIDER( "THRESH_SPIDER" );
 
 using namespace map_field_processing;
+
+namespace
+{
+bool lv_ignite_fuel_field( map &here, const tripoint_bub_ms &p, const time_duration &fire_age );
+void lv_energize_conductive_fields( map &here, const tripoint_bub_ms &origin, field_entry &source );
+} // namespace
 
 void map::create_burnproducts( const tripoint_bub_ms &p, const item &fuel,
                                const units::mass &burned_mass )
@@ -684,6 +692,13 @@ void field_processor_fd_flame_burst( const tripoint_bub_ms &p, field_entry &cur,
 static void field_processor_fd_electricity( const tripoint_bub_ms &p, field_entry &cur,
         field_proc_data &pd )
 {
+    if( cur.electricity_conducted ) {
+        return;
+    }
+    lv_energize_conductive_fields( pd.here, p, cur );
+    if( cur.electricity_conducted ) {
+        return;
+    }
     // Higher chance of spreading for intense fields
     int current_intensity = cur.get_field_intensity();
     if( one_in( current_intensity * 2 ) ) {
@@ -998,6 +1013,32 @@ void field_processor_fd_fire( const tripoint_bub_ms &p, field_entry &cur, field_
     // they're fully contained, so skip consuming terrain
     const bool can_burn = ( ter.is_flammable() || frn.is_flammable() ) &&
                           !ter_furn_has_flag( ter, frn, ter_furn_flag::TFLAG_FIRE_CONTAINER );
+    // A full water puddle smothers fire; one intensity of liquid is used up.
+    const auto smother_with = [&]( const field_type_id & liquid_type ) -> bool {
+        field_entry *liquid = here.get_field( p, liquid_type );
+        if( liquid == nullptr || liquid->get_field_intensity() < liquid->get_max_field_intensity() ) {
+            return false;
+        }
+        liquid->set_field_intensity( liquid->get_field_intensity() - 1 );
+        return true;
+    };
+    if( smother_with( field_type_str_id( "fd_water" ).id() ) ||
+        smother_with( field_type_str_id( "fd_soapy_water" ).id() ) ) {
+        cur.set_field_intensity( 0 );
+        cur.set_field_age( 0_turns );
+        return;
+    }
+    lv_ignite_fuel_field( here, p, cur.get_field_age() );
+    if( can_spread ) {
+        for( const tripoint_bub_ms &dst : points_in_radius( p, 1 ) ) {
+            if( dst == p || !here.inbounds( dst ) ) {
+                continue;
+            }
+            if( lv_ignite_fuel_field( here, dst, 0_turns ) ) {
+                cur.mod_field_age( 1_minutes );
+            }
+        }
+    }
     // The huge indent below should probably be somehow moved away from here
     // without forcing the function to use i_at( p ) for fires without items
     if( !is_sealed && map_tile.get_item_count() > 0 ) {
@@ -1786,7 +1827,106 @@ void map::player_in_field( Character &you )
     }
 }
 
-void map::maybe_apply_field_effect( const std::vector<field_effect> &vfe, Creature &critter ) const
+namespace
+{
+
+const efftype_id lv_effect_downed( "downed" );
+
+/// Ignition of a flammable liquid field; merges with existing fire on the tile.
+bool lv_ignite_fuel_field( map &here, const tripoint_bub_ms &p, const time_duration &fire_age )
+{
+    const flammable_field_data fuel = flammable_fields( here.field_at( p ) );
+    if( fuel.intensity <= 0 ) {
+        return false;
+    }
+    const int fuel_intensity = fuel.intensity;
+    const int fire_intensity = fuel_field_fire_intensity( fuel_intensity );
+    const time_duration burn_age = fuel_field_fire_age( fuel_intensity );
+    const field_type_str_id fd_fire_str( "fd_fire" );
+    field_entry *fire = here.get_field( p, fd_fire_str.id() );
+    if( fire != nullptr ) {
+        fire->set_field_intensity( std::max( fire->get_field_intensity(), fire_intensity ) );
+        fire->mod_field_age( burn_age );
+    } else {
+        const time_duration age = fire_age == 0_turns ? 0_turns : burn_age;
+        here.add_field( p, fd_fire_str.id(), fire_intensity, age );
+    }
+    for( const field_type_id &type : fuel.types ) {
+        here.remove_field( p, type );
+    }
+    return true;
+}
+
+int lv_conductive_field_intensity( const field &fields )
+{
+    int max_intensity = 0;
+    for( const auto &field_pair : fields ) {
+        if( field_pair.first.obj().is_conductive() ) {
+            max_intensity = std::max( max_intensity, field_pair.second.get_field_intensity() );
+        }
+    }
+    return max_intensity;
+}
+
+/// A pulse on a conductive-field tile energizes the connected conductive puddle.
+void lv_energize_conductive_fields( map &here, const tripoint_bub_ms &origin,
+                                    field_entry &source )
+{
+    if( source.electricity_conducted ) {
+        return;
+    }
+    static const std::array<point, 8> offsets = {{
+            point( -1, -1 ), point( 0, -1 ), point( 1, -1 ), point( -1, 0 ),
+            point( 1, 0 ), point( -1, 1 ), point( 0, 1 ), point( 1, 1 )
+        }
+    };
+    std::queue<tripoint_bub_ms> pending;
+    std::set<tripoint_bub_ms> visited;
+    const auto enqueue = [&]( const tripoint_bub_ms &tile ) {
+        if( !here.inbounds( tile ) ) {
+            return;
+        }
+        if( lv_conductive_field_intensity( here.field_at( tile ) ) <= 0 ) {
+            return;
+        }
+        if( visited.insert( tile ).second ) {
+            pending.push( tile );
+        }
+    };
+    enqueue( origin );
+    for( const point &offset : offsets ) {
+        enqueue( origin + offset );
+    }
+    if( pending.empty() ) {
+        return;
+    }
+    source.electricity_conducted = true;
+    const int intensity = source.get_field_intensity();
+    while( !pending.empty() ) {
+        const tripoint_bub_ms tile = pending.front();
+        pending.pop();
+        // Only a fresh discharge reaches this traversal; pulse fields cannot retrigger it.
+        const field_type_id fd_electricity_id = field_type_str_id( "fd_electricity" ).id();
+        field_entry *electricity = here.get_field( tile, fd_electricity_id );
+        if( electricity == nullptr ) {
+            here.add_field( tile, fd_electricity_id, intensity, 0_turns );
+            electricity = here.get_field( tile, fd_electricity_id );
+        }
+        if( electricity != nullptr ) {
+            electricity->set_field_intensity( std::max( intensity, electricity->get_field_intensity() ) );
+            electricity->set_field_age( 0_turns );
+            electricity->electricity_conducted = true;
+        }
+        for( const point &offset : offsets ) {
+            enqueue( tile + offset );
+        }
+    }
+}
+
+} // namespace
+
+void map::maybe_apply_field_effect( const std::vector<field_effect> &vfe, Creature &critter,
+                                   bool movement_only ) const
 {
 
     bool in_vehicle = false;
@@ -1800,6 +1940,17 @@ void map::maybe_apply_field_effect( const std::vector<field_effect> &vfe, Creatu
     }
 
     for( const field_effect &fe : vfe ) {
+        const bool slipping = fe.id == lv_effect_downed && critter.as_character() != nullptr;
+        if( slipping != movement_only ) {
+            continue;
+        }
+        if( slipping ) {
+            Character *const character = critter.as_character();
+            if( character != nullptr && ( character->worn_with_flag( flag_NOSLIP, bodypart_id( "foot_l" ) ) ||
+                                          character->worn_with_flag( flag_NOSLIP, bodypart_id( "foot_r" ) ) ) ) {
+                continue;
+            }
+        }
         if( fe.immune_inside && !is_outside( critter.pos_bub() ) ) {
             continue;
         }
@@ -1843,14 +1994,16 @@ void map::maybe_apply_field_effect( const std::vector<field_effect> &vfe, Creatu
 
 }
 
-void map::creature_in_field( Creature &critter )
+void map::creature_in_field( Creature &critter, const bool movement_only )
 {
-    if( critter.is_monster() ) {
-        monster_in_field( *static_cast<monster *>( &critter ) );
-    } else {
-        Character *you = critter.as_character();
-        if( you ) {
-            player_in_field( *you );
+    if( !movement_only ) {
+        if( critter.is_monster() ) {
+            monster_in_field( *static_cast<monster *>( &critter ) );
+        } else {
+            Character *you = critter.as_character();
+            if( you ) {
+                player_in_field( *you );
+            }
         }
     }
 
@@ -1863,7 +2016,8 @@ void map::creature_in_field( Creature &critter )
         const field_type_id cur_field_id = cur_field_entry.get_field_type();
 
         if( !critter.is_immune_field( cur_field_id ) ) {
-            maybe_apply_field_effect( cur_field_entry.get_intensity_level().field_effects, critter );
+            maybe_apply_field_effect( cur_field_entry.get_intensity_level().field_effects, critter,
+                                      movement_only );
         }
 
         if( cur_field_id->decrease_intensity_on_contact &&
@@ -2248,6 +2402,155 @@ void map::propagate_field( const tripoint_bub_ms &center, const field_type_id &t
 
                 open.emplace( static_cast<float>( rl_dist( center, pt ) ), pt );
             }
+        }
+    }
+}
+
+void map::spill_liquid_field( const tripoint_bub_ms &center, const item &liquid )
+{
+    const field_type_id type = liquid.type->spill_field;
+    if( !liquid.type->spill_field ) {
+        return;
+    }
+    if( !inbounds( center ) ) {
+        return;
+    }
+    const int max_field_intensity = liquid.type->spill_field.obj().get_max_intensity();
+    if( max_field_intensity <= 0 ) {
+        return;
+    }
+    static constexpr int max_visual_spill_tiles = 90;
+    const int max_visual_amount = max_visual_spill_tiles * max_field_intensity;
+    const int ml = static_cast<int>( units::to_milliliter( liquid.volume() ) );
+    const int amount = std::max( 1, ( ml + 999 ) / 1000 );
+
+    struct spilled_candidate {
+        int distance = 0;
+        tripoint_bub_ms pos = tripoint_bub_ms::zero;
+    };
+    static const std::array<point, 8> adjacent_offsets = {{
+            point( -1, 0 ), point( 1, 0 ), point( 0, -1 ), point( 0, 1 ),
+            point( 1, -1 ), point( -1, 1 ), point( -1, -1 ), point( 1, 1 )
+        }
+    };
+    std::queue<tripoint_bub_ms> frontier;
+    std::set<tripoint_bub_ms> visited;
+    std::set<tripoint_bub_ms> spill_tiles_seen;
+    std::vector<tripoint_bub_ms> spill_tiles_to_fill;
+    std::set<tripoint_bub_ms> candidates_seen;
+    std::vector<spilled_candidate> candidates;
+    int represented_amount = 0;
+    const auto sort_spill_tiles = [&]() {
+        std::sort( spill_tiles_to_fill.begin(), spill_tiles_to_fill.end(),
+        [&]( const tripoint_bub_ms &lhs, const tripoint_bub_ms &rhs ) {
+            return std::make_tuple( rl_dist( center, lhs ), lhs.x(), lhs.y(), lhs.z() ) <
+                   std::make_tuple( rl_dist( center, rhs ), rhs.x(), rhs.y(), rhs.z() );
+        } );
+    };
+    const auto sort_candidates = [&]() {
+        std::sort( candidates.begin(), candidates.end(),
+        [&]( const spilled_candidate &lhs, const spilled_candidate &rhs ) {
+            return std::make_tuple( lhs.distance, lhs.pos.x(), lhs.pos.y(), lhs.pos.z() ) <
+                   std::make_tuple( rhs.distance, rhs.pos.x(), rhs.pos.y(), rhs.pos.z() );
+        } );
+    };
+    const auto add_candidate = [&]( const tripoint_bub_ms &adjacent ) {
+        if( spill_tiles_seen.count( adjacent ) || candidates_seen.count( adjacent ) ||
+            !inbounds( adjacent ) || impassable( adjacent ) || veh_at( adjacent ).has_value() ) {
+            return;
+        }
+        candidates_seen.insert( adjacent );
+        spilled_candidate cand;
+        cand.distance = rl_dist( center, adjacent );
+        cand.pos = adjacent;
+        candidates.push_back( cand );
+    };
+    const auto expand_candidates = [&]( const tripoint_bub_ms &current ) {
+        for( const point &offset : adjacent_offsets ) {
+            const tripoint_bub_ms adjacent = current + offset;
+            if( !inbounds( adjacent ) ) {
+                continue;
+            }
+            if( get_field( adjacent, type ) != nullptr ) {
+                continue;
+            }
+            add_candidate( adjacent );
+        }
+    };
+
+    if( get_field( center, type ) != nullptr ) {
+        frontier.push( center );
+        while( !frontier.empty() ) {
+            const tripoint_bub_ms current = frontier.front();
+            frontier.pop();
+            if( visited.count( current ) ) {
+                continue;
+            }
+            visited.insert( current );
+            const field_entry *existing_field = get_field( current, type );
+            if( existing_field == nullptr ) {
+                continue;
+            }
+            spill_tiles_seen.insert( current );
+            spill_tiles_to_fill.push_back( current );
+            represented_amount += existing_field->get_field_intensity();
+            for( const point &offset : adjacent_offsets ) {
+                const tripoint_bub_ms adjacent = current + offset;
+                if( !inbounds( adjacent ) ) {
+                    continue;
+                }
+                if( get_field( adjacent, type ) != nullptr ) {
+                    if( !visited.count( adjacent ) ) {
+                        frontier.push( adjacent );
+                    }
+                    continue;
+                }
+                add_candidate( adjacent );
+            }
+        }
+    } else {
+        candidates_seen.insert( center );
+        spilled_candidate cand;
+        cand.pos = center;
+        candidates.push_back( cand );
+    }
+
+    sort_spill_tiles();
+    const int target_amount = std::min( represented_amount + amount, max_visual_amount );
+    while( represented_amount < target_amount ) {
+        bool changed = false;
+        for( const tripoint_bub_ms &tile : spill_tiles_to_fill ) {
+            field_entry *existing_field = get_field( tile, type );
+            if( existing_field == nullptr ||
+                existing_field->get_field_intensity() >= max_field_intensity ) {
+                continue;
+            }
+            mod_field_intensity( tile, type, 1 );
+            represented_amount++;
+            changed = true;
+            if( represented_amount >= target_amount ) {
+                break;
+            }
+        }
+        if( represented_amount >= target_amount ) {
+            break;
+        }
+        if( static_cast<int>( spill_tiles_to_fill.size() ) < max_visual_spill_tiles &&
+            !candidates.empty() ) {
+            sort_candidates();
+            const spilled_candidate candidate = candidates.front();
+            candidates.erase( candidates.begin() );
+            if( add_field( candidate.pos, type, 1 ) ) {
+                represented_amount++;
+                changed = true;
+                spill_tiles_seen.insert( candidate.pos );
+                spill_tiles_to_fill.push_back( candidate.pos );
+                sort_spill_tiles();
+                expand_candidates( candidate.pos );
+            }
+        }
+        if( !changed ) {
+            break;
         }
     }
 }

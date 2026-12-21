@@ -39,6 +39,7 @@
 #include "enum_conversions.h"
 #include "enums.h"
 #include "explosion.h"
+#include "field_ignition_utils.h"
 #include "field_type.h"
 #include "flag.h"
 #include "flexbuffer_json.h"
@@ -1544,8 +1545,15 @@ bool firestarter_actor::resolve_start( Character *p, map *here,
                                        const tripoint_bub_ms &pos, start_type type )
 {
     switch( type ) {
-        case start_type::FIRE:
-            return here->add_field( pos, fd_fire, 1, 10_minutes, true, effect_source( p ) );
+        case start_type::FIRE: {
+            const flammable_field_data fuel = flammable_fields( here->field_at( pos ) );
+            const int fuel_intensity = fuel.intensity;
+            for( const field_type_id &type : fuel.types ) {
+                here->remove_field( pos, type );
+            }
+            return here->add_field( pos, fd_fire, fuel_field_fire_intensity( fuel_intensity ),
+                                    fuel_field_fire_age( fuel_intensity ), true, effect_source( p ) );
+        }
         case start_type::SMOKER:
             return iexamine::smoker_fire( *p, pos );
         case start_type::KILN:

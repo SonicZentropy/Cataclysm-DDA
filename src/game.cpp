@@ -8348,6 +8348,7 @@ static void autopulp_or_butcher( avatar &u )
 point_rel_sm game::place_player( const tripoint_bub_ms &dest_loc, bool quick )
 {
     map &here = get_map();
+    const bool moved = u.pos_bub() != dest_loc;
     const optional_vpart_position vp1 = here.veh_at( dest_loc );
     if( const std::optional<std::string> label = vp1.get_label() ) {
         add_msg( m_info, _( "Label here: %s" ), *label );
@@ -8582,6 +8583,10 @@ point_rel_sm game::place_player( const tripoint_bub_ms &dest_loc, bool quick )
     // If the new tile is a boardable part, board it
     if( !was_in_control_same_pos && vp1.part_with_feature( "BOARDABLE", true ) && !u.is_mounted() ) {
         here.board_vehicle( u.pos_bub(), &u );
+    }
+
+    if( moved ) {
+        here.creature_in_field( u, /*movement_only=*/true );
     }
 
     // Traps!

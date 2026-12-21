@@ -95,6 +95,7 @@ std::string enum_to_string<description_affix>( description_affix data )
         // *INDENT-OFF*
         case description_affix::DESCRIPTION_AFFIX_IN: return "in";
         case description_affix::DESCRIPTION_AFFIX_COVERED_IN: return "covered_in";
+        case description_affix::DESCRIPTION_AFFIX_COVERED_IN_A: return "covered_in_a";
         case description_affix::DESCRIPTION_AFFIX_ON: return "on";
         case description_affix::DESCRIPTION_AFFIX_UNDER: return "under";
         case description_affix::DESCRIPTION_AFFIX_ILLUMINATED_BY: return "illuminated_by";
@@ -318,6 +319,20 @@ void field_type::load( const JsonObject &jo, std::string_view )
     optional( jo, was_loaded, "has_elec", has_elec, false );
     optional( jo, was_loaded, "has_fume", has_fume, false );
     optional( jo, was_loaded, "moppable", moppable, false );
+    optional( jo, was_loaded, "conductive", conductive, false );
+    optional( jo, was_loaded, "flammable", flammable, false );
+    if( jo.has_member( "tint" ) ) {
+        if( jo.has_string( "tint" ) ) {
+            const auto tint_string = jo.get_string( "tint" );
+            tint = color_from_string( tint_string, report_color_error::no );
+            tint_rgb = RGBColor::try_parse( tint_string );
+        } else {
+            RGBColor parsed_tint;
+            jo.read( "tint", parsed_tint );
+            tint = c_unset;
+            tint_rgb = parsed_tint;
+        }
+    }
     optional( jo, was_loaded, "priority", priority, 0 );
     optional( jo, was_loaded, "half_life", half_life, 0_turns );
     optional( jo, was_loaded, "linear_half_life", linear_half_life, false );

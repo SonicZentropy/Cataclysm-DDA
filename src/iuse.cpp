@@ -5541,6 +5541,7 @@ static std::string colorized_trap_name_at( const tripoint_bub_ms &point )
 static const std::unordered_map<description_affix, std::string> description_affixes = {
     { description_affix::DESCRIPTION_AFFIX_IN, translate_marker( " in %s" ) },
     { description_affix::DESCRIPTION_AFFIX_COVERED_IN, translate_marker( " covered in %s" ) },
+    { description_affix::DESCRIPTION_AFFIX_COVERED_IN_A, translate_marker( " covered in a %s" ) },
     { description_affix::DESCRIPTION_AFFIX_ON, translate_marker( " on %s" ) },
     { description_affix::DESCRIPTION_AFFIX_UNDER, translate_marker( " under %s" ) },
     { description_affix::DESCRIPTION_AFFIX_ILLUMINATED_BY, translate_marker( " in %s" ) },

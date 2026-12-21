@@ -22,7 +22,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "vitamins": [ [ "vitC", 167 ], [ "calcium", 1 ], [ "iron", 1 ], [ "fruit_allergen", 1 ] ],
-    "fun": 2
+    "fun": 2,
+    "spill_field": "fd_juice"
   },
   {
     "type": "ITEM",
@@ -47,7 +48,8 @@
     "phase": "liquid",
     "vitamins": [ [ "calcium", 8 ], [ "nut_allergen", 1 ] ],
     "flags": [ "EATEN_COLD" ],
-    "fun": 1
+    "fun": 1,
+    "spill_field": "fd_milk"
   },
   {
     "type": "ITEM",
@@ -122,7 +124,8 @@
     "phase": "liquid",
     "vitamins": [ [ "iron", 1 ], [ "calcium", 8 ], [ "veggy_allergen", 1 ] ],
     "flags": [ "EATEN_COLD" ],
-    "fun": 1
+    "fun": 1,
+    "spill_field": "fd_milk"
   },
   {
     "type": "ITEM",
@@ -534,7 +537,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "vitamins": [ [ "vitC", 131 ], [ "calcium", 3 ], [ "iron", 1 ], [ "fruit_allergen", 1 ] ],
-    "fun": -1
+    "fun": -1,
+    "spill_field": "fd_juice"
   },
   {
     "type": "ITEM",
@@ -558,7 +562,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "vitamins": [ [ "vitC", 60 ], [ "fruit_allergen", 1 ], [ "junk_allergen", 1 ] ],
-    "fun": 6
+    "fun": 6,
+    "spill_field": "fd_soda"
   },
   {
     "type": "ITEM",
@@ -581,7 +586,8 @@
     "material": [ "veggy", "water" ],
     "phase": "liquid",
     "flags": [ "EATEN_HOT", "NUTRIENT_OVERRIDE" ],
-    "fun": 2
+    "fun": 2,
+    "spill_field": "fd_tea"
   },
   {
     "type": "ITEM",
@@ -604,7 +610,8 @@
     "material": [ "veggy", "water" ],
     "phase": "liquid",
     "flags": [ "EATEN_HOT" ],
-    "fun": 3
+    "fun": 3,
+    "spill_field": "fd_tea"
   },
   {
     "type": "ITEM",
@@ -630,7 +637,8 @@
     "charges": 2,
     "flags": [ "EATEN_COLD", "EATEN_HOT", "FREEZERBURN" ],
     "vitamins": [ [ "vitC", 3 ], [ "calcium", 13 ], [ "iron", 2 ], [ "egg_allergen", 1 ], [ "milk_allergen", 1 ] ],
-    "fun": 15
+    "fun": 15,
+    "spill_field": "fd_milk"
   },
   {
     "type": "ITEM",
@@ -660,7 +668,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "vitC", 105 ], [ "junk_allergen", 1 ] ],
-    "fun": 5
+    "fun": 5,
+    "spill_field": "fd_soda"
   },
   {
     "type": "ITEM",
@@ -702,7 +711,8 @@
     "material": [ "water" ],
     "phase": "liquid",
     "flags": [ "EATEN_HOT", "NUTRIENT_OVERRIDE" ],
-    "fun": 4
+    "fun": 4,
+    "spill_field": "fd_tea"
   },
   {
     "id": "hot_chocolate",
@@ -829,7 +839,8 @@
     "charges": 1,
     "flags": [ "EATEN_COLD" ],
     "vitamins": [ [ "vitC", 106 ], [ "iron", 4 ], [ "fruit_allergen", 1 ] ],
-    "fun": 3
+    "fun": 3,
+    "spill_field": "fd_juice"
   },
   {
     "type": "ITEM",
@@ -1043,7 +1054,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "vitamins": [ [ "vitC", 16 ], [ "iron", 2 ], [ "fruit_allergen", 1 ] ],
-    "fun": 3
+    "fun": 3,
+    "spill_field": "fd_juice"
   },
   {
     "type": "ITEM",
@@ -1086,7 +1098,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "fun": 5,
-    "vitamins": [ [ "junk_allergen", 1 ] ]
+    "vitamins": [ [ "junk_allergen", 1 ] ],
+    "spill_field": "fd_soda"
   },
   {
     "type": "ITEM",
@@ -1160,7 +1173,8 @@
     "charges": 2,
     "flags": [ "NO_AUTO_CONSUME" ],
     "vitamins": [ [ "vitC", 2 ], [ "calcium", 12 ], [ "milk_allergen", 1 ] ],
-    "fun": 10
+    "fun": 10,
+    "spill_field": "fd_milk"
   },
   {
     "type": "ITEM",
@@ -1188,7 +1202,8 @@
     "charges": 2,
     "vitamins": [ [ "vitC", 2 ], [ "calcium", 12 ], [ "milk_allergen", 1 ] ],
     "fun": 10,
-    "flags": [ "EATEN_HOT" ]
+    "flags": [ "EATEN_HOT" ],
+    "spill_field": "fd_milk"
   },
   {
     "type": "ITEM",
@@ -1215,7 +1230,8 @@
     "flags": [ "EATEN_COLD" ],
     "//": "most store-bought oj is fortified with calcium.",
     "vitamins": [ [ "vitC", "83700 μg" ], [ "iron", "320 μg" ], [ "calcium", "348600 μg" ], [ "fruit_allergen", 1 ] ],
-    "fun": 3
+    "fun": 3,
+    "spill_field": "fd_juice"
   },
   {
     "type": "ITEM",
@@ -1254,7 +1270,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "fun": 5,
-    "vitamins": [ [ "junk_allergen", 1 ] ]
+    "vitamins": [ [ "junk_allergen", 1 ] ],
+    "spill_field": "fd_soda"
   },
   {
     "type": "ITEM",
@@ -1278,7 +1295,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_HOT", "NUTRIENT_OVERRIDE" ],
     "fun": 1,
-    "vitamins": [ [ "vitC", 10 ] ]
+    "vitamins": [ [ "vitC", 10 ] ],
+    "spill_field": "fd_tea"
   },
   {
     "type": "ITEM",
@@ -1304,7 +1322,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "vitamins": [ [ "vitC", 50 ], [ "calcium", 3 ], [ "junk_allergen", 1 ] ],
-    "fun": 3
+    "fun": 3,
+    "spill_field": "fd_soda"
   },
   {
     "type": "ITEM",
@@ -1356,7 +1375,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "fun": 3,
-    "vitamins": [ [ "junk_allergen", 1 ] ]
+    "vitamins": [ [ "junk_allergen", 1 ] ],
+    "spill_field": "fd_soda"
   },
   {
     "type": "ITEM",
@@ -1436,7 +1456,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD", "NO_AUTO_CONSUME" ],
     "fun": 6,
-    "vitamins": [ [ "junk_allergen", 1 ] ]
+    "vitamins": [ [ "junk_allergen", 1 ] ],
+    "spill_field": "fd_soda"
   },
   {
     "type": "ITEM",
@@ -1461,7 +1482,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "fun": 1,
-    "vitamins": [ [ "vitC", 1 ], [ "junk_allergen", 1 ] ]
+    "vitamins": [ [ "vitC", 1 ], [ "junk_allergen", 1 ] ],
+    "spill_field": "fd_soda"
   },
   {
     "type": "ITEM",
@@ -1507,7 +1529,8 @@
     "charges": 1,
     "looks_like": "sports_drink",
     "phase": "liquid",
-    "fun": -1
+    "fun": -1,
+    "spill_field": "fd_soda"
   },
   {
     "type": "ITEM",
@@ -1532,7 +1555,8 @@
     "phase": "liquid",
     "fun": 2,
     "freezing_point": -5,
-    "vitamins": [ [ "junk_allergen", 1 ] ]
+    "vitamins": [ [ "junk_allergen", 1 ] ],
+    "spill_field": "fd_water"
   },
   {
     "type": "ITEM",
@@ -1560,7 +1584,8 @@
     "material": [ "water" ],
     "phase": "liquid",
     "flags": [ "EATEN_HOT" ],
-    "fun": 6
+    "fun": 6,
+    "spill_field": "fd_tea"
   },
   {
     "type": "ITEM",
@@ -1606,7 +1631,8 @@
     "material": [ "water" ],
     "phase": "liquid",
     "flags": [ "EATEN_HOT", "NO_AUTO_CONSUME" ],
-    "fun": -5
+    "fun": -5,
+    "spill_field": "fd_tea"
   },
   {
     "type": "ITEM",
@@ -1632,7 +1658,8 @@
     "phase": "liquid",
     "flags": [ "EATEN_COLD" ],
     "fun": 1,
-    "vitamins": [ [ "vitC", "71 mg" ], [ "iron", "700 μg" ], [ "calcium", "19200 μg" ], [ "veggy_allergen", 1 ] ]
+    "vitamins": [ [ "vitC", "71 mg" ], [ "iron", "700 μg" ], [ "calcium", "19200 μg" ], [ "veggy_allergen", 1 ] ],
+    "spill_field": "fd_juice"
   },
   {
     "id": "water",
@@ -1646,7 +1673,8 @@
     "container": "bottle_plastic",
     "sealed": false,
     "delete": { "flags": [ "DECAYS_IN_AIR" ] },
-    "contamination": [ { "disease": "highly_contaminated_food", "probability": 0.1 }, { "disease": "bad_food", "probability": 1 } ]
+    "contamination": [ { "disease": "highly_contaminated_food", "probability": 0.1 }, { "disease": "bad_food", "probability": 1 } ],
+    "spill_field": "fd_water"
   },
   {
     "id": "water_murky",
@@ -1660,13 +1688,18 @@
     "parasites": 5,
     "contamination": [ { "disease": "highly_contaminated_food", "probability": 100 } ]
   },
-  {
+    {
     "id": "water_clean",
     "type": "ITEM",
-    "subtypes": [ "COMESTIBLE", "AMMO" ],
+    "subtypes": [
+      "COMESTIBLE",
+      "AMMO"
+    ],
     "comestible_type": "DRINK",
     "category": "food",
-    "material": [ "water" ],
+    "material": [
+      "water"
+    ],
     "weight": "250 g",
     "volume": "250 ml",
     "charges": 1,
@@ -1675,17 +1708,28 @@
     "symbol": "~",
     "phase": "liquid",
     "quench": 50,
-    "flags": [ "EATEN_COLD", "NUTRIENT_OVERRIDE", "DECAYS_IN_AIR" ],
-    "name": { "str_sp": "clean water" },
+    "flags": [
+      "EATEN_COLD",
+      "NUTRIENT_OVERRIDE",
+      "DECAYS_IN_AIR"
+    ],
+    "name": {
+      "str_sp": "clean water"
+    },
     "description": "Fresh, clean water.  The best thing to quench your thirst and clean your wounds.",
     "display_type": "BY_VOLUME",
     "container": "bottle_plastic",
     "sealed": true,
     "color": "light_cyan",
     "//": "Clean water becomes regular water in about 4 weeks if exposed to air (1 week if outdoors).",
-    "properties": { "max_air_exposure_hours": "720" },
+    "properties": {
+      "max_air_exposure_hours": "720"
+    },
     "revert_to": "water",
-    "ammo_type": "water"
+    "ammo_type": "water",
+    "effects": [
+      "STREAM_WATER"
+    ]
   },
   {
     "id": "water_clean_scarlet",

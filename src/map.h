@@ -1651,7 +1651,7 @@ class map
         /**
          * Apply field effects to the creature when it's on a square with fields.
          */
-        void creature_in_field( Creature &critter );
+        void creature_in_field( Creature &critter, bool movement_only = false );
         /**
          * Apply trap effects to the creature, similar to @ref creature_in_field.
          * If there is no trap at the creatures location, nothing is done.
@@ -1793,6 +1793,8 @@ class map
         void add_splash( const field_type_id &type, const tripoint_bub_ms &center, int radius,
                          int intensity );
 
+        /** Spill a liquid item onto the ground around center as a field puddle. */
+        void spill_liquid_field( const tripoint_bub_ms &center, const item &liquid );
         void propagate_field( const tripoint_bub_ms &center, const field_type_id &type,
                               int amount, int max_intensity = 0 );
 
@@ -2121,7 +2123,8 @@ class map
         */
         void cut_down_tree( tripoint_bub_ms p, point_rel_ms dir );
 
-        void maybe_apply_field_effect( const std::vector<field_effect> &vfe, Creature &critter ) const;
+        void maybe_apply_field_effect( const std::vector<field_effect> &vfe, Creature &critter,
+                                       bool movement_only = false ) const;
     protected:
         /**
          * Radiation-related plant (and fungus?) death.

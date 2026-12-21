@@ -596,7 +596,7 @@
     "color": "dark_gray",
     "warmth": 30,
     "environmental_protection": 10,
-    "flags": [ "VARSIZE", "WATER_FRIENDLY", "WATERPROOF" ],
+    "flags": [ "VARSIZE", "WATER_FRIENDLY", "WATERPROOF", "NOSLIP" ],
     "armor": [
       {
         "covers": [ "foot_l", "foot_r" ],

@@ -614,7 +614,8 @@
     "phase": "liquid",
     "flags": [ "USE_EAT_VERB" ],
     "vitamins": [ [ "iron", 6 ], [ "junk_allergen", 1 ], [ "nut_allergen", 1 ] ],
-    "fun": 2
+    "fun": 2,
+    "spill_field": "fd_syrup"
   },
   {
     "id": "spread_peanutbutter",
