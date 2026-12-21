@@ -5635,7 +5635,10 @@ void submap::load( const JsonValue &jv, const std::string &member_name, int vers
                         source.deserialize( source_obj );
                     }
                     bool electricity_conducted = false;
-                    if( field_json.has_more() ) {
+                    // An optional metadata object may follow this entry; the next
+                    // field entry starts with its field-type string, so only consume
+                    // an object when one is actually present.
+                    if( field_json.has_more() && field_json.test_object() ) {
                         const JsonObject metadata = field_json.next_object();
                         electricity_conducted = metadata.get_bool( "electricity_conducted", false );
                     }
